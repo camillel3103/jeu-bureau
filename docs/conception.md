@@ -65,7 +65,7 @@ l'ordre, stabiliser un treillis. Gyroscope (mobile) : niveau à bulle / aplomb d
 | collegue02 | Alexandre | ingénieur structure | cheveux bruns ondulés en volume, sourcils épais, barbe de quelques jours, pull ocre, pantalon marine, chaussures marron | à définir | non |
 | collegue03 | Adelson | projeteur structure | cheveux châtains mi-longs ondulés, moustache et bouc, tee-shirt noir, jean bleu, chaussures marron ; s'endort debout (scénario) | à définir | non |
 | collegue04 | Florent | projeteur structure | cheveux blonds courts en épis, lunettes rondes noires, yeux bleus, tee-shirt noir à imprimé jaune et vert, montre, jean brut, baskets gris foncé | à définir | non |
-| collegue05 | Héléna | projeteur structure et suivi de chantier | | | non |
+| collegue05 | Héléna | projeteur structure et suivi de chantier | cheveux châtain clair en queue de cheval, boucles d'oreilles, pull noir à manches longues, pantalon bleu nuit, chaussures marron ; un peu plus petite que les autres (~55 px) | à définir | non |
 | collegue06 | Marc | suivi de chantier | | | non |
 | collegue07 | Eric | suivi de chantier | | | non |
 | collegue08 | Alexandre K | suivi de chantier | | | non |
@@ -77,7 +77,7 @@ l'ordre, stabiliser un treillis. Gyroscope (mobile) : niveau à bulle / aplomb d
 | collegue14 | Camille | ingénieur structure | | | non |
 | collegue15 | Arnaud | dirigeant | | | non |
 
-Avancement graphique : collegue01 à collegue04 complets (marche, tendre le bras, portraits) ;
+Avancement graphique : collegue01 à collegue05 complets (marche, tendre le bras, portraits) ;
 collegue03 a en plus la pose « endormi debout » (respiration + zZ) et le portrait `dormir`.
 Les autres : référence à fournir (une planche 4 vues face/dos/profil + une rangée de 6 portraits,
 comme pour Alexandre ; jamais de photo dans le dépôt).

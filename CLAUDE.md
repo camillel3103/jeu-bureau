@@ -21,6 +21,8 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
     avec en plus la pose « endormi debout » : `_dodo.png` 2 frames de respiration + `_dodo.json` = ancrage du zZ).
   - `collegue04.py` (Florent) : cheveux blonds séparés de la peau par une règle de teinte avant
     le k-means (G-B > R-G : cheveux), k-means ensuite par matière.
+  - `collegue05.py` (Héléna) : référence sans profil à l'arrêt -> profil debout reconstruit,
+    2e pas = 1er pas avec ombrage des jambes inversé.
   - `effets.py` : effets partagés (zZ animé 16x16, glyphe zZ des portraits).
   - `sprite32.py` : ancien moteur chibi 32x40, obsolète (ne plus lancer).
   - `portraits.py` : rendu des portraits de dialogue ; `collegue02_portraits.py` = données (texte).
