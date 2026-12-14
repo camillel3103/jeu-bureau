@@ -1,0 +1,6 @@
+# Journal des décisions
+
+- 2026-12-13 : jeu web (navigateur), partage par lien ; gyroscope réservé à quelques mini-jeux, avec repli clavier.
+- 2026-12-13 : pixel art généré par script ; personnages en 32x40 style chibi 16 bits (abandon du 16x24).
+- 2026-12-14 : échelle 64 px/m, tuile 16 px = 25 cm ; carte RDC tournée de 90° horaire (jardin en haut).
+- 2026-12-14 : projet déplacé dans un dépôt privé dédié `jeu-bureau`, une session par thème.
