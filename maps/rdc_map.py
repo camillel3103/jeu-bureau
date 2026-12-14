@@ -131,11 +131,26 @@ for _ in range(400):
 # ======================= SOLS INTÉRIEURS =======================
 FLOOR, JOINT = (206, 206, 202), (194, 194, 190)
 inner = R(514, 1382, 90, 426)
-d.rectangle(inner, fill=FLOOR)
+for tx in range(inner[0], inner[2] + 1, 32):
+    for ty in range(inner[1], inner[3] + 1, 32):
+        dv = random.choice([0, 0, 0, 0, 0, -3, 3, -5, 2])
+        d.rectangle([tx, ty, min(tx + 31, inner[2]), min(ty + 31, inner[3])],
+                    fill=tuple(v + dv for v in FLOOR))
+        sx, sy = tx + random.randint(3, 28), ty + random.randint(3, 28)
+        if random.random() < .5 and sx < inner[2] and sy < inner[3]:
+            img.putpixel((sx, sy), (214, 214, 210))
 for x in range(inner[0], inner[2], 32):
     d.line([(x, inner[1]), (x, inner[3])], fill=JOINT)
 for y in range(inner[1], inner[3], 32):
     d.line([(inner[0], y), (inner[2], y)], fill=JOINT)
+# sanitaires : petits carreaux
+for box in [(797, 832, 101, 176), (835, 897, 101, 217)]:
+    l, t, r, b = R(*box)
+    d.rectangle([l, t, r, b], fill=(224, 228, 228))
+    for x in range(l, r, 8):
+        d.line([(x, t), (x, b)], fill=(204, 210, 210))
+    for y in range(t, b, 8):
+        d.line([(l, y), (r, y)], fill=(204, 210, 210))
 # garage : béton
 g = R(1192, 1377, 101, 300)
 d.rectangle(g, fill=(176, 174, 168))
@@ -143,6 +158,47 @@ for _ in range(700):
     img.putpixel((random.randint(g[0], g[2]), random.randint(g[1], g[3])),
                  random.choice([(186, 184, 178), (166, 164, 158)]))
 d.ellipse([410, 1760, 450, 1782], fill=(150, 148, 144))   # tache d'huile
+
+# lumière entrant par les vitrages
+light = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+ld = ImageDraw.Draw(light)
+for box, sens in [((514, 527, 131, 206), 1), ((514, 527, 296, 371), 1),
+                  ((1375, 1382, 281, 317), -1), ((1375, 1382, 318, 344), -1),
+                  ((1375, 1382, 345, 418), -1)]:
+    l, t, r, b = R(*box)
+    y0 = b if sens > 0 else t
+    ld.polygon([(l, y0), (r, y0), (r + 22, y0 + sens * 120), (l + 22, y0 + sens * 120)],
+               fill=(255, 250, 225, 34))
+    ld.polygon([(l + 6, y0), (r - 6, y0), (r + 10, y0 + sens * 60), (l + 18, y0 + sens * 60)],
+               fill=(255, 250, 225, 22))
+img = Image.alpha_composite(img.convert("RGBA"), light).convert("RGB")
+d = ImageDraw.Draw(img)
+
+
+def rug(box, base, border, pattern=None, round_=False):
+    l, t, r, b = [round(v) for v in box]
+    if round_:
+        d.ellipse([l, t, r, b], fill=border)
+        d.ellipse([l + 4, t + 4, r - 4, b - 4], fill=base)
+        d.ellipse([l + 9, t + 9, r - 9, b - 9], outline=border)
+    else:
+        d.rectangle([l, t, r, b], fill=border)
+        d.rectangle([l + 4, t + 4, r - 4, b - 4], fill=base)
+        d.rectangle([l + 8, t + 8, r - 8, b - 8], outline=pattern or border)
+    for _ in range((r - l) * (b - t) // 40):
+        x, y = random.randint(l + 5, r - 5), random.randint(t + 5, b - 5)
+        if img.getpixel((x, y)) == base:
+            img.putpixel((x, y), tuple(max(0, c - 8) for c in base))
+
+
+cx, cy = P(1131, 246)
+rug([cx - 84, cy - 84, cx + 84, cy + 84], (108, 124, 150), (78, 92, 118), (140, 154, 178))
+cx, cy = P(1012, 345)
+rug([cx - 62, cy - 58, cx + 62, cy + 58], (176, 112, 84), (132, 78, 56), round_=True)
+l, t, r, b = R(795, 872, 300, 395)
+rug([l, t, r, b], (96, 112, 98), (68, 82, 70), (126, 140, 126))
+l, t, r, b = R(1352, 1373, 318, 345)
+rug([l, t, r, b], (96, 96, 100), (70, 70, 74))
 
 # ======================= MURS =======================
 mask = Image.new("L", (W, H), 0)
@@ -185,8 +241,8 @@ wall(794, 797, 101, 179)
 wall(832, 835, 101, 218)          # bloc sanitaires
 wall(835, 900, 136, 139)
 wall(835, 900, 181, 184)
-wall(897, 900, 101, 218)
-wall(835, 900, 215, 218)
+wall(897, 900, 101, 200)          # (angle arrondi en bas, voir plus loin)
+wall(835, 881, 215, 218)
 wall(1068, 1071, 101, 270)        # rangement / réunion
 wall(1068, 1181, 183, 186)
 wall(1100, 1181, 309, 312)
@@ -195,14 +251,20 @@ wall(1178, 1256, 300, 314)
 wall(1290, 1377, 298, 302)
 wall(1213, 1217, 314, 419)        # sas
 wall(1217, 1335, 376, 379)        # garde-corps escalier droit
-wall(784, 900, 273, 276)          # bureau dirigeant
-wall(784, 787, 273, 419)
-wall(897, 900, 273, 419)
+wall(802, 880, 273, 276)          # bureau dirigeant (angles arrondis plus loin)
+wall(784, 787, 291, 419)
+wall(897, 900, 292, 419)
 wall(527, 539, 234, 271)          # gaine / pilier
 # angle arrondi de la salle de réunion
 cx, cy = P(1100, 270)
 rx, ry = 41 * CM_PX * .64, 31 * CM_PX * .64
 md.arc([cx - rx, cy - ry, cx + rx, cy + ry], 180, 270, fill=255, width=6)
+# angles arrondis du bureau du dirigeant et de la douche (relevés sur le plan)
+for (ox, oy, rad, a0, a1) in [(802, 291, 16.5, 270, 360), (880, 292, 18, 0, 90),
+                              (881, 200, 17, 90, 180)]:
+    cx, cy = P(ox, oy)
+    rr = rad * CM_PX * PX_M / 100 + 3
+    md.arc([cx - rr, cy - rr, cx + rr, cy + rr], a0, a1, fill=255, width=6)
 
 # ouvertures (portes)
 hole_v(514, 527, 296, 371)        # porte-fenêtre pôle chantier -> terrasse
@@ -426,9 +488,6 @@ oak(R(954, 1012, 114, 200))
 oak(R(939, 1027, 200, 216))
 chair_plan(927, 950, 150, 171, "+x")
 chair_plan(1015, 1037, 151, 172, "-x")
-mx, my = P(983, 160)
-monitor(mx - 14, my - 2, "left")
-monitor(mx + 14, my + 2, "right")
 plant(*P(1055, 110))
 # --- rangement ---
 shelves(R(1071, 1178, 101, 120), horizontal=False)
@@ -560,6 +619,273 @@ def deux_cv(x0, y0):
     return base.convert("RGB")
 
 
+
+# ======================= DÉTAILS =======================
+def vec(f):
+    return {"down": (0, 1), "up": (0, -1), "right": (1, 0), "left": (-1, 0)}[f]
+
+
+MUGS = [(200, 60, 50), (60, 110, 180), (240, 240, 236), (230, 170, 40), (70, 150, 90), (150, 90, 170)]
+HELMETS = [(240, 200, 40), (245, 245, 240), (230, 110, 40), (60, 120, 200)]
+
+
+def mug(x, y, col):
+    x, y = round(x), round(y)
+    d.ellipse([x - 3, y - 3, x + 3, y + 3], fill=col, outline=(50, 40, 40))
+    d.ellipse([x - 1, y - 1, x + 1, y + 1], fill=(70, 40, 24))
+    d.point((x + 4, y), fill=(50, 40, 40))
+
+
+def papers(x, y, w=10, h=13):
+    x, y = round(x), round(y)
+    d.rectangle([x - w // 2 + 2, y - h // 2 + 1, x + w // 2 + 2, y + h // 2 + 1], fill=(225, 225, 220),
+                outline=(150, 150, 150))
+    d.rectangle([x - w // 2, y - h // 2, x + w // 2, y + h // 2], fill=(252, 252, 250), outline=(150, 150, 150))
+    for yy in range(y - h // 2 + 3, y + h // 2 - 1, 3):
+        d.line([(x - w // 2 + 2, yy), (x + w // 2 - 3, yy)], fill=(170, 170, 176))
+
+
+def plan_roll(x, y, horizontal):
+    x, y = round(x), round(y)
+    if horizontal:
+        d.rectangle([x - 14, y - 3, x + 14, y + 3], fill=(200, 220, 236), outline=(90, 110, 130))
+        d.line([(x - 13, y - 1), (x + 13, y - 1)], fill=(230, 240, 248))
+        d.ellipse([x + 11, y - 3, x + 16, y + 3], fill=(236, 244, 250), outline=(90, 110, 130))
+    else:
+        d.rectangle([x - 3, y - 14, x + 3, y + 14], fill=(200, 220, 236), outline=(90, 110, 130))
+        d.line([(x - 1, y - 13), (x - 1, y + 13)], fill=(230, 240, 248))
+        d.ellipse([x - 3, y + 11, x + 3, y + 16], fill=(236, 244, 250), outline=(90, 110, 130))
+
+
+def helmet(x, y, col):
+    x, y = round(x), round(y)
+    d.ellipse([x - 8, y - 6, x + 8, y + 10], fill=tuple(int(c * .72) for c in col), outline=(40, 40, 40))
+    d.ellipse([x - 6, y - 6, x + 6, y + 6], fill=col, outline=(40, 40, 40))
+    d.line([(x, y - 5), (x, y + 5)], fill=tuple(min(255, c + 30) for c in col))
+    d.point((x - 3, y - 3), fill=(255, 255, 255))
+
+
+def phone(x, y):
+    x, y = round(x), round(y)
+    d.rectangle([x - 5, y - 4, x + 5, y + 4], fill=(50, 52, 58), outline=(20, 20, 24))
+    d.rectangle([x - 4, y - 3, x - 1, y + 3], fill=(84, 86, 94))
+    d.point((x + 2, y - 1), fill=(120, 220, 120))
+
+
+def mouse(x, y):
+    x, y = round(x), round(y)
+    d.ellipse([x - 2, y - 3, x + 2, y + 3], fill=(60, 62, 68), outline=(20, 20, 24))
+
+
+def lamp(x, y):
+    x, y = round(x), round(y)
+    d.ellipse([x - 4, y - 4, x + 4, y + 4], fill=(40, 40, 44))
+    d.line([(x, y), (x + 7, y - 7)], fill=(70, 70, 76), width=2)
+    d.ellipse([x + 3, y - 12, x + 13, y - 2], fill=(250, 232, 160), outline=(110, 96, 50))
+
+
+def bin_(x, y, col=(120, 124, 130)):
+    x, y = round(x), round(y)
+    d.ellipse([x - 6, y - 5, x + 8, y + 9], fill=(150, 150, 146))
+    d.ellipse([x - 7, y - 7, x + 7, y + 7], fill=col, outline=(50, 50, 54))
+    d.ellipse([x - 5, y - 5, x + 5, y + 5], fill=tuple(int(c * .6) for c in col))
+    d.rectangle([x - 2, y - 1, x + 1, y + 1], fill=(240, 240, 236))
+
+
+def clutter(cx, cy, facing, k, reach=30, chantier=True):
+    fx, fy = vec(facing)
+    lx, ly = -fy, fx
+
+    def at(a, b):
+        return cx + (reach + b) * fx + a * lx, cy + (reach + b) * fy + a * ly
+    mouse(*at(13, -4))
+    mug(*at(-19, -1), MUGS[k % len(MUGS)])
+    papers(*at(24, 3))
+    if chantier and k % 3 == 0:
+        helmet(*at(-34, 8), HELMETS[k % len(HELMETS)])
+    if chantier and k % 3 == 1:
+        plan_roll(*at(-38, 6), horizontal=(fx == 0))
+    if k % 2 == 0:
+        phone(*at(36, -2))
+    bx, by = cx - 22 * lx + 4 * fx, cy - 22 * ly + 4 * fy      # corbeille à côté de la chaise
+    bin_(bx, by)
+
+
+# postes du pôle chantier
+k = 0
+for (x0, x1, y0, y1, f) in [(556, 579, 247, 270, "+x"), (634, 655, 247, 270, "-x"),
+                            (661, 684, 247, 270, "+x"),
+                            (556, 579, 362, 385, "+x"), (634, 655, 362, 385, "-x"),
+                            (661, 684, 362, 385, "+x"), (740, 761, 360, 382, "-x")]:
+    cx, cy = P((x0 + x1) / 2, (y0 + y1) / 2)
+    clutter(cx, cy, FACING[f], k)
+    k += 1
+# accueil
+for (x0, x1, y0, y1, f) in [(927, 950, 150, 171, "+x"), (1015, 1037, 151, 172, "-x")]:
+    cx, cy = P((x0 + x1) / 2, (y0 + y1) / 2)
+    fx, fy = vec(FACING[f])
+    monitor(cx + 38 * fx, cy + 38 * fy, FACING[f])
+    clutter(cx, cy, FACING[f], k, reach=38, chantier=False)
+    k += 1
+l, t, r, b = R(939, 1027, 200, 216)                 # comptoir : dépliants + coupelle de bonbons
+for i in range(3):
+    d.rectangle([l + 4, t + 10 + i * 9, l + 12, t + 16 + i * 9],
+                fill=[(90, 140, 200), (230, 180, 60), (120, 180, 110)][i], outline=(60, 60, 60))
+d.ellipse([l + 4, b - 22, l + 16, b - 10], fill=(240, 240, 236), outline=(120, 120, 120))
+for (dx, dy, c) in [(8, -17, (220, 60, 60)), (11, -14, (60, 160, 220)), (7, -13, (240, 200, 40))]:
+    d.point((l + dx, b + dy), fill=c)
+# bureau du dirigeant
+cx, cy = P(829, 372.5)
+clutter(cx, cy, "right", 1, chantier=False)
+fx, fy = vec("right")
+lamp(cx + 34, cy + 34)
+papers(cx + 36, cy - 30, 12, 15)
+l, t, r, b = R(789, 897, 401, 418)                  # livres sur la crédence
+y = t + 30
+while y < t + 95:
+    h = random.randint(3, 5)
+    d.rectangle([l + 6, y, r - 8, y + h], fill=random.choice([(150, 50, 40), (50, 80, 130), (200, 180, 120),
+                                                              (60, 110, 70)]), outline=(50, 40, 30))
+    y += h + 1
+d.ellipse([l + 8, b - 30, r - 10, b - 14], fill=(210, 170, 60), outline=(120, 90, 30))   # coupe (trophée ?)
+# salle de pause : table garnie, poubelles de tri
+l, t, r, b = R(576, 686, 144, 175)
+cx = (l + r) // 2
+d.ellipse([cx - 9, (t + b) // 2 - 9, cx + 9, (t + b) // 2 + 9], fill=(230, 226, 214), outline=(120, 110, 96))
+for (dx, dy, c) in [(-4, -3, (220, 70, 50)), (3, -2, (240, 200, 50)), (0, 4, (120, 180, 70)), (-4, 3, (240, 150, 40))]:
+    d.ellipse([cx + dx - 3, (t + b) // 2 + dy - 3, cx + dx + 3, (t + b) // 2 + dy + 3], fill=c, outline=(80, 50, 30))
+for (dx, dy, i) in [(-12, 30, 0), (12, 58, 1), (-10, 150, 3), (11, 120, 2)]:
+    mug(cx + dx, t + dy, MUGS[i])
+d.rectangle([cx - 13, b - 34, cx + 13, b - 14], fill=(236, 220, 190), outline=(140, 110, 70))   # boîte de viennoiseries
+d.ellipse([cx - 9, b - 30, cx - 1, b - 24], fill=(214, 160, 80), outline=(140, 96, 40))
+d.ellipse([cx + 1, b - 26, cx + 9, b - 18], fill=(214, 160, 80), outline=(140, 96, 40))
+bx, by = P(752, 207)
+bin_(bx + 4, by - 6, (110, 116, 124))
+bin_(bx + 20, by - 6, (226, 190, 50))
+# salle de réunion : portables, carafe, verres, écran mural
+cx, cy = P(1131, 246)
+for (dx, dy) in [(-26, -14), (20, 18)]:
+    d.rectangle([cx + dx - 9, cy + dy - 6, cx + dx + 9, cy + dy + 6], fill=(180, 184, 190), outline=(70, 72, 78))
+    d.rectangle([cx + dx - 9, cy + dy - 6, cx + dx + 9, cy + dy - 3], fill=(40, 44, 56))
+d.ellipse([cx - 4, cy - 4, cx + 4, cy + 4], fill=(170, 210, 236), outline=(70, 100, 130))
+for (dx, dy) in [(-34, 8), (34, -6), (6, -36), (-8, 36)]:
+    d.ellipse([cx + dx - 2, cy + dy - 2, cx + dx + 2, cy + dy + 2], fill=(214, 236, 246), outline=(110, 140, 160))
+papers(cx + 28, cy + 22 - 50, 10, 12)
+tvx = round(U(186)) - 8
+d.rectangle([tvx, cy - 34, tvx + 5, cy + 34], fill=(26, 28, 34), outline=(10, 10, 12))
+d.line([(tvx + 1, cy - 30), (tvx + 1, cy + 10)], fill=(70, 80, 100))
+# rangement : traceur de plans
+l, t, r, b = R(1100, 1165, 145, 158)
+d.rectangle([l + 2, t + 3, r + 2, b + 3], fill=(150, 150, 146))
+d.rectangle([l, t, r, b], fill=(70, 72, 80), outline=(30, 30, 34))
+d.rectangle([l + 3, t + 3, r - 3, b - 3], fill=(96, 100, 110))
+d.rectangle([l - 10, t + 12, l, b - 12], fill=(250, 250, 248), outline=(150, 150, 150))   # plan qui sort
+for yy in range(t + 16, b - 14, 6):
+    d.line([(l - 9, yy), (l - 2, yy)], fill=(80, 120, 200))
+d.rectangle([l + 4, t + 6, l + 10, t + 12], fill=(120, 220, 140))
+# garage : cartons d'archives, établi mural
+l, t, r, b = R(1300, 1340, 262, 292)
+for (dx, dy) in [(0, 0), (22, 0), (0, 22), (24, 26), (10, 50)]:
+    furn([l + dx, t + dy, l + dx + 20, t + dy + 20], (196, 160, 110), (214, 184, 136), (160, 126, 82), edge=2)
+    d.line([(l + dx + 4, t + dy + 9), (l + dx + 16, t + dy + 9)], fill=(120, 90, 60))
+# extincteurs
+for (ox, oy) in [(1206, 318), (764, 211), (1203, 230)]:
+    x, y = P(ox, oy)
+    x, y = round(x), round(y)
+    d.rectangle([x - 3, y - 5, x + 3, y + 5], fill=(210, 40, 36), outline=(110, 10, 10))
+    d.rectangle([x - 2, y - 7, x + 2, y - 5], fill=(30, 30, 30))
+    d.point((x - 1, y - 2), fill=(250, 140, 130))
+# portemanteau d'entrée
+x, y = P(1200, 398)
+x, y = round(x), round(y)
+for (dx, dy, c) in [(-7, -2, (60, 70, 110)), (6, -5, (140, 60, 50)), (2, 7, (70, 70, 70)), (-5, 8, (180, 150, 90))]:
+    d.ellipse([x + dx - 6, y + dy - 6, x + dx + 6, y + dy + 6], fill=c, outline=(30, 30, 30))
+d.ellipse([x - 3, y - 3, x + 3, y + 3], fill=(110, 80, 50), outline=(50, 34, 20))
+# main courante de l'escalier hélicoïdal
+cx, cy = P(936, 381)
+d.arc([cx - rs - 1, cy - rs - 1, cx + rs + 1, cy + rs + 1], 20, 340, fill=(120, 80, 50), width=3)
+
+# ---------- décor sur les faces de murs ----------
+def face_y(x, y_in_wall):
+    y = y_in_wall
+    while y < H - 1 and mpx[x, y]:
+        y += 1
+    return y          # première ligne de face
+
+
+def on_face(x0, x1, y_in_wall, kind):
+    y = face_y((x0 + x1) // 2, y_in_wall)
+    if kind == "gantt":
+        d.rectangle([x0, y + 1, x1, y + 8], fill=(250, 250, 246), outline=(90, 90, 90))
+        for i, c in enumerate([(200, 70, 60), (60, 120, 200), (240, 180, 40)]):
+            a = x0 + 4 + i * 9
+            d.line([(a, y + 3 + i * 2), (a + 14, y + 3 + i * 2)], fill=c, width=1)
+    elif kind == "plan":
+        d.rectangle([x0, y + 1, x1, y + 8], fill=(236, 242, 250), outline=(90, 100, 120))
+        d.rectangle([x0 + 3, y + 3, x1 - 3, y + 6], outline=(70, 110, 190))
+        d.point((x0 + 1, y + 1), fill=(220, 40, 40))
+    elif kind == "clock":
+        c = (x0 + x1) // 2
+        d.ellipse([c - 4, y + 1, c + 4, y + 9], fill=(250, 250, 248), outline=(40, 40, 40))
+        d.line([(c, y + 5), (c, y + 2)], fill=(20, 20, 20))
+        d.line([(c, y + 5), (c + 2, y + 5)], fill=(20, 20, 20))
+    elif kind == "mirror":
+        d.rectangle([x0, y + 1, x1, y + 8], fill=(190, 220, 232), outline=(120, 130, 136))
+        d.line([(x0 + 3, y + 6), (x0 + 7, y + 2)], fill=(250, 250, 255))
+    elif kind == "board":
+        d.rectangle([x0, y + 1, x1, y + 8], fill=(196, 150, 100), outline=(110, 80, 50))
+        for i in range(5):
+            d.rectangle([x0 + 3 + i * 12, y + 2 + (i % 2) * 2, x0 + 10 + i * 12, y + 5 + (i % 2) * 2],
+                        fill=[(250, 240, 140), (250, 250, 248), (160, 220, 240), (250, 190, 200), (250, 250, 248)][i])
+    elif kind == "frame":
+        d.rectangle([x0, y + 1, x1, y + 8], fill=(90, 70, 50), outline=(50, 36, 24))
+        d.rectangle([x0 + 2, y + 2, x1 - 2, y + 7], fill=(120, 170, 200))
+        d.polygon([(x0 + 3, y + 7), (x0 + 9, y + 3), (x1 - 3, y + 7)], fill=(90, 140, 90))
+    elif kind == "pegboard":
+        d.rectangle([x0, y + 1, x1, y + 8], fill=(190, 160, 120), outline=(110, 84, 56))
+        for xx in range(x0 + 4, x1 - 2, 9):
+            d.line([(xx, y + 2), (xx + 2, y + 7)], fill=random.choice([(200, 40, 40), (40, 40, 44), (220, 180, 40)]),
+                   width=2)
+
+
+on_face(52, 108, round(V(520)), "gantt")
+on_face(262, 292, round(V(520)), "plan")
+on_face(556, 566, round(V(520)), "clock")
+on_face(556, 582, round(V(795.5)), "mirror")
+on_face(455, 518, round(V(898.5)), "board")
+on_face(200, 250, round(V(898.5)), "frame")
+on_face(60, 84, round(V(785.5)), "frame")
+on_face(350, 470, round(V(1186)), "pegboard")
+
+# radiateurs sous la fenêtre de la salle de pause et le long de la façade du pôle chantier
+for (x0, x1, y) in [(R(514, 527, 131, 206)[0] + 8, R(514, 527, 131, 206)[2] - 8, round(V(527)) + 2),
+                    (52, 108, face_y(80, round(V(520))) + 11)]:
+    d.rectangle([x0, y, x1, y + 4], fill=(240, 240, 236), outline=(140, 140, 140))
+    for xx in range(x0 + 3, x1, 4):
+        d.line([(xx, y + 1), (xx, y + 3)], fill=(200, 200, 196))
+
+# ---------- portes ouvertes ----------
+def leaf(ox, oy, sens, long_cm, glass=False):
+    hx, hy = P(ox, oy)
+    hx, hy = round(hx), round(hy)
+    n = round(long_cm * PX_M / 100)
+    box = {"up": [hx - 2, hy - n, hx + 1, hy], "down": [hx - 2, hy, hx + 1, hy + n],
+           "left": [hx - n, hy - 2, hx, hy + 1], "right": [hx, hy - 2, hx + n, hy + 1]}[sens]
+    fill = (170, 214, 232) if glass else (244, 242, 236)
+    d.rectangle([box[0] + 1, box[1] + 2, box[2] + 1, box[3] + 2], fill=(150, 150, 146))
+    d.rectangle(box, fill=fill, outline=(96, 90, 82))
+    hxm, hym = (box[0] + box[2]) // 2, (box[1] + box[3]) // 2
+    d.point((hxm, hym), fill=(70, 70, 70))
+
+
+for args in [(771, 180, "up", 83), (830, 177, "left", 83), (834, 103, "down", 73), (834, 142, "down", 83),
+             (1069, 123, "up", 83), (1123, 312, "left", 73), (1257, 302, "right", 83),
+             (1213, 322, "up", 63), (1213, 371, "up", 63), (1371, 378, "right", 83),
+             (879, 277, "left", 80), (1374, 344, "up", 70)]:
+    leaf(*args)
+leaf(514, 296, "up", 95, glass=True)
+leaf(514, 371, "up", 95, glass=True)
+
 img = deux_cv(387, 1652)
 d = ImageDraw.Draw(img)
 
@@ -575,6 +901,33 @@ chair(tx0 + 224 + 14, ty0 + 29, "left", seat=GREEN_L, back=GREEN_D, s=11)
 furn([tx0, ty0, tx0 + 223, ty0 + 57], GREEN, GREEN_L, GREEN_D)
 for x in range(tx0 + 6, tx0 + 222, 8):
     d.line([(x, ty0 + 3), (x, ty0 + 52)], fill=(34, 82, 52))
+
+
+# jardinières et pots sur la terrasse
+for (x, y) in [(T[0] + 6, T[1] + 6), (T[2] - 46, T[1] + 6)]:
+    furn([x, y, x + 40, y + 16], (150, 104, 66), (178, 130, 88), (110, 74, 44), edge=3)
+    for i in range(5):
+        d.ellipse([x + 3 + i * 7, y + 1, x + 12 + i * 7, y + 10], fill=(70, 140, 72), outline=(36, 84, 40))
+for (x, y) in [(112, 398), (268, 398)]:
+    plant(x, y, 11)
+# pas japonais dans le jardin
+for i, y in enumerate(range(146, 20, -24)):
+    x = 326 + (8 if i % 2 else -8)
+    d.ellipse([x - 10, y - 6, x + 10, y + 6], fill=(170, 166, 156), outline=(120, 116, 108))
+    d.arc([x - 8, y - 5, x + 6, y + 3], 180, 300, fill=(196, 192, 184))
+# rue : marquage, candélabre, arbre, potelets
+for x in range(8, W, 48):
+    d.rectangle([x, 2064, x + 24, 2066], fill=(236, 236, 230))
+for x in (150, 236):
+    d.ellipse([x - 4, 2032, x + 4, 2040], fill=(60, 64, 70), outline=(30, 30, 34))
+    d.point((x - 1, 2034), fill=(120, 124, 130))
+d.rectangle([84, 2010, 96, 2022], fill=(70, 74, 80), outline=(30, 30, 34))
+d.ellipse([80, 1996, 100, 2006], fill=(250, 240, 190), outline=(90, 90, 70))
+d.line([(90, 2006), (90, 2010)], fill=(60, 60, 64), width=2)
+d.rectangle([548, 1968, 584, 2004], fill=(90, 86, 80), outline=(50, 48, 44))
+for i in range(5):
+    d.line([(550 + i * 8, 1970), (550 + i * 8, 2002)], fill=(70, 66, 60))
+bush(566, 1978, 26, (64, 128, 68))
 
 img.save(OUT / "rdc_map.png")
 img.resize((W * 2, H * 2), Image.NEAREST).save(OUT / "rdc_map_x2.png")
