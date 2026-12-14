@@ -13,6 +13,8 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
 - `docs/decisions.md` : journal daté des décisions prises (une ligne par décision).
 - `sprites/` : générateurs Python des personnages + planches produites.
   - `sprite32.py` : moteur de sprites 32x40 (référence actuelle) + collègue n°1.
+  - `collegue02.py` : collègue n°2 (importe le moteur) ; ajoute l'action « tendre le bras »
+    (`_action.png`) et l'ancrage de la main (`_mains.json`). Modèle pour les collègues suivants.
   - `perso_test.py` : ancien test 16x24 (abandonné, gardé pour mémoire).
 - `maps/` : générateurs des cartes + images produites.
   - `rdc_map.py` : carte du rez-de-chaussée (depuis le plan d'archi, tourné de 90° horaire).

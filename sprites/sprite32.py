@@ -39,7 +39,6 @@ OUTLINE = {
     "hair": (20, 14, 12), "skin": (74, 38, 24), "polo": (10, 14, 24),
     "pant": (78, 62, 42), "shoe": (28, 16, 10),
 }
-LUM = {m: sum(c) for m, c in OUTLINE.items()}
 
 
 def mirror(half_rows):
@@ -237,14 +236,18 @@ def side_frame(pose):
 
 
 # ======================= RENDU =======================
-def render(rows):
+def render(rows, pal=None, outline=None):
+    """Texte -> image RGBA avec contour sélectif. pal/outline : palette du personnage."""
+    pal = pal or PAL
+    outline = outline or OUTLINE
+    lum = {m: sum(c) for m, c in outline.items()}
     rows = pad(rows) + ["." * W] * (H - len(rows))
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     mat = [[None] * W for _ in range(H)]
     for y, r in enumerate(rows[:H]):
         for x, ch in enumerate(r):
             if ch != ".":
-                col, m = PAL[ch]
+                col, m = pal[ch]
                 img.putpixel((x, y), col + (255,))
                 mat[y][x] = m
     # contour sélectif : pixel vide touchant un pixel plein -> teinte la plus sombre voisine
@@ -254,8 +257,8 @@ def render(rows):
                 neigh = [mat[y + dy][x + dx] for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))
                          if 0 <= x + dx < W and 0 <= y + dy < H and mat[y + dy][x + dx]]
                 if neigh:
-                    m = min(neigh, key=lambda k: LUM[k])
-                    img.putpixel((x, y), OUTLINE[m] + (255,))
+                    m = min(neigh, key=lambda k: lum[k])
+                    img.putpixel((x, y), outline[m] + (255,))
     return img
 
 
@@ -268,8 +271,8 @@ def shift_region(img, box, dy=0, dx=0):
     return out
 
 
-def walk_front(rows):
-    base = render(rows)
+def walk_front(rows, **kw):
+    base = render(rows, **kw)
     # pas A : jambe droite (écran) levée, bras gauche avancé ; pas B : symétrique
     a = shift_region(base, (16, 34, 26, 39), dy=-1)
     a = shift_region(a, (3, 26, 8, 35), dy=-1)
