@@ -7,4 +7,5 @@ Régénérer les images :
 ```bash
 python3 sprites/sprite32.py
 python3 maps/rdc_map.py
+python3 maps/etage_map.py   # après rdc_map.py (fond estompé)
 ```

@@ -69,7 +69,10 @@ l'ordre, stabiliser un treillis. Gyroscope (mobile) : niveau à bulle / aplomb d
   (machine à café), sanitaires, accueil, rangement, salle de réunion (table ronde), bureau du
   dirigeant, attente, entrée, escalier hélicoïdal, sas + escalier droit, garage (archives + 2CV
   Charleston), terrasse béton (table verte 3,50 m), jardin.
-- **Étage** : plan à fournir.
+- **Étage** (carte prototype faite) : pôle structure (6 postes en 2 îlots, meubles bas blancs le
+  long de la façade, meuble bas chêne le long du vide), bureaux 01 et 02 (étagère + desserte
+  chacun), repro (traceur, plieuse, découpeuse), passerelle vers l'escalier hélicoïdal, vide sur
+  l'accueil.
 
 ## 9. Private jokes
 
