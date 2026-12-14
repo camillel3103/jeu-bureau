@@ -2,7 +2,8 @@
 Python du personnage : palette commune + un bloc de texte par expression.
 
 Usage :
-  python3 -I extraire_portraits.py <image.png> <sortie.py> <nom1,nom2,...> [largeur=64]
+  python3 -I extraire_portraits.py <image.png> <sortie.py> <nom1,nom2,...> [largeur=64] [bleus=peur,pleurs]
+  (bleus : expressions où les pixels bleutés du visage sont des larmes / de la sueur)
 
 L'image de référence n'est pas versionnée ; le module produit l'est et devient la source
 (on le retouche en texte, puis on relance `python3 <module>.py` pour régénérer les PNG).
@@ -24,7 +25,7 @@ SYMBOLES = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
 
 def boites(img):
     g = np.asarray(img.convert("L")).astype(float)
-    m = g < 235
+    m = g < 220      # exclut aussi les filets clairs de bord de cadre
     col = m.sum(0)
     runs, s = [], None
     for x, v in enumerate(list(col) + [0]):
@@ -49,9 +50,9 @@ def fond(a):
         f[y, x] = True
         q.extend((y + dy, x + dx) for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1))
                  if 0 <= y + dy < h and 0 <= x + dx < w)
-    for _ in range(2):   # liseré : pixel de bord clair ou gris peu saturé
-        b = np.zeros_like(f)
-        b[1:] |= f[:-1]; b[:-1] |= f[1:]; b[:, 1:] |= f[:, :-1]; b[:, :-1] |= f[:, 1:]
+    for _ in range(2):   # liseré : pixel de bord clair ou gris peu saturé (bord d'image = fond)
+        fp = np.pad(f, 1, constant_values=True)
+        b = fp[:-2, 1:-1] | fp[2:, 1:-1] | fp[1:-1, :-2] | fp[1:-1, 2:]
         f |= b & ~f & ((lum > 190) | ((sat < 25) & (lum > 110)))
     return f
 
@@ -72,6 +73,7 @@ def main():
     src = Image.open(sys.argv[1]).convert("RGB")
     noms = sys.argv[3].split(",")
     tw = int(sys.argv[4]) if len(sys.argv) > 4 else 64
+    bleus = set((sys.argv[5] if len(sys.argv) > 5 else "peur,pleurs").split(","))
     runs, y0, y1 = boites(src)
     assert len(runs) == len(noms), f"{len(runs)} portraits trouvés, {len(noms)} noms donnés"
     larg = max(b - a + 1 for a, b in runs)
@@ -102,7 +104,7 @@ def main():
         # Le moyennage les a grisés, le plus proche voisin les classerait en gris.
         R, B, lum = a[..., 0], a[..., 2], a.mean(2)
         h, w = f.shape
-        for y in range(16, h):
+        for y in range(16 if nom in bleus else h, h):
             for x in range(1, w - 1):
                 if (B[y, x] - R[y, x] >= -8 and 100 < lum[y, x] < 240
                         and not f[y - 1:y + 2, x - 1:x + 2].any()):

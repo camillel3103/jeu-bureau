@@ -61,7 +61,7 @@ l'ordre, stabiliser un treillis. Gyroscope (mobile) : niveau à bulle / aplomb d
 
 | Id | Prénom | Rôle | Signes distinctifs | Objet fétiche | Validé par l'intéressé |
 |---|---|---|---|---|---|
-| collegue01 | Jean-Michel | ingénieur structure | design chibi à refaire en style détaillé (référence à fournir) | à définir | non |
+| collegue01 | Jean-Michel | ingénieur structure | cheveux bruns courts à frange, lunettes rondes fines, moustache grisonnante, pull marron col V, pantalon marine | à définir | non |
 | collegue02 | Alexandre | ingénieur structure | cheveux bruns ondulés en volume, sourcils épais, barbe de quelques jours, pull ocre, pantalon marine, chaussures marron | à définir | non |
 | collegue03 | Adelson | projeteur structure | | | non |
 | collegue04 | Florent | projeteur structure | | | non |
@@ -77,12 +77,11 @@ l'ordre, stabiliser un treillis. Gyroscope (mobile) : niveau à bulle / aplomb d
 | collegue14 | Camille | ingénieur structure | | | non |
 | collegue15 | Arnaud | dirigeant | | | non |
 
-Avancement graphique : collegue02 complet (marche, tendre le bras, portraits). collegue01 à refaire.
+Avancement graphique : collegue01 et collegue02 complets (marche, tendre le bras, portraits).
 Les autres : référence à fournir (une planche 4 vues face/dos/profil + une rangée de 6 portraits,
 comme pour Alexandre ; jamais de photo dans le dépôt).
 
-Style : détaillé (cadre 48x64, d'après la référence du collègue 2) ; le collègue 1 (chibi 32x40)
-est à refaire dans ce style.
+Style : détaillé (cadre 48x64, d'après la référence du collègue 2), commun à tous.
 
 Portraits de dialogue : 64x81, 6 expressions (neutre, peur, surprise, colere, pleurs, joie),
 palette commune aux 6 ; `collegueNN_portraits.py` -> `collegueNN_portraits.png` (une ligne, 1x).

@@ -1,4 +1,5 @@
-"""Moteur de sprites 32x40 « chibi 16 bits » + personnage n°1.
+"""OBSOLÈTE (gardé pour mémoire) : moteur de sprites 32x40 « chibi 16 bits » + ancien personnage n°1.
+Remplacé par perso48.py (personnages détaillés 48x64).
 
 Principe :
   - chaque vue (face, dos, profil) est décrite en texte, une lettre = une couleur ;
@@ -323,5 +324,6 @@ def build_sheet(name):
 
 
 if __name__ == "__main__":
-    build_sheet("collegue01")
-    print("OK")
+    # Obsolète (chibi 32x40 abandonné) : collegue01 est désormais produit par collegue01.py.
+    # Ne pas régénérer ici, cela écraserait les planches actuelles.
+    print("sprite32.py est obsolète : lancer collegue01.py")

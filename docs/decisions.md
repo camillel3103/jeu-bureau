@@ -10,3 +10,6 @@
 - 2026-12-14 : échelle 64 px/m confirmée avec les personnages détaillés (vérifiée en situation dans le pôle chantier).
 - 2026-12-14 : portraits de dialogue 64x81, 6 expressions par personnage : neutre, peur, surprise, colere, pleurs, joie.
 - 2026-12-14 : liste des 15 collègues et de leurs rôles arrêtée (voir conception.md §7) ; fichiers toujours numérotés collegueNN.
+- 2026-12-14 : moteur commun perso48.py ; lettres à rôle fixe pour partager les motifs (bras tendus) entre personnages.
+- 2026-12-14 : références de résolution différente rééchantillonnées pour une largeur de tête commune (~26 px) ; portraits calés en bas dans 64x81.
+- 2026-12-14 : collègue 1 (Jean-Michel) refait en style détaillé d'après sa planche de référence ; chibi abandonné.

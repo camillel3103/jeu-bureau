@@ -1,4 +1,5 @@
 """Rendu des portraits de dialogue : texte -> pixels (pas de contour ajouté : le dessin a le sien).
+Un portrait moins haut que HAUTEUR est calé en bas (épaules au bord de la boîte de dialogue).
 
 planche(PAL, EXPRESSIONS, nom) écrit :
   <nom>.png      une ligne de portraits, dans l'ordre du dictionnaire (version 1x pour le moteur)
@@ -8,14 +9,16 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 OUT = Path(__file__).parent
+HAUTEUR = 81     # tous les portraits ont la même boîte : 64x81, calés en bas
 FOND = (176, 150, 104, 255)
 G = 4
 
 
 def rendu(rows, pal):
-    h, w = len(rows), max(len(r) for r in rows)
+    h, w = max(len(rows), HAUTEUR), max(len(r) for r in rows)
+    dy = h - len(rows)
     img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    for y, r in enumerate(rows):
+    for y, r in enumerate(rows, dy):
         for x, ch in enumerate(r):
             if ch != ".":
                 img.putpixel((x, y), pal[ch] + (255,))

@@ -14,13 +14,9 @@ Sorties :
   *_x4.png, collegue02_walk.gif, collegue02_action.gif : versions agrandies
   collegue02_mains.json  position de la main par frame d'action (accroche de l'objet)
 """
-import json
-from pathlib import Path
-from PIL import Image, ImageDraw
-
-OUT = Path(__file__).parent
-W, H = 48, 64
-PIEDS = 61          # ligne des semelles dans le cadre
+import sys
+from perso48 import (grille, copie, ecrit, colle, remplace, efface, decale, construit,
+                     BRAS_PROFIL_1, BRAS_PROFIL_2, BRAS_FACE_1, BRAS_FACE_2, BRAS_DOS_1, BRAS_DOS_2)
 
 # lettre -> (couleur, matière)
 PAL = {
@@ -43,6 +39,9 @@ CONTOUR = {"hair": (20, 15, 16), "skin": (84, 50, 40), "pull": (64, 38, 14),
            "pant": (16, 16, 22), "shoe": (36, 24, 20)}
 # lettres déjà assez sombres pour servir de contour (on n'en rajoute pas autour)
 SOMBRES = set("hHiIkqQoa")   # les cheveux n'ont jamais de contour ajouté
+ISOLES = set("hHiI")         # pixels de cheveux isolés = bruit d'extraction
+HALO = set("RQq")            # reste de halo gris autour des chaussures
+REFLET = ("C", "D")          # reflet haut-gauche sur le pull
 
 VUE_FACE = """
 ............iHHHHH........
@@ -295,44 +294,8 @@ iHHHHHiHiiHHHsSsiHHHzSZ...
 """.split()
 
 
-# ======================= OUTILS TEXTE =======================
-def grille(rows, w=None):
-    w = w or max(len(r) for r in rows)
-    return [list(r.ljust(w, ".")) for r in rows]
 
-
-def texte(g):
-    return ["".join(r) for r in g]
-
-
-def ecrit(g, x, y, s):
-    """Écrit s à partir de (x, y) ; '_' laisse le pixel existant, '.' efface."""
-    for i, ch in enumerate(s):
-        if ch != "_" and 0 <= y < len(g) and 0 <= x + i < len(g[0]):
-            g[y][x + i] = ch
-
-
-def colle(g, motif, x, y):
-    """Pose un motif ; '.' = transparent."""
-    for dy, r in enumerate(motif):
-        for dx, ch in enumerate(r):
-            if ch != "." and 0 <= y + dy < len(g) and 0 <= x + dx < len(g[0]):
-                g[y + dy][x + dx] = ch
-
-
-def remplace(g, x0, y0, x1, y1, table):
-    for y in range(y0, y1 + 1):
-        for x in range(x0, x1 + 1):
-            if g[y][x] in table:
-                g[y][x] = table[g[y][x]]
-
-
-def efface(g, x0, y0, x1, y1):
-    for y in range(y0, y1 + 1):
-        for x in range(x0, x1 + 1):
-            g[y][x] = "."
-
-
+# ======================= OUTILS =======================
 CEINTURE_EN_PANTALON = {"o": "q", "O": "Q", "P": "R"}
 
 # ======================= RETOUCHES : CHEMISE -> PULL OCRE =======================
@@ -421,102 +384,8 @@ def profil_neutre():
     return g
 
 
-def nettoie(g):
-    """Supprime les pixels de cheveux isolés (bruit d'extraction) et met un reflet sur le pull."""
-    h, w = len(g), len(g[0])
-    plein = lambda x, y: 0 <= x < w and 0 <= y < h and g[y][x] != "."
-    vides = lambda x, y: sum(not plein(x + dx, y + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
-    for _ in range(2):   # reste de halo gris autour des chaussures
-        for y in range(h - 15, h):
-            for x in range(w):
-                if g[y][x] in "RQq" and vides(x, y) >= 2:
-                    g[y][x] = "."
-    for y in range(h):
-        for x in range(w):
-            if g[y][x] in "hHiI":
-                n = sum(plein(x + dx, y + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
-                if n <= 1:
-                    g[y][x] = "."
-    # reflet (lumière haut-gauche) : ton clair du pull bordé en haut ou à gauche par du vide
-    for y in range(h):
-        for x in range(w):
-            if g[y][x] == "C" and (not plein(x - 1, y) or not plein(x, y - 1)):
-                g[y][x] = "D"
-    return g
-
-
-# ======================= RENDU =======================
-LARGEUR_FIG = 26
-OX = (W - LARGEUR_FIG) // 2
-
-
-def cadre(g, marge=0):
-    """Place la figure dans le cadre 48x64, pieds sur la ligne PIEDS.
-    marge : colonnes ajoutées à gauche de la figure (bras qui dépasse), pour garder le corps en place."""
-    c = [["."] * W for _ in range(H)]
-    h, w = len(g), len(g[0])
-    ox, oy = OX - marge, PIEDS + 1 - h
-    for y in range(h):
-        for x in range(w):
-            if g[y][x] != ".":
-                c[oy + y][ox + x] = g[y][x]
-    return c, (ox, oy)
-
-
-def rendu(c):
-    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    mat = [[None] * W for _ in range(H)]
-    for y in range(H):
-        for x in range(W):
-            ch = c[y][x]
-            if ch != ".":
-                col, m = PAL[ch]
-                img.putpixel((x, y), col + (255,))
-                mat[y][x] = m
-    lum = {m: sum(v) for m, v in CONTOUR.items()}
-    for y in range(H):
-        for x in range(W):
-            if mat[y][x] is None:
-                v = [(c[y + dy][x + dx], mat[y + dy][x + dx])
-                     for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))
-                     if 0 <= x + dx < W and 0 <= y + dy < H and mat[y + dy][x + dx]]
-                clairs = [m for ch, m in v if ch not in SOMBRES]
-                if clairs and len(clairs) == len(v):
-                    m = min(clairs, key=lambda k: lum[k])
-                    img.putpixel((x, y), CONTOUR[m] + (255,))
-    return img
-
-
-def ombre(img):
-    out = Image.new("RGBA", img.size, (0, 0, 0, 0))
-    ImageDraw.Draw(out).ellipse([12, PIEDS - 3, 35, PIEDS + 2], fill=(0, 0, 0, 70))
-    out.alpha_composite(img)
-    return out
-
-
-def image(g, marge=0):
-    c, _ = cadre(nettoie(g), marge)
-    return ombre(rendu(c))
-
 
 # ======================= MARCHE =======================
-def decale(g, x0, y0, x1, y1, dy, vide=True):
-    """Déplace verticalement le bloc (x0..x1, y0..y1) de dy. Les lignes libérées sont vidées
-    (vide=True) ou gardent leur contenu (étirement, pour un bras qui descend sans se trouer)."""
-    src = [row[x0:x1 + 1] for row in g]
-    if vide:
-        for y in range(y0, y1 + 1):
-            for x in range(x0, x1 + 1):
-                if src[y][x - x0] != ".":
-                    g[y][x] = "."
-    for y in range(y0, y1 + 1):
-        for x in range(x0, x1 + 1):
-            ch = src[y][x - x0]
-            if ch != "." and 0 <= y + dy < len(g):
-                g[y + dy][x] = ch
-    return g
-
-
 def pas_face(base, cote):
     """Vue de face/dos : une jambe levée de 2 px, le bras opposé descend de 1 px."""
     g = [r[:] for r in base]
@@ -538,97 +407,8 @@ def marche():
     }
 
 
-# ======================= TENDRE LE BRAS =======================
-# Profil (regard à droite) : bras proche levé à 45° puis tendu à l'horizontale.
-BRAS_PROFIL_1 = [
-    "DDDa........",
-    "CCCBa.......",
-    "cCCCBa......",
-    "BcCCCBa.....",
-    ".BcCCCBa....",
-    "..BcCCCBa...",
-    "...BcCCCBa..",
-    "....BcCCbBa.",
-    ".....abBbBa.",
-    "......kSLSs.",
-    "......kSLLs.",
-    ".......kSSs.",
-    "........kk..",
-]
-BRAS_PROFIL_2 = [
-    ".DDDDDDDDDDDDaa.....",
-    "DCCCCCCCCCCCCbBzSS..",
-    "CCCCCCCCCCCCcBbSLLs.",
-    "cccccccccccccbBSLLLs",
-    "BBBBBBBBBBBBBbBzSSs.",
-    ".aaaaaaaaaaaaaakZZ..",
-]
-# Face : bras droit du perso (gauche de l'écran) tendu vers le joueur ; en vue 3/4,
-# « vers le joueur » = plus bas à l'écran. La main passe devant la cuisse (peau sur
-# pantalon sombre = lisible) et grossit un peu (raccourci).
-BRAS_FACE_1 = [
-    "DCCa....",
-    "DCCBa...",
-    "CCcBa...",
-    "CCcBa...",
-    "BCCcBa..",
-    ".BCcBa..",
-    ".BCcBa..",
-    ".BCcBBa.",
-    ".abBbBa.",
-    ".kSLLSk.",
-    "kSLLLSsk",
-    "kSSSSssk",
-    ".kSsssk.",
-    "..kkkk..",
-]
-BRAS_FACE_2 = [
-    "DCCa......",
-    "DCCBa.....",
-    "CCcBa.....",
-    "CCcBBa....",
-    "BCCcBa....",
-    ".BCCcBa...",
-    ".BCCcBa...",
-    "..BCCcBa..",
-    "..BCCcBa..",
-    "...BCcBa..",
-    "..abBbBaa.",
-    "..kSLLSsk.",
-    ".kSLLLLSsk",
-    ".kSLLLSSsk",
-    ".kSSSSSssk",
-    "..kSsSssk.",
-    "...kkkkk..",
-]
-# Dos : bras droit du perso (droite de l'écran) levé vers l'avant ;
-# en vue 3/4, « devant » = plus haut à l'écran.
-BRAS_DOS_1 = [
-    ".......kSs",
-    "......kSLSk",
-    "......kSSsk",
-    ".....abBba.",
-    "....DCcBa..",
-    "...DCCBa...",
-    "..DCCcBa...",
-    ".DCCcBa....",
-    "DCCcBa.....",
-]
-BRAS_DOS_2 = [
-    "...kSSk",
-    "..kSLSsk",
-    "..kSSssk",
-    "..abBbba",
-    "..DCcBa.",
-    "..DCcBa.",
-    "..DCcBa.",
-    ".DCCcBa.",
-    ".DCCBa..",
-    "DCCcBa..",
-    "DCCBa...",
-]
 
-
+# ======================= TENDRE LE BRAS (motifs partagés dans perso48) =======================
 def tend_profil(etape):
     g = profil_neutre()
     # la main pendante disparaît : on remet pull / bord côte / pantalon derrière
@@ -673,60 +453,8 @@ def tend_dos(etape):
     return g, main, 0
 
 
-# ======================= SORTIES =======================
-ORDRE = ["bas", "gauche", "droite", "haut"]
-FOND = (176, 150, 104, 255)
-G = 4   # agrandissement des versions de présentation
-
-
-def miroir(img):
-    return img.transpose(Image.FLIP_LEFT_RIGHT)
-
-
-def planche(frames, nom):
-    n = len(frames["bas"])
-    p = Image.new("RGBA", (W * n, H * 4), (0, 0, 0, 0))
-    for j, d in enumerate(ORDRE):
-        for i, f in enumerate(frames[d]):
-            p.paste(f, (i * W, j * H))
-    p.save(OUT / f"{nom}.png")
-    big = Image.new("RGBA", p.size, FOND)
-    big.alpha_composite(p)
-    big.resize((p.width * G, p.height * G), Image.NEAREST).save(OUT / f"{nom}_x{G}.png")
-
-
-def gif(frames, nom, seq, duree):
-    imgs = []
-    for k in seq:
-        c = Image.new("RGBA", (W * 4, H), FOND)
-        for j, d in enumerate(ORDRE):
-            c.alpha_composite(frames[d][k], (j * W, 0))
-        imgs.append(c.resize((c.width * G, c.height * G), Image.NEAREST).convert("RGB"))
-    imgs[0].save(OUT / f"{nom}.gif", save_all=True, append_images=imgs[1:], duration=duree, loop=0)
-
-
-def build():
-    m = {d: [image(g) for g in v] for d, v in marche().items()}
-    m["gauche"] = [miroir(f) for f in m["droite"]]
-    planche(m, "collegue02_sheet")
-    gif(m, "collegue02_walk", [0, 1, 0, 2], 160)
-
-    act, mains = {}, {}
-    for d, fn in (("bas", tend_face), ("haut", tend_dos), ("droite", tend_profil)):
-        act[d], mains[d] = [], []
-        for etape in (1, 2):
-            g, (x, y), marge = fn(etape)
-            act[d].append(image(g, marge))
-            mains[d].append([OX - marge + x, PIEDS + 1 - len(g) + y])
-    act["gauche"] = [miroir(f) for f in act["droite"]]
-    mains["gauche"] = [[W - 1 - x, y] for x, y in mains["droite"]]
-    planche(act, "collegue02_action")
-    anim = {d: [m[d][0]] + act[d] for d in ORDRE}
-    gif(anim, "collegue02_action", [0, 1, 2, 2, 2, 1], 140)
-    (OUT / "collegue02_mains.json").write_text(
-        "{\n" + ",\n".join(f' "{d}": {json.dumps(mains[d])}' for d in ORDRE) + "\n}\n")
-
 
 if __name__ == "__main__":
-    build()
+    construit("collegue02", sys.modules[__name__], marche(),
+              {"bas": tend_face, "haut": tend_dos, "droite": tend_profil})
     print("OK")

@@ -12,14 +12,21 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
   **Le lire avant tout travail de fond** ; y reporter toute décision de conception.
 - `docs/decisions.md` : journal daté des décisions prises (une ligne par décision).
 - `sprites/` : générateurs Python des personnages + planches produites.
-  - `sprite32.py` : moteur de sprites 32x40 (référence actuelle) + collègue n°1.
-  - `collegue02.py` : collègue n°2, **style détaillé 48x64 (nouvelle référence)** : vues extraites
-    d'une image de référence puis retouchées en texte ; marche + « tendre le bras » (`_action.png`)
-    + ancrage de la main (`_mains.json`). Modèle pour les collègues suivants.
+  - `perso48.py` : **moteur des personnages détaillés 48x64** (rendu, contour, nettoyage, planches,
+    gifs, motifs de bras partagés). Rôles des lettres communs : haut `a b B c C D`, peau `k Z z s S L`,
+    pantalon `q Q R`, chaussures `o O P`, cheveux `h H i I`.
+  - `collegueNN.py` : un personnage (palette, vues en texte, retouches, poses) ; produit
+    `_sheet.png` (marche), `_action.png` (tendre le bras), `_mains.json` (ancrage de la main).
+    Faits : `collegue01.py` (Jean-Michel), `collegue02.py` (Alexandre).
+  - `sprite32.py` : ancien moteur chibi 32x40, obsolète (ne plus lancer).
   - `portraits.py` : rendu des portraits de dialogue ; `collegue02_portraits.py` = données (texte).
   - `outils/extraire_portraits.py` : rangée de portraits de référence -> module `collegueNN_portraits.py`.
   - `outils/extraire_ref.py` : image de référence (pixel art redimensionné) -> texte par matière.
     L'image de référence n'est jamais versionnée ; seul le texte produit l'est.
+  - Procédure pour un nouveau collègue (cf. `collegue01.py`) : grille de la planche 4 vues ;
+    rééchantillonner pour une tête d'environ 26 px de large (figure de ~60 px de haut) ; k-means des
+    couleurs ; nommer chaque couleur par rôle ; vues en texte ; poses de marche et de bras ;
+    portraits avec `outils/extraire_portraits.py`.
   - `perso_test.py` : ancien test 16x24 (abandonné, gardé pour mémoire).
 - `maps/` : générateurs des cartes + images produites.
   - `rdc_map.py` : carte du rez-de-chaussée (depuis le plan d'archi, tourné de 90° horaire).
@@ -32,7 +39,8 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
   4-6 tons par matière, lumière venant du haut-gauche, ombre portée ovale au sol.
   Planche : 3 colonnes (neutre, pas A, pas B) x 4 lignes (bas, gauche, droite, haut).
   Cycle de marche : neutre, A, neutre, B.
-- **Portraits de dialogue** : 64x81, 6 expressions (neutre, peur, surprise, colere, pleurs, joie).
+- **Portraits de dialogue** : 64x81 (calés en bas si plus courts), 6 expressions
+  (neutre, peur, surprise, colere, pleurs, joie).
 - **Cartes** : vue de dessus avec face de mur visible sous les murs (10 px), sol gris clair,
   mobilier avec ombre portée décalée (+2, +3).
 - Tout le pixel art est **généré par script** (texte -> pixels). Ne pas retoucher les PNG à la main :
