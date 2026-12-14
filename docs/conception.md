@@ -59,13 +59,33 @@ l'ordre, stabiliser un treillis. Gyroscope (mobile) : niveau à bulle / aplomb d
 
 ## 7. Personnages
 
-| Id | Rôle | Signes distinctifs | Objet fétiche | Validé par l'intéressé |
-|---|---|---|---|---|
-| collegue01 | ? | cheveux courts brun foncé, tempes grisonnantes, peau mate, lunettes fines, grand sourire, polo marine | à définir (verre ? tasse ?) | non |
-| collegue02 | ? | cheveux bruns ondulés en volume, sourcils épais, barbe de quelques jours, pull ocre, pantalon marine, chaussures marron | à définir | non |
+| Id | Prénom | Rôle | Signes distinctifs | Objet fétiche | Validé par l'intéressé |
+|---|---|---|---|---|---|
+| collegue01 | Jean-Michel | ingénieur structure | design chibi à refaire en style détaillé (référence à fournir) | à définir | non |
+| collegue02 | Alexandre | ingénieur structure | cheveux bruns ondulés en volume, sourcils épais, barbe de quelques jours, pull ocre, pantalon marine, chaussures marron | à définir | non |
+| collegue03 | Adelson | projeteur structure | | | non |
+| collegue04 | Florent | projeteur structure | | | non |
+| collegue05 | Héléna | projeteur structure et suivi de chantier | | | non |
+| collegue06 | Marc | suivi de chantier | | | non |
+| collegue07 | Eric | suivi de chantier | | | non |
+| collegue08 | Alexandre K | suivi de chantier | | | non |
+| collegue09 | Chrystelle | assistante | | | non |
+| collegue10 | Christina | assistante | | | non |
+| collegue11 | Jérémie | projeteur structure | | | non |
+| collegue12 | Guillaume | ingénieur structure | | | non |
+| collegue13 | Michel | projeteur structure | | | non |
+| collegue14 | Camille | ingénieur structure | | | non |
+| collegue15 | Arnaud | dirigeant | | | non |
+
+Avancement graphique : collegue02 complet (marche, tendre le bras, portraits). collegue01 à refaire.
+Les autres : référence à fournir (une planche 4 vues face/dos/profil + une rangée de 6 portraits,
+comme pour Alexandre ; jamais de photo dans le dépôt).
 
 Style : détaillé (cadre 48x64, d'après la référence du collègue 2) ; le collègue 1 (chibi 32x40)
 est à refaire dans ce style.
+
+Portraits de dialogue : 64x81, 6 expressions (neutre, peur, surprise, colere, pleurs, joie),
+palette commune aux 6 ; `collegueNN_portraits.py` -> `collegueNN_portraits.png` (une ligne, 1x).
 
 Animations par personnage : marche 4 directions (planche 3x4) + « tendre le bras » (planche
 `_action`, 2 colonnes : mi-course, bras tendu ; 4 directions). En vue 3/4, « devant » = plus bas à
@@ -86,8 +106,8 @@ l'écran (face) ou plus haut (dos) : la main suit. Position de la main par frame
 
 ## 10. Questions ouvertes
 
-1. Liste des collègues, rôles, traits marquants.
+1. Traits marquants et objets fétiches de chaque collègue (liste et rôles : faits).
 2. Structure : relais ou héros unique ?
 3. Fil conducteur retenu.
-4. Noms affichés des personnages (vrais prénoms ou surnoms ?).
+4. Noms affichés : prénoms fournis (§7) ; confirmer qu'on les affiche tels quels (ou surnoms ?).
 5. Hébergement et mode de partage.

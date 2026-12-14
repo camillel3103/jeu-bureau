@@ -7,3 +7,6 @@
 - 2026-12-14 : action « tendre le bras » = 2 frames par direction (mi-course, tendu), droite = miroir de gauche ; ancrage de la main exporté en JSON.
 - 2026-12-14 : abandon du chibi 32x40 (trop rétro) ; personnages détaillés en cadre 48x64 (figure ~26x60), d'après une référence fournie par l'utilisateur, extraite en texte par script.
 - 2026-12-14 : collègue 2 en pull ocre (au lieu de la chemise blanche de la référence).
+- 2026-12-14 : échelle 64 px/m confirmée avec les personnages détaillés (vérifiée en situation dans le pôle chantier).
+- 2026-12-14 : portraits de dialogue 64x81, 6 expressions par personnage : neutre, peur, surprise, colere, pleurs, joie.
+- 2026-12-14 : liste des 15 collègues et de leurs rôles arrêtée (voir conception.md §7) ; fichiers toujours numérotés collegueNN.

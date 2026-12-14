@@ -16,6 +16,8 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
   - `collegue02.py` : collègue n°2, **style détaillé 48x64 (nouvelle référence)** : vues extraites
     d'une image de référence puis retouchées en texte ; marche + « tendre le bras » (`_action.png`)
     + ancrage de la main (`_mains.json`). Modèle pour les collègues suivants.
+  - `portraits.py` : rendu des portraits de dialogue ; `collegue02_portraits.py` = données (texte).
+  - `outils/extraire_portraits.py` : rangée de portraits de référence -> module `collegueNN_portraits.py`.
   - `outils/extraire_ref.py` : image de référence (pixel art redimensionné) -> texte par matière.
     L'image de référence n'est jamais versionnée ; seul le texte produit l'est.
   - `perso_test.py` : ancien test 16x24 (abandonné, gardé pour mémoire).
@@ -24,12 +26,13 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
 
 ## Conventions graphiques (validées)
 
-- **Échelle** : 64 px = 1 m ; tuile de 16 px = 25 cm.
+- **Échelle** : 64 px = 1 m ; tuile de 16 px = 25 cm (confirmée avec les personnages 48x64).
 - **Personnages** : cadre 48x64 px, figure ~26x60 (environ 4,5 têtes, style détaillé, plus le chibi
   32x40 jugé trop rétro), pieds sur la ligne 61. Contour sombre teinté par matière (pas de noir pur),
   4-6 tons par matière, lumière venant du haut-gauche, ombre portée ovale au sol.
   Planche : 3 colonnes (neutre, pas A, pas B) x 4 lignes (bas, gauche, droite, haut).
   Cycle de marche : neutre, A, neutre, B.
+- **Portraits de dialogue** : 64x81, 6 expressions (neutre, peur, surprise, colere, pleurs, joie).
 - **Cartes** : vue de dessus avec face de mur visible sous les murs (10 px), sol gris clair,
   mobilier avec ombre portée décalée (+2, +3).
 - Tout le pixel art est **généré par script** (texte -> pixels). Ne pas retoucher les PNG à la main :
@@ -51,8 +54,8 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
   Humour sur les situations du métier plutôt que sur les défauts des personnes.
 - Aucun vrai nom de client, de maître d'ouvrage ou de projet.
 - **Ne jamais committer de photos des collègues** : elles servent seulement de référence en
-  conversation. Les personnages sont désignés par un numéro (`collegue01`…) tant que l'utilisateur
-  n'a pas décidé des noms affichés.
+  conversation. Les fichiers restent numérotés (`collegue01`…) ; la correspondance
+  numéro -> prénom -> rôle est dans `docs/conception.md` §7.
 
 ## Technique (prévu, pas encore commencé)
 
