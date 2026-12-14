@@ -44,12 +44,13 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
 - Plan d'étage (~1,536 cm/px) ramené au plan RDC par `XE()` / `YE()` dans `etage_map.py`, calage
   vérifié sur les velux communs aux deux plans.
 - Étage : vide au-dessus de l'accueil (RDC estompé visible), faux-plafonds du RDC vus d'en haut en
-  blanc, garde-corps vitrés, toiture (hypothèse : terrasse gravillonnée) sur la partie sans étage.
+  blanc, garde-corps vitrés. La partie basse de l'étage (autres bureaux, accès par l'escalier droit
+  du sas) est hors jeu : damier sombre ; les deux cartes gardent la même taille (640x2080).
 - Orientation : jardin/terrasse en haut, boulevard en bas.
 - `rdc_grille.png` : quadrillage 1 m, cases notées « ligne.colonne » (ex. 9.2). L'utilisateur
   désigne les éléments à modifier avec ces repères.
 - L'escalier hélicoïdal est dessiné au même endroit sur les deux cartes (changement de niveau).
-  L'escalier droit du sas n'arrive pas dans l'étage connu (destination à préciser).
+  L'escalier droit du sas mène à d'autres bureaux, hors carte.
 
 ## Règles de contenu (jeu partagé)
 

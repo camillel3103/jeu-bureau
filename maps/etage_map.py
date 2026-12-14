@@ -7,10 +7,10 @@ Les deux cartes se superposent donc au pixel près (escalier hélicoïdal au mê
 
 Le fond est la carte du RDC estompée (lancer rdc_map.py avant) : elle apparaît dans le vide
 au-dessus de l'accueil, dans la trémie de l'escalier et à l'extérieur. Les faux-plafonds du RDC
-vus d'en haut (WC, bureau du dirigeant) sont en blanc. La partie du RDC sans étage est en toiture.
+vus d'en haut (WC, bureau du dirigeant) sont en blanc. La partie basse (autres bureaux, hors jeu)
+est en damier sombre, comme les zones non jouables du RDC.
 Sorties : etage_map.png (1x), etage_map_x2.png, etage_grille.png.
 """
-import math
 import random
 from pathlib import Path
 from PIL import Image, ImageDraw
@@ -45,18 +45,12 @@ rdc = Image.open(OUT / "rdc_map.png").convert("RGB")
 img = set_img(Image.blend(rdc, Image.new("RGB", rdc.size, (214, 222, 228)), 0.55))
 d = C.d
 
-# toiture de la partie du RDC sans étage (hypothèse : toiture-terrasse gravillonnée)
-TOIT = [29, round(V(XE(935))), 610, round(V(1382)) - 1]
-d.rectangle(TOIT, fill=(170, 166, 158))
-for _ in range(9000):
-    x, y = random.randint(TOIT[0], TOIT[2]), random.randint(TOIT[1], TOIT[3])
-    img.putpixel((x, y), random.choice([(182, 178, 170), (156, 152, 146), (190, 186, 178)]))
-d.rectangle(TOIT, outline=(96, 92, 86))
-d.rectangle([TOIT[0] + 1, TOIT[1], TOIT[2] - 1, TOIT[3] - 1], outline=(226, 224, 218), width=5)   # acrotère
-d.rectangle([TOIT[0] + 6, TOIT[1], TOIT[2] - 6, TOIT[3] - 6], outline=(140, 136, 130))
-for (x, y) in [(120, 1400), (470, 1700)]:                                                      # évacuations EP
-    d.ellipse([x - 5, y - 5, x + 5, y + 5], fill=(90, 92, 96), outline=(50, 50, 54))
-    d.ellipse([x - 2, y - 2, x + 2, y + 2], fill=(40, 40, 44))
+# partie basse : autres bureaux à l'étage (accès par l'escalier droit du sas), hors carte.
+# Même damier sombre que les zones non jouables du RDC ; la carte garde la taille du RDC.
+HORS = [29, round(V(XE(935))), 610, round(V(1382)) - 1]
+for y in range(HORS[1], HORS[3] + 1):
+    for x in range(HORS[0], HORS[2] + 1):
+        img.putpixel((x, y), (64, 64, 71) if (x // 8 + y // 8) % 2 == 0 else (58, 58, 64))
 
 # ======================= SOLS : MOQUETTE BLEU-VERT =======================
 floor = Image.new("L", (W, H), 0)
@@ -356,6 +350,6 @@ img.resize((W * 2, H * 2), Image.NEAREST).save(OUT / "etage_map_x2.png")
 ROOMS = [("JARDIN", (320, 100)), ("TERRASSE (RDC)", (326, 190)),
          ("PÔLE STRUCTURE", PE(430, 330)), ("BUREAU 02", PE(270, 420)), ("BUREAU 01", PE(445, 420)),
          ("REPRO", PE(640, 505)), ("VIDE", PE(860, 300)), ("PASSERELLE", PE(830, 416)),
-         ("TOITURE RDC", (320, 1560)), ("BOULEVARD", (320, 1990))]
+         ("HORS CARTE", (320, 1560)), ("BOULEVARD", (320, 1990))]
 grid = grille(img, ROOMS, OUT / "etage_grille.png")
 print("OK", img.size, grid.size)
