@@ -24,8 +24,12 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
   (pas de noir pur), 3-4 tons par matière, lumière venant du haut-gauche, ombre portée ovale au sol.
   Planche : 3 colonnes (neutre, pas A, pas B) x 4 lignes (bas, gauche, droite, haut).
   Cycle de marche : neutre, A, neutre, B.
-- **Cartes** : vue de dessus avec face de mur visible sous les murs (10 px), sol gris clair,
-  mobilier avec ombre portée décalée (+2, +3).
+- **Cartes** : vue 3/4 : murs blancs avec face visible sous chaque mur (FACE_H = 18 px, plinthe),
+  sol gris clair uni (pas de joints), mobilier en volume (dessus décalé vers le haut de sa hauteur
+  + face avant), ombre portée par assombrissement du sol, objets dessinés triés par bas d'empreinte.
+  Objets adossés à un mur nord : posés au pied de la face (`face_bottom`). Écrans : dalle visible
+  seulement quand l'utilisateur regarde vers le haut. Pas de tapis, pas de portes intérieures
+  (portes dynamiques éventuelles plus tard, côté moteur).
 - Tout le pixel art est **généré par script** (texte -> pixels). Ne pas retoucher les PNG à la main :
   modifier le script et régénérer. Vérifier visuellement le rendu (crop agrandi) avant de livrer.
 - Livrer à l'utilisateur les versions agrandies (x2 à x8) ; la version 1x sert au moteur.

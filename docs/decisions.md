@@ -5,3 +5,4 @@
 - 2026-12-14 : échelle 64 px/m, tuile 16 px = 25 cm ; carte RDC tournée de 90° horaire (jardin en haut).
 - 2026-12-14 : projet déplacé dans un dépôt privé dédié `jeu-bureau`, une session par thème.
 - 2026-12-14 : carte RDC v2 : angles arrondis des cloisons respectés (réunion, bureau du dirigeant, douche), portes ouvertes dessinées, mobilier et décor détaillés.
+- 2026-12-14 : carte RDC v3 en vue 3/4 (murs blancs à faces de 18 px), sol gris uni, sans tapis ni portes intérieures ; kitchenette noire et sas WC (lave-mains, placard ballon ECS) refaits d'après le plan zoomé.
