@@ -24,6 +24,7 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
   - `collegue05.py` (Héléna) : référence sans profil à l'arrêt -> profil debout reconstruit,
     2e pas = 1er pas avec ombrage des jambes inversé.
   - `collegue06.py` (Marc) : même cas qu'Héléna (profils en miroir, profil debout reconstruit).
+  - `collegue07.py` (Eric) : idem (profils en miroir) ; carrure large (~35 px).
   - `effets.py` : effets partagés (zZ animé 16x16, glyphe zZ des portraits).
   - `sprite32.py` : ancien moteur chibi 32x40, obsolète (ne plus lancer).
   - `portraits.py` : rendu des portraits de dialogue ; `collegue02_portraits.py` = données (texte).
