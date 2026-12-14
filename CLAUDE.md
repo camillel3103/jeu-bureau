@@ -43,6 +43,8 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
 - **Personnages** : cadre 48x64 px, figure ~26x60 (environ 4,5 têtes, style détaillé, plus le chibi
   32x40 jugé trop rétro), pieds sur la ligne 61. Contour sombre teinté par matière (pas de noir pur),
   4-6 tons par matière, lumière venant du haut-gauche, ombre portée ovale au sol.
+  Silhouette nettoyée au rendu (`perso48.rendu`) : pas de tronçon de contour de moins de 3 px ni de
+  pixel sombre en pointe (un seul voisin).
   Planche : 3 colonnes (neutre, pas A, pas B) x 4 lignes (bas, gauche, droite, haut).
   Cycle de marche : neutre, A, neutre, B.
 - **Portraits de dialogue** : 64x81 (calés en bas si plus courts), 6 expressions

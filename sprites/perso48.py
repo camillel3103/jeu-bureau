@@ -99,6 +99,12 @@ def nettoie(g, p):
         for x in range(w):
             if g[y][x] in p.ISOLES and voisins(x, y) <= 1:
                 g[y][x] = "."
+    # pixels sombres en pointe sur la silhouette (un seul voisin) : bruit d'extraction
+    for _ in range(2):
+        for y in range(h):
+            for x in range(w):
+                if g[y][x] in p.SOMBRES and voisins(x, y) <= 1:
+                    g[y][x] = "."
     base, clair = p.REFLET
     for y in range(h):
         for x in range(w):
@@ -130,6 +136,7 @@ def rendu(g, p, marge=0, ox=None):
                 img.putpixel((x, y), col + (255,))
                 mat[y][x] = m
     lum = {m: sum(v) for m, v in p.CONTOUR.items()}
+    contour = {}
     for y in range(H):
         for x in range(W):
             if mat[y][x] is None:
@@ -138,8 +145,41 @@ def rendu(g, p, marge=0, ox=None):
                      if 0 <= x + dx < W and 0 <= y + dy < H and mat[y + dy][x + dx]]
                 clairs = [m for ch, m in v if ch not in p.SOMBRES]
                 if clairs and len(clairs) == len(v):
-                    m = min(clairs, key=lambda k: lum[k])
-                    img.putpixel((x, y), p.CONTOUR[m] + (255,))
+                    contour[(x, y)] = p.CONTOUR[min(clairs, key=lambda k: lum[k])]
+    # un contour en pointillés (morceaux isolés de 1 ou 2 pixels) fait des points noirs autour de
+    # la silhouette : on ne garde que les tronçons d'au moins 3 pixels (8-connexité)
+    vus = set()
+    for depart in contour:
+        if depart in vus:
+            continue
+        morceau, pile = [], [depart]
+        vus.add(depart)
+        while pile:
+            x, y = pile.pop()
+            morceau.append((x, y))
+            for dx in (-1, 0, 1):
+                for dy in (-1, 0, 1):
+                    q = (x + dx, y + dy)
+                    if q in contour and q not in vus:
+                        vus.add(q)
+                        pile.append(q)
+        if len(morceau) >= 3:
+            for q in morceau:
+                img.putpixel(q, contour[q] + (255,))
+    return ebarbe(img)
+
+
+def ebarbe(img, seuil=300):
+    """Retire les pixels sombres (somme RVB < seuil) qui dépassent de la silhouette :
+    au plus un voisin opaque en 4-connexité (pointes, coins isolés)."""
+    px = img.load()
+    opaque = lambda x, y: 0 <= x < W and 0 <= y < H and px[x, y][3] > 0
+    for _ in range(2):
+        retire = [(x, y) for y in range(H) for x in range(W)
+                  if opaque(x, y) and sum(px[x, y][:3]) < seuil
+                  and sum(opaque(x + dx, y + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))) <= 1]
+        for q in retire:
+            px[q] = (0, 0, 0, 0)
     return img
 
 

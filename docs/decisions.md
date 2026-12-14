@@ -17,3 +17,4 @@
 - 2026-12-14 : extraction des portraits : les éléments étroits de la planche (zZ, annotations) sont ignorés ; larmes bleues seulement pour les expressions listées (cernes violettes conservées).
 - 2026-12-14 : portraits trop hauts (référence cadrée serré) : extraits plus étroits pour tenir dans 81 px, puis recentrés dans 64 (Florent : 62 de large).
 - 2026-12-14 : tailles des personnages : la largeur de tête est commune (~26 px) ; la hauteur suit la référence (Héléna ~55 px, plus petite que les autres).
+- 2026-12-14 : nettoyage de silhouette dans perso48 (contour en pointillés et pixels sombres en pointe retirés), appliqué à tous les personnages.
