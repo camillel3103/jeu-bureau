@@ -15,3 +15,4 @@
 - 2026-12-14 : collègue 1 (Jean-Michel) refait en style détaillé d'après sa planche de référence ; chibi abandonné.
 - 2026-12-14 : 7e expression facultative « dormir » et pose « endormi debout » (Adelson) pour les besoins du scénario ; le zZ est un effet partagé (effets.py), ancré par un JSON, pas dessiné dans le sprite.
 - 2026-12-14 : extraction des portraits : les éléments étroits de la planche (zZ, annotations) sont ignorés ; larmes bleues seulement pour les expressions listées (cernes violettes conservées).
+- 2026-12-14 : portraits trop hauts (référence cadrée serré) : extraits plus étroits pour tenir dans 81 px, puis recentrés dans 64 (Florent : 62 de large).

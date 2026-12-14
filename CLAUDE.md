@@ -19,6 +19,8 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
     `_sheet.png` (marche), `_action.png` (tendre le bras), `_mains.json` (ancrage de la main).
     Faits : `collegue01.py` (Jean-Michel), `collegue02.py` (Alexandre), `collegue03.py` (Adelson,
     avec en plus la pose « endormi debout » : `_dodo.png` 2 frames de respiration + `_dodo.json` = ancrage du zZ).
+  - `collegue04.py` (Florent) : cheveux blonds séparés de la peau par une règle de teinte avant
+    le k-means (G-B > R-G : cheveux), k-means ensuite par matière.
   - `effets.py` : effets partagés (zZ animé 16x16, glyphe zZ des portraits).
   - `sprite32.py` : ancien moteur chibi 32x40, obsolète (ne plus lancer).
   - `portraits.py` : rendu des portraits de dialogue ; `collegue02_portraits.py` = données (texte).
