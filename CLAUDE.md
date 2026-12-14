@@ -17,7 +17,9 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
     pantalon `q Q R`, chaussures `o O P`, cheveux `h H i I`.
   - `collegueNN.py` : un personnage (palette, vues en texte, retouches, poses) ; produit
     `_sheet.png` (marche), `_action.png` (tendre le bras), `_mains.json` (ancrage de la main).
-    Faits : `collegue01.py` (Jean-Michel), `collegue02.py` (Alexandre).
+    Faits : `collegue01.py` (Jean-Michel), `collegue02.py` (Alexandre), `collegue03.py` (Adelson,
+    avec en plus la pose « endormi debout » : `_dodo.png` 2 frames de respiration + `_dodo.json` = ancrage du zZ).
+  - `effets.py` : effets partagés (zZ animé 16x16, glyphe zZ des portraits).
   - `sprite32.py` : ancien moteur chibi 32x40, obsolète (ne plus lancer).
   - `portraits.py` : rendu des portraits de dialogue ; `collegue02_portraits.py` = données (texte).
   - `outils/extraire_portraits.py` : rangée de portraits de référence -> module `collegueNN_portraits.py`.
@@ -40,7 +42,7 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
   Planche : 3 colonnes (neutre, pas A, pas B) x 4 lignes (bas, gauche, droite, haut).
   Cycle de marche : neutre, A, neutre, B.
 - **Portraits de dialogue** : 64x81 (calés en bas si plus courts), 6 expressions
-  (neutre, peur, surprise, colere, pleurs, joie).
+  (neutre, peur, surprise, colere, pleurs, joie), + `dormir` en 7e si le scénario le demande.
 - **Cartes** : vue de dessus avec face de mur visible sous les murs (10 px), sol gris clair,
   mobilier avec ombre portée décalée (+2, +3).
 - Tout le pixel art est **généré par script** (texte -> pixels). Ne pas retoucher les PNG à la main :

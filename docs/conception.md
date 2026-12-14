@@ -63,7 +63,7 @@ l'ordre, stabiliser un treillis. Gyroscope (mobile) : niveau à bulle / aplomb d
 |---|---|---|---|---|---|
 | collegue01 | Jean-Michel | ingénieur structure | cheveux bruns courts à frange, lunettes rondes fines, moustache grisonnante, pull marron col V, pantalon marine | à définir | non |
 | collegue02 | Alexandre | ingénieur structure | cheveux bruns ondulés en volume, sourcils épais, barbe de quelques jours, pull ocre, pantalon marine, chaussures marron | à définir | non |
-| collegue03 | Adelson | projeteur structure | | | non |
+| collegue03 | Adelson | projeteur structure | cheveux châtains mi-longs ondulés, moustache et bouc, tee-shirt noir, jean bleu, chaussures marron ; s'endort debout (scénario) | à définir | non |
 | collegue04 | Florent | projeteur structure | | | non |
 | collegue05 | Héléna | projeteur structure et suivi de chantier | | | non |
 | collegue06 | Marc | suivi de chantier | | | non |
@@ -77,14 +77,15 @@ l'ordre, stabiliser un treillis. Gyroscope (mobile) : niveau à bulle / aplomb d
 | collegue14 | Camille | ingénieur structure | | | non |
 | collegue15 | Arnaud | dirigeant | | | non |
 
-Avancement graphique : collegue01 et collegue02 complets (marche, tendre le bras, portraits).
+Avancement graphique : collegue01, collegue02 et collegue03 complets (marche, tendre le bras, portraits) ;
+collegue03 a en plus la pose « endormi debout » (respiration + zZ) et le portrait `dormir`.
 Les autres : référence à fournir (une planche 4 vues face/dos/profil + une rangée de 6 portraits,
 comme pour Alexandre ; jamais de photo dans le dépôt).
 
 Style : détaillé (cadre 48x64, d'après la référence du collègue 2), commun à tous.
 
 Portraits de dialogue : 64x81, 6 expressions (neutre, peur, surprise, colere, pleurs, joie),
-palette commune aux 6 ; `collegueNN_portraits.py` -> `collegueNN_portraits.png` (une ligne, 1x).
+palette commune aux 6 ; 7e expression facultative `dormir` (zZ redessiné en glyphe net) ; `collegueNN_portraits.py` -> `collegueNN_portraits.png` (une ligne, 1x).
 
 Animations par personnage : marche 4 directions (planche 3x4) + « tendre le bras » (planche
 `_action`, 2 colonnes : mi-course, bras tendu ; 4 directions). En vue 3/4, « devant » = plus bas à

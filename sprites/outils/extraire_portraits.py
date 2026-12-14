@@ -34,7 +34,16 @@ def boites(img):
         if not v and s is not None:
             runs.append((s, x - 1)); s = None
     runs = [r for r in runs if r[1] - r[0] > 10]
-    ys = np.where(m.sum(1) > 0)[0]
+    med = sorted(b - a for a, b in runs)[len(runs) // 2]
+    petits = [r for r in runs if r[1] - r[0] < med / 2]
+    if petits:   # ex. « zZ » d'un portrait endormi : ignoré, redessiné par script si besoin
+        print(f"éléments étroits ignorés : {petits}", file=sys.stderr)
+    runs = [r for r in runs if r not in petits]
+    boites.ignores = petits
+    cols = np.zeros(m.shape[1], bool)
+    for a, b in runs:
+        cols[a:b + 1] = True
+    ys = np.where(m[:, cols].sum(1) > 0)[0]
     return runs, ys.min(), ys.max()
 
 
@@ -75,6 +84,10 @@ def main():
     tw = int(sys.argv[4]) if len(sys.argv) > 4 else 64
     bleus = set((sys.argv[5] if len(sys.argv) > 5 else "peur,pleurs").split(","))
     runs, y0, y1 = boites(src)
+    if boites.ignores:   # efface les éléments ignorés pour qu'ils ne débordent pas dans un cadrage
+        src = src.copy()
+        for a, b in boites.ignores:
+            src.paste((255, 255, 255), (a, 0, b + 1, src.height))
     assert len(runs) == len(noms), f"{len(runs)} portraits trouvés, {len(noms)} noms donnés"
     larg = max(b - a + 1 for a, b in runs)
     th = round(tw * (y1 - y0 + 1) / larg)

@@ -13,3 +13,5 @@
 - 2026-12-14 : moteur commun perso48.py ; lettres à rôle fixe pour partager les motifs (bras tendus) entre personnages.
 - 2026-12-14 : références de résolution différente rééchantillonnées pour une largeur de tête commune (~26 px) ; portraits calés en bas dans 64x81.
 - 2026-12-14 : collègue 1 (Jean-Michel) refait en style détaillé d'après sa planche de référence ; chibi abandonné.
+- 2026-12-14 : 7e expression facultative « dormir » et pose « endormi debout » (Adelson) pour les besoins du scénario ; le zZ est un effet partagé (effets.py), ancré par un JSON, pas dessiné dans le sprite.
+- 2026-12-14 : extraction des portraits : les éléments étroits de la planche (zZ, annotations) sont ignorés ; larmes bleues seulement pour les expressions listées (cernes violettes conservées).
