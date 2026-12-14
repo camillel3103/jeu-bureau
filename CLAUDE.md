@@ -23,6 +23,7 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
     le k-means (G-B > R-G : cheveux), k-means ensuite par matière.
   - `collegue05.py` (Héléna) : référence sans profil à l'arrêt -> profil debout reconstruit,
     2e pas = 1er pas avec ombrage des jambes inversé.
+  - `collegue06.py` (Marc) : même cas qu'Héléna (profils en miroir, profil debout reconstruit).
   - `effets.py` : effets partagés (zZ animé 16x16, glyphe zZ des portraits).
   - `sprite32.py` : ancien moteur chibi 32x40, obsolète (ne plus lancer).
   - `portraits.py` : rendu des portraits de dialogue ; `collegue02_portraits.py` = données (texte).
@@ -33,6 +34,8 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
     rééchantillonner pour une tête d'environ 26 px de large (figure de ~60 px de haut) ; k-means des
     couleurs ; nommer chaque couleur par rôle ; vues en texte ; poses de marche et de bras ;
     portraits avec `outils/extraire_portraits.py`.
+    Contrôle final sur crop agrandi : aucun pixel sombre isolé ni pointe sur la silhouette
+    (le moteur en retire l'essentiel ; corriger le texte des vues pour le reste), liserés des portraits.
   - `perso_test.py` : ancien test 16x24 (abandonné, gardé pour mémoire).
 - `maps/` : générateurs des cartes + images produites.
   - `rdc_map.py` : carte du rez-de-chaussée (depuis le plan d'archi, tourné de 90° horaire).
