@@ -979,14 +979,14 @@ x, y = P(890, 285)
 add(y + 4, plant3d, x, y)
 
 # ---------------- entrée / attente ----------------
-DX = 64                                                     # décalage demandé (≈ 1 case vers la droite)
+DX = -64                                                    # fauteuils en 20.2 et 21.2, table à côté
 for (x0, x1, y0, y1) in [(980, 1010, 350, 382), (1020, 1052, 342, 375)]:
     cx, cy = P((x0 + x1) / 2, (y0 + y1) / 2)
     add(cy + 14, club_armchair, cx + DX, cy)
 cx, cy = P(1007, 331)
 add(cy + 26, table_round, cx + DX, cy, 26, 6)
 x, y = P(990, 298)
-add(y + 4, plant3d, x + DX, y, 11)
+add(y + 4, plant3d, x, y, 11)
 
 
 def console():
