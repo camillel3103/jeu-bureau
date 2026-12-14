@@ -5,3 +5,5 @@
 - 2026-12-14 : échelle 64 px/m, tuile 16 px = 25 cm ; carte RDC tournée de 90° horaire (jardin en haut).
 - 2026-12-14 : projet déplacé dans un dépôt privé dédié `jeu-bureau`, une session par thème.
 - 2026-12-14 : action « tendre le bras » = 2 frames par direction (mi-course, tendu), droite = miroir de gauche ; ancrage de la main exporté en JSON.
+- 2026-12-14 : abandon du chibi 32x40 (trop rétro) ; personnages détaillés en cadre 48x64 (figure ~26x60), d'après une référence fournie par l'utilisateur, extraite en texte par script.
+- 2026-12-14 : collègue 2 en pull ocre (au lieu de la chemise blanche de la référence).

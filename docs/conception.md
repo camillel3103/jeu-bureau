@@ -62,7 +62,10 @@ l'ordre, stabiliser un treillis. Gyroscope (mobile) : niveau à bulle / aplomb d
 | Id | Rôle | Signes distinctifs | Objet fétiche | Validé par l'intéressé |
 |---|---|---|---|---|
 | collegue01 | ? | cheveux courts brun foncé, tempes grisonnantes, peau mate, lunettes fines, grand sourire, polo marine | à définir (verre ? tasse ?) | non |
-| collegue02 | ? | cheveux bruns bouclés volumineux, sourcils épais, barbe courte, chemise blanche manches retroussées, ceinture marron, pantalon marine | à définir | non |
+| collegue02 | ? | cheveux bruns ondulés en volume, sourcils épais, barbe de quelques jours, pull ocre, pantalon marine, chaussures marron | à définir | non |
+
+Style : détaillé (cadre 48x64, d'après la référence du collègue 2) ; le collègue 1 (chibi 32x40)
+est à refaire dans ce style.
 
 Animations par personnage : marche 4 directions (planche 3x4) + « tendre le bras » (planche
 `_action`, 2 colonnes : mi-course, bras tendu ; 4 directions). En vue 3/4, « devant » = plus bas à

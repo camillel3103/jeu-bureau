@@ -13,8 +13,11 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
 - `docs/decisions.md` : journal daté des décisions prises (une ligne par décision).
 - `sprites/` : générateurs Python des personnages + planches produites.
   - `sprite32.py` : moteur de sprites 32x40 (référence actuelle) + collègue n°1.
-  - `collegue02.py` : collègue n°2 (importe le moteur) ; ajoute l'action « tendre le bras »
-    (`_action.png`) et l'ancrage de la main (`_mains.json`). Modèle pour les collègues suivants.
+  - `collegue02.py` : collègue n°2, **style détaillé 48x64 (nouvelle référence)** : vues extraites
+    d'une image de référence puis retouchées en texte ; marche + « tendre le bras » (`_action.png`)
+    + ancrage de la main (`_mains.json`). Modèle pour les collègues suivants.
+  - `outils/extraire_ref.py` : image de référence (pixel art redimensionné) -> texte par matière.
+    L'image de référence n'est jamais versionnée ; seul le texte produit l'est.
   - `perso_test.py` : ancien test 16x24 (abandonné, gardé pour mémoire).
 - `maps/` : générateurs des cartes + images produites.
   - `rdc_map.py` : carte du rez-de-chaussée (depuis le plan d'archi, tourné de 90° horaire).
@@ -22,8 +25,9 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
 ## Conventions graphiques (validées)
 
 - **Échelle** : 64 px = 1 m ; tuile de 16 px = 25 cm.
-- **Personnages** : 32x40 px, style chibi (grosse tête), contour « sélectif » teinté par matière
-  (pas de noir pur), 3-4 tons par matière, lumière venant du haut-gauche, ombre portée ovale au sol.
+- **Personnages** : cadre 48x64 px, figure ~26x60 (environ 4,5 têtes, style détaillé, plus le chibi
+  32x40 jugé trop rétro), pieds sur la ligne 61. Contour sombre teinté par matière (pas de noir pur),
+  4-6 tons par matière, lumière venant du haut-gauche, ombre portée ovale au sol.
   Planche : 3 colonnes (neutre, pas A, pas B) x 4 lignes (bas, gauche, droite, haut).
   Cycle de marche : neutre, A, neutre, B.
 - **Cartes** : vue de dessus avec face de mur visible sous les murs (10 px), sol gris clair,
