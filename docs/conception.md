@@ -29,6 +29,34 @@ quêtes. Durée visée : 30 à 45 min.
 
 **Introduction (8h00, non jouable)** : tout le monde à l'accueil ; Arnaud passe un savon collectif,
 supprime les jours MM, annonce son retour à 17h30 et part sur chantier. Chacun retourne à son poste.
+Scène écrite (`jeu/intro.html`, textes dans `jeu/textes_intro.js`, scénario de Camille du 2026-12-15) :
+
+1. Fondu du noir vers une horloge à 8h00, « Un beau matin, chez ECB… ».
+2. Gros plan sur l'écran d'Arnaud (portrait neutre en bas) : dossiers « Affaires en cours »,
+   « Futur licenciement Florent », « Urgent », « Facturation », « Sinistres 2026/2025/2024 » ; la souris
+   ouvre « Facturation » (« Hum… Voyons ce que ça donne. ») ; tableau (Jean-Michel 136 €, Guillaume
+   en arrêt, Camille - 847 €, Alexandre - 97 654 €, pains aux raisins, bières et vin rouge 144 812 € en
+   rouge) et graphique du chiffre d'affaires qui dégringole ; « Quoi ?? » (surprise), « Mais quelle
+   bande d'incapables ! » (colère), « RÉUNION GÉNÉRALE !! » (crié, écran qui tremble).
+3. Vue de dessus : Arnaud sort de son bureau et se poste en 22.4 (de dos) ; tout le monde s'agglutine
+   entre 19.4 et 21.6 (de face, 3 rangs) ; ceux de l'étage descendent l'escalier hélicoïdal,
+   Jean-Michel et Michel entrent par la porte d'entrée ; Adelson s'endort debout en arrivant.
+4. Arnaud interroge chacun : Jérémie, Eric, Chrystelle, Héléna, Florent, Alexandre, Alexandre K,
+   Jean-Michel, Christina, Camille, Marc, Michel, Guillaume, Adelson (réponses paniquées, portrait
+   `peur` ; Guillaume calme, `neutre`, en parlant à l'envers ; Adelson `dormir`, « Zzz zzz »),
+   puis crie à tout le monde (pas de portrait à droite, gouttes de sueur sur toute l'équipe) : fin
+   des jours MM, retour à 17h30.
+5. Arnaud part par la porte d'entrée ; chacun retourne à son bureau ; Adelson reste endormi debout ;
+   Jérémie file aux toilettes de droite (bulle « Bon moi je vais faire caca ») ; Jean-Michel et
+   Michel prennent l'escalier droit du sas. La caméra reste sur l'accueil. Fondu au noir.
+
+**Bureaux des collègues** (cases « ligne.colonne » de `maps/rdc_grille.png` / `etage_grille.png`) :
+
+| Niveau | Collègue : case |
+|---|---|
+| RDC | Alexandre K 9.2 ; Eric 9.6 ; Marc 13.2 ; Arnaud 16.2 ; Christina 18.8 ; Chrystelle 21.8 |
+| Étage | Guillaume 9.2 ; Adelson 9.7 ; Florent 9.9 ; Jérémie 11.9 ; Camille 12.2 ; Héléna 13.9 ; Alexandre 15.9 |
+| Ailleurs | Jean-Michel et Michel ne sont pas dans ces bureaux (ils arrivent par la porte d'entrée) |
 
 | N° | Heure | Collègue | Lieu | Mission | Mécanique (si définie) | Super pouvoir |
 |---|---|---|---|---|---|---|
