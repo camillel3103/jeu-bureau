@@ -2,7 +2,7 @@
  * Niveau 1 (8h30) : Jérémie, « Le prix du silence ». Scénario de Camille du 2026-12-15.
  *
  * 1. Horloge à 8h30 et titre ; ouverture sur Jérémie assis sur les toilettes de droite (de dos) ;
- *    jauges CA et ambiance (10) affichées en haut, qui remontent et disparaissent.
+ *    scores CA et ambiance (10 points) affichés en haut, qui remontent et disparaissent.
  * 2. Toilettes : « Gnnn gnnn », tremblements, sueur. Pas de joystick : un bouton rouge à marteler
  *    remplit une jauge (à droite) qui se vide toute seule ; CA -1 toutes les 10 s passées assis.
  * 3. Bureau libre : joystick ; super pouvoir = péter (nuage jaune-vert derrière Jérémie, bulles
@@ -14,6 +14,7 @@
  * 5. Jardin : 3 ballons (5.9, 2.8, 3.6) ; clic = Jérémie ramasse le ballon, une flèche balaie de
  *    haut en bas, « Lancer » le jette ; gamin touché : « HEADSHOT ! », CA +3, ambiance +1, projeté
  *    à droite hors de l'écran. Après 3 tirs : retour au bureau, fin du niveau.
+ * Scores : chiffre d'affaires et ambiance en points (sans borne), affichés en haut à chaque changement.
  *
  * Textes : textes_niveau1.js. Tests : ?depuis=wc|libre|guillaume|jardin, ?vite=4, ?debug=1,
  * ?tactile=1 (commandes tactiles sur PC).
@@ -40,8 +41,8 @@
   const DISQUE = 20, PORTEE = 48, PORTEE_PERSO = 80;
   const JEREMIE = 11, GUILLAUME = 12, ADELSON = 3;
 
-  // jauges (sur 100, cf. docs/conception.md § 2)
-  const JAUGE_MAX = 100, DEPART_CA = 10, DEPART_AMB = 10;
+  // scores : nombres de points à faire monter le plus haut possible (décision du 2026-12-15)
+  const DEPART_CA = 10, DEPART_AMB = 10;
   const DUREE_JAUGES = 3;              // s d'affichage après un changement
   // toilettes
   const WC_APPUI = 0.06;               // remplissage par appui (environ 6 appuis par seconde pour sortir)
@@ -237,15 +238,14 @@
     fin: -1,
   };
   function afficherJauge(j) {
-    j.el.querySelector(".val").textContent = j.v;
-    j.el.querySelector(".barre i").style.width = `${100 * j.v / JAUGE_MAX}%`;
+    j.el.querySelector(".val").textContent = `${j.v} pts`;
   }
   // montre les jauges ; d = { ca: ±n, amb: ±n } : le delta s'affiche, puis la valeur change
   function modifier(d = {}) {
     for (const k of ["ca", "amb"]) {
       const j = jauges[k], delta = j.el.querySelector(".delta");
       const n = d[k] || 0;
-      const v = Math.max(0, Math.min(JAUGE_MAX, j.v + n));
+      const v = j.v + n;
       if (v === j.v) { delta.classList.remove("visible"); continue; }
       delta.textContent = (n > 0 ? "+" : "") + (v - j.v);
       delta.className = "delta visible " + (n > 0 ? "plus" : "moins");
@@ -401,11 +401,20 @@
     activerTactile();
 
   const cam = { x: 0, y: 0 };
+  // emprise des commandes tactiles affichées (joystick, bouton du pouvoir), avec une marge : rien
+  // n'y est cliquable, pour que les commandes restent accessibles
+  function surCommande(x, y) {
+    if (!corps.contains("tactile-actif") || !corps.contains("controle")) return false;
+    return [[ui.joystick, 24], [ui.pouvoir, 16]].some(([el, m]) => {
+      const r = el.getBoundingClientRect();
+      return r.width > 0 && x >= r.left - m && x <= r.right + m && y >= r.top - m && y <= r.bottom + m;
+    });
+  }
   addEventListener("pointerdown", (e) => {
     if (e.pointerType === "touch") activerTactile();
     if (e.target.closest && e.target.closest("button")) return;
     if (dlg || etat.phase !== "libre") return;
-    const a = cibleSous(e.clientX, e.clientY);
+    const a = surCommande(e.clientX, e.clientY) ? null : cibleSous(e.clientX, e.clientY);
     if (a) { e.preventDefault(); agir(a); return; }
     if (!corps.contains("tactile-actif")) return;
     const z = ecran.getBoundingClientRect();
@@ -533,6 +542,13 @@
     ui.dlgSuiv.disabled = dernier;
     ui.dlgFin.disabled = !dernier;
     ui.dlgTexte.textContent = r.texte;
+    // réplique longue : police réduite jusqu'à ce qu'elle tienne dans le bandeau (comme intro.js)
+    ui.dlgTexte.style.fontSize = ui.dlgTexte.style.lineHeight = "";
+    const base = parseFloat(getComputedStyle(ui.dlgTexte).fontSize);
+    for (let t = base; t > 11 && ui.dlgTexte.scrollHeight > ui.dlgTexte.clientHeight; t -= 0.5) {
+      ui.dlgTexte.style.fontSize = t + "px";
+      ui.dlgTexte.style.lineHeight = (t * 1.32).toFixed(1) + "px";
+    }
     ui.dlgTexte.style.height = "auto";
     const lignes = Math.max(1, Math.round(ui.dlgTexte.offsetHeight / parseFloat(getComputedStyle(ui.dlgTexte).lineHeight)));
     ui.dlgTexte.style.height = "";
@@ -599,7 +615,9 @@
       c.dir = versDir(joueur.x - c.x, joueur.y - c.y);
       dire(c, repliques[i % repliques.length]);
     });
-    // jauges : ambiance +1 tous les 2 pets, CA -1 tous les 3 pets (10 points au plus chacune)
+    // scores, seulement si un collègue (éveillé) est assez près pour en profiter :
+    // ambiance +1 tous les 2 pets, CA -1 tous les 3 pets (10 points au plus chacun)
+    if (!proches.some((c) => !c.dodo)) return;
     etat.pets++;
     const d = {};
     if (etat.pets % 2 === 0 && etat.petsAmb < PLAFOND_PET) { etat.petsAmb++; d.amb = 1; }
@@ -804,7 +822,9 @@
     if (b) return b;
     return personnes().find((a) => Math.abs(wx - a[7].x) <= 14 && wy >= a[7].y - 60 && wy <= a[7].y + 3);
   }
-  ecran.addEventListener("pointermove", (e) => { ecran.style.cursor = etat.phase === "libre" && cibleSous(e.clientX, e.clientY) ? "pointer" : ""; });
+  ecran.addEventListener("pointermove", (e) => {
+    ecran.style.cursor = etat.phase === "libre" && !surCommande(e.clientX, e.clientY) && cibleSous(e.clientX, e.clientY) ? "pointer" : "";
+  });
 
   function agir(a) {
     const [, , x, , sol, effet, perso] = a;
@@ -835,6 +855,8 @@
       b.style.setProperty("--d", `${Math.round(DISQUE * k)}px`);
       b.style.left = `${(x - cam.x) * k}px`;
       b.style.top = `${(y - cam.y) * k}px`;
+      const z = ui.jeu.getBoundingClientRect();
+      b.hidden = surCommande(z.left + (x - cam.x) * k, z.top + (y - cam.y) * k);   // sous une commande
       b.classList.toggle("proche", distance(x, sol) <= PORTEE);
       vus.add(cle);
     }
@@ -1182,7 +1204,7 @@
     etat.plan = "carte";
     phase("cine");
     await fondre(0, 1.2);
-    modifier();                           // jauges à 10, qui remontent et disparaissent
+    modifier();                           // scores à 10, qui remontent et disparaissent
     await attendre(1);
     sueur = true;
     joueur.tremble = 1.5;

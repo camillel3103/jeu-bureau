@@ -101,12 +101,14 @@ Propositions de Claude pour les cases « à définir » (non retenues) :
 `jeu/textes_niveau1.js`, scénario de Camille du 2026-12-15.
 
 1. Horloge à 8h30 sous le titre ; ouverture sur Jérémie assis sur les toilettes de droite, de dos.
-   Jauges CA et ambiance à 10 en haut, qui remontent et disparaissent (elles réapparaissent à
+   Scores CA et ambiance à 10 points en haut, qui remontent et disparaissent (ils réapparaissent à
    chaque changement, avec le « +n / -n », 3 s).
 2. « Gnnn gnnn », tremblements, sueur. Pas de joystick : un bouton rouge en bas à droite remplit une
    jauge verticale (à droite) qui se vide toute seule ; consigne « Sors vite des toilettes ! ».
    CA -1 toutes les 10 s passées assis. Jauge pleine : Jérémie sort, le joystick apparaît.
-3. Pouvoir : péter (nuage jaune-vert derrière lui ; les collègues à moins de 1,5 m râlent).
+3. Pouvoir : péter (nuage jaune-vert derrière lui ; les collègues à moins de 1,5 m râlent ; le pet
+   ne compte pour les scores que si un collègue éveillé est à moins de 1,5 m).
+   Commandes tactiles : rien n'est cliquable sous le joystick ni sous le bouton du pouvoir.
    Clic sur un collègue : bulle « je travaille » au hasard (Adelson dort debout à l'accueil :
    « Zzz… »). Disque sur son bureau (étage 11.9) : dialogue avec lui-même, qui débloque Guillaume.
 4. Bureau de Guillaume (étage 9.2) : le reste de la carte blanchit en fondu, flocons en
@@ -117,9 +119,10 @@ Propositions de Claude pour les cases « à définir » (non retenues) :
    de haut en bas, « Lancer » le jette. Gamin touché : « HEADSHOT ! », CA +3, ambiance +1, projeté
    à droite hors de l'écran. Après 3 tirs, bulle de fin, retour au bureau, fin du niveau (scores).
 
-### Jauges
+### Scores
 
-Deux jauges seulement, **sur 100** :
+Deux scores seulement, en **points sans borne, à faire monter le plus haut possible** (plus de
+jauge sur 100, décision de Camille du 2026-12-15 ; départ à 10 au niveau 1) :
 
 - **Chiffre d'affaires**
 - **Ambiance de travail**
@@ -156,7 +159,7 @@ contrôle : *Favorable*, *Favorable avec réserves*, *Suspendu*, *Défavorable* 
   alphabet base 32 sans caractères ambigus (pas de 0/O, 1/I), avec caractère de contrôle.
 - Saisi au démarrage, il ramène **au niveau suivant** avec **les jauges** et **le score de chaque
   niveau déjà joué** (nécessaire au débriefing final).
-- **Longueur pour 14 niveaux** (jauges sur 100 ; calcul par script : niveau courant 4 bits,
+- **Longueur pour 14 niveaux** (calcul fait pour des jauges sur 100, à refaire pour des scores en points sans borne ; niveau courant 4 bits,
   5 bits par caractère, + 1 caractère de contrôle) :
 
   | Contenu stocké | Bits | Caractères |
