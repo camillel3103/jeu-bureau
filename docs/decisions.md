@@ -22,3 +22,4 @@
 - 2026-12-14 : hauteur des figures plafonnée à ~60 px (cadre 64) : une référence élancée garde ses proportions avec une tête plus petite (Alexandre K ~23 px).
 - 2026-12-15 : vêtement à motifs (pull jacquard de Chrystelle) : sprite classé par familles de couleur ; portraits avec plus de couleurs (option du nombre de couleurs dans extraire_portraits) et zone du vêtement resaturée.
 - 2026-12-15 : haut à manches courtes (Michel) : les motifs de bras tendu partagés gardent la manche près de l'épaule, l'avant-bras passe en peau (`manche_courte()` dans collegue13.py).
+- 2026-12-15 : vêtement blanc sans contour sur fond blanc (Camille) : option `strict` d'extraire_portraits (fond = blanc pur, détecté en pleine résolution) ; motif à pois reposé en trame régulière dans le sprite.

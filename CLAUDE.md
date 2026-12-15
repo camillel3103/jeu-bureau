@@ -39,11 +39,15 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
   - `collegue13.py` (Michel) : t-shirt à manches courtes -> `manche_courte()` repasse en peau
     l'avant-bras des motifs de bras partagés (à réutiliser pour tout haut à manches courtes) ;
     profils en miroir ; de dos, jambe droite en miroir. Portraits : comme Jérémie.
+  - `collegue14.py` (Camille) : chemise blanche à pois : chemise lissée avant le k-means, pois reposés
+    en trame régulière (`pois()`) ; manches courtes ; profils en miroir ; face et dos, jambe gauche en miroir.
+    Portraits : `fond=strict` (chemise blanche collée au fond blanc), 58 px de large recadrés à 81 lignes.
   - `effets.py` : effets partagés (zZ animé 16x16, glyphe zZ des portraits).
   - `sprite32.py` : ancien moteur chibi 32x40, obsolète (ne plus lancer).
   - `portraits.py` : rendu des portraits de dialogue ; `collegue02_portraits.py` = données (texte).
   - `outils/extraire_portraits.py` : rangée de portraits de référence -> module `collegueNN_portraits.py`
-    (6e argument optionnel : nombre de couleurs du k-means, 32 par défaut).
+    (6e argument optionnel : nombre de couleurs du k-means, 32 par défaut ; 7e : `strict` pour un
+    vêtement blanc sans contour contre le fond blanc).
   - `outils/extraire_ref.py` : image de référence (pixel art redimensionné) -> texte par matière.
     L'image de référence n'est jamais versionnée ; seul le texte produit l'est.
   - Procédure pour un nouveau collègue (cf. `collegue01.py`) : grille de la planche 4 vues ;

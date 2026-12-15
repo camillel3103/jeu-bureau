@@ -2,9 +2,11 @@
 Python du personnage : palette commune + un bloc de texte par expression.
 
 Usage :
-  python3 -I extraire_portraits.py <image.png> <sortie.py> <nom1,nom2,...> [largeur=64] [bleus=peur,pleurs] [couleurs=32]
+  python3 -I extraire_portraits.py <image.png> <sortie.py> <nom1,nom2,...> [largeur=64] [bleus=peur,pleurs] [couleurs=32] [fond=normal]
   (bleus : expressions où les pixels bleutés du visage sont des larmes / de la sueur ;
-   couleurs : taille du k-means, à augmenter pour un vêtement à motifs fins, 58 au plus)
+   couleurs : taille du k-means, à augmenter pour un vêtement à motifs fins, 58 au plus ;
+   fond=strict : vêtement blanc qui touche le fond blanc sans contour -> fond détecté en pleine
+   résolution sur le blanc pur seulement, puis réduit à la majorité)
 
 L'image de référence n'est pas versionnée ; le module produit l'est et devient la source
 (on le retouche en texte, puis on relance `python3 <module>.py` pour régénérer les PNG).
@@ -67,6 +69,25 @@ def fond(a):
     return f
 
 
+def fond_strict(crop, tw, th, seuil=250):
+    """Fond = blanc pur (lum >= seuil) relié aux bords haut / gauche / droit, calculé en pleine
+    résolution puis réduit (un pixel réduit est du fond si plus de la moitié de sa zone l'est)."""
+    a = np.asarray(crop).astype(float)
+    h, w, _ = a.shape
+    lum = a.mean(2)
+    f = np.zeros((h, w), bool)
+    q = deque([(y, x) for y in range(h) for x in (0, w - 1)] + [(0, x) for x in range(w)])
+    while q:
+        y, x = q.popleft()
+        if f[y, x] or lum[y, x] < seuil:
+            continue
+        f[y, x] = True
+        q.extend((y + dy, x + dx) for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1))
+                 if 0 <= y + dy < h and 0 <= x + dx < w)
+    m = np.asarray(Image.fromarray((f * 255).astype(np.uint8)).resize((tw, th), Image.BOX)) > 127
+    return m
+
+
 def kmeans(pts, k, rng):
     C = [pts[rng.integers(len(pts))]]
     for _ in range(k - 1):
@@ -85,6 +106,7 @@ def main():
     tw = int(sys.argv[4]) if len(sys.argv) > 4 else 64
     bleus = set((sys.argv[5] if len(sys.argv) > 5 else "peur,pleurs").split(","))
     k = int(sys.argv[6]) if len(sys.argv) > 6 else K
+    strict = len(sys.argv) > 7 and sys.argv[7] == "strict"
     runs, y0, y1 = boites(src)
     if boites.ignores:   # efface les éléments ignorés pour qu'ils ne débordent pas dans un cadrage
         src = src.copy()
@@ -95,7 +117,10 @@ def main():
     th = round(tw * (y1 - y0 + 1) / larg)
     arrs = [np.asarray(src.crop((a, y0, a + larg, y1 + 1)).resize((tw, th), Image.BOX)).astype(float)
             for a, _ in runs]
-    fonds = [fond(a) for a in arrs]
+    if strict:
+        fonds = [fond_strict(src.crop((a, y0, a + larg, y1 + 1)), tw, th) for a, _ in runs]
+    else:
+        fonds = [fond(a) for a in arrs]
     pts = np.concatenate([a[~f] for a, f in zip(arrs, fonds)])
     C = kmeans(pts, k, np.random.default_rng(1))
     C = np.vstack([C, np.array(FIXES, float)])
