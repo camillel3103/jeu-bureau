@@ -41,8 +41,11 @@ Scène écrite (`jeu/intro.html`, textes dans `jeu/textes_intro.js`, scénario d
 3. Vue de dessus : Arnaud sort de son bureau et se poste en 22.4 (de dos) ; tout le monde s'agglutine
    entre 19.4 et 21.6 (de face, 3 rangs) ; ceux de l'étage descendent l'escalier hélicoïdal,
    Jean-Michel et Michel entrent par la porte d'entrée ; Adelson s'endort debout en arrivant.
-4. Arnaud interroge chacun (réponses paniquées, portrait `peur` ; Adelson : `dormir`, « Zzz zzz »),
-   puis crie (gouttes de sueur sur toute l'équipe) : fin des jours MM, retour à 17h30.
+4. Arnaud interroge chacun : Jérémie, Eric, Chrystelle, Héléna, Florent, Alexandre, Alexandre K,
+   Jean-Michel, Christina, Camille, Marc, Michel, Guillaume, Adelson (réponses paniquées, portrait
+   `peur` ; Guillaume calme, `neutre`, en parlant à l'envers ; Adelson `dormir`, « Zzz zzz »),
+   puis crie à tout le monde (pas de portrait à droite, gouttes de sueur sur toute l'équipe) : fin
+   des jours MM, retour à 17h30.
 5. Arnaud part par la porte d'entrée ; chacun retourne à son bureau ; Adelson reste endormi debout ;
    Jérémie file aux toilettes de droite (bulle « Bon moi je vais faire caca ») ; Jean-Michel et
    Michel prennent l'escalier droit du sas. La caméra reste sur l'accueil. Fondu au noir.

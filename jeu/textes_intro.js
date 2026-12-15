@@ -5,7 +5,8 @@
  * Répliques : qui = numéro du collègue (1 à 15, cf. docs/conception.md § 6), expr = portrait
  * (neutre, peur, surprise, colere, pleurs, joie, dormir), vers = collègue interpellé (portrait de
  * droite pendant la question d'Arnaud), cri = texte crié (gros caractères, écran qui tremble),
- * sueur = les collègues transpirent pendant la réplique.
+ * sueur = les collègues transpirent pendant la réplique, tous = Arnaud s'adresse à tout le monde
+ * (pas de portrait à droite).
  */
 window.TEXTES_INTRO = {
   horloge: "Un beau matin, chez ECB…",
@@ -36,6 +37,8 @@ window.TEXTES_INTRO = {
   reunion: [
     { qui: 15, expr: "neutre", texte: "Bon, l'heure est grave…" },
     { qui: 15, expr: "colere", texte: "Je viens de regarder les chiffres du mois passé, ça ne peut pas continuer ainsi." },
+    { qui: 15, expr: "neutre", vers: 11, texte: "Jérémie, où en es-tu dans tes dossiers ?" },
+    { qui: 11, expr: "peur", texte: "Ben euuuh… J'arrive pas bien à me concentrer avec la cour de récré d'à côté et euuh…" },
     { qui: 15, expr: "neutre", vers: 7, texte: "Eric, tu en es où dans tes CCTP ?" },
     { qui: 7, expr: "peur", texte: "Euuuh… c'est en cours mais euuuh c'est pas forcément ma spécialité donc euuuh…" },
     { qui: 15, expr: "neutre", vers: 9, texte: "Chrystelle, mes 4 concours, ils sont préparés ?" },
@@ -58,12 +61,14 @@ window.TEXTES_INTRO = {
     { qui: 6, expr: "peur", texte: "Euuuh ben j'avais une urgence plus urgente que l'urgente urgence d'avant, du coup euuuh…" },
     { qui: 15, expr: "neutre", vers: 13, texte: "Michel, t'as fini les dossiers de Jean-Michel ?" },
     { qui: 13, expr: "peur", texte: "Euuuh… ben il faisait plutôt beau à Lorient du coup j'ai pas trop eu le temps…" },
+    { qui: 15, expr: "neutre", vers: 12, texte: "Guillaume, ça avance tes dossiers de copropriétés ?" },
+    { qui: 12, expr: "neutre", texte: "Achevés ils seront, quand achevés ils pourront être. Se précipiter il ne faut pas. Laisser entrer les erreurs on ne doit pas." },
     { qui: 15, expr: "neutre", vers: 3, texte: "Adelson, tu as terminé les dossiers de David ?" },
     { qui: 3, expr: "dormir", texte: "Zzz zzz" },
-    { qui: 15, expr: "colere", sueur: true, texte: "Mais c'est pas possible, rien ne va dans cette boutique ! Il va falloir se remettre sérieusement au boulot !" },
-    { qui: 15, expr: "colere", sueur: true, texte: "Et les jours MM, maintenant c'est fini !" },
-    { qui: 15, expr: "colere", sueur: true, texte: "Je ne veux plus vous voir, je pars sur mon chantier. Quand je reviendrai à 17h30, je veux que tout ce bordel soit réglé !" },
-    { qui: 15, expr: "colere", sueur: true, texte: "Allez, tous à vos postes, et que ça saute !" },
+    { qui: 15, expr: "colere", sueur: true, tous: true, texte: "Mais c'est pas possible, rien ne va dans cette boutique ! Il va falloir se remettre sérieusement au boulot !" },
+    { qui: 15, expr: "colere", sueur: true, tous: true, texte: "Et les jours MM, maintenant c'est fini !" },
+    { qui: 15, expr: "colere", sueur: true, tous: true, texte: "Je ne veux plus vous voir, je pars sur mon chantier. Quand je reviendrai à 17h30, je veux que tout ce bordel soit réglé !" },
+    { qui: 15, expr: "colere", sueur: true, tous: true, texte: "Allez, tous à vos postes, et que ça saute !" },
   ],
 
   // bulle courte pendant la dispersion

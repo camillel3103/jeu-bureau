@@ -230,7 +230,7 @@
   function replique(r) {
     const k = Math.max(1, Math.min(Math.round(2 * echelle / dpr), Math.floor((largeur - 36) / 128)));
     document.body.classList.add("dialogue-actif");
-    const arnaud = r.qui === 15, droite = arnaud ? r.vers || dlgDroite : r.qui;
+    const arnaud = r.qui === 15, droite = r.tous ? 0 : arnaud ? r.vers || dlgDroite : r.qui;
     portraitStyle(ui.G, 15, arnaud ? r.expr : exprArnaud, k);
     if (arnaud) exprArnaud = r.expr;
     if (!arnaud) exprDroite[r.qui] = r.expr;
@@ -246,6 +246,13 @@
     ui.nom.classList.toggle("droite", !arnaud);
     ui.texte.classList.toggle("cri", !!r.cri);
     ui.texte.textContent = r.texte;
+    // réplique longue : police réduite jusqu'à ce qu'elle tienne dans le bandeau
+    ui.texte.style.fontSize = ui.texte.style.lineHeight = "";
+    const base = parseFloat(getComputedStyle(ui.texte).fontSize);
+    for (let t = base; t > 11 && ui.texte.scrollHeight > ui.texte.clientHeight; t -= 0.5) {
+      ui.texte.style.fontSize = t + "px";
+      ui.texte.style.lineHeight = (t * 1.32).toFixed(1) + "px";
+    }
     ui.texte.style.height = "auto";
     const lignes = Math.max(1, Math.round(ui.texte.offsetHeight / parseFloat(getComputedStyle(ui.texte).lineHeight)));
     ui.texte.style.height = "";
