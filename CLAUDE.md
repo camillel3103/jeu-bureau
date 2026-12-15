@@ -58,12 +58,14 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
   Humour sur les situations du métier plutôt que sur les défauts des personnes.
 - Aucun vrai nom de client, de maître d'ouvrage ou de projet.
 - **Ne jamais committer de photos des collègues** : elles servent seulement de référence en
-  conversation. Les personnages sont désignés par un numéro (`collegue01`…) tant que l'utilisateur
-  n'a pas décidé des noms affichés.
+  conversation. Les personnages portent leurs **vrais prénoms** (décision du 2026-12-15) ; un
+  collègue dont le prénom n'est pas encore connu reste désigné par un numéro (`collegue01`…).
 
 ## Technique (prévu, pas encore commencé)
 
 - Jeu web (HTML5/JS, probablement Phaser), jouable dans le navigateur, PC au clavier + mobile.
+  Format portrait, joystick virtuel en bas à gauche, bouton super pouvoir en bas à droite.
+- Scénario, jauges, codes de sauvegarde : voir `docs/conception.md` § 2.
 - Gyroscope (DeviceOrientationEvent) envisagé pour quelques mini-jeux seulement, avec repli clavier ;
   iOS exige `requestPermission()` sur un geste utilisateur, et HTTPS.
 - Hébergement à décider (GitHub Pages exige un dépôt public sur un compte gratuit).
