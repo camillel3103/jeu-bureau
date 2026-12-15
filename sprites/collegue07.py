@@ -12,7 +12,7 @@ reconstruit, 2e pas = 1er pas avec ombrage des jambes inversé.
 Ce fichier est désormais la source : modifier le texte, puis relancer le script.
 """
 import sys
-from perso48 import (W, grille, copie, remplace, efface, decale, construit, pose_bras, marge_droite)
+from perso48 import (haut_commun, W, grille, copie, remplace, efface, decale, construit, pose_bras, marge_droite)
 
 # lettre -> (couleur, matière). (*) = tons ajoutés pour les rôles communs des motifs partagés.
 PAL = {
@@ -316,6 +316,7 @@ def profil_debout():
 def profil_pas_b():
     """Même pose que le pas A, jambe proche et jambe éloignée inversées par l'ombrage."""
     g = grille(VUE_PROFIL_PAS_A, LARGE_PROFIL)
+    haut_commun(g, grille(VUE_PROFIL_PAS, LARGE_PROFIL), 45)   # même buste (nez, contour) que les autres frames
     remplace(g, 0, 47, 12, len(g) - 1, {"Q": "R", "q": "Q", "o": "O", "O": "P"})
     remplace(g, 13, 47, LARGE_PROFIL - 1, len(g) - 1, {"R": "Q", "Q": "q", "O": "o", "P": "O"})
     return g

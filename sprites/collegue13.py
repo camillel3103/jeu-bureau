@@ -12,7 +12,7 @@ Ce fichier est désormais la source : modifier le texte, puis relancer le script
 """
 import sys
 import perso48
-from perso48 import (W, grille, copie, remplace, efface, decale, construit, pose_bras, marge_droite)
+from perso48 import (front_propre, W, grille, copie, remplace, efface, decale, construit, pose_bras, marge_droite)
 
 # lettre -> (couleur, matière)
 PAL = {
@@ -242,6 +242,13 @@ def jambe_miroir(rows):
 
 
 VUE_DOS = jambe_miroir(VUE_DOS)
+# bord avant du visage de profil (front, nez) : tons sombres et cheveux laissés par
+# l'extraction -> peau claire ; le contour du rendu dessine seul le bord
+VUE_PROFIL_PAS = ["".join(r) for r in front_propre(grille(VUE_PROFIL_PAS), 7, 21,
+                                                    set("kZzhHiImnK"), set("sSTL"), "S", 3)]
+# lisière front/cheveux : ombre brune de l'extraction éclaircie
+VUE_PROFIL_PAS = [r[:12] + r[12:17].replace("k", "z").replace("Z", "s") + r[17:]
+                  if 7 <= y <= 13 else r for y, r in enumerate(VUE_PROFIL_PAS)]
 
 
 # ======================= MARCHE =======================

@@ -15,7 +15,7 @@ Sorties :
   collegue02_mains.json  position de la main par frame d'action (accroche de l'objet)
 """
 import sys
-from perso48 import (grille, copie, ecrit, colle, remplace, efface, decale, construit,
+from perso48 import (haut_commun, grille, copie, ecrit, colle, remplace, efface, decale, construit,
                      BRAS_PROFIL_1, BRAS_PROFIL_2, BRAS_FACE_1, BRAS_FACE_2, BRAS_DOS_1, BRAS_DOS_2)
 
 # lettre -> (couleur, matière)
@@ -352,6 +352,7 @@ def profil_arr():
 
 def profil_av():
     g = profil_haut(VUE_PROFIL_AV)
+    haut_commun(g, profil_haut(VUE_PROFIL_ARR), 27)   # même tête (nez) que les autres frames
     ecrit(g, 8, 42, "aBcBcBcBcBca")
     ecrit(g, 8, 43, "qQQQQQQQRR")
     remplace(g, 7, 44, 19, 46, CEINTURE_EN_PANTALON)
