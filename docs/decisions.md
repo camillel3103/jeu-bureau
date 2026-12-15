@@ -58,3 +58,5 @@
 - 2026-12-15 : texte des dialogues en Inter (police lisible embarquée) au lieu de Pixelify Sans (1 et 7 trop proches) ; Pixelify Sans gardée pour la plaque du prénom et les boutons.
 - 2026-12-15 : dialogue long : 1er appui sur ▶ = réplique entière, 2e = suivante ; portraits entièrement visibles au-dessus du bandeau (plaque du prénom dans le bandeau), portrait de Guillaume jamais retourné (inscription « BAEL »).
 - 2026-12-15 : pas de disque d'action sur les personnages, seulement sur les objets ; tout personnage est cliquable (dialogue long ou bulle).
+- 2026-12-15 : bureaux des collègues fixés (RDC : Alexandre K 9.2, Eric 9.6, Marc 13.2, Arnaud 16.2, Christina 18.8, Chrystelle 21.8 ; étage : Guillaume 9.2, Adelson 9.7, Florent 9.9, Jérémie 11.9, Camille 12.2, Héléna 13.9, Alexandre 15.9 ; Jean-Michel et Michel hors de ces bureaux).
+- 2026-12-15 : scène d'introduction écrite selon le scénario de Camille (horloge 8h00, écran d'Arnaud et facturation, réunion à l'accueil, dispersion) : `jeu/intro.html`, page à part, défilement automatique des répliques (toucher pour accélérer, « Passer »).

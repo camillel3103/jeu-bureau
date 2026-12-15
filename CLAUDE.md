@@ -81,6 +81,9 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
     avoir son calque de profondeur. Un objet amovible n'est pas dessiné dans la carte : il est exporté
     comme point d'intérêt (`C.points`, ex. `clutter(..., tasse="tasse")`) et dessiné par le jeu.
   - `dialogues.js` : textes des bulles courtes et des dialogues longs (réplique = qui, expression, texte).
+  - `intro.html` + `intro.js` : scène d'introduction (non jouable, page à part) ; textes dans
+    `textes_intro.js` ; bureaux des collègues (`BUREAUX`, cf. `docs/conception.md` § 2) ; chemins
+    calculés par A* sur la grille de collision ; `?depuis=ecran|carte|reunion|depart` et `?vite=4` pour tester.
   - `polices/` : Inter (OFL) pour le texte des dialogues, embarquée pour fonctionner hors ligne.
   - `export_persos.py` : prénoms + ancrage des mains des collègues -> `donnees/persos.js`.
 

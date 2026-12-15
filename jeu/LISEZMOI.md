@@ -12,6 +12,14 @@ Les personnages viennent directement de `sprites/collegueNN_sheet.png` et `_acti
 - Ou, pour tester sur téléphone sur le réseau local : à la racine du dépôt,
   `python3 -m http.server 8000`, puis ouvrir `http://<ip-du-pc>:8000/jeu/`.
 
+## Scène d'introduction
+
+`intro.html` (même dossier) : scène non jouable de 8h00 (horloge, écran d'Arnaud, réunion à
+l'accueil, dispersion), environ 3 min 20 en laissant défiler. Les répliques défilent seules ;
+toucher l'écran, Entrée ou Espace passe à la suivante ; « Passer » (ou Échap) va à la fin.
+Textes : `textes_intro.js`. Tests : `?depuis=ecran|carte|reunion|depart` démarre à une étape,
+`?vite=4` accélère tout.
+
 ## Commandes
 
 | | PC | Tactile |
