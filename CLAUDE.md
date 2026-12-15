@@ -33,6 +33,9 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
   - `collegue10.py` (Christina) : carrure large (34 px) ; profils en miroir (profil debout reconstruit) ;
     référence de face/dos avec un pied levé -> jambe gauche refaite en miroir de la droite.
     Portraits : peur repris de l'extraction sans bleus (iris bleuis), liseré clair des bords du pull retiré.
+  - `collegue11.py` (Jérémie) : cheveux gris et chemise bleue ; boutons classés à part (sinon ils
+    deviennent le reflet D) ; profils en miroir ; de dos, pied levé -> jambe droite en miroir.
+    Portraits : extraction sans bleus, larmes et sueur reprises seulement sur la peau.
   - `effets.py` : effets partagés (zZ animé 16x16, glyphe zZ des portraits).
   - `sprite32.py` : ancien moteur chibi 32x40, obsolète (ne plus lancer).
   - `portraits.py` : rendu des portraits de dialogue ; `collegue02_portraits.py` = données (texte).

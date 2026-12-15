@@ -71,13 +71,13 @@ l'ordre, stabiliser un treillis. Gyroscope (mobile) : niveau à bulle / aplomb d
 | collegue08 | Alexandre K | suivi de chantier | cheveux bruns courts en épis, barbe courte, lunettes rectangulaires gris foncé, pull camionneur bleu marine sur chemise grise, pantalon gris-bleu, chaussures marron foncé ; silhouette élancée | à définir | non |
 | collegue09 | Chrystelle | assistante | cheveux châtains mi-longs ondulés, lunettes rondes (monture brune à reflets bleu-vert), boucles d'oreilles, pull de Noël jacquard (vert, rouge, crème), pantalon noir, bottines marron | à définir | non |
 | collegue10 | Christina | assistante | cheveux longs ondulés brun foncé à mèches grises, lunettes rondes (monture brun-rouge), boucles d'oreilles, pull bleu marine, pantalon gris-vert foncé, chaussures sombres ; carrure large | à définir | non |
-| collegue11 | Jérémie | projeteur structure | | | non |
+| collegue11 | Jérémie | projeteur structure | cheveux gris en pointes, lunettes rectangulaires noires, moustache et bouc gris, chemise en jean bleue (poches, boutons clairs), jean foncé, chaussures marron | à définir | non |
 | collegue12 | Guillaume | ingénieur structure | | | non |
 | collegue13 | Michel | projeteur structure | | | non |
 | collegue14 | Camille | ingénieur structure | | | non |
 | collegue15 | Arnaud | dirigeant | | | non |
 
-Avancement graphique : collegue01 à collegue10 complets (marche, tendre le bras, portraits) ;
+Avancement graphique : collegue01 à collegue11 complets (marche, tendre le bras, portraits) ;
 collegue03 a en plus la pose « endormi debout » (respiration + zZ) et le portrait `dormir`.
 Les autres : référence à fournir (une planche 4 vues face/dos/profil + une rangée de 6 portraits,
 comme pour Alexandre ; jamais de photo dans le dépôt).
