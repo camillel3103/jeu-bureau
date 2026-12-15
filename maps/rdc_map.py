@@ -343,9 +343,6 @@ cx, cy = P(693, 159.5)
 add(cy + 10, dining_chair, cx, cy, FACING["-x"])
 x, y = P(535, 110)
 add(y + 4, plant3d, x, y)
-bx, by = P(752, 207)
-add(by, bin3d, bx + 4, by - 6, (110, 116, 124))
-add(by, bin3d, bx + 20, by - 6, (226, 190, 50))
 
 
 # kitchenette noire, évier à gauche (adossée à la cloison du sas WC)
@@ -397,29 +394,50 @@ add(R(772, 793, 101, 176)[3] + 30, sanitaires_sas)
 
 
 # ---------------- sanitaires ----------------
-def toilet(cx, cy):
-    cx, cy = round(cx), round(cy)
-    shadow("ellipse", [cx - 8, cy - 8, cx + 11, cy + 14])
-    d.ellipse([cx - 8, cy - 16, cx + 8, cy + 4], fill=(248, 250, 252), outline=(110, 116, 120))   # cuvette
-    d.ellipse([cx - 5, cy - 12, cx + 5, cy], fill=(196, 216, 226))
-    d.rectangle([cx - 9, cy + 1, cx + 9, cy + 12], fill=(236, 240, 242), outline=(110, 116, 120))  # réservoir
-    d.rectangle([cx - 9, cy - 4, cx + 9, cy + 1], fill=(250, 252, 252), outline=(110, 116, 120))
-    d.rectangle([cx - 2, cy - 3, cx + 2, cy - 2], fill=(170, 176, 182))
+WC_C, WC_F, WC_L, WC_D = (84, 86, 92), (64, 66, 72), (112, 114, 120), (34, 36, 40)    # céramique gris foncé
+
+
+def toilet(cx, yb):
+    """WC suspendu gris foncé (x1,5), réservoir adossé au mur du bas (yb = premier pixel du mur)."""
+    cx, yb = round(cx), round(yb)
+    shadow("ellipse", [cx - 11, yb - 30, cx + 16, yb + 1])
+    d.rectangle([cx - 14, yb - 15, cx + 14, yb - 1], fill=WC_F, outline=WC_D)          # réservoir
+    d.rectangle([cx - 14, yb - 22, cx + 14, yb - 14], fill=WC_C, outline=WC_D)         # dessus du réservoir
+    d.line([(cx - 12, yb - 21), (cx + 12, yb - 21)], fill=WC_L)
+    d.rectangle([cx - 3, yb - 19, cx + 3, yb - 17], fill=(170, 174, 180), outline=WC_D)  # bouton de chasse
+    d.ellipse([cx - 12, yb - 46, cx + 12, yb - 16], fill=WC_C, outline=WC_D)           # cuvette
+    d.ellipse([cx - 8, yb - 41, cx + 8, yb - 21], fill=(150, 170, 180), outline=WC_D)  # eau
+    d.arc([cx - 11, yb - 45, cx + 11, yb - 17], 200, 290, fill=WC_L)                     # reflet
 
 
 for yc in (118, 158):
     cx, cy = P(872, yc)
-    add(cy + 12, toilet, cx, cy)
+    cx, cy = round(cx), round(cy)
+    while not C.mpx[cx, cy]:                   # descend jusqu'au mur du bas
+        cy += 1
+    add(cy, toilet, cx, cy)
 
 
 def shower():
-    l, t, r, b = R(838, 894, 186, 213)
-    t = face_bottom((l + r) // 2, t - 4)
-    d.rectangle([l, t, r, b], fill=(226, 236, 240), outline=(110, 120, 126))
-    for yy in range(t + 4, b, 6):
-        d.line([(l + 3, yy), (r - 3, yy)], fill=(204, 218, 224))
-    d.ellipse([(l + r) // 2 - 3, (t + b) // 2 - 3, (l + r) // 2 + 3, (t + b) // 2 + 3], fill=(120, 130, 136))
-    d.rectangle([r - 3, t, r, b], fill=GLASS_C, outline=FRAME)        # paroi vitrée
+    """Douche à l'italienne : le receveur couvre toute la pièce (angle arrondi compris)."""
+    l, t, r, b = R(835, 897, 184, 215)
+    t = max(face_bottom(l + 1, t - 4), face_bottom(r - 1, t - 4))   # sous les faces des jambages
+    sol = set()
+    pile = [((l + r) // 2, (t + b) // 2)]
+    while pile:                                # remplissage de la pièce, bordé par les murs et leurs faces
+        x, y = pile.pop()
+        if (x, y) in sol or not (l - 4 <= x <= r + 4 and t <= y <= b + 4) or C.mpx[x, y] or C.face[x][y]:
+            continue
+        sol.add((x, y))
+        pile += [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]
+    for (x, y) in sol:
+        bord = any((x + dx, y + dy) not in sol for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+        c = (110, 120, 126) if bord else ((204, 218, 224) if (y - t) % 6 == 4 else (226, 236, 240))
+        C.img.putpixel((x, y), c)
+    xs = [x for x, _ in sol]
+    ys = [y for _, y in sol]
+    cx, cy = (min(xs) + max(xs)) // 2, (min(ys) + max(ys)) // 2 + 8
+    d.ellipse([cx - 3, cy - 3, cx + 3, cy + 3], fill=(120, 130, 136))           # bonde
 
 
 add(0, shower)
@@ -568,8 +586,6 @@ for (x0, x1, y0, y1) in [(980, 1010, 350, 382), (1020, 1052, 342, 375)]:
     add(cy + 14, club_armchair, cx + DX, cy)
 cx, cy = P(1007, 331)
 add(cy + 26, table_round, cx + DX, cy, 26, 6)
-x, y = P(990, 298)
-add(y + 4, plant3d, x, y, 11)
 
 
 def console():
@@ -581,18 +597,6 @@ def console():
 
 
 add(R(1092, 1184, 405, 418)[3], console)
-
-
-def portemanteau(x, y):
-    shadow("ellipse", [x - 10, y - 2, x + 14, y + 8])
-    d.line([(x, y), (x, y - 30)], fill=(110, 80, 50), width=3)
-    for (dx, c) in [(-8, (60, 70, 110)), (7, (140, 60, 50)), (-2, (70, 70, 70))]:
-        d.rounded_rectangle([x + dx - 5, y - 30, x + dx + 5, y - 12], 3, fill=c, outline=(30, 30, 30))
-    d.ellipse([x - 3, y - 34, x + 3, y - 28], fill=(130, 96, 60), outline=(60, 40, 24))
-    d.ellipse([x - 8, y - 2, x + 8, y + 3], fill=(90, 64, 40))
-
-
-add(1446, portemanteau, 96, 1440)
 
 
 def copieur():
@@ -659,7 +663,7 @@ def extincteur(x, y):
     d.line([(x - 1, y - 10), (x - 1, y - 3)], fill=(250, 140, 130))
 
 
-for (ox, oy) in [(1206, 318), (764, 211)]:
+for (ox, oy) in [(1206, 318)]:
     x, y = P(ox, oy)
     add(y, extincteur, x, y)
 add(1630, extincteur, 368, 1628)
