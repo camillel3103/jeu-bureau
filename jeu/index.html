@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1c1c22">
+<title>Jeu bureau : prototype de jouabilité</title>
+<link rel="stylesheet" href="jeu.css">
+</head>
+<body>
+<canvas id="ecran"></canvas>
+
+<!-- interface -->
+<div id="niveau">RDC</div>
+<div id="aide">Flèches ou ZQSD : se déplacer · Espace : super-pouvoir</div>
+<div id="fondu"></div>
+
+<!-- commandes tactiles (affichées sur écran tactile, ou avec ?tactile=1) -->
+<div id="joystick" class="tactile">
+  <div id="manette"></div>
+</div>
+<button id="pouvoir" class="tactile" aria-label="Super-pouvoir"><span>☕</span></button>
+
+<script src="donnees/rdc.js"></script>
+<script src="donnees/etage.js"></script>
+<script src="jeu.js"></script>
+</body>
+</html>

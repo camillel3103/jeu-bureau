@@ -20,6 +20,12 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
   - `rdc_map.py` : carte du rez-de-chaussée (depuis le plan d'archi, tourné de 90° horaire).
   - `etage_map.py` : carte de l'étage, même repère que le RDC (superposition au pixel près).
     Utilise `rdc_map.png` estompé en fond : **lancer `rdc_map.py` avant `etage_map.py`**.
+- `jeu/` : prototype jouable (HTML + Canvas + JS sans dépendance), voir `jeu/LISEZMOI.md`.
+  - `jeu.js` : boucle, déplacement, collisions, escalier, commandes clavier et tactiles.
+  - `donnees/` : **généré** par les scripts de cartes (collisions, calques de profondeur des objets).
+    Tout nouvel objet dessiné doit déclarer son empreinte au sol (`bloque()`, automatique pour
+    `box3d` et les primitives de `rendu3d.py`) et passer par la file `add()` ou `capture()` pour
+    avoir son calque de profondeur.
 
 ## Conventions graphiques (validées)
 
@@ -61,9 +67,12 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
   conversation. Les personnages sont désignés par un numéro (`collegue01`…) tant que l'utilisateur
   n'a pas décidé des noms affichés.
 
-## Technique (prévu, pas encore commencé)
+## Technique
 
-- Jeu web (HTML5/JS, probablement Phaser), jouable dans le navigateur, PC au clavier + mobile.
+- Jeu web jouable dans le navigateur, PC au clavier + mobile. Prototype actuel en Canvas 2D sans
+  dépendance (`jeu/`) ; le passage à Phaser reste possible si le jeu grossit.
+- Position d'un personnage = ses pieds ; profondeur = ordonnée des pieds, comparée à la clé
+  (bas d'empreinte) des calques d'objets.
 - Gyroscope (DeviceOrientationEvent) envisagé pour quelques mini-jeux seulement, avec repli clavier ;
   iOS exige `requestPermission()` sur un geste utilisateur, et HTTPS.
 - Hébergement à décider (GitHub Pages exige un dépôt public sur un compte gratuit).

@@ -9,11 +9,12 @@ Sorties : rdc_map.png (1x), rdc_map_x2.png, rdc_grille.png (quadrillage 1 m num�
 """
 import math
 import random
+from functools import partial
 from pathlib import Path
 from PIL import Image, ImageDraw
 
 from rendu3d import *  # noqa: F401,F403  (moteur commun)
-from rendu3d import C, set_img, render_walls, draw_queue, grille
+from rendu3d import C, set_img, render_walls, draw_queue, grille, capture, bloque, export_jeu
 
 OUT = Path(__file__).parent
 random.seed(3)
@@ -53,6 +54,7 @@ d.rectangle([611, 12, 617, 415], fill=(170, 160, 146), outline=(110, 100, 90))
 
 
 def bush(cx, cy, r, col=(52, 112, 58)):
+    bloque([cx - r * .8, cy - r * .6, cx + r * .8, cy + r * .8], "ellipse")
     shadow("ellipse", [cx - r + 3, cy - r + 6, cx + r + 4, cy + r + 6])
     d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=col, outline=(28, 66, 34))
     for _ in range(r * 2):
@@ -61,6 +63,7 @@ def bush(cx, cy, r, col=(52, 112, 58)):
 
 
 def palm(cx, cy, r):
+    bloque([cx - 7, cy - 4, cx + 7, cy + 6], "ellipse")                # tronc
     shadow("ellipse", [cx - r // 2 + 6, cy - r // 3 + 10, cx + r // 2 + 6, cy + r // 3 + 10])
     for k in range(14):
         a = k * 2 * math.pi / 14
@@ -82,6 +85,7 @@ for _ in range(40):
 # potager : plants de tomates au fond du jardin, sur la largeur de la table
 TX0, TX1 = 214, 438
 shadow("rect", [TX0 - 2, 68, TX1 + 10, 76])
+bloque([TX0 - 6, 0, TX1 + 6, 70])
 d.rectangle([TX0 - 6, 22, TX1 + 6, 70], fill=(96, 64, 40), outline=(60, 38, 22))     # bac en bois
 d.rectangle([TX0 - 2, 26, TX1 + 2, 60], fill=(92, 66, 48))                           # terre
 d.rectangle([TX0 - 6, 61, TX1 + 6, 70], fill=(128, 88, 54), outline=(60, 38, 22))    # face avant du bac
@@ -248,6 +252,7 @@ for box in [(1375, 1382, 281, 317), (1375, 1382, 345, 418), (784, 787, 292, 354)
         t, b = c - 2, c + 3
     md.rectangle([l, t, r, b], fill=0)
     GLASS.append((l, t, r, b))
+    bloque([l, t, r, b + FACE_H])                     # vitrage + sa face : infranchissables
 
 # rendu : dessus blanc cerné + face blanche avec plinthe (vue 3/4)
 render_walls(mask)
@@ -399,6 +404,7 @@ add(R(772, 793, 101, 176)[3] + 30, sanitaires_sas)
 # ---------------- sanitaires ----------------
 def toilet(cx, cy):
     cx, cy = round(cx), round(cy)
+    bloque([cx - 9, cy - 8, cx + 9, cy + 12])
     shadow("ellipse", [cx - 8, cy - 8, cx + 11, cy + 14])
     d.ellipse([cx - 8, cy - 16, cx + 8, cy + 4], fill=(248, 250, 252), outline=(110, 116, 120))   # cuvette
     d.ellipse([cx - 5, cy - 12, cx + 5, cy], fill=(196, 216, 226))
@@ -584,6 +590,7 @@ add(R(1092, 1184, 405, 418)[3], console)
 
 
 def portemanteau(x, y):
+    bloque([x - 6, y - 3, x + 6, y + 3], "ellipse")
     shadow("ellipse", [x - 10, y - 2, x + 14, y + 8])
     d.line([(x, y), (x, y - 30)], fill=(110, 80, 50), width=3)
     for (dx, c) in [(-8, (60, 70, 110)), (7, (140, 60, 50)), (-2, (70, 70, 70))]:
@@ -619,6 +626,7 @@ add(0, helicoidal, *P(936, 381), 36 * CM_PX * .64)
 # ---------------- sas : escalier droit, placards, porte d'entrée ----------------
 def sas():
     l, t, r, b = R(1217, 1372, 380, 418)
+    bloque([l, t, r, b])                                   # escalier droit : hors carte
     d.rectangle([l, t, r, b], fill=(160, 156, 150), outline=(60, 58, 56))
     for k, y in enumerate(range(t + 2, b, 9)):
         v = 196 - k * 4
@@ -682,6 +690,7 @@ for xx in range(55, 108, 4):
     d.line([(xx, yr + 1), (xx, yr + 4)], fill=(200, 200, 196))
 
 # ---------------- dessin dans l'ordre de profondeur ----------------
+C.capture = True          # chaque objet devient aussi un calque de profondeur pour le jeu
 draw_queue()
 
 # ======================= 2CV CHARLESTON =======================
@@ -731,33 +740,50 @@ def deux_cv(x0, y0):
     return base.convert("RGB")
 
 
-img = set_img(deux_cv(387, 1652))
+bloque([389, 1666, 479, 1888])
+capture(1652 + 240, lambda: set_img(deux_cv(387, 1652)))
+img = C.img
 d = C.d
 
 # ======================= TERRASSE / RUE =======================
 tx0, ty0 = 326 - 112, 288 - 29
 for k in range(4):
-    dining_chair(tx0 + 28 + k * 56, ty0 - 12, "down")
-dining_chair(tx0 - 14, ty0 + 31, "right")
-dining_chair(tx0 + 224 + 14, ty0 + 31, "left")
-l, t, r, b = box3d([tx0, ty0, tx0 + 223, ty0 + 57], 8, GREEN, darker(GREEN, .8), hi=GREEN_L)
-for x in range(l + 6, r - 1, 8):
-    d.line([(x, t + 3), (x, b - 2)], fill=(34, 82, 52))
+    capture(ty0 - 2, partial(dining_chair, tx0 + 28 + k * 56, ty0 - 12, "down"))
+capture(ty0 + 41, partial(dining_chair, tx0 - 14, ty0 + 31, "right"))
+capture(ty0 + 41, partial(dining_chair, tx0 + 224 + 14, ty0 + 31, "left"))
+
+
+def table_terrasse():
+    l, t, r, b = box3d([tx0, ty0, tx0 + 223, ty0 + 57], 8, GREEN, darker(GREEN, .8), hi=GREEN_L)
+    for x in range(l + 6, r - 1, 8):
+        d.line([(x, t + 3), (x, b - 2)], fill=(34, 82, 52))
+
+
+capture(ty0 + 57, table_terrasse)
 for k in range(4):
-    dining_chair(tx0 + 28 + k * 56, ty0 + 57 + 18, "up")
-for (x, y) in [(T[0] + 6, T[1] + 10), (T[2] - 46, T[1] + 10)]:
+    capture(ty0 + 85, partial(dining_chair, tx0 + 28 + k * 56, ty0 + 57 + 18, "up"))
+
+
+def jardiniere(x, y):
     box3d([x, y, x + 40, y + 16], 6, (150, 104, 66), (120, 82, 50), hi=(178, 130, 88))
     for i in range(5):
         d.ellipse([x + 3 + i * 7, y - 10, x + 12 + i * 7, y - 1], fill=(70, 140, 72), outline=(36, 84, 40))
+
+
+for (x, y) in [(T[0] + 6, T[1] + 10), (T[2] - 46, T[1] + 10)]:
+    capture(y + 16, partial(jardiniere, x, y))
 for (x, y) in [(110, 404), (272, 404)]:
-    plant3d(x, y, 11)
+    capture(y + 4, partial(plant3d, x, y, 11))
 for x in (150, 236):                                    # potelets
+    bloque([x - 3, 2032, x + 3, 2038])
     shadow("ellipse", [x - 3, 2036, x + 7, 2042])
     d.rectangle([x - 3, 2024, x + 3, 2038], fill=(60, 64, 70), outline=(30, 30, 34))
     d.ellipse([x - 3, 2021, x + 3, 2027], fill=(90, 94, 100), outline=(30, 30, 34))
+bloque([87, 2016, 93, 2022])
 shadow("ellipse", [86, 2016, 104, 2024])                # candélabre
 d.line([(90, 2020), (90, 1984)], fill=(60, 64, 70), width=3)
 d.ellipse([80, 1976, 100, 1988], fill=(250, 240, 190), outline=(90, 90, 70))
+bloque([548, 1968, 584, 2004])
 d.rectangle([548, 1968, 584, 2004], fill=(90, 86, 80), outline=(50, 48, 44))   # arbre d'alignement
 for i in range(5):
     d.line([(550 + i * 8, 1970), (550 + i * 8, 2002)], fill=(70, 66, 60))
@@ -775,4 +801,14 @@ ROOMS = [("JARDIN", (320, 100)), ("POTAGER", (326, 12)), ("TERRASSE", (326, 190)
          ("DIRIGEANT", P(842, 300)), ("ATTENTE", P(1035, 280)), ("ENTRÉE", P(1110, 392)),
          ("GARAGE", P(1330, 215)), ("SAS", P(1295, 345)), ("BOULEVARD", (320, 1990))]
 grid = grille(img, ROOMS, OUT / "rdc_grille.png")
+
+# ======================= DONNÉES DU JEU =======================
+import numpy as np                                                       # noqa: E402
+interdit = np.zeros((H, W), bool)
+interdit[:1920, :29] = interdit[:1920, 611:] = True                      # clôtures, zones hors jeu
+interdit[:16, :] = True                                                  # haie du fond du jardin
+interdit[2040:, :] = True                                                # bordure et chaussée
+l, t, r, b = R(1375, 1382, 140, 244)                                     # porte de garage fermée
+interdit[t - 6:b + 7, l:r + 1] = True
+export_jeu("rdc", interdit, (*P(936, 381), 36 * CM_PX * .64), depart=(180, 1330))
 print("OK", img.size, grid.size)

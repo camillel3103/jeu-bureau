@@ -16,7 +16,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 from rendu3d import *  # noqa: F401,F403  (moteur commun)
-from rendu3d import C, set_img, render_walls, draw_queue, grille
+from rendu3d import C, set_img, render_walls, draw_queue, grille, bloque, export_jeu
 
 OUT = Path(__file__).parent
 random.seed(7)
@@ -132,6 +132,7 @@ for box, epais in [((116, 140, 83, 215), True), ((233, 447, 386, 391), False)]:
         l, r = c - 2, c + 3
     md.rectangle([l, t, r, b], fill=0)
     GLASS.append((l, t, r, b, epais))
+    bloque([l, t, r, b + FACE_H])                     # vitrage + sa face : infranchissables
 
 render_walls(mask)
 for l, t, r, b, epais in GLASS:
@@ -205,6 +206,7 @@ def desserte(box):
 
 def traceur(box):
     l, t, r, b = [round(v) for v in box]
+    bloque([l, t, r, b])
     for xx in (l + 4, r - 4):                     # pieds
         d.line([(xx, b - 10), (xx, b + 2)], fill=(40, 40, 44), width=2)
     tl, tt, tr, tb = box3d([l, t + 18, r, b - 12], 16, (210, 212, 216), (70, 72, 78), outline=(30, 30, 34))
@@ -331,6 +333,7 @@ add(E(607, 725, 553, 587)[3], decoupeuse, E(607, 725, 553, 587))
 x, y = PE(575, 575)
 add(y + 2, bin3d, x, y, (60, 120, 200))
 
+C.capture = True          # chaque objet devient aussi un calque de profondeur pour le jeu
 draw_queue()
 
 # ---------------- décor sur les faces de murs ----------------
@@ -352,4 +355,9 @@ ROOMS = [("JARDIN", (320, 100)), ("TERRASSE (RDC)", (326, 190)),
          ("REPRO", PE(640, 505)), ("VIDE", PE(860, 300)), ("PASSERELLE", PE(830, 416)),
          ("HORS CARTE", (320, 1560)), ("BOULEVARD", (320, 1990))]
 grid = grille(img, ROOMS, OUT / "etage_grille.png")
+
+# ======================= DONNÉES DU JEU =======================
+import numpy as np                                                       # noqa: E402
+interdit = np.asarray(floor) == 0                                        # vide, hors carte, extérieur
+export_jeu("etage", interdit, (*P(936, 381), 36 * CM_PX * .64))
 print("OK", img.size, grid.size)

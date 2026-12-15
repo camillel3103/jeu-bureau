@@ -47,12 +47,29 @@ class C:
     d = None
     mpx = None
     face = None
+    mask = None
+    obst = None          # masque des obstacles au sol (collisions du jeu)
+    ref = None           # copie de l'image avant le dessin d'un objet (capture des calques)
+    capture = False      # True : chaque objet de la file est aussi mémorisé comme calque
+    sprites = []         # calques capturés : (clé de profondeur, x, y, image RGBA)
 
 
 def set_img(im):
     C.img = im
     C.d = ImageDraw.Draw(im)
     return im
+
+
+def bloque(box, shape="rect"):
+    """Déclare un obstacle au sol (empreinte box) pour les collisions du jeu."""
+    if C.obst is None:
+        C.obst = Image.new("L", (W, H), 0)
+    dr = ImageDraw.Draw(C.obst)
+    box = [round(v) for v in box]
+    if shape == "ellipse":
+        dr.ellipse(box, fill=255)
+    else:
+        dr.rectangle(box, fill=255)
 
 
 def shadow(shape, box, k=0.78):
@@ -70,6 +87,9 @@ def shadow(shape, box, k=0.78):
         md_.rounded_rectangle([0, 0, r - l, b - t], 3, fill=255)
     reg = C.img.crop((l, t, r + 1, b + 1))
     C.img.paste(ImageEnhance.Brightness(reg).enhance(k), (l, t), m)
+    if C.ref is not None:           # capture : l'ombre reste dans la carte, pas dans le calque
+        reg = C.ref.crop((l, t, r + 1, b + 1))
+        C.ref.paste(ImageEnhance.Brightness(reg).enhance(k), (l, t), m)
 
 
 def darker(c, k=0.75):
@@ -87,6 +107,7 @@ FACE_A, FACE_B, BASE, BASE_D, FACE_EDGE = (246, 244, 239), (226, 223, 215), (176
 
 def render_walls(mask):
     """Dessine dessus + faces des murs du masque sur C.img ; mémorise C.mpx / C.face."""
+    C.mask = mask
     mpx = C.mpx = mask.load()
     ipx = C.img.load()
     face = C.face = [[False] * H for _ in range(W)]
@@ -147,9 +168,32 @@ def add(key, fn, *a, **k):
 
 
 def draw_queue():
-    for _, _, fn in sorted(Q, key=lambda q: (q[0], q[1])):
-        fn()
+    for key, _, fn in sorted(Q, key=lambda q: (q[0], q[1])):
+        capture(key, fn)
     Q.clear()
+
+
+def capture(key, fn):
+    """Dessine fn ; si C.capture, mémorise les pixels qu'il a modifiés (hors ombre) comme calque.
+
+    Le jeu redessine ces calques par-dessus le personnage quand celui-ci est derrière l'objet
+    (pieds plus haut à l'écran que la clé de profondeur).
+    """
+    if not C.capture:
+        fn()
+        return
+    import numpy as np
+    C.ref = C.img.copy()
+    fn()
+    a, b = np.asarray(C.img), np.asarray(C.ref)
+    C.ref = None
+    diff = np.any(a != b, axis=2)
+    if not diff.any():
+        return
+    ys, xs = np.nonzero(diff)
+    l, t, r, b_ = xs.min(), ys.min(), xs.max() + 1, ys.max() + 1
+    rgba = np.dstack([a[t:b_, l:r], (diff[t:b_, l:r] * 255).astype(np.uint8)])
+    C.sprites.append((int(key), int(l), int(t), Image.fromarray(rgba, "RGBA")))
 
 
 OUTL = (64, 60, 56)
@@ -162,6 +206,7 @@ GREEN, GREEN_L, GREEN_D = (44, 98, 64), (66, 128, 88), (28, 68, 42)
 def box3d(box, h, top, front, outline=OUTL, hi=None, grain=None, sh=True):
     """Meuble parallélépipédique : empreinte box, hauteur h (px). Renvoie le dessus (l, t, r, b)."""
     l, t, r, b = [round(v) for v in box]
+    bloque([l, t, r, b])
     if sh:
         shadow("rect", [l + 3, t + 2, r + 4, b + 4])
     C.d.rectangle([l, b - h, r, b], fill=front, outline=outline)
@@ -194,6 +239,7 @@ def white_desk(box, double=False, h=8):
 
 def office_chair(cx, cy, facing, seat=(58, 60, 68), back=(44, 46, 52)):
     cx, cy = round(cx), round(cy)
+    bloque([cx - 8, cy - 2, cx + 8, cy + 8], "ellipse")
     shadow("ellipse", [cx - 12, cy + 2, cx + 14, cy + 12])
     for (dx, dy) in [(-9, 8), (9, 8), (-5, 11), (5, 11), (0, 5)]:     # piètement étoile
         C.d.line([(cx, cy + 7), (cx + dx, cy + dy)], fill=(40, 40, 44), width=2)
@@ -223,6 +269,7 @@ def office_chair(cx, cy, facing, seat=(58, 60, 68), back=(44, 46, 52)):
 
 def dining_chair(cx, cy, facing, col=GREEN_L, dark=GREEN_D):
     cx, cy = round(cx), round(cy)
+    bloque([cx - 9, cy - 2, cx + 9, cy + 6])
     shadow("rect", [cx - 9, cy + 1, cx + 12, cy + 10])
     for dx in (-8, 7):
         C.d.line([(cx + dx, cy + 1), (cx + dx, cy + 8)], fill=dark, width=2)
@@ -256,6 +303,7 @@ CAMEL, CAMEL_L, CAMEL_D = (190, 134, 74), (216, 164, 100), (142, 94, 46)
 def club_armchair(cx, cy):
     """Fauteuil club rétro « Charleston », cuir camel, tourné vers la droite."""
     cx, cy = round(cx), round(cy)
+    bloque([cx - 18, cy - 10, cx + 16, cy + 12])
     shadow("ellipse", [cx - 18, cy + 2, cx + 22, cy + 18])
     for (fx, fy) in [(-14, 13), (14, 13)]:
         C.d.rectangle([cx + fx - 1, cy + fy - 2, cx + fx + 1, cy + fy + 2], fill=(70, 46, 26))
@@ -374,6 +422,7 @@ def lamp(x, y):
 
 def bin3d(x, y, col=(120, 124, 130)):
     x, y = round(x), round(y)
+    bloque([x - 6, y - 4, x + 6, y + 2], "ellipse")
     shadow("ellipse", [x - 5, y - 1, x + 9, y + 6])
     C.d.rectangle([x - 6, y - 9, x + 6, y + 2], fill=darker(col, .85), outline=(50, 50, 54))
     C.d.ellipse([x - 6, y - 12, x + 6, y - 6], fill=col, outline=(50, 50, 54))
@@ -383,6 +432,7 @@ def bin3d(x, y, col=(120, 124, 130)):
 
 def plant3d(cx, cy, r=9):
     cx, cy = round(cx), round(cy)
+    bloque([cx - 7, cy - 4, cx + 7, cy + 3], "ellipse")
     shadow("ellipse", [cx - 6, cy - 1, cx + 10, cy + 6])
     C.d.polygon([(cx - 6, cy - 8), (cx + 6, cy - 8), (cx + 5, cy + 3), (cx - 5, cy + 3)], fill=(176, 104, 62), outline=(96, 54, 30))
     C.d.rectangle([cx - 7, cy - 10, cx + 7, cy - 7], fill=(196, 124, 78), outline=(96, 54, 30))
@@ -396,6 +446,7 @@ def plant3d(cx, cy, r=9):
 def shelf3d(box, h=24, along="x"):
     """Rayonnage métallique chargé d'archives (dessus + face avant garnie)."""
     l, t, r, b = [round(v) for v in box]
+    bloque([l, t, r, b])
     shadow("rect", [l + 3, t + 2, r + 4, b + 4])
     cols = [(196, 170, 120), (180, 150, 104), (90, 120, 170), (210, 200, 180), (160, 70, 60)]
     C.d.rectangle([l, b - h, r, b], fill=(110, 114, 120), outline=(50, 52, 58))
@@ -423,6 +474,7 @@ def shelf3d(box, h=24, along="x"):
 
 def table_round(cx, cy, r, h=8, top=OAK, side=OAK_F):
     cx, cy = round(cx), round(cy)
+    bloque([cx - r, cy - r, cx + r, cy + r], "ellipse")
     shadow("ellipse", [cx - r + 4, cy - r + 6, cx + r + 6, cy + r + 8])
     C.d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=side, outline=OUTL)
     C.d.ellipse([cx - r, cy - r - h, cx + r, cy + r - h], fill=top, outline=OUTL)
@@ -570,3 +622,75 @@ def grille(img, rooms, path):
                 stroke_width=3, stroke_fill=(20, 20, 60))
     grid.save(path)
     return grid
+
+
+# ======================= EXPORT POUR LE JEU =======================
+CASE = 4                 # taille d'une case de collision (px) = 6,25 cm
+
+
+def export_jeu(nom, interdit, escalier, depart=None):
+    """Écrit les données du jeu pour un niveau, dans ../jeu/donnees/ :
+
+    - <nom>_objets.png : atlas des calques d'objets capturés (C.sprites) ;
+    - <nom>.js : grille de collision (cases de CASE px, bloquée si au moins la moitié de ses
+      pixels l'est), position des calques et de leur clé de profondeur, escalier, départ ;
+    - <nom>_collisions.png : contrôle visuel (zones bloquées en rouge sur la carte).
+    interdit : tableau booléen (H, W) des zones non praticables propres au niveau
+    (extérieur hors jeu, vide, porte fermée...). S'y ajoutent murs, faces de murs et obstacles.
+    escalier : (cx, cy, r) du disque de l'escalier hélicoïdal (zone de changement de niveau).
+    """
+    import base64
+    import json
+    import numpy as np
+    from pathlib import Path
+    out = Path(__file__).parent.parent / "jeu" / "donnees"
+    out.mkdir(parents=True, exist_ok=True)
+
+    bloc = np.asarray(C.mask) > 0
+    bloc |= np.array(C.face, dtype=bool).T
+    if C.obst is not None:
+        bloc |= np.asarray(C.obst) > 0
+    bloc |= interdit
+    cx, cy, r = escalier                                      # l'escalier reste praticable
+    yy, xx = np.mgrid[0:H, 0:W]
+    bloc &= ~((xx - cx) ** 2 + (yy - cy) ** 2 <= (r - 2) ** 2)
+    bloc[round(cy - 22):round(cy + 22), round(cx):round(cx + r + 10)] = False   # palier (est)
+
+    nc, nl = W // CASE, H // CASE
+    grille_ = bloc.reshape(nl, CASE, nc, CASE).mean(axis=(1, 3)) >= 0.5
+    octets = np.packbits(grille_.ravel())
+
+    # atlas : rangement par étagères, du plus haut au plus bas
+    sprites = sorted(C.sprites, key=lambda s: -s[3].height)
+    AW, x, y, hl, pos = 1024, 0, 0, 0, []
+    for s in sprites:
+        w, h = s[3].size
+        if x + w > AW:
+            x, y, hl = 0, y + hl + 1, 0
+        pos.append((x, y))
+        x, hl = x + w + 1, max(hl, h)
+    atlas = Image.new("RGBA", (AW, y + hl), (0, 0, 0, 0))
+    objets = []
+    for s, (ax, ay) in zip(sprites, pos):
+        atlas.paste(s[3], (ax, ay))
+        objets.append([s[0], s[1], s[2], s[3].width, s[3].height, ax, ay])
+    objets.sort()
+    atlas.save(out / f"{nom}_objets.png")
+
+    data = {"largeur": W, "hauteur": H, "case": CASE, "colonnes": nc, "lignes": nl,
+            "collisions": base64.b64encode(octets.tobytes()).decode(),
+            "objets": objets, "escalier": {"x": round(cx), "y": round(cy), "r": round(r)}}
+    if depart:
+        data["depart"] = {"x": depart[0], "y": depart[1]}
+    (out / f"{nom}.js").write_text(
+        "// Généré par maps/" + nom + "_map.py (export_jeu de rendu3d.py) : ne pas modifier à la main.\n"
+        f"window.NIVEAUX = window.NIVEAUX || {{}};\nwindow.NIVEAUX.{nom} = {json.dumps(data, separators=(',', ':'))};\n")
+
+    ctrl = C.img.convert("RGBA")
+    rouge = np.zeros((H, W, 4), np.uint8)
+    big = np.kron(grille_, np.ones((CASE, CASE), bool))
+    rouge[big] = (255, 0, 0, 110)
+    ctrl.alpha_composite(Image.fromarray(rouge, "RGBA"))
+    ImageDraw.Draw(ctrl).ellipse([cx - r, cy - r, cx + r, cy + r], outline=(0, 120, 255, 255), width=2)
+    ctrl.convert("RGB").save(out / f"{nom}_collisions.png")
+    return grille_
