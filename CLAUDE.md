@@ -73,6 +73,19 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
   - `rdc_map.py` : carte du rez-de-chaussée (depuis le plan d'archi, tourné de 90° horaire).
   - `etage_map.py` : carte de l'étage, même repère que le RDC (superposition au pixel près).
     Utilise `rdc_map.png` estompé en fond : **lancer `rdc_map.py` avant `etage_map.py`**.
+- `jeu/` : prototype jouable (HTML + Canvas + JS sans dépendance), voir `jeu/LISEZMOI.md`.
+  - `jeu.js` : boucle, déplacement, collisions, escalier, commandes clavier et tactiles.
+  - `donnees/` : **généré** par les scripts de cartes (collisions, calques de profondeur des objets).
+    Tout nouvel objet dessiné doit déclarer son empreinte au sol (`bloque()`, automatique pour
+    `box3d` et les primitives de `rendu3d.py`) et passer par la file `add()` ou `capture()` pour
+    avoir son calque de profondeur. Un objet amovible n'est pas dessiné dans la carte : il est exporté
+    comme point d'intérêt (`C.points`, ex. `clutter(..., tasse="tasse")`) et dessiné par le jeu.
+  - `dialogues.js` : textes des bulles courtes et des dialogues longs (réplique = qui, expression, texte).
+  - `intro.html` + `intro.js` : scène d'introduction (non jouable, page à part) ; textes dans
+    `textes_intro.js` ; bureaux des collègues (`BUREAUX`, cf. `docs/conception.md` § 2) ; chemins
+    calculés par A* sur la grille de collision ; `?depuis=ecran|carte|reunion|depart` et `?vite=4` pour tester.
+  - `polices/` : Inter (OFL) pour le texte des dialogues, embarquée pour fonctionner hors ligne.
+  - `export_persos.py` : prénoms + ancrage des mains des collègues -> `donnees/persos.js`.
 
 ## Conventions graphiques (validées)
 
@@ -120,10 +133,14 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
   les fichiers restent numérotés (`collegue01`…) ; la correspondance numéro -> prénom -> rôle
   est dans `docs/conception.md` §6.
 
-## Technique (prévu, pas encore commencé)
+## Technique
 
-- Jeu web (HTML5/JS, probablement Phaser), jouable dans le navigateur, PC au clavier + mobile.
-  Format portrait, joystick virtuel en bas à gauche, bouton super pouvoir en bas à droite.
+- Jeu web jouable dans le navigateur, PC au clavier + mobile. Prototype actuel en Canvas 2D sans
+  dépendance (`jeu/`) ; le passage à Phaser reste possible si le jeu grossit.
+- Position d'un personnage = ses pieds ; profondeur = ordonnée des pieds, comparée à la clé
+  (bas d'empreinte) des calques d'objets.
+- Format portrait (colonne centrée sur PC), joystick virtuel en bas à gauche, bouton super pouvoir
+  en bas à droite.
 - Scénario, jauges, codes de sauvegarde : voir `docs/conception.md` § 2.
 - Gyroscope (DeviceOrientationEvent) envisagé pour quelques mini-jeux seulement, avec repli clavier ;
   iOS exige `requestPermission()` sur un geste utilisateur, et HTTPS.

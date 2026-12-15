@@ -46,3 +46,17 @@
 - 2026-12-15 : cartes : RDC sans plante de l'attente (20.4), sans poubelles ni extincteur devant la salle de pause (13.7, 14.7), sans porte-manteau (23.2) ; WC gris foncé x1,5 adossés au mur du bas ; douche à l'italienne (sol sur toute la pièce) ; étage sans la plante en 16.4.
 - 2026-12-15 : marche de profil : la tête (voire le buste) est identique sur les 3 frames (`haut_commun()` dans perso48) ; une 2e vue de marche de la référence ne sert plus que pour les jambes.
 - 2026-12-15 : bord avant du visage de profil sans bande sombre (`front_propre()`) ; mèche du sommet d'Arnaud aplatie de face.
+- 2026-12-15 : prototype jouable `jeu/` en Canvas 2D sans dépendance (pas de Phaser pour l'instant) ; ouvrable en `file://`.
+- 2026-12-15 : collisions et calques de profondeur générés par les scripts de cartes (`bloque()`, capture de la file de dessin) ; cartes PNG inchangées.
+- 2026-12-15 : commandes tactiles : joystick transparent en bas à gauche, bouton super-pouvoir en bas à droite ; clavier flèches/ZQSD/WASD + Espace.
+- 2026-12-15 : changement de niveau en marchant au centre de l'escalier hélicoïdal ; personnage du prototype : Jean-Michel (collegue01, 48x64), les 15 collègues sélectionnables pour test ; super pouvoir provisoire = geste « tendre le bras ».
+- 2026-12-15 : prototype en format portrait sur PC aussi (colonne centrée, rapport 9:16 maxi).
+- 2026-12-15 : profondeur des meubles en volume par bandes de 4 px (corrige le meuble qui passait devant le personnage placé à côté).
+- 2026-12-15 : actions : bouton opaque clignotant à l'endroit de l'action, cliquable seulement à portée (75 cm), touche E au clavier ; objets amovibles retirés de la carte et dessinés par le jeu (tasse de l'accueil).
+- 2026-12-15 : bouton d'action = simple disque translucide clignotant en fondu (opacité 0 à 50 %), centré sur l'objet ; blanc hors de portée, jaune à portée.
+- 2026-12-15 : dialogues : bulle courte au-dessus de la tête (suit le personnage) ; dialogue long = pause, bandeau en bas, portraits alternés gauche/droite, écriture à ~1,2 s par ligne, flèches ◀ ▶, « Terminer » grisé sauf à la dernière réplique.
+- 2026-12-15 : texte des dialogues en Inter (police lisible embarquée) au lieu de Pixelify Sans (1 et 7 trop proches) ; Pixelify Sans gardée pour la plaque du prénom et les boutons.
+- 2026-12-15 : dialogue long : 1er appui sur ▶ = réplique entière, 2e = suivante ; portraits entièrement visibles au-dessus du bandeau (plaque du prénom dans le bandeau), portrait de Guillaume jamais retourné (inscription « BAEL »).
+- 2026-12-15 : pas de disque d'action sur les personnages, seulement sur les objets ; tout personnage est cliquable (dialogue long ou bulle).
+- 2026-12-15 : bureaux des collègues fixés (RDC : Alexandre K 9.2, Eric 9.6, Marc 13.2, Arnaud 16.2, Christina 18.8, Chrystelle 21.8 ; étage : Guillaume 9.2, Adelson 9.7, Florent 9.9, Jérémie 11.9, Camille 12.2, Héléna 13.9, Alexandre 15.9 ; Jean-Michel et Michel hors de ces bureaux).
+- 2026-12-15 : scène d'introduction écrite selon le scénario de Camille (horloge 8h00, écran d'Arnaud et facturation, réunion à l'accueil, dispersion) : `jeu/intro.html`, page à part, défilement automatique des répliques (toucher pour accélérer, « Passer »).

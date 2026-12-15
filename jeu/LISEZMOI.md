@@ -1,0 +1,73 @@
+# Prototype de jouabilité
+
+Un collègue (Jean-Michel par défaut ; les 15 sont sélectionnables) se déplace sur la carte du RDC
+et passe à l'étage par l'escalier hélicoïdal (et inversement). Format portrait : plein écran sur
+téléphone, colonne centrée sur PC. Aucun moteur externe : HTML + Canvas 2D + JS, sans dépendance.
+Les personnages viennent directement de `sprites/collegueNN_sheet.png` et `_action.png` (48x64).
+
+## Lancer
+
+- Ouvrir `jeu/index.html` dans un navigateur (double-clic, fonctionne aussi en `file://`), en
+  gardant le dépôt entier (le jeu lit `maps/` et `sprites/`).
+- Ou, pour tester sur téléphone sur le réseau local : à la racine du dépôt,
+  `python3 -m http.server 8000`, puis ouvrir `http://<ip-du-pc>:8000/jeu/`.
+
+## Scène d'introduction
+
+`intro.html` (même dossier) : scène non jouable de 8h00 (horloge, écran d'Arnaud, réunion à
+l'accueil, dispersion), environ 3 min 20 en laissant défiler. Les répliques défilent seules ;
+toucher l'écran, Entrée ou Espace passe à la suivante ; « Passer » (ou Échap) va à la fin.
+Textes : `textes_intro.js`. Tests : `?depuis=ecran|carte|reunion|depart` démarre à une étape,
+`?vite=4` accélère tout.
+
+## Commandes
+
+| | PC | Tactile |
+|---|---|---|
+| Se déplacer (8 directions) | flèches, ZQSD (AZERTY) ou WASD | joystick transparent en bas à gauche (analogique) |
+| Agir (prendre, poser) | E ou Entrée (action la plus proche) | toucher le bouton clignotant |
+| Parler à un personnage | E ou Entrée, ou clic sur le personnage | toucher le personnage |
+| Dialogue long : réplique suivante / précédente | → ou Entrée, Espace, E / ← | ▶ / ◀, ou toucher le texte |
+| Super pouvoir | Espace ou Maj | bouton en bas à droite (jauge de recharge) |
+| Changer de collègue | P | toucher le prénom en haut à droite |
+| Changer de niveau | marcher au centre de l'escalier hélicoïdal | idem |
+
+**Actions** : un disque translucide clignote en fondu (opacité de 0 à 50 %) sur chaque objet ou
+endroit où une action est possible ; il vire au jaune quand le personnage est à portée (75 cm entre ses pieds et le sol sous l'objet), sinon le toucher affiche
+« Trop loin ». Test actuel : prendre la tasse posée sur un bureau de l'accueil (côté fenêtre), la
+porter, la poser sur la table de la salle de pause (ou la remettre à sa place).
+
+**Dialogues** (textes dans `dialogues.js`) : les répliques courtes s'affichent dans une bulle
+au-dessus de la tête du personnage (prendre ou poser la tasse). Les dialogues longs mettent le jeu
+en pause : bandeau en bas, portraits (`sprites/collegueNN_portraits.png`) de part et d'autre,
+texte tapé à ~1,2 s par ligne, « Terminer » actif à la dernière réplique. Test : parler à Arnaud
+dans le hall (`?pnj=NN` pour parler à un autre collègue).
+
+Le super pouvoir est **provisoire** : le geste « tendre le bras » (planche `_action`), recharge
+3 s. Il sert à valider le bouton ; le vrai pouvoir dépendra du personnage et de son niveau.
+
+Paramètres d'URL : `?perso=NN` choisit le collègue (01 à 15), `?tactile=1` force les commandes
+tactiles sur PC (souris), `?debug=1` affiche les zones bloquées (rouge), la zone de déclenchement
+de l'escalier et la boîte de collision.
+
+## Données (générées, ne pas modifier à la main)
+
+`jeu/donnees/` est produit par `maps/rdc_map.py` et `maps/etage_map.py` (fonction `export_jeu`
+de `maps/rendu3d.py`), et par `jeu/export_persos.py` :
+
+- `<niveau>.js` : grille de collision (cases de 4 px = 6,25 cm), calques d'objets, escalier,
+  départ, points d'intérêt (`points` : objets amovibles, endroits où poser) ;
+- `<niveau>_objets.png` : atlas des calques d'objets. Chaque objet de la file de dessin est
+  capturé à part (pixels modifiés, hors ombre) ; le jeu le redessine par-dessus le personnage
+  quand celui-ci est derrière (pieds plus haut que la profondeur du calque). Les meubles en
+  volume (`box3d`) sont découpés en bandes de 4 lignes, chacune avec sa profondeur (une ligne du
+  dessus correspond au sol décalé de la hauteur du meuble) : un meuble long ne passe plus devant
+  un personnage placé à côté ;
+- `<niveau>_collisions.png` : contrôle visuel des zones bloquées (rouge) sur la carte ;
+- `tasses.png` : tasses amovibles (une par couleur) ;
+- `persos.js` : prénoms et ancrage de la main des 15 collègues.
+
+Bloqué : murs et leurs faces visibles, vitrages, mobilier (empreinte au sol déclarée par
+`bloque()` dans les primitives de `rendu3d.py`), zones hors jeu (vide de l'étage, partie basse
+de l'étage, clôtures, chaussée, porte de garage fermée). Le disque de l'escalier et un palier
+à l'est restent praticables. Le personnage a une boîte de collision de 15 x 7 px aux pieds.

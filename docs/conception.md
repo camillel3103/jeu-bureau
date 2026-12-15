@@ -29,6 +29,34 @@ quêtes. Durée visée : 30 à 45 min.
 
 **Introduction (8h00, non jouable)** : tout le monde à l'accueil ; Arnaud passe un savon collectif,
 supprime les jours MM, annonce son retour à 17h30 et part sur chantier. Chacun retourne à son poste.
+Scène écrite (`jeu/intro.html`, textes dans `jeu/textes_intro.js`, scénario de Camille du 2026-12-15) :
+
+1. Fondu du noir vers une horloge à 8h00, « Un beau matin, chez ECB… ».
+2. Gros plan sur l'écran d'Arnaud (portrait neutre en bas) : dossiers « Affaires en cours »,
+   « Futur licenciement Florent », « Urgent », « Facturation », « Sinistres 2026/2025/2024 » ; la souris
+   ouvre « Facturation » (« Hum… Voyons ce que ça donne. ») ; tableau (Jean-Michel 136 €, Guillaume
+   en arrêt, Camille - 847 €, Alexandre - 97 654 €, pains aux raisins, bières et vin rouge 144 812 € en
+   rouge) et graphique du chiffre d'affaires qui dégringole ; « Quoi ?? » (surprise), « Mais quelle
+   bande d'incapables ! » (colère), « RÉUNION GÉNÉRALE !! » (crié, écran qui tremble).
+3. Vue de dessus : Arnaud sort de son bureau et se poste en 22.4 (de dos) ; tout le monde s'agglutine
+   entre 19.4 et 21.6 (de face, 3 rangs) ; ceux de l'étage descendent l'escalier hélicoïdal,
+   Jean-Michel et Michel entrent par la porte d'entrée ; Adelson s'endort debout en arrivant.
+4. Arnaud interroge chacun : Jérémie, Eric, Chrystelle, Héléna, Florent, Alexandre, Alexandre K,
+   Jean-Michel, Christina, Camille, Marc, Michel, Guillaume, Adelson (réponses paniquées, portrait
+   `peur` ; Guillaume calme, `neutre`, en parlant à l'envers ; Adelson `dormir`, « Zzz zzz »),
+   puis crie à tout le monde (pas de portrait à droite, gouttes de sueur sur toute l'équipe) : fin
+   des jours MM, retour à 17h30.
+5. Arnaud part par la porte d'entrée ; chacun retourne à son bureau ; Adelson reste endormi debout ;
+   Jérémie file aux toilettes de droite (bulle « Bon moi je vais faire caca ») ; Jean-Michel et
+   Michel prennent l'escalier droit du sas. La caméra reste sur l'accueil. Fondu au noir.
+
+**Bureaux des collègues** (cases « ligne.colonne » de `maps/rdc_grille.png` / `etage_grille.png`) :
+
+| Niveau | Collègue : case |
+|---|---|
+| RDC | Alexandre K 9.2 ; Eric 9.6 ; Marc 13.2 ; Arnaud 16.2 ; Christina 18.8 ; Chrystelle 21.8 |
+| Étage | Guillaume 9.2 ; Adelson 9.7 ; Florent 9.9 ; Jérémie 11.9 ; Camille 12.2 ; Héléna 13.9 ; Alexandre 15.9 |
+| Ailleurs | Jean-Michel et Michel ne sont pas dans ces bureaux (ils arrivent par la porte d'entrée) |
 
 | N° | Heure | Collègue | Lieu | Mission | Mécanique (si définie) | Super pouvoir |
 |---|---|---|---|---|---|---|
@@ -222,11 +250,44 @@ l'écran (face) ou plus haut (dos) : la main suit. Position de la main par frame
   chacun), repro (traceur, plieuse, découpeuse), passerelle vers l'escalier hélicoïdal, vide sur
   l'accueil.
 
-## 8. Private jokes
+## 8. Prototype de jouabilité (jeu/)
+
+- Jean-Michel (collegue01, sprite 48x64) se déplace en 8 directions (1,5 m/s) au RDC et à
+  l'étage ; changement de niveau en marchant au centre de l'escalier hélicoïdal (fondu au noir, arrivée sur le palier à l'est).
+- Commandes : clavier (flèches / ZQSD / WASD, Espace) ; tactile : joystick transparent en bas à
+  gauche, bouton super-pouvoir en bas à droite avec jauge de recharge.
+- Les 15 collègues sont sélectionnables pour test (bouton prénom en haut, touche P, `?perso=NN`).
+- Super pouvoir provisoire : geste « tendre le bras » (planche `_action`), recharge 3 s ; le vrai
+  pouvoir de chaque personnage viendra avec son niveau (cf. § 2).
+- Format portrait : plein écran sur téléphone, colonne centrée 9:16 sur PC ; caméra centrée sur
+  le personnage, échelle entière (environ 6 m de large visibles).
+- Collisions et calques de profondeur générés par les scripts de cartes ; meubles en volume découpés
+  en bandes de profondeur (un meuble long ne passe plus devant un personnage placé à côté).
+- **Actions** : disque translucide clignotant en fondu (opacité 0 à 50 %) sur l'objet (teinte jaune à
+  portée, 75 cm), actif
+  seulement à portée ; geste « tendre le bras » orienté vers l'objet. Test : prendre une tasse sur
+  un bureau de l'accueil, la porter (dans la main), la poser sur la table de la salle de pause.
+- **Dialogues** (textes dans `jeu/dialogues.js`) :
+  - courts : bulle au-dessus de la tête, qui suit le personnage, le temps de la lecture
+    (1,5 s + 50 ms par caractère) ; le jeu continue ;
+  - longs : jeu en pause, bandeau bleu nuit en bas, portraits des deux interlocuteurs de part et
+    d'autre (le PNJ à gauche, le joueur à droite ; celui qui parle en pleine lumière), plaque du
+    prénom (dans le bandeau) du côté de celui qui parle, portraits posés sur le bandeau sans être
+    masqués (« BAEL » du grimoire de Guillaume visible ; ce portrait n'est jamais retourné), texte tapé
+    à environ 1,2 s par ligne (1er appui : réplique entière, 2e appui : réplique suivante), flèches ◀ ▶ entre répliques, bouton « Terminer » grisé sauf à la dernière réplique ;
+    texte en Inter (embarquée dans `jeu/polices/`, chiffres 1 et 7 bien distincts) ; Pixelify Sans
+    (Google Fonts) seulement pour la plaque du prénom et les boutons.
+  - Personnages : pas de disque ; on touche (ou clique) le personnage lui-même, à portée, pour
+    lancer son dialogue long ou sa bulle (au-dessus de sa tête). Disques réservés aux objets.
+  - Test : Arnaud attend dans le hall et passe un savon sur les jours MM.
+- À trancher : extérieur jouable ou non (jardin, terrasse et trottoir le sont dans le prototype),
+  zones interdites.
+
+## 9. Private jokes
 
 À collecter (5 à 10 incontournables), chacune validée par les personnes concernées.
 
-## 9. Questions ouvertes
+## 10. Questions ouvertes
 
 1. Cases « à définir » du déroulé : mécaniques (niveaux 1, 2, 5, 10, 13, 14), super pouvoirs
    (Eric, Florent, Adelson, Michel, Arnaud), niveau de Camille.
