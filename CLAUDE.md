@@ -36,6 +36,9 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
   - `collegue11.py` (Jérémie) : cheveux gris et chemise bleue ; boutons classés à part (sinon ils
     deviennent le reflet D) ; profils en miroir ; de dos, pied levé -> jambe droite en miroir.
     Portraits : extraction sans bleus, larmes et sueur reprises seulement sur la peau.
+  - `collegue13.py` (Michel) : t-shirt à manches courtes -> `manche_courte()` repasse en peau
+    l'avant-bras des motifs de bras partagés (à réutiliser pour tout haut à manches courtes) ;
+    profils en miroir ; de dos, jambe droite en miroir. Portraits : comme Jérémie.
   - `effets.py` : effets partagés (zZ animé 16x16, glyphe zZ des portraits).
   - `sprite32.py` : ancien moteur chibi 32x40, obsolète (ne plus lancer).
   - `portraits.py` : rendu des portraits de dialogue ; `collegue02_portraits.py` = données (texte).
