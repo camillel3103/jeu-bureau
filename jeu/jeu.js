@@ -106,7 +106,10 @@
   // personnage non joueur pour le test des dialogues : Arnaud dans le hall (Jean-Michel si on
   // incarne Arnaud)
   const pnj = { niveau: "rdc", x: 300, y: 1230, dir: "bas" };
-  const idPnj = () => (choix === 14 ? 0 : 14);
+  // PNJ de test : Arnaud (ou ?pnj=NN) ; Jean-Michel si le joueur incarne déjà ce collègue
+  const PNJ_URL = parseInt(params.get("pnj"), 10);
+  const PNJ_BASE = PNJ_URL >= 1 && PNJ_URL <= PERSOS.length ? PNJ_URL - 1 : 14;
+  const idPnj = () => (choix === PNJ_BASE ? (PNJ_BASE === 0 ? 14 : 0) : PNJ_BASE);
   let escalierArme = true;       // évite l'aller-retour immédiat entre niveaux
   let transition = false;
 
@@ -321,7 +324,7 @@
   }
   function dlgSuivant(clavier) {
     const r = dlg.repliques[dlg.i];
-    if (dlg.n < r.texte.length) { dlg.n = r.texte.length; return; }   // finir d'écrire d'abord
+    if (dlg.n < r.texte.length) { dlg.n = r.texte.length; majTexte(); return; }   // 1er appui : réplique entière
     if (dlg.i < dlg.repliques.length - 1) { dlg.i++; dlg.n = 0; afficherReplique(); }
     else if (clavier) fermerDialogue();
   }
@@ -331,6 +334,7 @@
     dlg.n = dlg.repliques[dlg.i].texte.length;                        // réplique déjà lue : entière
     afficherReplique();
   }
+  const SANS_MIROIR = [11];   // portraits à inscription, jamais retournés (Guillaume : « BAEL »)
   function portraitStyle(el, idPerso, expr, k) {
     el.style.backgroundImage = `url(${SPRITES}collegue${String(idPerso + 1).padStart(2, "0")}_portraits.png)`;
     el.style.backgroundSize = `${384 * k}px ${81 * k}px`;
@@ -340,7 +344,10 @@
   }
   function afficherReplique() {
     const r = dlg.repliques[dlg.i], dernier = dlg.i === dlg.repliques.length - 1;
-    const k = Math.max(1, Math.round(2 * echelle / (window.devicePixelRatio || 1)));   // portraits x2
+    // portraits x2 par rapport à la carte, réduits si les deux ne tiennent pas côte à côte
+    const largeur = document.getElementById("jeu").clientWidth;
+    const k = Math.max(1, Math.min(Math.round(2 * echelle / (window.devicePixelRatio || 1)),
+                                   Math.floor((largeur - 36) / (2 * 64))));
     // le personnage rencontré à gauche, le collègue incarné à droite ; chacun garde sa dernière expression
     const exprDe = (qui) => {
       for (let j = dlg.i; j >= 0; j--) if (dlg.repliques[j].qui === qui) return dlg.repliques[j].expr;
@@ -348,6 +355,7 @@
     };
     portraitStyle(ui.dlgG, idPnj(), exprDe("pnj"), k);
     portraitStyle(ui.dlgD, choix, exprDe("joueur"), k);
+    ui.dlgD.classList.toggle("sans-miroir", SANS_MIROIR.includes(choix));
     ui.dlgG.classList.toggle("actif", r.qui === "pnj");
     ui.dlgD.classList.toggle("actif", r.qui === "joueur");
     ui.dlgNom.textContent = r.qui === "pnj" ? PERSOS[idPnj()] : PERSOS[choix];

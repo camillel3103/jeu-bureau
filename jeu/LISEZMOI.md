@@ -32,7 +32,7 @@ porter, la poser sur la table de la salle de pause (ou la remettre à sa place).
 au-dessus de la tête du personnage (prendre ou poser la tasse). Les dialogues longs mettent le jeu
 en pause : bandeau en bas, portraits (`sprites/collegueNN_portraits.png`) de part et d'autre,
 texte tapé à ~1,2 s par ligne, « Terminer » actif à la dernière réplique. Test : parler à Arnaud
-dans le hall.
+dans le hall (`?pnj=NN` pour parler à un autre collègue).
 
 Le super pouvoir est **provisoire** : le geste « tendre le bras » (planche `_action`), recharge
 3 s. Il sert à valider le bouton ; le vrai pouvoir dépendra du personnage et de son niveau.

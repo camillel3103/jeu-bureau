@@ -244,8 +244,9 @@ l'écran (face) ou plus haut (dos) : la main suit. Position de la main par frame
     (1,5 s + 50 ms par caractère) ; le jeu continue ;
   - longs : jeu en pause, bandeau bleu nuit en bas, portraits des deux interlocuteurs de part et
     d'autre (le PNJ à gauche, le joueur à droite ; celui qui parle en pleine lumière), plaque du
-    prénom du côté de celui qui parle, texte tapé à environ 1,2 s par ligne (un appui l'affiche en
-    entier), flèches ◀ ▶ entre répliques, bouton « Terminer » grisé sauf à la dernière réplique ;
+    prénom (dans le bandeau) du côté de celui qui parle, portraits posés sur le bandeau sans être
+    masqués (« BAEL » du grimoire de Guillaume visible ; ce portrait n'est jamais retourné), texte tapé
+    à environ 1,2 s par ligne (1er appui : réplique entière, 2e appui : réplique suivante), flèches ◀ ▶ entre répliques, bouton « Terminer » grisé sauf à la dernière réplique ;
     texte en Inter (embarquée dans `jeu/polices/`, chiffres 1 et 7 bien distincts) ; Pixelify Sans
     (Google Fonts) seulement pour la plaque du prénom et les boutons.
   - Test : Arnaud attend dans le hall (disque « Parler ») et passe un savon sur les jours MM.

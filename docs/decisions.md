@@ -56,3 +56,4 @@
 - 2026-12-15 : bouton d'action = simple disque translucide clignotant en fondu (opacité 0 à 50 %), centré sur l'objet ; blanc hors de portée, jaune à portée.
 - 2026-12-15 : dialogues : bulle courte au-dessus de la tête (suit le personnage) ; dialogue long = pause, bandeau en bas, portraits alternés gauche/droite, écriture à ~1,2 s par ligne, flèches ◀ ▶, « Terminer » grisé sauf à la dernière réplique.
 - 2026-12-15 : texte des dialogues en Inter (police lisible embarquée) au lieu de Pixelify Sans (1 et 7 trop proches) ; Pixelify Sans gardée pour la plaque du prénom et les boutons.
+- 2026-12-15 : dialogue long : 1er appui sur ▶ = réplique entière, 2e = suivante ; portraits entièrement visibles au-dessus du bandeau (plaque du prénom dans le bandeau), portrait de Guillaume jamais retourné (inscription « BAEL »).

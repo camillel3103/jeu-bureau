@@ -111,25 +111,24 @@ body.dialogue-actif #niveau, body.dialogue-actif #aide { display: none !importan
   position: absolute; top: calc(12px + env(safe-area-inset-top)); width: 100%; text-align: center;
   color: rgba(255, 255, 255, .8); font: 700 12px "Pixelify Sans", system-ui, sans-serif; letter-spacing: 1px;
 }
-.dlg-portrait {
-  position: absolute; bottom: calc(150px + env(safe-area-inset-bottom)); image-rendering: pixelated;
-  background-repeat: no-repeat; filter: brightness(.45); transform: translateY(12px);
-  transition: filter .15s, transform .15s;
+.dlg-portrait {   /* posé sur le bord haut du bandeau, portrait entier visible (ex. « BAEL » du grimoire) */
+  position: absolute; bottom: calc(174px + env(safe-area-inset-bottom)); image-rendering: pixelated;
+  background-repeat: no-repeat; filter: brightness(.45); transition: filter .15s;
 }
-.dlg-portrait.actif { filter: none; transform: none; }
+.dlg-portrait.actif { filter: none; z-index: 1; }
 #dlg-gauche { left: 14px; }
-#dlg-droite { right: 14px; transform: translateY(12px) scaleX(-1); }   /* tourné vers l'autre */
-#dlg-droite.actif { transform: scaleX(-1); }
+#dlg-droite { right: 14px; transform: scaleX(-1); }   /* tourné vers l'autre */
+#dlg-droite.sans-miroir { transform: none; }        /* portrait avec une inscription (Guillaume) */
 #dlg-bandeau {
-  position: absolute; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); height: 150px;
-  box-sizing: border-box; padding: 18px 16px 10px; background: var(--navy);
+  position: absolute; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); height: 164px;
+  box-sizing: border-box; padding: 40px 16px 10px; background: var(--navy);
   border: 2px solid var(--bord); box-shadow: 2px 2px 0 #0c0e16;
 }
 #dlg-nom {
-  position: absolute; top: -14px; left: 12px; padding: 2px 12px; background: var(--or); color: var(--encre);
+  position: absolute; top: 8px; left: 14px; padding: 2px 12px; background: var(--or); color: var(--encre);
   border: 2px solid var(--encre); font: 700 13px "Pixelify Sans", system-ui, sans-serif;
 }
-#dlg-nom.droite { left: auto; right: 12px; }
+#dlg-nom.droite { left: auto; right: 14px; }
 #dlg-texte {
   margin: 0; height: 78px; overflow: hidden; color: #f6f4ec; cursor: pointer;
   font: 500 15px/1.4 "Inter Jeu", system-ui, sans-serif; font-feature-settings: "cv01", "cv05", "cv08";
