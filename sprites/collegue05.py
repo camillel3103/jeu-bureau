@@ -13,7 +13,7 @@ des jambes (jambe proche / jambe éloignée).
 Ce fichier est désormais la source : modifier le texte, puis relancer le script.
 """
 import sys
-from perso48 import (W, grille, copie, remplace, efface, decale, construit, pose_bras, marge_droite)
+from perso48 import (haut_commun, W, grille, copie, remplace, efface, decale, construit, pose_bras, marge_droite)
 
 # lettre -> (couleur, matière). (*) = tons ajoutés pour les rôles communs des motifs partagés.
 PAL = {
@@ -305,6 +305,7 @@ def profil_debout():
 def profil_pas_b():
     """Même pose que le pas A, jambe proche et jambe éloignée inversées par l'ombrage."""
     g = grille(VUE_PROFIL_PAS_A)
+    haut_commun(g, grille(VUE_PROFIL_PAS), 24)   # même tête (mèche du front) que les autres frames
     remplace(g, 0, 14, 9, 21, {"E": "e"})       # élastique gris (classé en « iris » à l'extraction)
     remplace(g, 0, 43, 14, len(g) - 1, {"Q": "R", "q": "Q", "o": "O", "O": "P"})
     remplace(g, 15, 43, LARGE_PROFIL - 1, len(g) - 1, {"R": "Q", "Q": "q", "O": "o", "P": "O"})
