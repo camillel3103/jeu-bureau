@@ -18,6 +18,7 @@ Les personnages viennent directement de `sprites/collegueNN_sheet.png` et `_acti
 |---|---|---|
 | Se déplacer (8 directions) | flèches, ZQSD (AZERTY) ou WASD | joystick transparent en bas à gauche (analogique) |
 | Agir (prendre, poser) | E ou Entrée (action la plus proche) | toucher le bouton clignotant |
+| Parler à un personnage | E ou Entrée, ou clic sur le personnage | toucher le personnage |
 | Dialogue long : réplique suivante / précédente | → ou Entrée, Espace, E / ← | ▶ / ◀, ou toucher le texte |
 | Super pouvoir | Espace ou Maj | bouton en bas à droite (jauge de recharge) |
 | Changer de collègue | P | toucher le prénom en haut à droite |

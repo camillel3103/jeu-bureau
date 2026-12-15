@@ -249,7 +249,9 @@ l'écran (face) ou plus haut (dos) : la main suit. Position de la main par frame
     à environ 1,2 s par ligne (1er appui : réplique entière, 2e appui : réplique suivante), flèches ◀ ▶ entre répliques, bouton « Terminer » grisé sauf à la dernière réplique ;
     texte en Inter (embarquée dans `jeu/polices/`, chiffres 1 et 7 bien distincts) ; Pixelify Sans
     (Google Fonts) seulement pour la plaque du prénom et les boutons.
-  - Test : Arnaud attend dans le hall (disque « Parler ») et passe un savon sur les jours MM.
+  - Personnages : pas de disque ; on touche (ou clique) le personnage lui-même, à portée, pour
+    lancer son dialogue long ou sa bulle (au-dessus de sa tête). Disques réservés aux objets.
+  - Test : Arnaud attend dans le hall et passe un savon sur les jours MM.
 - À trancher : extérieur jouable ou non (jardin, terrasse et trottoir le sont dans le prototype),
   zones interdites.
 

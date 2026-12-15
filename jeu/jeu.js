@@ -105,7 +105,8 @@
   };
   // personnage non joueur pour le test des dialogues : Arnaud dans le hall (Jean-Michel si on
   // incarne Arnaud)
-  const pnj = { niveau: "rdc", x: 300, y: 1230, dir: "bas" };
+  // parle : { dialogue: clé de DLG.longs } ou { bulle: clé de DLG.bulles } (bulle au-dessus de sa tête)
+  const pnj = { niveau: "rdc", x: 300, y: 1230, dir: "bas", parle: { dialogue: "savon_arnaud" } };
   // PNJ de test : Arnaud (ou ?pnj=NN) ; Jean-Michel si le joueur incarne déjà ce collègue
   const PNJ_URL = parseInt(params.get("pnj"), 10);
   const PNJ_BASE = PNJ_URL >= 1 && PNJ_URL <= PERSOS.length ? PNJ_URL - 1 : 14;
@@ -198,9 +199,14 @@
     ui.manette.style.transform = "";
   }
 
+  const cam = { x: 0, y: 0 };    // coin haut gauche de la vue (px de carte), pour le toucher des personnages
   // zone de capture élargie : tout le quart inférieur gauche de l'écran
   addEventListener("pointerdown", (e) => {
     if (e.pointerType === "touch" && !document.body.classList.contains("tactile-actif")) activerTactile();
+    if (!dlg && !(e.target.closest && e.target.closest("button"))) {   // toucher un personnage : lui parler
+      const a = personneSous(e.clientX, e.clientY);
+      if (a) { e.preventDefault(); agir(a); return; }
+    }
     if (!document.body.classList.contains("tactile-actif")) return;
     if (e.target === ui.pouvoir || ui.pouvoir.contains(e.target) || e.target === ui.perso) return;
     if (e.target.classList && e.target.classList.contains("action")) return;
@@ -269,8 +275,6 @@
   function actions() {
     const l = [];
     if (perso.geste >= 0 || transition || dlg) return l;
-    if (pnj.niveau === niv.cle)
-      l.push(["parler", "Parler", pnj.x, pnj.y - 34, pnj.y, () => ouvrirDialogue("savon_arnaud"), true]);
     if (!tasse.portee && tasse.niveau === niv.cle)
       l.push(["prendre", "Prendre", tasse.x, tasse.y - 3, tasse.sol, () => {
         tasse.portee = true;
@@ -287,6 +291,24 @@
     return l;
   }
 
+  // personnages : pas de disque, on touche (ou clique) le personnage lui-même
+  function personnes() {
+    if (perso.geste >= 0 || transition || dlg || pnj.niveau !== niv.cle) return [];
+    return [["parler", "Parler", pnj.x, pnj.y - 34, pnj.y, () => parlerA(pnj), true, pnj]];
+  }
+  function parlerA(p) {
+    p.dir = versDir(perso.x - p.x, perso.y - p.y);                    // se tourne vers le joueur
+    if (p.parle.dialogue) ouvrirDialogue(p.parle.dialogue);
+    else dire(DLG.bulles[p.parle.bulle], p);
+  }
+  // personnage sous un point de l'écran (silhouette ~28 x 60 px au-dessus des pieds)
+  function personneSous(clientX, clientY) {
+    const z = ecran.getBoundingClientRect(), f = ecran.width / z.width / echelle;
+    const wx = cam.x + (clientX - z.left) * f, wy = cam.y + (clientY - z.top) * f;
+    return personnes().find((a) => Math.abs(wx - a[7].x) <= 14 && wy >= a[7].y - 60 && wy <= a[7].y + 3);
+  }
+  ecran.addEventListener("pointermove", (e) => { ecran.style.cursor = personneSous(e.clientX, e.clientY) ? "pointer" : ""; });
+
   const distance = (x, sol) => Math.hypot(perso.x - x, perso.y - sol);
 
   const versDir = (dx, dy) => (Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? "gauche" : "droite") : (dy < 0 ? "haut" : "bas"));
@@ -302,8 +324,8 @@
   // ---------------- dialogues ----------------
   // bulle courte : suit la tête du personnage, le jeu continue
   let parole = null;             // { texte, reste (s) }
-  function dire(texte) {
-    parole = { texte, reste: 1.5 + texte.length * 0.05 };
+  function dire(texte, qui = perso) {
+    parole = { texte, qui, reste: 1.5 + texte.length * 0.05 };
     ui.parole.textContent = texte;
   }
 
@@ -384,7 +406,7 @@
 
   function agirProche() {
     let mieux = null;
-    for (const a of actions()) if (!mieux || distance(a[2], a[4]) < distance(mieux[2], mieux[4])) mieux = a;
+    for (const a of [...actions(), ...personnes()]) if (!mieux || distance(a[2], a[4]) < distance(mieux[2], mieux[4])) mieux = a;
     if (mieux) agir(mieux);
   }
 
@@ -556,6 +578,7 @@
     camX = Math.round(camX * echelle) / echelle;
     camY = Math.round(camY * echelle) / echelle;
     ctx.setTransform(echelle, 0, 0, echelle, -camX * echelle, -camY * echelle);
+    cam.x = camX; cam.y = camY;
 
     ctx.drawImage(niv.imCarte, 0, 0);
     if (DEBUG) dessinerDebug();
@@ -588,8 +611,8 @@
     ui.parole.classList.toggle("visible", !!parole);
     if (parole) {
       const k = echelle / (window.devicePixelRatio || 1);
-      ui.parole.style.left = `${(perso.x - camX) * k}px`;
-      ui.parole.style.top = `${(perso.y - PIED_Y - camY) * k}px`;
+      ui.parole.style.left = `${(parole.qui.x - camX) * k}px`;
+      ui.parole.style.top = `${(parole.qui.y - PIED_Y - camY) * k}px`;
     }
   }
 
@@ -637,7 +660,7 @@
     const dep = niveaux.rdc.donnees.depart;
     entrer("rdc", dep.x, dep.y, "bas");
     initObjets();
-    window.__jeu = { perso, niveaux, get niveau() { return niv; }, get choix() { return PERSOS[choix]; }, get tasse() { return tasse; }, get dlg() { return dlg; }, get parole() { return parole; }, pnj, actions, agir, activerPouvoir };   // tests
+    window.__jeu = { perso, niveaux, get niveau() { return niv; }, get choix() { return PERSOS[choix]; }, get tasse() { return tasse; }, get dlg() { return dlg; }, get parole() { return parole; }, get cam() { return cam; }, pnj, actions, personnes, agir, activerPouvoir };   // tests
     requestAnimationFrame(boucle);
   }
 
