@@ -1,3 +1,6 @@
+/* Police des textes de dialogue : Inter (OFL), embarquée pour fonctionner hors ligne ;
+   1, 7, I, l bien distincts (variantes cv01, cv05, cv08). Pixelify Sans reste pour les plaques. */
+@font-face { font-family: "Inter Jeu"; src: url("polices/inter-medium.otf") format("opentype"); font-weight: 500; font-display: swap; }
 /* Prototype de jouabilité : plein écran, pixel art net, commandes tactiles transparentes. */
 html, body {
   margin: 0; height: 100%; overflow: hidden; background: #1c1c22;
@@ -92,7 +95,7 @@ body.tactile-actif .tactile { display: block; }
   position: absolute; transform: translate(-50%, calc(-100% - 12px)); max-width: 220px; width: max-content;
   padding: 6px 10px; background: var(--creme); color: var(--encre); border: 2px solid var(--encre);
   border-radius: 3px; box-shadow: 2px 2px 0 rgba(0, 0, 0, .35);
-  font: 600 14px/1.25 "Pixelify Sans", system-ui, sans-serif; pointer-events: none; display: none;
+  font: 500 14px/1.3 "Inter Jeu", system-ui, sans-serif; font-feature-settings: "cv01", "cv05", "cv08"; pointer-events: none; display: none;
 }
 #parole.visible { display: block; }
 #parole::after {
@@ -129,7 +132,7 @@ body.dialogue-actif #niveau, body.dialogue-actif #aide { display: none !importan
 #dlg-nom.droite { left: auto; right: 12px; }
 #dlg-texte {
   margin: 0; height: 78px; overflow: hidden; color: #f6f4ec; cursor: pointer;
-  font: 500 15px/1.4 "Pixelify Sans", system-ui, sans-serif;
+  font: 500 15px/1.4 "Inter Jeu", system-ui, sans-serif; font-feature-settings: "cv01", "cv05", "cv08";
 }
 #dlg-texte.ecrit::after { content: ""; display: inline-block; width: 6px; height: 14px; margin-left: 2px; background: var(--or); vertical-align: -2px; }
 #dlg-commandes { position: absolute; left: 14px; right: 14px; bottom: 10px; display: flex; align-items: center; gap: 10px; }
@@ -137,6 +140,6 @@ body.dialogue-actif #niveau, body.dialogue-actif #aide { display: none !importan
   height: 30px; min-width: 40px; padding: 0 10px; border: 2px solid var(--bord); background: #343e5a; color: #fff;
   font: 700 14px "Pixelify Sans", system-ui, sans-serif; cursor: pointer; touch-action: manipulation;
 }
-#dlg-num { color: #c8ccd6; font: 600 12px "Pixelify Sans", system-ui, sans-serif; min-width: 34px; text-align: center; }
+#dlg-num { color: #c8ccd6; font: 500 12px "Inter Jeu", system-ui, sans-serif; min-width: 34px; text-align: center; }
 #dlg-fin { margin-left: auto; background: var(--or) !important; color: var(--encre) !important; border-color: var(--encre) !important; }
 #dlg-commandes button:disabled { background: #282e40 !important; color: #6e7280 !important; border-color: #6e7080 !important; cursor: default; }

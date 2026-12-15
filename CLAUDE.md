@@ -81,6 +81,7 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
     avoir son calque de profondeur. Un objet amovible n'est pas dessiné dans la carte : il est exporté
     comme point d'intérêt (`C.points`, ex. `clutter(..., tasse="tasse")`) et dessiné par le jeu.
   - `dialogues.js` : textes des bulles courtes et des dialogues longs (réplique = qui, expression, texte).
+  - `polices/` : Inter (OFL) pour le texte des dialogues, embarquée pour fonctionner hors ligne.
   - `export_persos.py` : prénoms + ancrage des mains des collègues -> `donnees/persos.js`.
 
 ## Conventions graphiques (validées)

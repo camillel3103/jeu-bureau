@@ -246,7 +246,8 @@ l'écran (face) ou plus haut (dos) : la main suit. Position de la main par frame
     d'autre (le PNJ à gauche, le joueur à droite ; celui qui parle en pleine lumière), plaque du
     prénom du côté de celui qui parle, texte tapé à environ 1,2 s par ligne (un appui l'affiche en
     entier), flèches ◀ ▶ entre répliques, bouton « Terminer » grisé sauf à la dernière réplique ;
-    police Pixelify Sans (Google Fonts, repli sans empattement hors ligne).
+    texte en Inter (embarquée dans `jeu/polices/`, chiffres 1 et 7 bien distincts) ; Pixelify Sans
+    (Google Fonts) seulement pour la plaque du prénom et les boutons.
   - Test : Arnaud attend dans le hall (disque « Parler ») et passe un savon sur les jours MM.
 - À trancher : extérieur jouable ou non (jardin, terrasse et trottoir le sont dans le prototype),
   zones interdites.
