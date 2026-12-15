@@ -13,26 +13,72 @@ quêtes. Durée visée : 30 à 45 min.
 ## 2. Scénario et structure (retenus le 2026-12-15)
 
 - **Fil conducteur** : Arnaud, le responsable, passe un savon à toute l'équipe car les résultats ne
-  sont pas bons. Il donne une journée pour tout remettre en ordre, puis part sur chantier.
-- **Relais de personnages** : chaque collègue a **son niveau** ; le joueur incarne le collègue du
-  niveau, avec une quête principale. **Ordre des niveaux imposé.**
-- **Horloge** : la journée avance (8h30 → 18h environ) ; l'heure est affichée au début de chaque
-  niveau (chaque niveau = un créneau de la journée).
-- **Fin** : Arnaud revient ; débriefing avec tous les collègues, en fonction du score de chaque niveau.
+  sont pas bons. Il supprime les congés supplémentaires de tout le monde (les « jours MM »), donne la
+  journée pour tout remettre en ordre et part sur chantier ; il revient à 17h30.
+- **Relais de personnages** : **14 niveaux**, un par collègue, **ordre imposé** ; le joueur incarne
+  le collègue du niveau, avec une mission principale et un super pouvoir.
+- **Guillaume** n'a pas de niveau : **rôle transverse**, il guide les autres à travers leurs missions.
+- **Horloge** : un niveau par demi-heure, de 8h30 à 17h00 (pause déjeuner entre 11h30 et 14h00) ;
+  l'heure est affichée au début de chaque niveau.
+- **Fin** : débriefing à 17h30 (voir plus bas).
 - Pistes non tranchées : appels d'Arnaud depuis le chantier entre deux niveaux (« Allô ? Ça capte
-  mal… ») pour donner indices et score intermédiaire ; intermèdes pause café / déjeuner ; finale où
-  l'on alterne entre les personnages pour tout ranger avant qu'Arnaud passe à chaque poste ; carte du
-  bureau servant de liant entre les niveaux (on marche jusqu'au collègue suivant).
+  mal… ») ; intermède pour la pause déjeuner ; carte du bureau servant de liant entre les niveaux
+  (on marche jusqu'au collègue suivant).
+
+### Déroulé de la journée
+
+**Introduction (8h00, non jouable)** : tout le monde à l'accueil ; Arnaud passe un savon collectif,
+supprime les jours MM, annonce son retour à 17h30 et part sur chantier. Chacun retourne à son poste.
+
+| N° | Heure | Collègue | Lieu | Mission | Mécanique (si définie) | Super pouvoir |
+|---|---|---|---|---|---|---|
+| 1 | 8h30 | Jérémie | jardin / cour de récré voisine | Faire taire les enfants de la cour de récré à côté du jardin | à définir | Péter : ambiance ↑, CA ↓ |
+| 2 | 9h00 | Eric | bureau | Mener à bien un travail d'économie, en appelant un ancien collègue | à définir | à définir |
+| 3 | 9h30 | Chrystelle | bureau | Travailler sans être dérangée : on contrôle son chien, qui fait peur aux collègues venant lui donner du travail | contrôle du chien (Lyra) | « Attaque Lyra ! » : le chien va plus vite pendant un temps |
+| 4 | 10h00 | Héléna | extérieur : réception du chantier « Le Rosais » | Photographier un maximum de réserves dans les appartements à réceptionner, en temps limité | contre la montre | Jambe bionique : Héléna accélère pendant un temps |
+| 5 | 10h30 | Florent | bureau | Débugger son PC, en appelant un autre ancien collègue | à définir | à définir |
+| 6 | 11h00 | Alexandre | extérieur : chantier | Prendre des cotes au mètre laser et passer un ferroscan ; Adelson (PNJ) note les cotes et s'endort parfois | ferroscan : tracer au doigt des lignes les plus droites possible sur une grille (précision) ; une cote prise quand Adelson dort ne compte pas | Réveiller Adelson |
+| 7 | 11h30 | Alexandre K | extérieur : route | Urgence au Rosais, plus de voiture : rejoindre le chantier en 2CV | défilement vertical, slalom entre les voitures | Klaxon : les voitures s'écartent pendant un temps |
+| 8 | 14h00 | Jean-Michel | bureau | Poser un dossier sur chaque bureau sans être vu ; plus de dossiers posés = plus de points | infiltration : chaque collègue a un champ de vision qui tourne aléatoirement | Parler longuement pour endormir un collègue et poser le dossier tranquillement |
+| 9 | 14h30 | Christina | bureau | Faire faire la facturation à Camille, Guillaume, Alexandre et Jean-Michel | poursuite dans le bureau, temps imparti | Fouet : le collègue touché est convaincu et retourne faire sa facturation |
+| 10 | 15h00 | Adelson | bureau | Se débarrasser de Florent, qui le suit partout en posant des questions sur Revit | à définir | à définir |
+| 11 | 15h30 | Camille | à définir | à définir | à définir | à définir |
+| 12 | 16h00 | Marc | écran de mails | Démolir les mails en retard, les relances et les appels client | shoot'em up vertical | Chrystelle vient en renfort |
+| 13 | 16h30 | Michel | bureau d'Arnaud | Cracker le PC d'Arnaud pour rendre les jours MM à tout le monde : trouver le mot de passe | à définir | à définir |
+| 14 | 17h00 | Arnaud | extérieur : chantier | Engueuler les ouvriers qui n'avancent pas | à définir | à définir |
+
+**Débriefing (17h30)** : Arnaud revient au bureau ; débriefing de chaque personnage selon son score,
+score total, scène de fin selon le score.
+
+Fils qui relient les niveaux : le chantier du Rosais (niveaux 4 et 7) ; Adelson endormi (niveaux 6
+et 8, pose « endormi debout » déjà dessinée) ; Florent et ses questions (niveaux 5 et 10) ;
+Chrystelle (niveaux 3 et 12) ; les jours MM (introduction et niveau 13).
+
+Propositions de Claude pour les cases « à définir » (non retenues) :
+
+- Eric (économie) : mécanique de chiffrage (retrouver le bon prix au m² dans une liste, au
+  téléphone avec l'ancien collègue) ; pouvoir « ratio de tête » : révèle la bonne réponse.
+- Florent (PC) : fermer des fenêtres d'erreur qui surgissent partout ; pouvoir Ctrl+Alt+Suppr
+  (vide l'écran).
+- Adelson (fuir Florent) : course-poursuite dans le bureau ; pouvoir « s'endormir debout » :
+  Florent attend une réponse qui ne vient pas et finit par partir (réutilise la pose existante).
+- Michel (mot de passe) : déduction façon code à couleurs, indices trouvés sur le bureau d'Arnaud ;
+  pouvoir « post-it sous le clavier » : révèle un caractère.
+- Arnaud (chantier) : les ouvriers ralentissent un à un, il faut aller les « recadrer » ; pouvoir
+  « coup de gueule » : onde de choc qui remet tout le monde au travail à l'écran.
+- Camille (ingénieur structure) : descente de charges en puzzle, ou tenir un treillis en équilibre ;
+  pouvoir « coefficient 1,5 » : absorbe une erreur.
 
 ### Jauges
 
-Deux jauges seulement, alimentées par le score de chaque niveau :
+Deux jauges seulement, **sur 100** :
 
 - **Chiffre d'affaires**
 - **Ambiance de travail**
 
-Principe : les faire entrer en conflit (une action peut faire monter l'une et baisser l'autre ; ex. :
-Jean-Michel pose un dossier → CA ↑ ; s'il se fait voir → ambiance ↓).
+Elles évoluent **en direct** : une action peut faire monter ou baisser l'une, l'autre ou les deux
+(ex. : le pouvoir de Jérémie fait monter l'ambiance et baisser le CA ; Jean-Michel pose un dossier :
+CA ↑ ; s'il se fait voir : ambiance ↓).
 
 ### Fins (3, à affiner)
 
@@ -53,44 +99,42 @@ contrôle : *Favorable*, *Favorable avec réserves*, *Suspendu*, *Défavorable* 
   droite**. Sur PC : colonne portrait centrée + clavier (à confirmer).
 - **Super pouvoir** propre à chaque personnage, sur **jauge de recharge**. Un pouvoir peut faire
   intervenir un autre collègue en renfort.
+- Certains niveaux utilisent le toucher direct (ferroscan d'Alexandre : tracer au doigt) : prévoir
+  un repli souris sur PC.
 
 ### Codes de sauvegarde
 
 - Code affiché **à la fin de chaque niveau**, format **`ECB-` + caractères** (ex. `ECB-K7P2Q`),
   alphabet base 32 sans caractères ambigus (pas de 0/O, 1/I), avec caractère de contrôle.
-- Saisi au démarrage, il ramène **au niveau suivant** avec **les scores (CA et ambiance) de chaque
-  niveau déjà joué** (nécessaires au débriefing final ; les totaux s'en déduisent).
-- **Longueur** : 5 caractères ne suffisent pas pour tout stocker. Calcul (niveau courant + N niveaux
-  × 2 jauges × b bits + 1 caractère de contrôle, 5 bits par caractère) :
+- Saisi au démarrage, il ramène **au niveau suivant** avec **les jauges** et **le score de chaque
+  niveau déjà joué** (nécessaire au débriefing final).
+- **Longueur pour 14 niveaux** (jauges sur 100 ; calcul par script : niveau courant 4 bits,
+  5 bits par caractère, + 1 caractère de contrôle) :
 
-  | Niveaux | 4 crans par jauge (2 bits) | 8 crans par jauge (3 bits) |
+  | Contenu stocké | Bits | Caractères |
   |---|---|---|
-  | 6 | 7 car. | 9 car. |
-  | 8 | 9 car. | 12 car. |
-  | 10 | 10 car. | 14 car. |
-  | 12 | 12 car. | 17 car. |
-  | **15** (équipe actuelle) | **14 car.** | **20 car.** |
+  | A. Valeur exacte des 2 jauges à la fin de chaque niveau | 200 | 41 |
+  | B. Idem, arrondie à 5 près | 127 | 27 |
+  | C. Jauges exactes actuelles + note de 1 à 4 par niveau et par jauge | 74 | 16 |
+  | D. Jauges exactes actuelles + une note de 1 à 4 par niveau | 46 | 11 |
 
-  Piste : l'ordre étant imposé, le code peut **s'allonger avec la progression** (seuls les niveaux
-  joués sont stockés), affiché par groupes de 5 (`ECB-K7P2Q-M4XRT`). À trancher (15 collègues, donc
-  jusqu'à 15 niveaux).
+  Recommandation (à trancher) : **C, en code qui s'allonge avec la progression** (seuls les niveaux
+  joués sont stockés) : 6 caractères après le niveau 1, 11 après le niveau 7, 16 après le niveau 14,
+  affichés par groupes de 5 (`ECB-K7P2Q-M4XRT`). La note par niveau suffit au débriefing ; les
+  valeurs exactes des jauges servent à la scène de fin.
 - Sauvegarde automatique dans le navigateur (localStorage) en complément : piste non tranchée.
 - Codes secrets en clin d'œil : piste non tranchée.
 
-### Niveaux (exemples donnés)
+### Technique
 
-| Collègue | Quête | Mécanique | Super pouvoir |
-|---|---|---|---|
-| Jean-Michel | Donner du travail aux collègues : poser un dossier sur chaque bureau sans être vu ; plus de dossiers posés = plus de points | Infiltration sur la carte du bureau (cônes de vision des collègues) | Parler longuement pour endormir un collègue et poser le dossier tranquillement (gag à faire valider par Jean-Michel) |
-| Marc | Démolir les mails en retard, les relances et les appels client | Shoot'em up vertical | Chrystelle vient en renfort |
+Un moteur commun en vue de dessus sur les cartes RDC/étage pour les niveaux au bureau (3, 8, 9, 10,
+13…), et des mini-jeux spéciaux pour les autres (shoot'em up, 2CV, ferroscan, chantiers…).
 
-Autres pistes de niveaux (à attribuer selon les rôles) : trajet en 2CV vers le chantier (défilement
-vertical), standard téléphonique (pouvoir « mise en attente »), descente de charges en puzzle
-(pouvoir « coefficient 1,5 »), sortie des plans au traceur et à la plieuse avant le coursier
-(pouvoir Ctrl+Z), archives du garage en labyrinthe de cartons.
+### Éléments graphiques à prévoir (hors 15 collègues, déjà dessinés)
 
-Technique : un moteur commun en vue de dessus sur les cartes RDC/étage pour la majorité des niveaux,
-et quelques mini-jeux spéciaux seulement (shoot'em up…), pour limiter le travail.
+Lyra (chien de Chrystelle), enfants de la cour de récré, deux anciens collègues (appels : portrait
+seulement ?), ouvriers du chantier, 2CV et voitures vues de dessus, décors extérieurs (appartements
+du Rosais, chantier, route, cour de récré).
 
 ### Pistes antérieures (non retenues comme fil conducteur)
 
@@ -147,10 +191,10 @@ l'ordre, stabiliser un treillis. Gyroscope (mobile) : niveau à bulle / aplomb d
 | collegue09 | Chrystelle | assistante (renfort de Marc) | cheveux châtains mi-longs ondulés, lunettes rondes (monture brune à reflets bleu-vert), boucles d'oreilles, pull de Noël jacquard (vert, rouge, crème), pantalon noir, bottines marron | à définir | non |
 | collegue10 | Christina | assistante | cheveux longs ondulés brun foncé à mèches grises, lunettes rondes (monture brun-rouge), boucles d'oreilles, pull bleu marine, pantalon gris-vert foncé, chaussures sombres ; carrure large | à définir | non |
 | collegue11 | Jérémie | projeteur structure | cheveux gris en pointes, lunettes rectangulaires noires, moustache et bouc gris, chemise en jean bleue (poches, boutons clairs), jean foncé, chaussures marron | à définir | non |
-| collegue12 | Guillaume | ingénieur structure | « le mage glacé » (il fait froid dans son bureau) : chapeau pointu et longue robe bleu glacier à flocons, liserés blancs, cheveux et barbe blancs, lunettes rondes ; colère = souffle glacé | bâton en attente de fer à béton (crosse + retour en pied) ; grimoire « BAEL » (portrait neutre) | non |
+| collegue12 | Guillaume | ingénieur structure (pas de niveau : guide transverse) | « le mage glacé » (il fait froid dans son bureau) : chapeau pointu et longue robe bleu glacier à flocons, liserés blancs, cheveux et barbe blancs, lunettes rondes ; colère = souffle glacé | bâton en attente de fer à béton (crosse + retour en pied) ; grimoire « BAEL » (portrait neutre) | non |
 | collegue13 | Michel | projeteur structure | cheveux courts gris-brun, barbe grise fournie, t-shirt noir à manches courtes, jean foncé, chaussures marron | à définir | non |
 | collegue14 | Camille | ingénieur structure | cheveux châtain clair en bataille, barbe châtain, yeux bleus, chemise blanche à petits pois bleu marine et manches courtes, jean foncé, chaussures marron | à définir | non |
-| collegue15 | Arnaud | dirigeant (passe le savon, part sur chantier, revient pour le débriefing) | cheveux courts brun foncé (front dégarni), barbe de quelques jours grisonnante, chemise bleu ciel manches retroussées, jean foncé, chaussures marron | à définir | non |
+| collegue15 | Arnaud | dirigeant (passe le savon, part sur chantier, niveau 14, débriefing) | cheveux courts brun foncé (front dégarni), barbe de quelques jours grisonnante, chemise bleu ciel manches retroussées, jean foncé, chaussures marron | à définir | non |
 
 Avancement graphique : collegue01 à collegue15 complets (marche, tendre le bras, portraits) ;
 collegue03 a en plus la pose « endormi debout » (respiration + zZ) et le portrait `dormir`.
@@ -184,9 +228,12 @@ l'écran (face) ou plus haut (dos) : la main suit. Position de la main par frame
 
 ## 9. Questions ouvertes
 
-1. Ordre des 15 niveaux ; niveau d'Arnaud (absent pendant la journée : finale ?).
-2. Quête, mécanique et super pouvoir de chaque niveau ; traits marquants et objets fétiches.
-3. Durée : 15 niveaux en 30 à 45 min = 2 à 3 min par niveau, ou durée visée à revoir.
-4. Fins : seuils des jauges, cas « les deux basses », textes du débriefing.
-5. Codes : longueur (fixe ou croissante), précision des scores stockés.
-6. Hébergement et mode de partage.
+1. Cases « à définir » du déroulé : mécaniques (niveaux 1, 2, 5, 10, 13, 14), super pouvoirs
+   (Eric, Florent, Adelson, Michel, Arnaud), niveau de Camille.
+2. « Le Rosais » : vrai nom de chantier ? (règle : aucun vrai nom de projet) ; si oui, le changer.
+3. Validation des gags par les intéressés (pouvoir de Jérémie, Adelson qui s'endort, jambe bionique
+   d'Héléna, fouet de Christina, anciens collègues appelés).
+4. Durée : 14 niveaux en 30 à 45 min = 2 à 3 min par niveau, ou durée visée à revoir.
+5. Fins : seuils des jauges, cas « les deux basses », textes du débriefing.
+6. Codes : contenu et longueur (recommandation C ci-dessus).
+7. Hébergement et mode de partage.

@@ -37,3 +37,6 @@
 - 2026-12-15 : format portrait, joystick virtuel en bas à gauche, bouton super pouvoir en bas à droite ; super pouvoir propre à chaque personnage, sur jauge de recharge.
 - 2026-12-15 : code de sauvegarde (format ECB-…) affiché en fin de niveau ; il stocke le niveau atteint et les scores CA / ambiance de chaque niveau joué (longueur à fixer : 5 caractères ne suffisent pas).
 - 2026-12-15 : ancien sprite chibi du collègue 1 et moteur `sprite32.py` supprimés (remplacés par `perso48.py` et `collegue01.py`).
+- 2026-12-15 : 14 niveaux (un par collègue sauf Guillaume, guide transverse), ordre et horaires fixés (8h30 à 17h00, un niveau par demi-heure, pause de 11h30 à 14h00) ; introduction non jouable à 8h00, débriefing à 17h30 (voir conception.md §2).
+- 2026-12-15 : Arnaud supprime les « jours MM » dans l'introduction ; Michel les rétablit au niveau 13.
+- 2026-12-15 : jauges CA et ambiance sur 100, modifiées en direct par les actions (une action peut toucher l'une, l'autre ou les deux).
