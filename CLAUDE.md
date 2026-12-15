@@ -54,6 +54,8 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
   - `collegue15.py` (Arnaud) : chemise manches retroussées (`manche_courte()` avec manche plus longue) ;
     profils en miroir ; face et dos, jambe gauche en miroir. Portraits : 64 px recadrés à 81 lignes.
   - `effets.py` : effets partagés (zZ animé 16x16, glyphe zZ des portraits).
+  - `enfants.py` : gamins de la cour de récré (niveau 1) : profil regard à gauche, 2 poses (accoudé,
+    bras levé), 3 palettes ; `enfants.png` = 3 lignes x 2 colonnes de cadres 48x64.
   - `portraits.py` : rendu des portraits de dialogue ; `collegue02_portraits.py` = données (texte).
   - `outils/extraire_portraits.py` : rangée de portraits de référence -> module `collegueNN_portraits.py`
     (6e argument optionnel : nombre de couleurs du k-means, 32 par défaut ; 7e : `strict` pour un
@@ -81,6 +83,8 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
     avoir son calque de profondeur. Un objet amovible n'est pas dessiné dans la carte : il est exporté
     comme point d'intérêt (`C.points`, ex. `clutter(..., tasse="tasse")`) et dessiné par le jeu.
   - `dialogues.js` : textes des bulles courtes et des dialogues longs (réplique = qui, expression, texte).
+  - `niveau1.html` + `niveau1.js` (+ `niveau1.css`) : niveau 1, Jérémie (page à part, moteur repris de
+    `jeu.js` et `intro.js`) ; textes dans `textes_niveau1.js` ; `?depuis=wc|libre|guillaume|jardin`, `?vite=4`.
   - `intro.html` + `intro.js` : scène d'introduction (non jouable, page à part) ; textes dans
     `textes_intro.js` ; bureaux des collègues (`BUREAUX`, cf. `docs/conception.md` § 2) ; chemins
     calculés par A* sur la grille de collision ; `?depuis=ecran|carte|reunion|depart` et `?vite=4` pour tester.

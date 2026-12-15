@@ -60,7 +60,7 @@ Scène écrite (`jeu/intro.html`, textes dans `jeu/textes_intro.js`, scénario d
 
 | N° | Heure | Collègue | Lieu | Mission | Mécanique (si définie) | Super pouvoir |
 |---|---|---|---|---|---|---|
-| 1 | 8h30 | Jérémie | jardin / cour de récré voisine | Faire taire les enfants de la cour de récré à côté du jardin | à définir | Péter : ambiance ↑, CA ↓ |
+| 1 | 8h30 | Jérémie | toilettes, bureau, bureau de Guillaume, jardin | « Le prix du silence » : faire taire les enfants de la cour de récré à côté du jardin | écrit (voir ci-dessous) : sortir des toilettes en martelant un bouton, conseil de Guillaume, tirs de ballon sur les gamins | Péter : ambiance +1 tous les 2 pets, CA -1 tous les 3 (10 points au plus chacun) |
 | 2 | 9h00 | Eric | bureau | Mener à bien un travail d'économie, en appelant un ancien collègue | à définir | à définir |
 | 3 | 9h30 | Chrystelle | bureau | Travailler sans être dérangée : on contrôle son chien, qui fait peur aux collègues venant lui donner du travail | contrôle du chien (Lyra) | « Attaque Lyra ! » : le chien va plus vite pendant un temps |
 | 4 | 10h00 | Héléna | extérieur : réception du chantier « Le Rosais » | Photographier un maximum de réserves dans les appartements à réceptionner, en temps limité | contre la montre | Jambe bionique : Héléna accélère pendant un temps |
@@ -96,6 +96,26 @@ Propositions de Claude pour les cases « à définir » (non retenues) :
   « coup de gueule » : onde de choc qui remet tout le monde au travail à l'écran.
 - Camille (ingénieur structure) : descente de charges en puzzle, ou tenir un treillis en équilibre ;
   pouvoir « coefficient 1,5 » : absorbe une erreur.
+
+**Niveau 1, Jérémie (8h30, « Le prix du silence »)** : `jeu/niveau1.html`, textes dans
+`jeu/textes_niveau1.js`, scénario de Camille du 2026-12-15.
+
+1. Horloge à 8h30 sous le titre ; ouverture sur Jérémie assis sur les toilettes de droite, de dos.
+   Jauges CA et ambiance à 10 en haut, qui remontent et disparaissent (elles réapparaissent à
+   chaque changement, avec le « +n / -n », 3 s).
+2. « Gnnn gnnn », tremblements, sueur. Pas de joystick : un bouton rouge en bas à droite remplit une
+   jauge verticale (à droite) qui se vide toute seule ; consigne « Sors vite des toilettes ! ».
+   CA -1 toutes les 10 s passées assis. Jauge pleine : Jérémie sort, le joystick apparaît.
+3. Pouvoir : péter (nuage jaune-vert derrière lui ; les collègues à moins de 1,5 m râlent).
+   Clic sur un collègue : bulle « je travaille » au hasard (Adelson dort debout à l'accueil :
+   « Zzz… »). Disque sur son bureau (étage 11.9) : dialogue avec lui-même, qui débloque Guillaume.
+4. Bureau de Guillaume (étage 9.2) : le reste de la carte blanchit en fondu, flocons en
+   suspension, Jérémie grelotte (« Brrr… ») ; dialogue du Mage Glacé (avant le bureau de
+   Jérémie : simple bulle) ; les ballons apparaissent ; en sortant : « Bon, allons voir ces mioches. »
+5. Jardin : ballons en 5.9, 2.8 et 3.6, gamins derrière la clôture en 2.10, 5.10 et 6.10
+   (`sprites/enfants.py`). Clic sur un ballon (à portée) : Jérémie le ramasse, une flèche balaie
+   de haut en bas, « Lancer » le jette. Gamin touché : « HEADSHOT ! », CA +3, ambiance +1, projeté
+   à droite hors de l'écran. Après 3 tirs, bulle de fin, retour au bureau, fin du niveau (scores).
 
 ### Jauges
 
@@ -160,7 +180,7 @@ Un moteur commun en vue de dessus sur les cartes RDC/étage pour les niveaux au 
 
 ### Éléments graphiques à prévoir (hors 15 collègues, déjà dessinés)
 
-Lyra (chien de Chrystelle), enfants de la cour de récré, deux anciens collègues (appels : portrait
+Lyra (chien de Chrystelle), enfants de la cour de récré (faits : `sprites/enfants.py`, 3 enfants de profil, 2 poses), deux anciens collègues (appels : portrait
 seulement ?), ouvriers du chantier, 2CV et voitures vues de dessus, décors extérieurs (appartements
 du Rosais, chantier, route, cour de récré).
 

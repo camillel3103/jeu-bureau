@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#000000">
+<title>Jeu bureau : niveau 1 (Jérémie)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&display=swap">
+<link rel="stylesheet" href="jeu.css">
+<link rel="stylesheet" href="niveau1.css">
+</head>
+<body class="niveau">
+<div id="jeu">
+<canvas id="ecran"></canvas>
+
+<!-- jauges : apparaissent à chaque changement, puis remontent et disparaissent -->
+<div id="jauges">
+  <div class="jauge" id="j-ca"><span class="nom">Chiffre d'affaires</span><div class="barre"><i></i></div><b class="val"></b><em class="delta"></em></div>
+  <div class="jauge" id="j-amb"><span class="nom">Ambiance</span><div class="barre"><i></i></div><b class="val"></b><em class="delta"></em></div>
+</div>
+<div id="consigne"></div>
+<div id="aide">ZQSD / flèches : bouger · E : agir · Espace : péter</div>
+<div id="bulle"></div>
+<div id="bulles"></div>
+
+<!-- toilettes : bouton rouge à marteler, jauge à droite -->
+<div id="jauge-wc"><i></i></div>
+<button id="bouton-rouge" aria-label="Pousser"></button>
+<!-- jardin : lancer le ballon -->
+<button id="lancer" aria-label="Lancer le ballon">Lancer</button>
+
+<!-- dialogue long : jeu en pause, bandeau en bas -->
+<div id="dialogue">
+  <div id="dlg-pause">❚❚ PAUSE</div>
+  <div id="dlg-gauche" class="dlg-portrait"></div>
+  <div id="dlg-droite" class="dlg-portrait"></div>
+  <div id="dlg-bandeau">
+    <div id="dlg-nom"></div>
+    <p id="dlg-texte"></p>
+    <div id="dlg-commandes">
+      <button id="dlg-prec" aria-label="Réplique précédente">◀</button>
+      <span id="dlg-num"></span>
+      <button id="dlg-suiv" aria-label="Réplique suivante">▶</button>
+      <button id="dlg-fin">Terminer ✕</button>
+    </div>
+  </div>
+</div>
+
+<!-- commandes tactiles (après la sortie des toilettes) -->
+<div id="joystick" class="tactile">
+  <div id="manette"></div>
+</div>
+<button id="pouvoir" class="tactile" aria-label="Super pouvoir : péter"><span>💨</span></button>
+
+<div id="fin-niveau" hidden>
+  <p class="titre"></p>
+  <p class="score"></p>
+  <button id="rejouer">Rejouer ↺</button>
+</div>
+</div>
+
+<script src="donnees/persos.js"></script>
+<script src="textes_niveau1.js"></script>
+<script src="donnees/rdc.js"></script>
+<script src="donnees/etage.js"></script>
+<script src="niveau1.js"></script>
+</body>
+</html>
