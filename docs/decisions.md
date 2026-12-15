@@ -40,3 +40,6 @@
 - 2026-12-15 : 14 niveaux (un par collègue sauf Guillaume, guide transverse), ordre et horaires fixés (8h30 à 17h00, un niveau par demi-heure, pause de 11h30 à 14h00) ; introduction non jouable à 8h00, débriefing à 17h30 (voir conception.md §2).
 - 2026-12-15 : Arnaud supprime les « jours MM » dans l'introduction ; Michel les rétablit au niveau 13.
 - 2026-12-15 : jauges CA et ambiance sur 100, modifiées en direct par les actions (une action peut toucher l'une, l'autre ou les deux).
+- 2026-12-15 : code de sauvegarde = option C (jauges exactes + note de 1 à 4 par niveau et par jauge), qui s'allonge avec la progression (6 à 16 caractères), sans préfixe « ECB- ».
+- 2026-12-15 : le nom de chantier « Le Rosais » est conservé (choix de Camille).
+- 2026-12-15 : les blagues personnelles du déroulé (pouvoir de Jérémie, Adelson endormi, jambe bionique d'Héléna, fouet de Christina, anciens collègues appelés) ont l'accord des collègues concernés.

@@ -104,7 +104,7 @@ contrôle : *Favorable*, *Favorable avec réserves*, *Suspendu*, *Défavorable* 
 
 ### Codes de sauvegarde
 
-- Code affiché **à la fin de chaque niveau**, format **`ECB-` + caractères** (ex. `ECB-K7P2Q`),
+- Code affiché **à la fin de chaque niveau**, **sans préfixe** (ex. `K7P2Q`),
   alphabet base 32 sans caractères ambigus (pas de 0/O, 1/I), avec caractère de contrôle.
 - Saisi au démarrage, il ramène **au niveau suivant** avec **les jauges** et **le score de chaque
   niveau déjà joué** (nécessaire au débriefing final).
@@ -118,9 +118,9 @@ contrôle : *Favorable*, *Favorable avec réserves*, *Suspendu*, *Défavorable* 
   | C. Jauges exactes actuelles + note de 1 à 4 par niveau et par jauge | 74 | 16 |
   | D. Jauges exactes actuelles + une note de 1 à 4 par niveau | 46 | 11 |
 
-  Recommandation (à trancher) : **C, en code qui s'allonge avec la progression** (seuls les niveaux
+  **Retenu (2026-12-15) : C, en code qui s'allonge avec la progression** (seuls les niveaux
   joués sont stockés) : 6 caractères après le niveau 1, 11 après le niveau 7, 16 après le niveau 14,
-  affichés par groupes de 5 (`ECB-K7P2Q-M4XRT`). La note par niveau suffit au débriefing ; les
+  affichés par groupes de 5 (`K7P2Q-M4XRT-…`). La note par niveau suffit au débriefing ; les
   valeurs exactes des jauges servent à la scène de fin.
 - Sauvegarde automatique dans le navigateur (localStorage) en complément : piste non tranchée.
 - Codes secrets en clin d'œil : piste non tranchée.
@@ -230,10 +230,6 @@ l'écran (face) ou plus haut (dos) : la main suit. Position de la main par frame
 
 1. Cases « à définir » du déroulé : mécaniques (niveaux 1, 2, 5, 10, 13, 14), super pouvoirs
    (Eric, Florent, Adelson, Michel, Arnaud), niveau de Camille.
-2. « Le Rosais » : vrai nom de chantier ? (règle : aucun vrai nom de projet) ; si oui, le changer.
-3. Validation des gags par les intéressés (pouvoir de Jérémie, Adelson qui s'endort, jambe bionique
-   d'Héléna, fouet de Christina, anciens collègues appelés).
-4. Durée : 14 niveaux en 30 à 45 min = 2 à 3 min par niveau, ou durée visée à revoir.
-5. Fins : seuils des jauges, cas « les deux basses », textes du débriefing.
-6. Codes : contenu et longueur (recommandation C ci-dessus).
-7. Hébergement et mode de partage.
+2. Durée : 14 niveaux en 30 à 45 min = 2 à 3 min par niveau, ou durée visée à revoir.
+3. Fins : seuils des jauges, cas « les deux basses », textes du débriefing.
+4. Hébergement et mode de partage.
