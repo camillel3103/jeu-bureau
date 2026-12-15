@@ -23,3 +23,5 @@
 - 2026-12-15 : vêtement à motifs (pull jacquard de Chrystelle) : sprite classé par familles de couleur ; portraits avec plus de couleurs (option du nombre de couleurs dans extraire_portraits) et zone du vêtement resaturée.
 - 2026-12-15 : haut à manches courtes (Michel) : les motifs de bras tendu partagés gardent la manche près de l'épaule, l'avant-bras passe en peau (`manche_courte()` dans collegue13.py).
 - 2026-12-15 : vêtement blanc sans contour sur fond blanc (Camille) : option `strict` d'extraire_portraits (fond = blanc pur, détecté en pleine résolution) ; motif à pois reposé en trame régulière dans le sprite.
+- 2026-12-15 : accessoire à forme imposée (bâton de Guillaume) : retiré de l'extraction et redessiné par gabarit dans le script, posé après les poses pour rester identique sur toutes les frames ; le bras tendu est alors le bras libre.
+- 2026-12-15 : texte à garder lisible dans un portrait (« BAEL ») : réécrit par script en police pixel 3x5 au lieu de l'extraction.

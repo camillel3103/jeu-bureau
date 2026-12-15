@@ -36,6 +36,11 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
   - `collegue11.py` (Jérémie) : cheveux gris et chemise bleue ; boutons classés à part (sinon ils
     deviennent le reflet D) ; profils en miroir ; de dos, pied levé -> jambe droite en miroir.
     Portraits : extraction sans bleus, larmes et sueur reprises seulement sur la peau.
+  - `collegue12.py` (Guillaume, « le mage glacé ») : bâton (attente de fer à béton) non extrait,
+    redessiné par gabarit (`baton()` : crosse, fût crénelé, retour en pied) identique sur toutes les
+    frames, derrière la main qui le tient ; bras tendu = bras libre (motifs partagés en miroir de face
+    et de dos) ; profil : pieds sous la robe redessinés. Portraits : « BAEL » réécrit en police 3x5
+    sur le grimoire, souffle glacé redessiné (trop clair, mangé par le détourage).
   - `collegue13.py` (Michel) : t-shirt à manches courtes -> `manche_courte()` repasse en peau
     l'avant-bras des motifs de bras partagés (à réutiliser pour tout haut à manches courtes) ;
     profils en miroir ; de dos, jambe droite en miroir. Portraits : comme Jérémie.
