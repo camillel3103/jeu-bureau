@@ -75,9 +75,9 @@ l'ordre, stabiliser un treillis. Gyroscope (mobile) : niveau à bulle / aplomb d
 | collegue12 | Guillaume | ingénieur structure | | | non |
 | collegue13 | Michel | projeteur structure | cheveux courts gris-brun, barbe grise fournie, t-shirt noir à manches courtes, jean foncé, chaussures marron | à définir | non |
 | collegue14 | Camille | ingénieur structure | cheveux châtain clair en bataille, barbe châtain, yeux bleus, chemise blanche à petits pois bleu marine et manches courtes, jean foncé, chaussures marron | à définir | non |
-| collegue15 | Arnaud | dirigeant | | | non |
+| collegue15 | Arnaud | dirigeant | cheveux courts brun foncé (front dégarni), barbe de quelques jours grisonnante, chemise bleu ciel manches retroussées, jean foncé, chaussures marron | à définir | non |
 
-Avancement graphique : collegue01 à collegue11, collegue13 et collegue14 complets (marche, tendre le bras, portraits) ;
+Avancement graphique : collegue01 à collegue11 et collegue13 à collegue15 complets (marche, tendre le bras, portraits) ;
 collegue03 a en plus la pose « endormi debout » (respiration + zZ) et le portrait `dormir`.
 Les autres : référence à fournir (une planche 4 vues face/dos/profil + une rangée de 6 portraits,
 comme pour Alexandre ; jamais de photo dans le dépôt).

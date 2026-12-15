@@ -42,6 +42,8 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
   - `collegue14.py` (Camille) : chemise blanche à pois : chemise lissée avant le k-means, pois reposés
     en trame régulière (`pois()`) ; manches courtes ; profils en miroir ; face et dos, jambe gauche en miroir.
     Portraits : `fond=strict` (chemise blanche collée au fond blanc), 58 px de large recadrés à 81 lignes.
+  - `collegue15.py` (Arnaud) : chemise manches retroussées (`manche_courte()` avec manche plus longue) ;
+    profils en miroir ; face et dos, jambe gauche en miroir. Portraits : 64 px recadrés à 81 lignes.
   - `effets.py` : effets partagés (zZ animé 16x16, glyphe zZ des portraits).
   - `sprite32.py` : ancien moteur chibi 32x40, obsolète (ne plus lancer).
   - `portraits.py` : rendu des portraits de dialogue ; `collegue02_portraits.py` = données (texte).
