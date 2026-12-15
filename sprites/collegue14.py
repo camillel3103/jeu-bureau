@@ -14,7 +14,7 @@ Ce fichier est désormais la source : modifier le texte, puis relancer le script
 """
 import sys
 import perso48
-from perso48 import (W, grille, copie, remplace, efface, decale, construit, pose_bras, marge_droite)
+from perso48 import (front_propre, W, grille, copie, remplace, efface, decale, construit, pose_bras, marge_droite)
 
 # lettre -> (couleur, matière)
 PAL = {
@@ -256,6 +256,10 @@ def pois(rows):
 VUE_FACE = pois(jambe_miroir(VUE_FACE, 5, 12))
 VUE_DOS = pois(jambe_miroir(VUE_DOS, 5, 12))
 VUE_PROFIL_PAS = pois(VUE_PROFIL_PAS)
+# bord avant du visage de profil (front, nez) : tons sombres et cheveux laissés par
+# l'extraction -> peau claire ; le contour du rendu dessine seul le bord
+VUE_PROFIL_PAS = ["".join(r) for r in front_propre(grille(VUE_PROFIL_PAS), 9, 23,
+                                                    set("kZzhHiImnK"), set("sSTL"), "S", 3)]
 
 
 # ======================= MARCHE =======================

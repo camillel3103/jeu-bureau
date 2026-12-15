@@ -43,3 +43,5 @@
 - 2026-12-15 : code de sauvegarde = option C (jauges exactes + note de 1 à 4 par niveau et par jauge), qui s'allonge avec la progression (6 à 16 caractères), sans préfixe « ECB- ».
 - 2026-12-15 : le nom de chantier « Le Rosais » est conservé (choix de Camille).
 - 2026-12-15 : les blagues personnelles du déroulé (pouvoir de Jérémie, Adelson endormi, jambe bionique d'Héléna, fouet de Christina, anciens collègues appelés) ont l'accord des collègues concernés.
+- 2026-12-15 : marche de profil : la tête (voire le buste) est identique sur les 3 frames (`haut_commun()` dans perso48) ; une 2e vue de marche de la référence ne sert plus que pour les jambes.
+- 2026-12-15 : bord avant du visage de profil sans bande sombre (`front_propre()`) ; mèche du sommet d'Arnaud aplatie de face.

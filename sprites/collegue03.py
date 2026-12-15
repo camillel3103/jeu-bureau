@@ -362,10 +362,38 @@ def pas_face(base, cote, bras_g, bras_d, jambe_g, jambe_d):
     return g
 
 
-def profil_pas_a():
-    """Haut du corps immobile sur les jambes du pas (la vue en marche est 2 colonnes plus large)."""
+PANT = set("qQRUV")
+
+
+def degrade(g, x0, x1, y0, y1, tons):
+    """Repeint chaque tronçon de jean d'une ligne (colonnes x0..x1) avec un dégradé : 1er et
+    dernier pixel aux extrémités de tons, l'intérieur au milieu (jambe repassée au premier plan)."""
+    for y in range(y0, y1 + 1):
+        x = x0
+        while x <= x1:
+            if g[y][x] in PANT:
+                d = x
+                while d + 1 <= x1 and g[y][d + 1] in PANT:
+                    d += 1
+                n = d - x + 1
+                for i in range(n):
+                    g[y][x + i] = tons[0] if i == 0 else tons[-1] if i == n - 1 else tons[1 + (i - 1) * (len(tons) - 2) // max(1, n - 2)]
+                x = d + 1
+            else:
+                x += 1
+
+
+def profil_pas(cote):
+    """Haut du corps immobile (vue debout) sur les jambes de la vue en marche, retournées : la
+    référence de marche regarde à gauche. Pas B : même pose, jambe éloignée et jambe proche
+    inversées par l'ombrage. La vue en marche est 2 colonnes plus large que la vue debout."""
     haut = [["."] + list(r) + ["."] for r in VUE_PROFIL[:46]]
-    return haut + grille(VUE_PROFIL_PAS[46:], 30)
+    jambes = [r[::-1] for r in grille(VUE_PROFIL_PAS[46:], 30)]
+    g = haut + jambes
+    if cote == "B":
+        remplace(g, 0, 49, 13, len(g) - 1, {"V": "Q", "U": "Q", "R": "q", "Q": "q"})
+        degrade(g, 14, 29, 49, len(g) - 1, "QRUVUR")
+    return g
 
 
 def marche():
@@ -375,7 +403,7 @@ def marche():
     return {
         "bas": [f, pas_face(f, "A", **cf), pas_face(f, "B", **cf)],
         "haut": [d, pas_face(d, "A", **cd), pas_face(d, "B", **cd)],
-        "droite": [grille(VUE_PROFIL), profil_pas_a(), grille(VUE_PROFIL_PAS)],
+        "droite": [grille(VUE_PROFIL), profil_pas("A"), profil_pas("B")],
     }
 
 

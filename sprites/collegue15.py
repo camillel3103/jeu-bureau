@@ -13,7 +13,7 @@ Ce fichier est désormais la source : modifier le texte, puis relancer le script
 """
 import sys
 import perso48
-from perso48 import (W, grille, copie, remplace, efface, decale, construit, pose_bras, marge_droite)
+from perso48 import (front_propre, W, grille, copie, remplace, efface, decale, construit, pose_bras, marge_droite)
 
 # lettre -> (couleur, matière)
 PAL = {
@@ -41,8 +41,8 @@ HALO = set()
 REFLET = ("C", "D")
 
 VUE_FACE = [
-    "............nnnnnnn.............",
-    "...........niiiHHiI.............",
+    "................................",   # mèche du sommet aplatie (faisait une crête)
+    "..........nniiiHHiIinn..........",
     ".........HhimnImImnhhhi.m.......",
     ".......HHmmmmnInmmIIIIIin.......",
     "......miiIIIIInnnmIiiiImIm......",
@@ -240,6 +240,13 @@ def jambe_miroir(rows, x0, x1):
 
 VUE_FACE = jambe_miroir(VUE_FACE, 6, 15)
 VUE_DOS = jambe_miroir(VUE_DOS, 6, 15)
+# bord avant du visage de profil (front, nez) : tons sombres et cheveux laissés par
+# l'extraction -> peau claire ; le contour du rendu dessine seul le bord
+VUE_PROFIL_PAS = ["".join(r) for r in front_propre(grille(VUE_PROFIL_PAS), 7, 22,
+                                                    set("kZzhHiImnK"), set("sSTL"), "S", 3)]
+# lisière front/cheveux : ombre brune de l'extraction éclaircie
+VUE_PROFIL_PAS = [r[:10] + r[10:17].replace("k", "S").replace("Z", "S").replace("z", "S") + r[17:]
+                  if 5 <= y <= 16 else r for y, r in enumerate(VUE_PROFIL_PAS)]
 
 
 # ======================= MARCHE =======================

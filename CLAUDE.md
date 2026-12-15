@@ -17,14 +17,16 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
     pantalon `q Q R`, chaussures `o O P`, cheveux `h H i I`.
   - `collegueNN.py` : un personnage (palette, vues en texte, retouches, poses) ; produit
     `_sheet.png` (marche), `_action.png` (tendre le bras), `_mains.json` (ancrage de la main).
-    Faits : `collegue01.py` (Jean-Michel), `collegue02.py` (Alexandre), `collegue03.py` (Adelson,
+    Faits : `collegue01.py` (Jean-Michel), `collegue02.py` (Alexandre ; profil : 3e frame avec la tête de la 1re via `haut_commun()`), `collegue03.py` (Adelson,
+    vue de marche de profil retournée (elle regardait à gauche), pas B = pas A ombrage inversé ;
     avec en plus la pose « endormi debout » : `_dodo.png` 2 frames de respiration + `_dodo.json` = ancrage du zZ).
   - `collegue04.py` (Florent) : cheveux blonds séparés de la peau par une règle de teinte avant
     le k-means (G-B > R-G : cheveux), k-means ensuite par matière.
   - `collegue05.py` (Héléna) : référence sans profil à l'arrêt -> profil debout reconstruit,
-    2e pas = 1er pas avec ombrage des jambes inversé.
-  - `collegue06.py` (Marc) : même cas qu'Héléna (profils en miroir, profil debout reconstruit).
-  - `collegue07.py` (Eric) : idem (profils en miroir) ; carrure large (~35 px).
+    2e pas = 2e vue de marche avec la tête du 1er pas (`haut_commun()`, mèche stable).
+  - `collegue06.py` (Marc) : profils en miroir, profil debout reconstruit ; 2e pas = 1er pas avec
+    ombrage des jambes inversé (la 2e vue de marche, au contour trop différent, n'est plus utilisée).
+  - `collegue07.py` (Eric) : comme Héléna (buste du 1er pas recopié sur le 2e) ; carrure large (~35 px).
   - `collegue08.py` (Alexandre K) : silhouette élancée -> tête ~23 px pour tenir en ~60 px de haut ;
     profil de gauche (pas court) retourné = profil neutre.
   - `collegue09.py` (Chrystelle) : pull de Noël jacquard classé par familles de couleur (noir, vert,
@@ -44,6 +46,8 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
   - `collegue13.py` (Michel) : t-shirt à manches courtes -> `manche_courte()` repasse en peau
     l'avant-bras des motifs de bras partagés (à réutiliser pour tout haut à manches courtes) ;
     profils en miroir ; de dos, jambe droite en miroir. Portraits : comme Jérémie.
+    Profil (aussi Camille, Arnaud) : `front_propre()` éclaircit le bord avant du visage (bande brune
+    de l'extraction), le contour du rendu suffit.
   - `collegue14.py` (Camille) : chemise blanche à pois : chemise lissée avant le k-means, pois reposés
     en trame régulière (`pois()`) ; manches courtes ; profils en miroir ; face et dos, jambe gauche en miroir.
     Portraits : `fond=strict` (chemise blanche collée au fond blanc), 58 px de large recadrés à 81 lignes.
