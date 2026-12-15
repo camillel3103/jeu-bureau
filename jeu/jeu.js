@@ -28,6 +28,7 @@
   const DEMI_L = 7, HAUT = 6;    // boîte de collision aux pieds : 15 x 7 px (~23 x 11 cm)
   const SPR_W = 48, SPR_H = 64, PIED_X = 24, PIED_Y = 61;   // planches collegueNN (perso48)
   const PERSOS = window.PERSOS.map((p) => p.prenom);   // donnees/persos.js (export_persos.py)
+  const DISQUE = 20;             // diamètre du disque d'action (px de carte, ~30 cm)
   const PORTEE = 48;             // distance pieds -> sol sous l'objet pour agir (px, 75 cm)
   const TASSE = { w: 12, h: 12, ax: 6, ay: 8 };      // vignettes de donnees/tasses.png
   const LIGNES = { bas: 0, gauche: 1, droite: 2, haut: 3 };
@@ -234,11 +235,11 @@
     const l = [];
     if (perso.geste >= 0 || transition) return l;
     if (!tasse.portee && tasse.niveau === niv.cle)
-      l.push(["prendre", "Prendre", tasse.x, tasse.y - 14, tasse.sol, () => { tasse.portee = true; }]);
+      l.push(["prendre", "Prendre", tasse.x, tasse.y - 3, tasse.sol, () => { tasse.portee = true; }]);
     if (tasse.portee)
       supports.forEach((s, i) => {
         if (s.niveau === niv.cle)
-          l.push(["poser" + i, "Poser", s.x, s.y - 14, s.sol, () => {
+          l.push(["poser" + i, "Poser", s.x, s.y - 3, s.sol, () => {
             Object.assign(tasse, { portee: false, niveau: s.niveau, x: s.x, y: s.y, sol: s.sol });
           }]);
       });
@@ -284,7 +285,8 @@
         boutons.set(cle, b);
       }
       b.action = a;
-      b.textContent = "✋ " + libelle;
+      b.setAttribute("aria-label", libelle);
+      b.style.setProperty("--d", `${Math.round(DISQUE * k)}px`);
       b.style.left = `${(x - camX) * k}px`;
       b.style.top = `${(y - camY) * k}px`;
       b.classList.toggle("proche", distance(x, sol) <= PORTEE);

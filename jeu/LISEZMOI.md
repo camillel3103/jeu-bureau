@@ -22,8 +22,8 @@ Les personnages viennent directement de `sprites/collegueNN_sheet.png` et `_acti
 | Changer de collègue | P | toucher le prénom en haut à droite |
 | Changer de niveau | marcher au centre de l'escalier hélicoïdal | idem |
 
-**Actions** : un bouton opaque clignote à l'endroit de chaque action possible ; il est jaune quand
-le personnage est à portée (75 cm entre ses pieds et le sol sous l'objet), sinon le toucher affiche
+**Actions** : un disque translucide clignote en fondu (opacité de 0 à 50 %) sur chaque objet ou
+endroit où une action est possible ; il vire au jaune quand le personnage est à portée (75 cm entre ses pieds et le sol sous l'objet), sinon le toucher affiche
 « Trop loin ». Test actuel : prendre la tasse posée sur un bureau de l'accueil (côté fenêtre), la
 porter, la poser sur la table de la salle de pause (ou la remettre à sa place).
 

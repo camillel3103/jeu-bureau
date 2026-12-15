@@ -235,7 +235,8 @@ l'écran (face) ou plus haut (dos) : la main suit. Position de la main par frame
   le personnage, échelle entière (environ 6 m de large visibles).
 - Collisions et calques de profondeur générés par les scripts de cartes ; meubles en volume découpés
   en bandes de profondeur (un meuble long ne passe plus devant un personnage placé à côté).
-- **Actions** : bouton opaque clignotant à l'endroit de l'action (jaune à portée, 75 cm), actif
+- **Actions** : disque translucide clignotant en fondu (opacité 0 à 50 %) sur l'objet (teinte jaune à
+  portée, 75 cm), actif
   seulement à portée ; geste « tendre le bras » orienté vers l'objet. Test : prendre une tasse sur
   un bureau de l'accueil, la porter (dans la main), la poser sur la table de la salle de pause.
 - À trancher : extérieur jouable ou non (jardin, terrasse et trottoir le sont dans le prototype),

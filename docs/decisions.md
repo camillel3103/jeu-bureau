@@ -53,3 +53,4 @@
 - 2026-12-15 : prototype en format portrait sur PC aussi (colonne centrée, rapport 9:16 maxi).
 - 2026-12-15 : profondeur des meubles en volume par bandes de 4 px (corrige le meuble qui passait devant le personnage placé à côté).
 - 2026-12-15 : actions : bouton opaque clignotant à l'endroit de l'action, cliquable seulement à portée (75 cm), touche E au clavier ; objets amovibles retirés de la carte et dessinés par le jeu (tasse de l'accueil).
+- 2026-12-15 : bouton d'action = simple disque translucide clignotant en fondu (opacité 0 à 50 %), centré sur l'objet ; blanc hors de portée, jaune à portée.
