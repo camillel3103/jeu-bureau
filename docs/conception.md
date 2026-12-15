@@ -59,9 +59,38 @@ l'ordre, stabiliser un treillis. Gyroscope (mobile) : niveau à bulle / aplomb d
 
 ## 7. Personnages
 
-| Id | Rôle | Signes distinctifs | Objet fétiche | Validé par l'intéressé |
-|---|---|---|---|---|
-| collegue01 | ? | cheveux courts brun foncé, tempes grisonnantes, peau mate, lunettes fines, grand sourire, polo marine | à définir (verre ? tasse ?) | non |
+| Id | Prénom | Rôle | Signes distinctifs | Objet fétiche | Validé par l'intéressé |
+|---|---|---|---|---|---|
+| collegue01 | Jean-Michel | ingénieur structure | cheveux bruns courts à frange, lunettes rondes fines, moustache grisonnante, pull marron col V, pantalon marine | à définir | non |
+| collegue02 | Alexandre | ingénieur structure | cheveux bruns ondulés en volume, sourcils épais, barbe de quelques jours, pull ocre, pantalon marine, chaussures marron | à définir | non |
+| collegue03 | Adelson | projeteur structure | cheveux châtains mi-longs ondulés, moustache et bouc, tee-shirt noir, jean bleu, chaussures marron ; s'endort debout (scénario) | à définir | non |
+| collegue04 | Florent | projeteur structure | cheveux blonds courts en épis, lunettes rondes noires, yeux bleus, tee-shirt noir à imprimé jaune et vert, montre, jean brut, baskets gris foncé | à définir | non |
+| collegue05 | Héléna | projeteur structure et suivi de chantier | cheveux châtain clair en queue de cheval, boucles d'oreilles, pull noir à manches longues, pantalon bleu nuit, chaussures marron ; un peu plus petite que les autres (~55 px) | à définir | non |
+| collegue06 | Marc | suivi de chantier | cheveux gris ras, barbe grise courte, lunettes rondes écaille, veste zippée rouge, tee-shirt et pantalon bleu nuit, chaussures marron | à définir | non |
+| collegue07 | Eric | suivi de chantier | cheveux poivre et sel courts, moustache foncée et barbe grise, chemise noire à col, pantalon anthracite, chaussures marron ; carrure large | à définir | non |
+| collegue08 | Alexandre K | suivi de chantier | cheveux bruns courts en épis, barbe courte, lunettes rectangulaires gris foncé, pull camionneur bleu marine sur chemise grise, pantalon gris-bleu, chaussures marron foncé ; silhouette élancée | à définir | non |
+| collegue09 | Chrystelle | assistante | cheveux châtains mi-longs ondulés, lunettes rondes (monture brune à reflets bleu-vert), boucles d'oreilles, pull de Noël jacquard (vert, rouge, crème), pantalon noir, bottines marron | à définir | non |
+| collegue10 | Christina | assistante | cheveux longs ondulés brun foncé à mèches grises, lunettes rondes (monture brun-rouge), boucles d'oreilles, pull bleu marine, pantalon gris-vert foncé, chaussures sombres ; carrure large | à définir | non |
+| collegue11 | Jérémie | projeteur structure | cheveux gris en pointes, lunettes rectangulaires noires, moustache et bouc gris, chemise en jean bleue (poches, boutons clairs), jean foncé, chaussures marron | à définir | non |
+| collegue12 | Guillaume | ingénieur structure | « le mage glacé » (il fait froid dans son bureau) : chapeau pointu et longue robe bleu glacier à flocons, liserés blancs, cheveux et barbe blancs, lunettes rondes ; colère = souffle glacé | bâton en attente de fer à béton (crosse + retour en pied) ; grimoire « BAEL » (portrait neutre) | non |
+| collegue13 | Michel | projeteur structure | cheveux courts gris-brun, barbe grise fournie, t-shirt noir à manches courtes, jean foncé, chaussures marron | à définir | non |
+| collegue14 | Camille | ingénieur structure | cheveux châtain clair en bataille, barbe châtain, yeux bleus, chemise blanche à petits pois bleu marine et manches courtes, jean foncé, chaussures marron | à définir | non |
+| collegue15 | Arnaud | dirigeant | cheveux courts brun foncé (front dégarni), barbe de quelques jours grisonnante, chemise bleu ciel manches retroussées, jean foncé, chaussures marron | à définir | non |
+
+Avancement graphique : collegue01 à collegue15 complets (marche, tendre le bras, portraits) ;
+collegue03 a en plus la pose « endormi debout » (respiration + zZ) et le portrait `dormir`.
+Les autres : référence à fournir (une planche 4 vues face/dos/profil + une rangée de 6 portraits,
+comme pour Alexandre ; jamais de photo dans le dépôt).
+
+Style : détaillé (cadre 48x64, d'après la référence du collègue 2), commun à tous.
+
+Portraits de dialogue : 64x81, 6 expressions (neutre, peur, surprise, colere, pleurs, joie),
+palette commune aux 6 ; 7e expression facultative `dormir` (zZ redessiné en glyphe net) ; `collegueNN_portraits.py` -> `collegueNN_portraits.png` (une ligne, 1x).
+
+Animations par personnage : marche 4 directions (planche 3x4) + « tendre le bras » (planche
+`_action`, 2 colonnes : mi-course, bras tendu ; 4 directions). En vue 3/4, « devant » = plus bas à
+l'écran (face) ou plus haut (dos) : la main suit. Position de la main par frame dans
+`collegueNN_mains.json` pour y accrocher l'objet attrapé.
 
 ## 8. Lieux
 
@@ -80,8 +109,8 @@ l'ordre, stabiliser un treillis. Gyroscope (mobile) : niveau à bulle / aplomb d
 
 ## 10. Questions ouvertes
 
-1. Liste des collègues, rôles, traits marquants.
+1. Traits marquants et objets fétiches de chaque collègue (liste et rôles : faits).
 2. Structure : relais ou héros unique ?
 3. Fil conducteur retenu.
-4. Noms affichés des personnages (vrais prénoms ou surnoms ?).
+4. Noms affichés : prénoms fournis (§7) ; confirmer qu'on les affiche tels quels (ou surnoms ?).
 5. Hébergement et mode de partage.
