@@ -1,27 +1,31 @@
 /*
  * Jeu bureau : prototype de jouabilité.
  *
- * Un personnage (collegue01) se déplace en 8 directions sur la carte du RDC et passe à l'étage
- * par l'escalier hélicoïdal. Commandes : clavier (flèches / ZQSD / WASD, Espace ou Maj pour le
- * super-pouvoir) ou tactile (joystick transparent en bas à gauche, bouton en bas à droite).
+ * Un collègue (Jean-Michel par défaut, les 15 sont sélectionnables) se déplace en 8 directions
+ * sur la carte du RDC et passe à l'étage par l'escalier hélicoïdal. Commandes : clavier (flèches /
+ * ZQSD / WASD, Espace ou Maj pour le super pouvoir, P pour changer de collègue) ou tactile
+ * (joystick transparent en bas à gauche, bouton en bas à droite). Format portrait.
  *
  * Données (générées par maps/rdc_map.py et maps/etage_map.py, ne pas modifier à la main) :
  *   window.NIVEAUX.<nom> : grille de collision, calques d'objets (profondeur), escalier, départ.
  * Repère : pixels de la carte (64 px = 1 m) ; la position du personnage est celle de ses pieds.
  *
- * Paramètres d'URL : ?tactile=1 force l'affichage des commandes tactiles, ?debug=1 montre les
- * collisions et les calques.
+ * Paramètres d'URL : ?perso=NN choisit le collègue (01 à 15), ?tactile=1 force l'affichage des
+ * commandes tactiles, ?debug=1 montre les collisions et les calques.
  */
 (() => {
   "use strict";
 
   // ---------------- réglages ----------------
   const VITESSE = 96;            // px/s = 1,5 m/s (marche)
-  const BOOST = 1.8;             // multiplicateur de vitesse du super-pouvoir
-  const DUREE_POUVOIR = 2.5;     // s
-  const RECHARGE = 5;            // s (après la fin de l'effet)
-  const DEMI_L = 6, HAUT = 6;    // boîte de collision aux pieds : 13 x 7 px (~20 x 11 cm)
-  const SPR_W = 32, SPR_H = 40, PIED_X = 16, PIED_Y = 37;   // planche collegue01
+  // super pouvoir provisoire : geste « tendre le bras » (planche _action : mi-course, tendu)
+  const GESTE = [[0, 0.1], [1, 0.45], [0, 0.1]];   // [colonne, durée en s]
+  const DUREE_POUVOIR = GESTE.reduce((a, g) => a + g[1], 0);
+  const RECHARGE = 3;            // s (après la fin du geste)
+  const DEMI_L = 7, HAUT = 6;    // boîte de collision aux pieds : 15 x 7 px (~23 x 11 cm)
+  const SPR_W = 48, SPR_H = 64, PIED_X = 24, PIED_Y = 61;   // planches collegueNN (perso48)
+  const PERSOS = ["Jean-Michel", "Alexandre", "Adelson", "Florent", "Héléna", "Marc", "Eric",
+    "Alexandre K", "Chrystelle", "Christina", "Jérémie", "Guillaume", "Michel", "Camille", "Arnaud"];
   const LIGNES = { bas: 0, gauche: 1, droite: 2, haut: 3 };
   const CYCLE = [0, 1, 0, 2];    // neutre, pas A, neutre, pas B
   const ZONE_MORTE = 0.18;       // joystick
@@ -59,18 +63,19 @@
     joystick: document.getElementById("joystick"),
     manette: document.getElementById("manette"),
     pouvoir: document.getElementById("pouvoir"),
+    perso: document.getElementById("perso"),
   };
 
   let niv = null;                // niveau courant
-  let planche = null;            // planche du personnage
+  const planches = [];           // par collègue : { marche, action }
+  let choix = 0;                 // indice du collègue incarné
   const perso = {
     x: 0, y: 0, dir: "bas", anim: 0, bouge: false,
-    pouvoir: 0,                  // temps d'effet restant (s)
+    pouvoir: -1,                 // temps écoulé dans le geste (s), -1 hors geste
     recharge: 0,                 // temps de recharge restant (s)
   };
   let escalierArme = true;       // évite l'aller-retour immédiat entre niveaux
   let transition = false;
-  const vapeurs = [];            // particules du super-pouvoir
 
   // ---------------- collisions ----------------
   function bloque(x, y) {
@@ -124,6 +129,7 @@
   // e.code donne la touche physique : KeyW = Z en AZERTY, KeyA = Q. On accepte aussi KeyZ / KeyQ.
   addEventListener("keydown", (e) => {
     if (e.code === "Space" || e.code.startsWith("Shift")) { activerPouvoir(); e.preventDefault(); return; }
+    if (e.code === "KeyP" && !e.repeat) { changerPerso(1); return; }
     touches.add(e.code);
     if (e.code.startsWith("Arrow")) e.preventDefault();
   });
@@ -151,8 +157,9 @@
   addEventListener("pointerdown", (e) => {
     if (e.pointerType === "touch" && !document.body.classList.contains("tactile-actif")) activerTactile();
     if (!document.body.classList.contains("tactile-actif")) return;
-    if (e.target === ui.pouvoir || ui.pouvoir.contains(e.target)) return;
-    if (joy.id === null && e.clientX < innerWidth * 0.5 && e.clientY > innerHeight * 0.45) {
+    if (e.target === ui.pouvoir || ui.pouvoir.contains(e.target) || e.target === ui.perso) return;
+    const z = ecran.getBoundingClientRect();
+    if (joy.id === null && e.clientX < z.left + z.width * 0.5 && e.clientY > z.top + z.height * 0.45) {
       joy.id = e.pointerId;
       majManette(e.clientX, e.clientY);
       e.preventDefault();
@@ -162,6 +169,7 @@
   addEventListener("pointerup", (e) => { if (e.pointerId === joy.id) relacherManette(); });
   addEventListener("pointercancel", (e) => { if (e.pointerId === joy.id) relacherManette(); });
   ui.pouvoir.addEventListener("pointerdown", (e) => { e.preventDefault(); activerPouvoir(); });
+  ui.perso.addEventListener("pointerdown", (e) => { e.preventDefault(); e.stopPropagation(); changerPerso(1); });
   addEventListener("contextmenu", (e) => e.preventDefault());
 
   function activerTactile() { document.body.classList.add("tactile-actif"); }
@@ -182,10 +190,20 @@
     return [joy.x * k, joy.y * k];
   }
 
-  // ---------------- super-pouvoir (provisoire : coup de boost café) ----------------
+  // ---------------- super pouvoir (provisoire : tendre le bras) ----------------
   function activerPouvoir() {
-    if (perso.pouvoir > 0 || perso.recharge > 0 || transition) return;
-    perso.pouvoir = DUREE_POUVOIR;
+    if (perso.pouvoir >= 0 || perso.recharge > 0 || transition) return;
+    perso.pouvoir = 0;
+  }
+
+  function colonneGeste(t) {
+    for (const [col, d] of GESTE) { if (t < d) return col; t -= d; }
+    return 0;
+  }
+
+  function changerPerso(pas) {
+    choix = (choix + pas + PERSOS.length) % PERSOS.length;
+    ui.perso.textContent = PERSOS[choix] + " ⟳";
   }
 
   // ---------------- niveaux et escalier ----------------
@@ -193,7 +211,6 @@
     niv = niveaux[nom];
     perso.x = x; perso.y = y; perso.dir = dir;
     ui.niveau.textContent = niv.nom;
-    vapeurs.length = 0;
   }
 
   function verifierEscalier() {
@@ -214,12 +231,13 @@
 
   // ---------------- boucle ----------------
   function maj(dt) {
-    let [vx, vy] = transition ? [0, 0] : direction();
+    const geste = perso.pouvoir >= 0;
+    let [vx, vy] = transition || geste ? [0, 0] : direction();   // immobile pendant le geste
     const m = Math.hypot(vx, vy);
     perso.bouge = m > 0;
-    if (perso.pouvoir > 0) {
-      perso.pouvoir = Math.max(0, perso.pouvoir - dt);
-      if (perso.pouvoir === 0) perso.recharge = RECHARGE;
+    if (geste) {
+      perso.pouvoir += dt;
+      if (perso.pouvoir >= DUREE_POUVOIR) { perso.pouvoir = -1; perso.recharge = RECHARGE; }
     } else if (perso.recharge > 0) perso.recharge = Math.max(0, perso.recharge - dt);
 
     if (perso.bouge) {
@@ -228,37 +246,32 @@
       const actuelleH = perso.dir === "gauche" || perso.dir === "droite";
       if (horiz || (!vert && actuelleH)) perso.dir = vx < 0 ? "gauche" : "droite";
       else perso.dir = vy < 0 ? "haut" : "bas";
-      const v = VITESSE * (perso.pouvoir > 0 ? BOOST : 1);
-      deplacer(vx * v * dt, vy * v * dt);
-      perso.anim += dt * (perso.pouvoir > 0 ? 12 : 7.5) * Math.min(1, m + 0.25);
-      if (perso.pouvoir > 0 && Math.random() < dt * 30)
-        vapeurs.push({ x: perso.x + (Math.random() - 0.5) * 10, y: perso.y - 4, t: 0 });
+      deplacer(vx * VITESSE * dt, vy * VITESSE * dt);
+      perso.anim += dt * 7.5 * Math.min(1, m + 0.25);
     } else {
       perso.anim = 0;
-    }
-    for (let i = vapeurs.length - 1; i >= 0; i--) {
-      vapeurs[i].t += dt;
-      vapeurs[i].y -= dt * 14;
-      if (vapeurs[i].t > 0.6) vapeurs.splice(i, 1);
     }
     if (!transition) verifierEscalier();
 
     // bouton : jauge de recharge
     const b = ui.pouvoir;
-    b.classList.toggle("actif", perso.pouvoir > 0);
+    b.classList.toggle("actif", perso.pouvoir >= 0);
     b.classList.toggle("recharge", perso.recharge > 0);
-    const charge = perso.pouvoir > 0 ? perso.pouvoir / DUREE_POUVOIR : 1 - perso.recharge / RECHARGE;
+    const charge = perso.pouvoir >= 0 ? 1 - perso.pouvoir / DUREE_POUVOIR : 1 - perso.recharge / RECHARGE;
     b.style.setProperty("--charge", `${Math.round(charge * 360)}deg`);
   }
 
   let echelle = 3, vueW = 0, vueH = 0;
 
   function redimensionner() {
+    // format portrait : plein écran sur téléphone, colonne centrée (9:16 au plus large) sur PC
     const dpr = window.devicePixelRatio || 1;
-    ecran.width = Math.round(innerWidth * dpr);
+    const largeur = Math.min(innerWidth, Math.round(innerHeight * 9 / 16));
+    document.documentElement.style.setProperty("--largeur", largeur + "px");
+    ecran.width = Math.round(largeur * dpr);
     ecran.height = Math.round(innerHeight * dpr);
-    // échelle entière : on voit environ 7 m x 5 m sur PC, 6 m de large sur téléphone
-    echelle = Math.max(1, Math.round(Math.min(ecran.width / 440, ecran.height / 320)));
+    // échelle entière : environ 6 m de large visibles
+    echelle = Math.max(2, Math.round(ecran.width / 384));
     vueW = ecran.width / echelle;
     vueH = ecran.height / echelle;
   }
@@ -274,7 +287,7 @@
     // caméra centrée sur le personnage, bornée à la carte
     const borne = (v, taille, vue) => (vue >= taille ? (taille - vue) / 2 : Math.min(Math.max(v, 0), taille - vue));
     let camX = borne(perso.x - vueW / 2, d.largeur, vueW);
-    let camY = borne(perso.y - 16 - vueH / 2, d.hauteur, vueH);
+    let camY = borne(perso.y - 28 - vueH / 2, d.hauteur, vueH);
     camX = Math.round(camX * echelle) / echelle;
     camY = Math.round(camY * echelle) / echelle;
     ctx.setTransform(echelle, 0, 0, echelle, -camX * echelle, -camY * echelle);
@@ -284,8 +297,10 @@
 
     // personnage
     const px = Math.round(perso.x) - PIED_X, py = Math.round(perso.y) - PIED_Y;
-    const col = perso.bouge ? CYCLE[Math.floor(perso.anim) % 4] : 0;
-    ctx.drawImage(planche, col * SPR_W, LIGNES[perso.dir] * SPR_H, SPR_W, SPR_H, px, py, SPR_W, SPR_H);
+    const pl = planches[choix];
+    const [im, col] = perso.pouvoir >= 0 ? [pl.action, colonneGeste(perso.pouvoir)]
+      : [pl.marche, perso.bouge ? CYCLE[Math.floor(perso.anim) % 4] : 0];
+    ctx.drawImage(im, col * SPR_W, LIGNES[perso.dir] * SPR_H, SPR_W, SPR_H, px, py, SPR_W, SPR_H);
 
     // calques d'objets situés devant le personnage (clé de profondeur > pieds)
     for (const [cle, x, y, w, h, ax, ay] of d.objets) {
@@ -293,15 +308,6 @@
       if (x > px + SPR_W || x + w < px || y > py + SPR_H || y + h < py) continue;
       ctx.drawImage(niv.imObjets, ax, ay, w, h, x, y, w, h);
     }
-
-    // vapeur du super-pouvoir
-    for (const v of vapeurs) {
-      ctx.globalAlpha = 0.7 * (1 - v.t / 0.6);
-      ctx.fillStyle = "#f4efe6";
-      const r = 1 + v.t * 4;
-      ctx.fillRect(Math.round(v.x - r / 2), Math.round(v.y - r / 2), Math.ceil(r), Math.ceil(r));
-    }
-    ctx.globalAlpha = 1;
   }
 
   function dessinerDebug() {
@@ -329,11 +335,15 @@
   // ---------------- démarrage ----------------
   async function demarrer() {
     redimensionner();
-    const [p, ...ims] = await Promise.all([
-      charger("../sprites/collegue01_sheet.png"),
-      ...Object.values(niveaux).flatMap((n) => [charger(n.carte), charger(n.objets)]),
+    const num = (i) => String(i + 1).padStart(2, "0");
+    const [persos, ims] = await Promise.all([
+      Promise.all(PERSOS.map((_, i) => Promise.all([
+        charger(`../sprites/collegue${num(i)}_sheet.png`), charger(`../sprites/collegue${num(i)}_action.png`)]))),
+      Promise.all(Object.values(niveaux).flatMap((n) => [charger(n.carte), charger(n.objets)])),
     ]);
-    planche = p;
+    persos.forEach(([marche, action]) => planches.push({ marche, action }));
+    const demande = parseInt(params.get("perso"), 10);
+    changerPerso(demande >= 1 && demande <= PERSOS.length ? demande - 1 : 0);
     Object.values(niveaux).forEach((n, i) => {
       n.imCarte = ims[2 * i];
       n.imObjets = ims[2 * i + 1];
@@ -341,7 +351,7 @@
     });
     const dep = niveaux.rdc.donnees.depart;
     entrer("rdc", dep.x, dep.y, "bas");
-    window.__jeu = { perso, niveaux, get niveau() { return niv; }, activerPouvoir };   // tests
+    window.__jeu = { perso, niveaux, get niveau() { return niv; }, get choix() { return PERSOS[choix]; }, activerPouvoir };   // tests
     requestAnimationFrame(boucle);
   }
 

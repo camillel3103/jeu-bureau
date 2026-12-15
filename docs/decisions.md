@@ -9,7 +9,39 @@
 - 2026-12-14 : moteur de rendu commun `maps/rendu3d.py` ; carte de l'étage dans le même repère que le RDC (moquette bleu-vert, vide sur l'accueil avec RDC estompé, 4 postes supprimés et îlot décalé de 80 cm).
 - 2026-12-14 : partie basse de l'étage (autres bureaux, escalier droit du sas) hors carte ; cartes RDC et étage de même taille.
 - 2026-12-14 : repro de l'étage conservée (traceur, plieuse, découpeuse) ; terrasse en béton confirmée (les lignes rouges du plan étaient d'anciennes lames bois, inexistantes).
+- 2026-12-14 : action « tendre le bras » = 2 frames par direction (mi-course, tendu), droite = miroir de gauche ; ancrage de la main exporté en JSON.
+- 2026-12-14 : abandon du chibi 32x40 (trop rétro) ; personnages détaillés en cadre 48x64 (figure ~26x60), d'après une référence fournie par l'utilisateur, extraite en texte par script.
+- 2026-12-14 : collègue 2 en pull ocre (au lieu de la chemise blanche de la référence).
+- 2026-12-14 : échelle 64 px/m confirmée avec les personnages détaillés (vérifiée en situation dans le pôle chantier).
+- 2026-12-14 : portraits de dialogue 64x81, 6 expressions par personnage : neutre, peur, surprise, colere, pleurs, joie.
+- 2026-12-14 : liste des 15 collègues et de leurs rôles arrêtée (voir conception.md §6) ; fichiers toujours numérotés collegueNN.
+- 2026-12-14 : moteur commun perso48.py ; lettres à rôle fixe pour partager les motifs (bras tendus) entre personnages.
+- 2026-12-14 : références de résolution différente rééchantillonnées pour une largeur de tête commune (~26 px) ; portraits calés en bas dans 64x81.
+- 2026-12-14 : collègue 1 (Jean-Michel) refait en style détaillé d'après sa planche de référence ; chibi abandonné.
+- 2026-12-14 : 7e expression facultative « dormir » et pose « endormi debout » (Adelson) pour les besoins du scénario ; le zZ est un effet partagé (effets.py), ancré par un JSON, pas dessiné dans le sprite.
+- 2026-12-14 : extraction des portraits : les éléments étroits de la planche (zZ, annotations) sont ignorés ; larmes bleues seulement pour les expressions listées (cernes violettes conservées).
+- 2026-12-14 : portraits trop hauts (référence cadrée serré) : extraits plus étroits pour tenir dans 81 px, puis recentrés dans 64 (Florent : 62 de large).
+- 2026-12-14 : tailles des personnages : la largeur de tête est commune (~26 px) ; la hauteur suit la référence (Héléna ~55 px, plus petite que les autres).
+- 2026-12-14 : nettoyage de silhouette dans perso48 (contour en pointillés et pixels sombres en pointe retirés), appliqué à tous les personnages.
+- 2026-12-14 : portraits : la règle des larmes bleues touche aussi les gris (barbe) ; les zones grises reprennent alors l'extraction sans bleus (Eric).
+- 2026-12-14 : hauteur des figures plafonnée à ~60 px (cadre 64) : une référence élancée garde ses proportions avec une tête plus petite (Alexandre K ~23 px).
+- 2026-12-15 : vêtement à motifs (pull jacquard de Chrystelle) : sprite classé par familles de couleur ; portraits avec plus de couleurs (option du nombre de couleurs dans extraire_portraits) et zone du vêtement resaturée.
+- 2026-12-15 : haut à manches courtes (Michel) : les motifs de bras tendu partagés gardent la manche près de l'épaule, l'avant-bras passe en peau (`manche_courte()` dans collegue13.py).
+- 2026-12-15 : vêtement blanc sans contour sur fond blanc (Camille) : option `strict` d'extraire_portraits (fond = blanc pur, détecté en pleine résolution) ; motif à pois reposé en trame régulière dans le sprite.
+- 2026-12-15 : accessoire à forme imposée (bâton de Guillaume) : retiré de l'extraction et redessiné par gabarit dans le script, posé après les poses pour rester identique sur toutes les frames ; le bras tendu est alors le bras libre.
+- 2026-12-15 : texte à garder lisible dans un portrait (« BAEL ») : réécrit par script en police pixel 3x5 au lieu de l'extraction.
+- 2026-12-15 : scénario « ECB – La débandade » (titre provisoire) : Arnaud passe un savon, donne une journée à l'équipe et part sur chantier ; débriefing à son retour selon le score de chaque niveau.
+- 2026-12-15 : relais de personnages, un niveau par collègue, ordre imposé ; horloge de la journée affichée au début de chaque niveau.
+- 2026-12-15 : vrais prénoms des collègues affichés dans le jeu.
+- 2026-12-15 : deux jauges seulement : chiffre d'affaires et ambiance de travail ; 3 fins selon leur croisement (à affiner).
+- 2026-12-15 : format portrait, joystick virtuel en bas à gauche, bouton super pouvoir en bas à droite ; super pouvoir propre à chaque personnage, sur jauge de recharge.
+- 2026-12-15 : code de sauvegarde (format ECB-…) affiché en fin de niveau ; il stocke le niveau atteint et les scores CA / ambiance de chaque niveau joué (longueur à fixer : 5 caractères ne suffisent pas).
+- 2026-12-15 : ancien sprite chibi du collègue 1 et moteur `sprite32.py` supprimés (remplacés par `perso48.py` et `collegue01.py`).
+- 2026-12-15 : 14 niveaux (un par collègue sauf Guillaume, guide transverse), ordre et horaires fixés (8h30 à 17h00, un niveau par demi-heure, pause de 11h30 à 14h00) ; introduction non jouable à 8h00, débriefing à 17h30 (voir conception.md §2).
+- 2026-12-15 : Arnaud supprime les « jours MM » dans l'introduction ; Michel les rétablit au niveau 13.
+- 2026-12-15 : jauges CA et ambiance sur 100, modifiées en direct par les actions (une action peut toucher l'une, l'autre ou les deux).
 - 2026-12-15 : prototype jouable `jeu/` en Canvas 2D sans dépendance (pas de Phaser pour l'instant) ; ouvrable en `file://`.
 - 2026-12-15 : collisions et calques de profondeur générés par les scripts de cartes (`bloque()`, capture de la file de dessin) ; cartes PNG inchangées.
 - 2026-12-15 : commandes tactiles : joystick transparent en bas à gauche, bouton super-pouvoir en bas à droite ; clavier flèches/ZQSD/WASD + Espace.
-- 2026-12-15 : changement de niveau en marchant au centre de l'escalier hélicoïdal ; super-pouvoir provisoire = boost de vitesse.
+- 2026-12-15 : changement de niveau en marchant au centre de l'escalier hélicoïdal ; personnage du prototype : Jean-Michel (collegue01, 48x64), les 15 collègues sélectionnables pour test ; super pouvoir provisoire = geste « tendre le bras ».
+- 2026-12-15 : prototype en format portrait sur PC aussi (colonne centrée, rapport 9:16 maxi).
