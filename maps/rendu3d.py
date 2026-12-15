@@ -51,7 +51,9 @@ class C:
     obst = None          # masque des obstacles au sol (collisions du jeu)
     ref = None           # copie de l'image avant le dessin d'un objet (capture des calques)
     capture = False      # True : chaque objet de la file est aussi mémorisé comme calque
-    sprites = []         # calques capturés : (clé de profondeur, x, y, image RGBA)
+    sprites = []         # calques capturés : (clé de profondeur, x, y, image RGBA, volume)
+    volumes = []         # pendant une capture : (haut d'empreinte, hauteur) des box3d dessinés
+    points = {}          # points d'intérêt exportés pour le jeu (objets amovibles, actions)
 
 
 def set_img(im):
@@ -184,6 +186,7 @@ def capture(key, fn):
         return
     import numpy as np
     C.ref = C.img.copy()
+    C.volumes = []
     fn()
     a, b = np.asarray(C.img), np.asarray(C.ref)
     C.ref = None
@@ -193,7 +196,8 @@ def capture(key, fn):
     ys, xs = np.nonzero(diff)
     l, t, r, b_ = xs.min(), ys.min(), xs.max() + 1, ys.max() + 1
     rgba = np.dstack([a[t:b_, l:r], (diff[t:b_, l:r] * 255).astype(np.uint8)])
-    C.sprites.append((int(key), int(l), int(t), Image.fromarray(rgba, "RGBA")))
+    vol = (min(v[0] for v in C.volumes), max(v[1] for v in C.volumes)) if C.volumes else None
+    C.sprites.append((int(key), int(l), int(t), Image.fromarray(rgba, "RGBA"), vol))
 
 
 OUTL = (64, 60, 56)
@@ -207,6 +211,8 @@ def box3d(box, h, top, front, outline=OUTL, hi=None, grain=None, sh=True):
     """Meuble parallélépipédique : empreinte box, hauteur h (px). Renvoie le dessus (l, t, r, b)."""
     l, t, r, b = [round(v) for v in box]
     bloque([l, t, r, b])
+    if C.ref is not None:
+        C.volumes.append((t, h))
     if sh:
         shadow("rect", [l + 3, t + 2, r + 4, b + 4])
     C.d.rectangle([l, b - h, r, b], fill=front, outline=outline)
@@ -487,8 +493,12 @@ def table_round(cx, cy, r, h=8, top=OAK, side=OAK_F):
             C.d.line([(x0, yy), (min(cx + half, x0 + random.uniform(10, 26)), yy)], fill=OAK_D)
 
 
-def clutter(cx, cy, facing, k, reach=30, dh=8, chantier=True):
-    """Matériel d'un poste de travail ; (cx, cy) = chaise, l'utilisateur regarde 'facing'."""
+def clutter(cx, cy, facing, k, reach=30, dh=8, chantier=True, tasse=None):
+    """Matériel d'un poste de travail ; (cx, cy) = chaise, l'utilisateur regarde 'facing'.
+
+    tasse : si un nom est donné, la tasse n'est pas dessinée dans la carte : c'est un objet
+    amovible du jeu, exporté comme point d'intérêt (position, couleur, hauteur du plan).
+    """
     fx, fy = vec(facing)
     lx, ly = -fy, fx
 
@@ -503,7 +513,11 @@ def clutter(cx, cy, facing, k, reach=30, dh=8, chantier=True):
         plan_roll(*at(-38, 6), horizontal=(fx == 0))
     if k % 2 == 0:
         phone(*at(36, -2))
-    mug(*at(-19, -1), MUGS[k % len(MUGS)])
+    if tasse:
+        x, y = at(-19, -1)
+        C.points[tasse] = {"x": round(x), "y": round(y), "sol": round(y + dh), "couleur": k % len(MUGS)}
+    else:
+        mug(*at(-19, -1), MUGS[k % len(MUGS)])
     monitor3d(*at(0, 8), facing)
 
 
@@ -625,7 +639,20 @@ def grille(img, rooms, path):
 
 
 # ======================= EXPORT POUR LE JEU =======================
+TASSE_W, TASSE_H, TASSE_X, TASSE_Y = 12, 12, 6, 8      # vignette d'une tasse, point d'ancrage
+
+
+def export_tasses(out):
+    """Planche des tasses (une par couleur de MUGS), pour les objets amovibles du jeu."""
+    out.mkdir(parents=True, exist_ok=True)
+    garde = C.img, C.d
+    set_img(Image.new("RGBA", (TASSE_W * len(MUGS), TASSE_H), (0, 0, 0, 0)))
+    for i, col in enumerate(MUGS):
+        mug(i * TASSE_W + TASSE_X, TASSE_Y, col)
+    C.img.save(out / "tasses.png")
+    C.img, C.d = garde
 CASE = 4                 # taille d'une case de collision (px) = 6,25 cm
+BANDE = 4                # hauteur des bandes de profondeur des meubles en volume (px)
 
 
 def export_jeu(nom, interdit, escalier, depart=None):
@@ -645,6 +672,8 @@ def export_jeu(nom, interdit, escalier, depart=None):
     from pathlib import Path
     out = Path(__file__).parent.parent / "jeu" / "donnees"
     out.mkdir(parents=True, exist_ok=True)
+    if nom == "rdc":
+        export_tasses(out)
 
     bloc = np.asarray(C.mask) > 0
     bloc |= np.array(C.face, dtype=bool).T
@@ -673,7 +702,21 @@ def export_jeu(nom, interdit, escalier, depart=None):
     objets = []
     for s, (ax, ay) in zip(sprites, pos):
         atlas.paste(s[3], (ax, ay))
-        objets.append([s[0], s[1], s[2], s[3].width, s[3].height, ax, ay])
+        cle, x0, y0, im, vol = s
+        if vol is None:
+            objets.append([cle, x0, y0, im.width, im.height, ax, ay])
+            continue
+        # meuble en volume : découpé en bandes de BANDE lignes ; une ligne d'écran y du dessus
+        # correspond au sol en y + hauteur. Profondeur d'une bande = sol de sa dernière ligne,
+        # bornée par le haut de l'empreinte (rien n'est derrière le meuble) et la clé (bas).
+        haut_emp, hauteur = vol
+        alpha = np.asarray(im.getchannel("A"))
+        for dy in range(0, im.height, BANDE):
+            hb = min(BANDE, im.height - dy)
+            if not alpha[dy:dy + hb].any():
+                continue
+            prof = min(cle, max(haut_emp, y0 + dy + hb - 1 + hauteur))
+            objets.append([int(prof), x0, y0 + dy, im.width, hb, ax, ay + dy])
     objets.sort()
     atlas.save(out / f"{nom}_objets.png")
 
@@ -682,6 +725,8 @@ def export_jeu(nom, interdit, escalier, depart=None):
             "objets": objets, "escalier": {"x": round(cx), "y": round(cy), "r": round(r)}}
     if depart:
         data["depart"] = {"x": depart[0], "y": depart[1]}
+    if C.points:
+        data["points"] = C.points
     (out / f"{nom}.js").write_text(
         "// Généré par maps/" + nom + "_map.py (export_jeu de rendu3d.py) : ne pas modifier à la main.\n"
         f"window.NIVEAUX = window.NIVEAUX || {{}};\nwindow.NIVEAUX.{nom} = {json.dumps(data, separators=(',', ':'))};\n")

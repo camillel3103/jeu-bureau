@@ -331,6 +331,7 @@ def pause_table():
         d.ellipse([cx + dx - 3, cy + dy - 3, cx + dx + 3, cy + dy + 3], fill=c, outline=(80, 50, 30))
     for (dx, dy, i) in [(-12, 30, 0), (12, 58, 1), (-10, 150, 3), (11, 120, 2)]:
         mug(cx + dx, t + dy, MUGS[i])
+    C.points["table_pause"] = {"x": cx - 12, "y": t + 80, "sol": t + 80 + 8}     # où poser la tasse
     d.rectangle([cx - 13, b - 34, cx + 13, b - 14], fill=(236, 220, 190), outline=(140, 110, 70))
     d.ellipse([cx - 9, b - 30, cx - 1, b - 24], fill=(214, 160, 80), outline=(140, 96, 40))
     d.ellipse([cx + 1, b - 26, cx + 9, b - 18], fill=(214, 160, 80), outline=(140, 96, 40))
@@ -436,7 +437,7 @@ def accueil():
     oak3d(R(954, 1012, 114, 200))
     for (x0, x1, y0, y1, f, k) in [(927, 950, 150, 171, "+x", 7), (1015, 1037, 151, 172, "-x", 8)]:
         cx, cy = P((x0 + x1) / 2, (y0 + y1) / 2)
-        clutter(cx, cy, FACING[f], k, reach=38, chantier=False)
+        clutter(cx, cy, FACING[f], k, reach=38, chantier=False, tasse="tasse" if k == 7 else None)
 
 
 def comptoir():

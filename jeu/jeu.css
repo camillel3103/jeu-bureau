@@ -63,3 +63,27 @@ body.tactile-actif .tactile { display: block; }
 #pouvoir span { display: inline-block; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .6)); }
 #pouvoir.actif { border-color: #ffd36a; box-shadow: 0 0 16px rgba(255, 200, 80, .8); }
 #pouvoir.recharge span { opacity: .45; }
+
+/* ---------- actions : bouton opaque clignotant à l'endroit de l'action ---------- */
+.action {
+  position: absolute; transform: translate(-50%, -100%);
+  padding: 5px 10px; border-radius: 14px; border: 2px solid #3a2a10;
+  background: #e8e4da; color: #3a2a10; font: bold 14px system-ui, sans-serif; white-space: nowrap;
+  box-shadow: 0 2px 0 #3a2a10; cursor: pointer; touch-action: none;
+  animation: clignote 0.9s steps(1) infinite;
+}
+.action.proche { background: #ffd34d; animation-duration: 0.5s; }
+@keyframes clignote { 50% { background: #fff; } }
+.action.proche { animation-name: clignote-proche; }
+@keyframes clignote-proche { 50% { background: #fff6c8; } }
+.action::after {             /* petite pointe vers l'objet */
+  content: ""; position: absolute; left: 50%; bottom: -8px; margin-left: -6px;
+  border: 6px solid transparent; border-top-color: #3a2a10; border-bottom: 0;
+}
+#bulle {
+  position: absolute; top: 56px; left: 50%; transform: translateX(-50%);
+  padding: 6px 12px; border-radius: 8px; background: rgba(0, 0, 0, .7); color: #fff;
+  font: bold 14px system-ui, sans-serif; opacity: 0; transition: opacity .2s; pointer-events: none;
+}
+#bulle.visible { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .action { animation: none; } }
