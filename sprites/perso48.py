@@ -83,6 +83,33 @@ def marge_gauche(g, n):
     return [["."] * n + r for r in g]
 
 
+def haut_commun(g, src, y1, x0=0, x1=None):
+    """Recopie dans g les lignes 0..y1 de src (colonnes x0..x1), les deux grilles calées par
+    les pieds : tête (et buste) identiques sur toutes les frames d'une même direction."""
+    d = len(src) - len(g)
+    x1 = len(g[0]) - 1 if x1 is None else x1
+    for y in range(max(0, -d), y1 + 1):
+        for x in range(x0, x1 + 1):
+            g[y][x] = src[y + d][x] if x < len(src[y + d]) else "."
+    return g
+
+
+def front_propre(g, y0, y1, sombres, peau, ton, n=2):
+    """Profil regard à droite : les n derniers pixels de chaque ligne (front, nez), s'ils sont
+    sombres (peau ombrée ou cheveux classés là par l'extraction) et précédés de peau, passent
+    au ton donné. Le contour ajouté au rendu suffit à dessiner le bord du visage."""
+    for y in range(y0, y1 + 1):
+        r = g[y]
+        fin = max((x for x, c in enumerate(r) if c != "."), default=-1)
+        x = fin
+        while x >= 0 and fin - x < n and r[x] in sombres:
+            x -= 1
+        if x < fin and x >= 0 and r[x] in peau:
+            for i in range(x + 1, fin + 1):
+                r[i] = ton
+    return g
+
+
 # ======================= RENDU =======================
 def nettoie(g, p):
     """Bruit d'extraction (pixels isolés, halo autour des pieds) + reflet haut-gauche du haut."""

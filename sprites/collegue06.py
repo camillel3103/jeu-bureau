@@ -304,8 +304,10 @@ def profil_debout():
 
 
 def profil_pas_b():
-    """Même pose que le pas A, jambe proche et jambe éloignée inversées par l'ombrage."""
-    g = grille(VUE_PROFIL_PAS_A)
+    """Même pose que le pas A (même vue, donc même contour), jambe proche et jambe éloignée
+    inversées par l'ombrage. La 2e vue de marche de la référence (VUE_PROFIL_PAS_A) n'est plus
+    utilisée : son contour différait trop du pas A."""
+    g = grille(VUE_PROFIL_PAS)
     remplace(g, 0, 45, 10, len(g) - 1, {"Q": "R", "q": "Q", "o": "O", "O": "P"})
     remplace(g, 11, 45, LARGE_PROFIL - 1, len(g) - 1, {"R": "Q", "Q": "q", "O": "o", "P": "O"})
     return g
