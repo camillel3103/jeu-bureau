@@ -12,7 +12,56 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
   **Le lire avant tout travail de fond** ; y reporter toute décision de conception.
 - `docs/decisions.md` : journal daté des décisions prises (une ligne par décision).
 - `sprites/` : générateurs Python des personnages + planches produites.
-  - `sprite32.py` : moteur de sprites 32x40 (référence actuelle) + collègue n°1.
+  - `perso48.py` : **moteur des personnages détaillés 48x64** (rendu, contour, nettoyage, planches,
+    gifs, motifs de bras partagés). Rôles des lettres communs : haut `a b B c C D`, peau `k Z z s S L`,
+    pantalon `q Q R`, chaussures `o O P`, cheveux `h H i I`.
+  - `collegueNN.py` : un personnage (palette, vues en texte, retouches, poses) ; produit
+    `_sheet.png` (marche), `_action.png` (tendre le bras), `_mains.json` (ancrage de la main).
+    Faits : `collegue01.py` (Jean-Michel), `collegue02.py` (Alexandre), `collegue03.py` (Adelson,
+    avec en plus la pose « endormi debout » : `_dodo.png` 2 frames de respiration + `_dodo.json` = ancrage du zZ).
+  - `collegue04.py` (Florent) : cheveux blonds séparés de la peau par une règle de teinte avant
+    le k-means (G-B > R-G : cheveux), k-means ensuite par matière.
+  - `collegue05.py` (Héléna) : référence sans profil à l'arrêt -> profil debout reconstruit,
+    2e pas = 1er pas avec ombrage des jambes inversé.
+  - `collegue06.py` (Marc) : même cas qu'Héléna (profils en miroir, profil debout reconstruit).
+  - `collegue07.py` (Eric) : idem (profils en miroir) ; carrure large (~35 px).
+  - `collegue08.py` (Alexandre K) : silhouette élancée -> tête ~23 px pour tenir en ~60 px de haut ;
+    profil de gauche (pas court) retourné = profil neutre.
+  - `collegue09.py` (Chrystelle) : pull de Noël jacquard classé par familles de couleur (noir, vert,
+    crème, bordeaux, rouge, vieux rose) ; profils en miroir (profil debout reconstruit).
+    Portraits : 46 couleurs + 12 tons propres au pull, resaturé (motif brouillé par le moyennage).
+  - `collegue10.py` (Christina) : carrure large (34 px) ; profils en miroir (profil debout reconstruit) ;
+    référence de face/dos avec un pied levé -> jambe gauche refaite en miroir de la droite.
+    Portraits : peur repris de l'extraction sans bleus (iris bleuis), liseré clair des bords du pull retiré.
+  - `collegue11.py` (Jérémie) : cheveux gris et chemise bleue ; boutons classés à part (sinon ils
+    deviennent le reflet D) ; profils en miroir ; de dos, pied levé -> jambe droite en miroir.
+    Portraits : extraction sans bleus, larmes et sueur reprises seulement sur la peau.
+  - `collegue12.py` (Guillaume, « le mage glacé ») : bâton (attente de fer à béton) non extrait,
+    redessiné par gabarit (`baton()` : crosse, fût crénelé, retour en pied) identique sur toutes les
+    frames, derrière la main qui le tient ; bras tendu = bras libre (motifs partagés en miroir de face
+    et de dos) ; profil : pieds sous la robe redessinés. Portraits : « BAEL » réécrit en police 3x5
+    sur le grimoire, souffle glacé redessiné (trop clair, mangé par le détourage).
+  - `collegue13.py` (Michel) : t-shirt à manches courtes -> `manche_courte()` repasse en peau
+    l'avant-bras des motifs de bras partagés (à réutiliser pour tout haut à manches courtes) ;
+    profils en miroir ; de dos, jambe droite en miroir. Portraits : comme Jérémie.
+  - `collegue14.py` (Camille) : chemise blanche à pois : chemise lissée avant le k-means, pois reposés
+    en trame régulière (`pois()`) ; manches courtes ; profils en miroir ; face et dos, jambe gauche en miroir.
+    Portraits : `fond=strict` (chemise blanche collée au fond blanc), 58 px de large recadrés à 81 lignes.
+  - `collegue15.py` (Arnaud) : chemise manches retroussées (`manche_courte()` avec manche plus longue) ;
+    profils en miroir ; face et dos, jambe gauche en miroir. Portraits : 64 px recadrés à 81 lignes.
+  - `effets.py` : effets partagés (zZ animé 16x16, glyphe zZ des portraits).
+  - `portraits.py` : rendu des portraits de dialogue ; `collegue02_portraits.py` = données (texte).
+  - `outils/extraire_portraits.py` : rangée de portraits de référence -> module `collegueNN_portraits.py`
+    (6e argument optionnel : nombre de couleurs du k-means, 32 par défaut ; 7e : `strict` pour un
+    vêtement blanc sans contour contre le fond blanc).
+  - `outils/extraire_ref.py` : image de référence (pixel art redimensionné) -> texte par matière.
+    L'image de référence n'est jamais versionnée ; seul le texte produit l'est.
+  - Procédure pour un nouveau collègue (cf. `collegue01.py`) : grille de la planche 4 vues ;
+    rééchantillonner pour une tête d'environ 26 px de large (figure de ~60 px de haut) ; k-means des
+    couleurs ; nommer chaque couleur par rôle ; vues en texte ; poses de marche et de bras ;
+    portraits avec `outils/extraire_portraits.py`.
+    Contrôle final sur crop agrandi : aucun pixel sombre isolé ni pointe sur la silhouette
+    (le moteur en retire l'essentiel ; corriger le texte des vues pour le reste), liserés des portraits.
   - `perso_test.py` : ancien test 16x24 (abandonné, gardé pour mémoire).
 - `maps/` : générateurs des cartes + images produites.
   - `rendu3d.py` : moteur commun (conversion plan -> carte, murs 3/4, mobilier, file de dessin,
@@ -23,11 +72,16 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
 
 ## Conventions graphiques (validées)
 
-- **Échelle** : 64 px = 1 m ; tuile de 16 px = 25 cm.
-- **Personnages** : 32x40 px, style chibi (grosse tête), contour « sélectif » teinté par matière
-  (pas de noir pur), 3-4 tons par matière, lumière venant du haut-gauche, ombre portée ovale au sol.
+- **Échelle** : 64 px = 1 m ; tuile de 16 px = 25 cm (confirmée avec les personnages 48x64).
+- **Personnages** : cadre 48x64 px, figure ~26x60 (environ 4,5 têtes, style détaillé, plus le chibi
+  32x40 jugé trop rétro), pieds sur la ligne 61. Contour sombre teinté par matière (pas de noir pur),
+  4-6 tons par matière, lumière venant du haut-gauche, ombre portée ovale au sol.
+  Silhouette nettoyée au rendu (`perso48.rendu`) : pas de tronçon de contour de moins de 3 px ni de
+  pixel sombre en pointe (un seul voisin).
   Planche : 3 colonnes (neutre, pas A, pas B) x 4 lignes (bas, gauche, droite, haut).
   Cycle de marche : neutre, A, neutre, B.
+- **Portraits de dialogue** : 64x81 (calés en bas si plus courts), 6 expressions
+  (neutre, peur, surprise, colere, pleurs, joie), + `dormir` en 7e si le scénario le demande.
 - **Cartes** : vue 3/4 : murs blancs avec face visible sous chaque mur (FACE_H = 18 px, plinthe),
   sol gris clair uni au RDC (pas de joints), moquette bleu-vert à l'étage (rares pixels gris), mobilier en volume (dessus décalé vers le haut de sa hauteur
   + face avant), ombre portée par assombrissement du sol, objets dessinés triés par bas d'empreinte.
@@ -58,8 +112,9 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
   Humour sur les situations du métier plutôt que sur les défauts des personnes.
 - Aucun vrai nom de client, de maître d'ouvrage ou de projet.
 - **Ne jamais committer de photos des collègues** : elles servent seulement de référence en
-  conversation. Les personnages portent leurs **vrais prénoms** (décision du 2026-12-15) ; un
-  collègue dont le prénom n'est pas encore connu reste désigné par un numéro (`collegue01`…).
+  conversation. Les personnages portent leurs **vrais prénoms** (décision du 2026-12-15) ;
+  les fichiers restent numérotés (`collegue01`…) ; la correspondance numéro -> prénom -> rôle
+  est dans `docs/conception.md` §6.
 
 ## Technique (prévu, pas encore commencé)
 
