@@ -65,7 +65,11 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
     (le moteur en retire l'essentiel ; corriger le texte des vues pour le reste), liserés des portraits.
   - `perso_test.py` : ancien test 16x24 (abandonné, gardé pour mémoire).
 - `maps/` : générateurs des cartes + images produites.
+  - `rendu3d.py` : moteur commun (conversion plan -> carte, murs 3/4, mobilier, file de dessin,
+    image quadrillée). Toute évolution du style se fait ici, pour les deux niveaux.
   - `rdc_map.py` : carte du rez-de-chaussée (depuis le plan d'archi, tourné de 90° horaire).
+  - `etage_map.py` : carte de l'étage, même repère que le RDC (superposition au pixel près).
+    Utilise `rdc_map.png` estompé en fond : **lancer `rdc_map.py` avant `etage_map.py`**.
 
 ## Conventions graphiques (validées)
 
@@ -79,20 +83,29 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
   Cycle de marche : neutre, A, neutre, B.
 - **Portraits de dialogue** : 64x81 (calés en bas si plus courts), 6 expressions
   (neutre, peur, surprise, colere, pleurs, joie), + `dormir` en 7e si le scénario le demande.
-- **Cartes** : vue de dessus avec face de mur visible sous les murs (10 px), sol gris clair,
-  mobilier avec ombre portée décalée (+2, +3).
+- **Cartes** : vue 3/4 : murs blancs avec face visible sous chaque mur (FACE_H = 18 px, plinthe),
+  sol gris clair uni au RDC (pas de joints), moquette bleu-vert à l'étage (rares pixels gris), mobilier en volume (dessus décalé vers le haut de sa hauteur
+  + face avant), ombre portée par assombrissement du sol, objets dessinés triés par bas d'empreinte.
+  Objets adossés à un mur nord : posés au pied de la face (`face_bottom`). Écrans : dalle visible
+  seulement quand l'utilisateur regarde vers le haut. Pas de tapis, pas de portes intérieures
+  (portes dynamiques éventuelles plus tard, côté moteur).
 - Tout le pixel art est **généré par script** (texte -> pixels). Ne pas retoucher les PNG à la main :
   modifier le script et régénérer. Vérifier visuellement le rendu (crop agrandi) avant de livrer.
 - Livrer à l'utilisateur les versions agrandies (x2 à x8) ; la version 1x sert au moteur.
 
-## Carte RDC : repères
+## Cartes : repères
 
-- Conversion plan -> carte dans `rdc_map.py` : `U(y)`, `V(x)` (pixels du plan d'origine, ~2,707 cm/px).
+- Conversion plan -> carte dans `rendu3d.py` : `U(y)`, `V(x)` (pixels du plan RDC d'origine, ~2,707 cm/px).
+- Plan d'étage (~1,536 cm/px) ramené au plan RDC par `XE()` / `YE()` dans `etage_map.py`, calage
+  vérifié sur les velux communs aux deux plans.
+- Étage : vide au-dessus de l'accueil (RDC estompé visible), faux-plafonds du RDC vus d'en haut en
+  blanc, garde-corps vitrés. La partie basse de l'étage (autres bureaux, accès par l'escalier droit
+  du sas) est hors jeu : damier sombre ; les deux cartes gardent la même taille (640x2080).
 - Orientation : jardin/terrasse en haut, boulevard en bas.
 - `rdc_grille.png` : quadrillage 1 m, cases notées « ligne.colonne » (ex. 9.2). L'utilisateur
   désigne les éléments à modifier avec ces repères.
-- Un étage est prévu : les deux escaliers (colimaçon de l'entrée, escalier droit du sas) devront
-  coïncider avec ceux du plan d'étage.
+- L'escalier hélicoïdal est dessiné au même endroit sur les deux cartes (changement de niveau).
+  L'escalier droit du sas mène à d'autres bureaux, hors carte.
 
 ## Règles de contenu (jeu partagé)
 
