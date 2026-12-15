@@ -30,6 +30,9 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
   - `collegue09.py` (Chrystelle) : pull de Noël jacquard classé par familles de couleur (noir, vert,
     crème, bordeaux, rouge, vieux rose) ; profils en miroir (profil debout reconstruit).
     Portraits : 46 couleurs + 12 tons propres au pull, resaturé (motif brouillé par le moyennage).
+  - `collegue10.py` (Christina) : carrure large (34 px) ; profils en miroir (profil debout reconstruit) ;
+    référence de face/dos avec un pied levé -> jambe gauche refaite en miroir de la droite.
+    Portraits : peur repris de l'extraction sans bleus (iris bleuis), liseré clair des bords du pull retiré.
   - `effets.py` : effets partagés (zZ animé 16x16, glyphe zZ des portraits).
   - `sprite32.py` : ancien moteur chibi 32x40, obsolète (ne plus lancer).
   - `portraits.py` : rendu des portraits de dialogue ; `collegue02_portraits.py` = données (texte).
