@@ -13,6 +13,11 @@
  * Actions : un bouton opaque clignote à l'endroit de chaque action possible (prendre / poser
  * la tasse) ; il n'agit que si le personnage est assez près (PORTEE). Touche E au clavier.
  *
+ * Dialogues (textes dans dialogues.js) : bulle courte au-dessus de la tête, qui suit le personnage
+ * le temps de la lecture ; dialogue long en pause, bandeau en bas avec les portraits (celui qui
+ * parle en couleur), texte écrit au fil, ◀ ▶ pour naviguer, Terminer actif à la dernière réplique.
+ * Test : parler à Arnaud (personnage non joueur dans le hall).
+ *
  * Paramètres d'URL : ?perso=NN choisit le collègue (01 à 15), ?tactile=1 force l'affichage des
  * commandes tactiles, ?debug=1 montre les collisions et les calques.
  */
@@ -31,6 +36,10 @@
   const DISQUE = 20;             // diamètre du disque d'action (px de carte, ~30 cm)
   const PORTEE = 48;             // distance pieds -> sol sous l'objet pour agir (px, 75 cm)
   const TASSE = { w: 12, h: 12, ax: 6, ay: 8 };      // vignettes de donnees/tasses.png
+  const SPRITES = "../sprites/";
+  const EXPR = ["neutre", "peur", "surprise", "colere", "pleurs", "joie"];   // portraits 64x81
+  const DUREE_LIGNE = 1.2;       // s pour écrire une ligne du bandeau (demandé : 1 à 1,5 s)
+  const DLG = window.DIALOGUES;
   const LIGNES = { bas: 0, gauche: 1, droite: 2, haut: 3 };
   const CYCLE = [0, 1, 0, 2];    // neutre, pas A, neutre, pas B
   const ZONE_MORTE = 0.18;       // joystick
@@ -71,6 +80,16 @@
     perso: document.getElementById("perso"),
     jeu: document.getElementById("jeu"),
     bulle: document.getElementById("bulle"),
+    parole: document.getElementById("parole"),
+    dlg: document.getElementById("dialogue"),
+    dlgTexte: document.getElementById("dlg-texte"),
+    dlgNom: document.getElementById("dlg-nom"),
+    dlgG: document.getElementById("dlg-gauche"),
+    dlgD: document.getElementById("dlg-droite"),
+    dlgPrec: document.getElementById("dlg-prec"),
+    dlgSuiv: document.getElementById("dlg-suiv"),
+    dlgFin: document.getElementById("dlg-fin"),
+    dlgNum: document.getElementById("dlg-num"),
   };
   let imTasses = null;
 
@@ -84,6 +103,10 @@
     gesteRecharge: false,        // le geste est le super pouvoir (recharge à la fin)
     recharge: 0,                 // temps de recharge restant (s)
   };
+  // personnage non joueur pour le test des dialogues : Arnaud dans le hall (Jean-Michel si on
+  // incarne Arnaud)
+  const pnj = { niveau: "rdc", x: 300, y: 1230, dir: "bas" };
+  const idPnj = () => (choix === 14 ? 0 : 14);
   let escalierArme = true;       // évite l'aller-retour immédiat entre niveaux
   let transition = false;
 
@@ -93,6 +116,7 @@
     const x0 = Math.floor((x - DEMI_L) / c), x1 = Math.floor((x + DEMI_L) / c);
     const y0 = Math.floor((y - HAUT) / c), y1 = Math.floor(y / c);
     if (x0 < 0 || y0 < 0 || x1 >= d.colonnes || y1 >= d.lignes) return true;
+    if (niv.cle === pnj.niveau && Math.abs(x - pnj.x) <= 2 * DEMI_L && Math.abs(y - pnj.y) <= HAUT) return true;
     for (let j = y0; j <= y1; j++)
       for (let i = x0; i <= x1; i++)
         if (niv.grille[j * d.colonnes + i]) return true;
@@ -138,6 +162,13 @@
   };
   // e.code donne la touche physique : KeyW = Z en AZERTY, KeyA = Q. On accepte aussi KeyZ / KeyQ.
   addEventListener("keydown", (e) => {
+    if (dlg) {                                   // dialogue long : le clavier sert à naviguer
+      if (e.repeat) return;
+      if (["ArrowRight", "Enter", "Space", "KeyE", "KeyD"].includes(e.code)) dlgSuivant(true);
+      else if (["ArrowLeft", "KeyA", "KeyQ"].includes(e.code)) dlgPrecedent();
+      e.preventDefault();
+      return;
+    }
     if (e.code === "Space" || e.code.startsWith("Shift")) { activerPouvoir(); e.preventDefault(); return; }
     if (e.code === "KeyP" && !e.repeat) { changerPerso(1); return; }
     if ((e.code === "KeyE" || e.code === "Enter") && !e.repeat) { agirProche(); return; }
@@ -170,6 +201,7 @@
     if (!document.body.classList.contains("tactile-actif")) return;
     if (e.target === ui.pouvoir || ui.pouvoir.contains(e.target) || e.target === ui.perso) return;
     if (e.target.classList && e.target.classList.contains("action")) return;
+    if (dlg) return;
     const z = ecran.getBoundingClientRect();
     if (joy.id === null && e.clientX < z.left + z.width * 0.5 && e.clientY > z.top + z.height * 0.45) {
       joy.id = e.pointerId;
@@ -233,14 +265,20 @@
   // actions possibles sur le niveau courant : [clé, libellé, x, y (bouton), sol, effet]
   function actions() {
     const l = [];
-    if (perso.geste >= 0 || transition) return l;
+    if (perso.geste >= 0 || transition || dlg) return l;
+    if (pnj.niveau === niv.cle)
+      l.push(["parler", "Parler", pnj.x, pnj.y - 34, pnj.y, () => ouvrirDialogue("savon_arnaud"), true]);
     if (!tasse.portee && tasse.niveau === niv.cle)
-      l.push(["prendre", "Prendre", tasse.x, tasse.y - 3, tasse.sol, () => { tasse.portee = true; }]);
+      l.push(["prendre", "Prendre", tasse.x, tasse.y - 3, tasse.sol, () => {
+        tasse.portee = true;
+        dire(DLG.bulles.prendre_tasse);
+      }]);
     if (tasse.portee)
       supports.forEach((s, i) => {
         if (s.niveau === niv.cle)
           l.push(["poser" + i, "Poser", s.x, s.y - 3, s.sol, () => {
             Object.assign(tasse, { portee: false, niveau: s.niveau, x: s.x, y: s.y, sol: s.sol });
+            dire(i === 0 ? DLG.bulles.poser_tasse_pause : DLG.bulles.poser_tasse_accueil);
           }]);
       });
     return l;
@@ -248,13 +286,93 @@
 
   const distance = (x, sol) => Math.hypot(perso.x - x, perso.y - sol);
 
+  const versDir = (dx, dy) => (Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? "gauche" : "droite") : (dy < 0 ? "haut" : "bas"));
+
   function agir(a) {
-    const [, , x, , sol, effet] = a;
+    const [, , x, , sol, effet, sansGeste] = a;
     if (distance(x, sol) > PORTEE) { bulle("Trop loin : approche-toi"); return; }
-    const dx = x - perso.x, dy = sol - perso.y;                     // se tourner vers l'objet
-    perso.dir = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? "gauche" : "droite") : (dy < 0 ? "haut" : "bas");
-    lancerGeste(effet, false);
+    perso.dir = versDir(x - perso.x, sol - perso.y);                // se tourner vers l'objet
+    if (sansGeste) effet();
+    else lancerGeste(effet, false);
   }
+
+  // ---------------- dialogues ----------------
+  // bulle courte : suit la tête du personnage, le jeu continue
+  let parole = null;             // { texte, reste (s) }
+  function dire(texte) {
+    parole = { texte, reste: 1.5 + texte.length * 0.05 };
+    ui.parole.textContent = texte;
+  }
+
+  // dialogue long : jeu en pause, bandeau en bas
+  let dlg = null;                // { repliques, i, n (caractères affichés) }
+  function ouvrirDialogue(cle) {
+    dlg = { repliques: DLG.longs[cle], i: 0, n: 0 };
+    pnj.dir = versDir(perso.x - pnj.x, perso.y - pnj.y);             // face à face
+    parole = null;
+    relacherManette();
+    touches.clear();
+    document.body.classList.add("dialogue-actif");
+    afficherReplique();
+  }
+  function fermerDialogue() {
+    dlg = null;
+    document.body.classList.remove("dialogue-actif");
+  }
+  function dlgSuivant(clavier) {
+    const r = dlg.repliques[dlg.i];
+    if (dlg.n < r.texte.length) { dlg.n = r.texte.length; return; }   // finir d'écrire d'abord
+    if (dlg.i < dlg.repliques.length - 1) { dlg.i++; dlg.n = 0; afficherReplique(); }
+    else if (clavier) fermerDialogue();
+  }
+  function dlgPrecedent() {
+    if (dlg.i === 0) return;
+    dlg.i--;
+    dlg.n = dlg.repliques[dlg.i].texte.length;                        // réplique déjà lue : entière
+    afficherReplique();
+  }
+  function portraitStyle(el, idPerso, expr, k) {
+    el.style.backgroundImage = `url(${SPRITES}collegue${String(idPerso + 1).padStart(2, "0")}_portraits.png)`;
+    el.style.backgroundSize = `${384 * k}px ${81 * k}px`;
+    el.style.backgroundPosition = `${-EXPR.indexOf(expr) * 64 * k}px 0`;
+    el.style.width = `${64 * k}px`;
+    el.style.height = `${81 * k}px`;
+  }
+  function afficherReplique() {
+    const r = dlg.repliques[dlg.i], dernier = dlg.i === dlg.repliques.length - 1;
+    const k = Math.max(1, Math.round(2 * echelle / (window.devicePixelRatio || 1)));   // portraits x2
+    // le personnage rencontré à gauche, le collègue incarné à droite ; chacun garde sa dernière expression
+    const exprDe = (qui) => {
+      for (let j = dlg.i; j >= 0; j--) if (dlg.repliques[j].qui === qui) return dlg.repliques[j].expr;
+      return "neutre";
+    };
+    portraitStyle(ui.dlgG, idPnj(), exprDe("pnj"), k);
+    portraitStyle(ui.dlgD, choix, exprDe("joueur"), k);
+    ui.dlgG.classList.toggle("actif", r.qui === "pnj");
+    ui.dlgD.classList.toggle("actif", r.qui === "joueur");
+    ui.dlgNom.textContent = r.qui === "pnj" ? PERSOS[idPnj()] : PERSOS[choix];
+    ui.dlgNom.classList.toggle("droite", r.qui === "joueur");
+    ui.dlgNum.textContent = `${dlg.i + 1} / ${dlg.repliques.length}`;
+    ui.dlgPrec.disabled = dlg.i === 0;
+    ui.dlgSuiv.disabled = dernier;
+    ui.dlgFin.disabled = !dernier;
+    // vitesse d'écriture : le texte complet est mesuré dans le bandeau -> nombre de lignes
+    ui.dlgTexte.textContent = r.texte;
+    ui.dlgTexte.style.height = "auto";
+    const lignes = Math.max(1, Math.round(ui.dlgTexte.offsetHeight / parseFloat(getComputedStyle(ui.dlgTexte).lineHeight)));
+    ui.dlgTexte.style.height = "";
+    dlg.vitesse = r.texte.length / (lignes * DUREE_LIGNE);
+    majTexte();
+  }
+  function majTexte() {
+    const r = dlg.repliques[dlg.i];
+    ui.dlgTexte.textContent = r.texte.slice(0, Math.floor(dlg.n));
+    ui.dlgTexte.classList.toggle("ecrit", dlg.n < r.texte.length);
+  }
+  ui.dlgSuiv.addEventListener("click", () => dlg && dlgSuivant(false));
+  ui.dlgPrec.addEventListener("click", () => dlg && dlgPrecedent());
+  ui.dlgFin.addEventListener("click", () => dlg && fermerDialogue());
+  ui.dlgTexte.addEventListener("click", () => dlg && dlgSuivant(false));
 
   function agirProche() {
     let mieux = null;
@@ -293,6 +411,22 @@
       vus.add(cle);
     }
     for (const [cle, b] of boutons) if (!vus.has(cle)) { b.remove(); boutons.delete(cle); }
+  }
+
+  function dessinerJoueur() {
+    const px = Math.round(perso.x) - PIED_X, py = Math.round(perso.y) - PIED_Y;
+    const pl = planches[choix];
+    const [im, col] = perso.geste >= 0 ? [pl.action, colonneGeste(perso.geste)]
+      : [pl.marche, perso.bouge ? CYCLE[Math.floor(perso.anim) % 4] : 0];
+    ctx.drawImage(im, col * SPR_W, LIGNES[perso.dir] * SPR_H, SPR_W, SPR_H, px, py, SPR_W, SPR_H);
+    if (tasse.portee && perso.dir !== "haut") dessinerTasse(...main());
+    return [px, py];
+  }
+
+  function dessinerPnj() {
+    const px = pnj.x - PIED_X, py = pnj.y - PIED_Y;
+    ctx.drawImage(planches[idPnj()].marche, 0, LIGNES[pnj.dir] * SPR_H, SPR_W, SPR_H, px, py, SPR_W, SPR_H);
+    return [px, py];
   }
 
   function dessinerTasse(x, y) {
@@ -343,6 +477,12 @@
 
   // ---------------- boucle ----------------
   function maj(dt) {
+    if (dlg) {                                   // pause : seul le texte avance
+      const r = dlg.repliques[dlg.i];
+      if (dlg.n < r.texte.length) { dlg.n = Math.min(r.texte.length, dlg.n + dt * dlg.vitesse); majTexte(); }
+      return;
+    }
+    if (parole && (parole.reste -= dt) <= 0) parole = null;
     const geste = perso.geste >= 0;
     let [vx, vy] = transition || geste ? [0, 0] : direction();   // immobile pendant le geste
     const m = Math.hypot(vx, vy);
@@ -418,25 +558,31 @@
     // tasse portée : derrière le corps quand il nous tourne le dos
     if (tasse.portee && perso.dir === "haut") dessinerTasse(...main());
 
-    // personnage
-    const px = Math.round(perso.x) - PIED_X, py = Math.round(perso.y) - PIED_Y;
-    const pl = planches[choix];
-    const [im, col] = perso.geste >= 0 ? [pl.action, colonneGeste(perso.geste)]
-      : [pl.marche, perso.bouge ? CYCLE[Math.floor(perso.anim) % 4] : 0];
-    ctx.drawImage(im, col * SPR_W, LIGNES[perso.dir] * SPR_H, SPR_W, SPR_H, px, py, SPR_W, SPR_H);
-    if (tasse.portee && perso.dir !== "haut") dessinerTasse(...main());
-
-    // calques d'objets situés devant le personnage (clé de profondeur > pieds) ; les meubles
-    // en volume sont découpés en bandes, chacune avec sa propre profondeur
-    for (const [cle, x, y, w, h, ax, ay] of d.objets) {
-      if (cle <= perso.y) continue;
-      if (x > px + SPR_W || x + w < px || y > py + SPR_H || y + h < py) continue;
-      ctx.drawImage(niv.imObjets, ax, ay, w, h, x, y, w, h);
+    // personnages triés par profondeur (pieds) ; après chacun, les calques d'objets situés devant
+    // lui (clé de profondeur > pieds) qui le recouvrent ; les meubles en volume sont découpés en
+    // bandes, chacune avec sa propre profondeur
+    const entites = [{ y: perso.y, dessin: dessinerJoueur }];
+    if (pnj.niveau === niv.cle) entites.push({ y: pnj.y, dessin: dessinerPnj });
+    entites.sort((a, b) => a.y - b.y);
+    for (const e of entites) {
+      const [px, py] = e.dessin();
+      for (const [cle, x, y, w, h, ax, ay] of d.objets) {
+        if (cle <= e.y) continue;
+        if (x > px + SPR_W || x + w < px || y > py + SPR_H || y + h < py) continue;
+        ctx.drawImage(niv.imObjets, ax, ay, w, h, x, y, w, h);
+      }
     }
     // tasse posée devant le personnage : par-dessus les calques (elle est sur le meuble)
     if (tassePosee && tasse.sol > perso.y) dessinerTasse(tasse.x, tasse.y);
 
     majBoutons(camX, camY);
+    // bulle courte au-dessus de la tête (coordonnées carte -> CSS)
+    ui.parole.classList.toggle("visible", !!parole);
+    if (parole) {
+      const k = echelle / (window.devicePixelRatio || 1);
+      ui.parole.style.left = `${(perso.x - camX) * k}px`;
+      ui.parole.style.top = `${(perso.y - PIED_Y - camY) * k}px`;
+    }
   }
 
   function dessinerDebug() {
@@ -467,7 +613,8 @@
     const num = (i) => String(i + 1).padStart(2, "0");
     const [persos, ims] = await Promise.all([
       Promise.all(PERSOS.map((_, i) => Promise.all([
-        charger(`../sprites/collegue${num(i)}_sheet.png`), charger(`../sprites/collegue${num(i)}_action.png`)]))),
+        charger(`${SPRITES}collegue${num(i)}_sheet.png`), charger(`${SPRITES}collegue${num(i)}_action.png`),
+        charger(`${SPRITES}collegue${num(i)}_portraits.png`)]))),
       Promise.all(Object.values(niveaux).flatMap((n) => [charger(n.carte), charger(n.objets)])),
     ]);
     imTasses = await charger("donnees/tasses.png");
@@ -482,7 +629,7 @@
     const dep = niveaux.rdc.donnees.depart;
     entrer("rdc", dep.x, dep.y, "bas");
     initObjets();
-    window.__jeu = { perso, niveaux, get niveau() { return niv; }, get choix() { return PERSOS[choix]; }, get tasse() { return tasse; }, actions, agir, activerPouvoir };   // tests
+    window.__jeu = { perso, niveaux, get niveau() { return niv; }, get choix() { return PERSOS[choix]; }, get tasse() { return tasse; }, get dlg() { return dlg; }, get parole() { return parole; }, pnj, actions, agir, activerPouvoir };   // tests
     requestAnimationFrame(boucle);
   }
 

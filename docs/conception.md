@@ -239,6 +239,15 @@ l'écran (face) ou plus haut (dos) : la main suit. Position de la main par frame
   portée, 75 cm), actif
   seulement à portée ; geste « tendre le bras » orienté vers l'objet. Test : prendre une tasse sur
   un bureau de l'accueil, la porter (dans la main), la poser sur la table de la salle de pause.
+- **Dialogues** (textes dans `jeu/dialogues.js`) :
+  - courts : bulle au-dessus de la tête, qui suit le personnage, le temps de la lecture
+    (1,5 s + 50 ms par caractère) ; le jeu continue ;
+  - longs : jeu en pause, bandeau bleu nuit en bas, portraits des deux interlocuteurs de part et
+    d'autre (le PNJ à gauche, le joueur à droite ; celui qui parle en pleine lumière), plaque du
+    prénom du côté de celui qui parle, texte tapé à environ 1,2 s par ligne (un appui l'affiche en
+    entier), flèches ◀ ▶ entre répliques, bouton « Terminer » grisé sauf à la dernière réplique ;
+    police Pixelify Sans (Google Fonts, repli sans empattement hors ligne).
+  - Test : Arnaud attend dans le hall (disque « Parler ») et passe un savon sur les jours MM.
 - À trancher : extérieur jouable ou non (jardin, terrasse et trottoir le sont dans le prototype),
   zones interdites.
 

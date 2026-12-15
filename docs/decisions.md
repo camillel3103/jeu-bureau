@@ -54,3 +54,4 @@
 - 2026-12-15 : profondeur des meubles en volume par bandes de 4 px (corrige le meuble qui passait devant le personnage placé à côté).
 - 2026-12-15 : actions : bouton opaque clignotant à l'endroit de l'action, cliquable seulement à portée (75 cm), touche E au clavier ; objets amovibles retirés de la carte et dessinés par le jeu (tasse de l'accueil).
 - 2026-12-15 : bouton d'action = simple disque translucide clignotant en fondu (opacité 0 à 50 %), centré sur l'objet ; blanc hors de portée, jaune à portée.
+- 2026-12-15 : dialogues : bulle courte au-dessus de la tête (suit le personnage) ; dialogue long = pause, bandeau en bas, portraits alternés gauche/droite, écriture à ~1,2 s par ligne, flèches ◀ ▶, « Terminer » grisé sauf à la dernière réplique.

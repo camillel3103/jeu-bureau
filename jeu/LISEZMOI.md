@@ -18,6 +18,7 @@ Les personnages viennent directement de `sprites/collegueNN_sheet.png` et `_acti
 |---|---|---|
 | Se déplacer (8 directions) | flèches, ZQSD (AZERTY) ou WASD | joystick transparent en bas à gauche (analogique) |
 | Agir (prendre, poser) | E ou Entrée (action la plus proche) | toucher le bouton clignotant |
+| Dialogue long : réplique suivante / précédente | → ou Entrée, Espace, E / ← | ▶ / ◀, ou toucher le texte |
 | Super pouvoir | Espace ou Maj | bouton en bas à droite (jauge de recharge) |
 | Changer de collègue | P | toucher le prénom en haut à droite |
 | Changer de niveau | marcher au centre de l'escalier hélicoïdal | idem |
@@ -26,6 +27,12 @@ Les personnages viennent directement de `sprites/collegueNN_sheet.png` et `_acti
 endroit où une action est possible ; il vire au jaune quand le personnage est à portée (75 cm entre ses pieds et le sol sous l'objet), sinon le toucher affiche
 « Trop loin ». Test actuel : prendre la tasse posée sur un bureau de l'accueil (côté fenêtre), la
 porter, la poser sur la table de la salle de pause (ou la remettre à sa place).
+
+**Dialogues** (textes dans `dialogues.js`) : les répliques courtes s'affichent dans une bulle
+au-dessus de la tête du personnage (prendre ou poser la tasse). Les dialogues longs mettent le jeu
+en pause : bandeau en bas, portraits (`sprites/collegueNN_portraits.png`) de part et d'autre,
+texte tapé à ~1,2 s par ligne, « Terminer » actif à la dernière réplique. Test : parler à Arnaud
+dans le hall.
 
 Le super pouvoir est **provisoire** : le geste « tendre le bras » (planche `_action`), recharge
 3 s. Il sert à valider le bouton ; le vrai pouvoir dépendra du personnage et de son niveau.

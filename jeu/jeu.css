@@ -4,7 +4,7 @@ html, body {
   touch-action: none; overscroll-behavior: none;
   -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
   -webkit-tap-highlight-color: transparent;
-  font-family: system-ui, sans-serif;
+  font-family: "Pixelify Sans", system-ui, sans-serif;
 }
 /* format portrait : colonne centrée (largeur calculée par jeu.js), plein écran sur téléphone */
 #jeu {
@@ -80,3 +80,63 @@ body.tactile-actif .tactile { display: block; }
   font: bold 14px system-ui, sans-serif; opacity: 0; transition: opacity .2s; pointer-events: none;
 }
 #bulle.visible { opacity: 1; }
+
+/* ---------- dialogues ---------- */
+:root { --navy: #1c2234; --bord: #ece6d6; --encre: #281f1a; --or: #ffd34d; --creme: #faf7ee; }
+.cadre {                       /* panneau pixel : bord clair, coins crantés, ombre décalée */
+  border: 2px solid var(--bord);
+  clip-path: polygon(2px 0, calc(100% - 2px) 0, 100% 2px, 100% calc(100% - 2px), calc(100% - 2px) 100%, 2px 100%, 0 calc(100% - 2px), 0 2px);
+}
+/* bulle courte au-dessus de la tête */
+#parole {
+  position: absolute; transform: translate(-50%, calc(-100% - 12px)); max-width: 220px; width: max-content;
+  padding: 6px 10px; background: var(--creme); color: var(--encre); border: 2px solid var(--encre);
+  border-radius: 3px; box-shadow: 2px 2px 0 rgba(0, 0, 0, .35);
+  font: 600 14px/1.25 "Pixelify Sans", system-ui, sans-serif; pointer-events: none; display: none;
+}
+#parole.visible { display: block; }
+#parole::after {
+  content: ""; position: absolute; left: 50%; bottom: -9px; margin-left: -7px;
+  border: 7px solid transparent; border-top-color: var(--encre); border-bottom: 0;
+}
+/* dialogue long */
+#dialogue { position: absolute; inset: 0; display: none; background: rgba(8, 10, 20, .47); }
+body.dialogue-actif #dialogue { display: block; }
+body.dialogue-actif .tactile, body.dialogue-actif .action, body.dialogue-actif #perso,
+body.dialogue-actif #niveau, body.dialogue-actif #aide { display: none !important; }
+#dlg-pause {
+  position: absolute; top: calc(12px + env(safe-area-inset-top)); width: 100%; text-align: center;
+  color: rgba(255, 255, 255, .8); font: 700 12px "Pixelify Sans", system-ui, sans-serif; letter-spacing: 1px;
+}
+.dlg-portrait {
+  position: absolute; bottom: calc(150px + env(safe-area-inset-bottom)); image-rendering: pixelated;
+  background-repeat: no-repeat; filter: brightness(.45); transform: translateY(12px);
+  transition: filter .15s, transform .15s;
+}
+.dlg-portrait.actif { filter: none; transform: none; }
+#dlg-gauche { left: 14px; }
+#dlg-droite { right: 14px; transform: translateY(12px) scaleX(-1); }   /* tourné vers l'autre */
+#dlg-droite.actif { transform: scaleX(-1); }
+#dlg-bandeau {
+  position: absolute; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); height: 150px;
+  box-sizing: border-box; padding: 18px 16px 10px; background: var(--navy);
+  border: 2px solid var(--bord); box-shadow: 2px 2px 0 #0c0e16;
+}
+#dlg-nom {
+  position: absolute; top: -14px; left: 12px; padding: 2px 12px; background: var(--or); color: var(--encre);
+  border: 2px solid var(--encre); font: 700 13px "Pixelify Sans", system-ui, sans-serif;
+}
+#dlg-nom.droite { left: auto; right: 12px; }
+#dlg-texte {
+  margin: 0; height: 78px; overflow: hidden; color: #f6f4ec; cursor: pointer;
+  font: 500 15px/1.4 "Pixelify Sans", system-ui, sans-serif;
+}
+#dlg-texte.ecrit::after { content: ""; display: inline-block; width: 6px; height: 14px; margin-left: 2px; background: var(--or); vertical-align: -2px; }
+#dlg-commandes { position: absolute; left: 14px; right: 14px; bottom: 10px; display: flex; align-items: center; gap: 10px; }
+#dlg-commandes button {
+  height: 30px; min-width: 40px; padding: 0 10px; border: 2px solid var(--bord); background: #343e5a; color: #fff;
+  font: 700 14px "Pixelify Sans", system-ui, sans-serif; cursor: pointer; touch-action: manipulation;
+}
+#dlg-num { color: #c8ccd6; font: 600 12px "Pixelify Sans", system-ui, sans-serif; min-width: 34px; text-align: center; }
+#dlg-fin { margin-left: auto; background: var(--or) !important; color: var(--encre) !important; border-color: var(--encre) !important; }
+#dlg-commandes button:disabled { background: #282e40 !important; color: #6e7280 !important; border-color: #6e7080 !important; cursor: default; }
