@@ -308,7 +308,7 @@ def meuble_chene():
 
 
 add(E(690, 725, 32, 372)[3], meuble_chene)
-for (x, y) in [(165, 352), (700, 395)]:
+for (x, y) in [(165, 352)]:
     px_, py_ = PE(x, y)
     add(py_ + 4, plant3d, px_, py_, 10)
 
