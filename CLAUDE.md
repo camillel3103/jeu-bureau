@@ -50,7 +50,6 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
   - `collegue15.py` (Arnaud) : chemise manches retroussées (`manche_courte()` avec manche plus longue) ;
     profils en miroir ; face et dos, jambe gauche en miroir. Portraits : 64 px recadrés à 81 lignes.
   - `effets.py` : effets partagés (zZ animé 16x16, glyphe zZ des portraits).
-  - `sprite32.py` : ancien moteur chibi 32x40, obsolète (ne plus lancer).
   - `portraits.py` : rendu des portraits de dialogue ; `collegue02_portraits.py` = données (texte).
   - `outils/extraire_portraits.py` : rangée de portraits de référence -> module `collegueNN_portraits.py`
     (6e argument optionnel : nombre de couleurs du k-means, 32 par défaut ; 7e : `strict` pour un
@@ -113,12 +112,15 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
   Humour sur les situations du métier plutôt que sur les défauts des personnes.
 - Aucun vrai nom de client, de maître d'ouvrage ou de projet.
 - **Ne jamais committer de photos des collègues** : elles servent seulement de référence en
-  conversation. Les fichiers restent numérotés (`collegue01`…) ; la correspondance
-  numéro -> prénom -> rôle est dans `docs/conception.md` §7.
+  conversation. Les personnages portent leurs **vrais prénoms** (décision du 2026-12-15) ;
+  les fichiers restent numérotés (`collegue01`…) ; la correspondance numéro -> prénom -> rôle
+  est dans `docs/conception.md` §6.
 
 ## Technique (prévu, pas encore commencé)
 
 - Jeu web (HTML5/JS, probablement Phaser), jouable dans le navigateur, PC au clavier + mobile.
+  Format portrait, joystick virtuel en bas à gauche, bouton super pouvoir en bas à droite.
+- Scénario, jauges, codes de sauvegarde : voir `docs/conception.md` § 2.
 - Gyroscope (DeviceOrientationEvent) envisagé pour quelques mini-jeux seulement, avec repli clavier ;
   iOS exige `requestPermission()` sur un geste utilisateur, et HTTPS.
 - Hébergement à décider (GitHub Pages exige un dépôt public sur un compte gratuit).
