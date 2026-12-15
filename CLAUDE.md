@@ -27,10 +27,14 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
   - `collegue07.py` (Eric) : idem (profils en miroir) ; carrure large (~35 px).
   - `collegue08.py` (Alexandre K) : silhouette élancée -> tête ~23 px pour tenir en ~60 px de haut ;
     profil de gauche (pas court) retourné = profil neutre.
+  - `collegue09.py` (Chrystelle) : pull de Noël jacquard classé par familles de couleur (noir, vert,
+    crème, bordeaux, rouge, vieux rose) ; profils en miroir (profil debout reconstruit).
+    Portraits : 46 couleurs + 12 tons propres au pull, resaturé (motif brouillé par le moyennage).
   - `effets.py` : effets partagés (zZ animé 16x16, glyphe zZ des portraits).
   - `sprite32.py` : ancien moteur chibi 32x40, obsolète (ne plus lancer).
   - `portraits.py` : rendu des portraits de dialogue ; `collegue02_portraits.py` = données (texte).
-  - `outils/extraire_portraits.py` : rangée de portraits de référence -> module `collegueNN_portraits.py`.
+  - `outils/extraire_portraits.py` : rangée de portraits de référence -> module `collegueNN_portraits.py`
+    (6e argument optionnel : nombre de couleurs du k-means, 32 par défaut).
   - `outils/extraire_ref.py` : image de référence (pixel art redimensionné) -> texte par matière.
     L'image de référence n'est jamais versionnée ; seul le texte produit l'est.
   - Procédure pour un nouveau collègue (cf. `collegue01.py`) : grille de la planche 4 vues ;

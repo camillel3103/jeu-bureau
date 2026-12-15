@@ -2,8 +2,9 @@
 Python du personnage : palette commune + un bloc de texte par expression.
 
 Usage :
-  python3 -I extraire_portraits.py <image.png> <sortie.py> <nom1,nom2,...> [largeur=64] [bleus=peur,pleurs]
-  (bleus : expressions où les pixels bleutés du visage sont des larmes / de la sueur)
+  python3 -I extraire_portraits.py <image.png> <sortie.py> <nom1,nom2,...> [largeur=64] [bleus=peur,pleurs] [couleurs=32]
+  (bleus : expressions où les pixels bleutés du visage sont des larmes / de la sueur ;
+   couleurs : taille du k-means, à augmenter pour un vêtement à motifs fins, 58 au plus)
 
 L'image de référence n'est pas versionnée ; le module produit l'est et devient la source
 (on le retouche en texte, puis on relance `python3 <module>.py` pour régénérer les PNG).
@@ -83,6 +84,7 @@ def main():
     noms = sys.argv[3].split(",")
     tw = int(sys.argv[4]) if len(sys.argv) > 4 else 64
     bleus = set((sys.argv[5] if len(sys.argv) > 5 else "peur,pleurs").split(","))
+    k = int(sys.argv[6]) if len(sys.argv) > 6 else K
     runs, y0, y1 = boites(src)
     if boites.ignores:   # efface les éléments ignorés pour qu'ils ne débordent pas dans un cadrage
         src = src.copy()
@@ -95,7 +97,7 @@ def main():
             for a, _ in runs]
     fonds = [fond(a) for a in arrs]
     pts = np.concatenate([a[~f] for a, f in zip(arrs, fonds)])
-    C = kmeans(pts, K, np.random.default_rng(1))
+    C = kmeans(pts, k, np.random.default_rng(1))
     C = np.vstack([C, np.array(FIXES, float)])
     C = C[np.argsort(C.sum(1))]
     pal = {SYMBOLES[i]: tuple(int(v) for v in c.round()) for i, c in enumerate(C)}

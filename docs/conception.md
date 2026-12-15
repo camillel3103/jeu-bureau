@@ -69,7 +69,7 @@ l'ordre, stabiliser un treillis. Gyroscope (mobile) : niveau à bulle / aplomb d
 | collegue06 | Marc | suivi de chantier | cheveux gris ras, barbe grise courte, lunettes rondes écaille, veste zippée rouge, tee-shirt et pantalon bleu nuit, chaussures marron | à définir | non |
 | collegue07 | Eric | suivi de chantier | cheveux poivre et sel courts, moustache foncée et barbe grise, chemise noire à col, pantalon anthracite, chaussures marron ; carrure large | à définir | non |
 | collegue08 | Alexandre K | suivi de chantier | cheveux bruns courts en épis, barbe courte, lunettes rectangulaires gris foncé, pull camionneur bleu marine sur chemise grise, pantalon gris-bleu, chaussures marron foncé ; silhouette élancée | à définir | non |
-| collegue09 | Chrystelle | assistante | | | non |
+| collegue09 | Chrystelle | assistante | cheveux châtains mi-longs ondulés, lunettes rondes (monture brune à reflets bleu-vert), boucles d'oreilles, pull de Noël jacquard (vert, rouge, crème), pantalon noir, bottines marron | à définir | non |
 | collegue10 | Christina | assistante | | | non |
 | collegue11 | Jérémie | projeteur structure | | | non |
 | collegue12 | Guillaume | ingénieur structure | | | non |
@@ -77,7 +77,7 @@ l'ordre, stabiliser un treillis. Gyroscope (mobile) : niveau à bulle / aplomb d
 | collegue14 | Camille | ingénieur structure | | | non |
 | collegue15 | Arnaud | dirigeant | | | non |
 
-Avancement graphique : collegue01 à collegue08 complets (marche, tendre le bras, portraits) ;
+Avancement graphique : collegue01 à collegue09 complets (marche, tendre le bras, portraits) ;
 collegue03 a en plus la pose « endormi debout » (respiration + zZ) et le portrait `dormir`.
 Les autres : référence à fournir (une planche 4 vues face/dos/profil + une rangée de 6 portraits,
 comme pour Alexandre ; jamais de photo dans le dépôt).
