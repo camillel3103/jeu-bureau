@@ -1,0 +1,73 @@
+/* Niveau 5 (Florent) : complète jeu.css, niveau1.css, niveau2.css et niveau4.css. */
+
+/* mini-jeu : pas de joystick, le bouton du pouvoir (mégaphone) monte le volume, aussi sur PC */
+body.phase-jeu #joystick { display: none !important; }
+#pouvoir { transition: transform .06s; }
+body.phase-jeu #pouvoir { width: 96px; height: 96px; line-height: 92px; font-size: 40px;
+  border: 3px solid #ffd36a; background: radial-gradient(circle at 40% 35%, #f0703a, #a8321a);
+  box-shadow: 0 6px 0 #5a1a0c, 0 8px 10px rgba(0, 0, 0, .5); cursor: pointer; }
+#pouvoir.appui { transform: translateY(4px) scale(.96); box-shadow: 0 2px 0 #5a1a0c; }
+
+/* compteur de la tournée (sous les scores) */
+#compteur { top: calc(130px + env(safe-area-inset-top)); font-size: 17px; padding: 2px 12px; white-space: nowrap; }
+#compteur b { color: var(--or); }
+#compteur.plus b { color: #ff8a7a; }
+
+/* appel sortant */
+#appel {
+  position: absolute; top: calc(48px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 12px; padding: 10px 18px 10px 14px; z-index: 3;
+  background: rgba(20, 24, 38, .92); border: 2px solid var(--bord); box-shadow: 2px 2px 0 #0c0e16;
+  color: #f4ecd6; font: 700 15px "Pixelify Sans", system-ui, sans-serif; pointer-events: none;
+}
+#appel[hidden] { display: none; }
+#appel .tel { font-size: 30px; display: inline-block; animation: vibre .09s linear infinite alternate; }
+#appel small { display: block; font-size: 12px; color: #9fb0d0; }
+#appel b { display: block; font-size: 20px; color: var(--or); }
+#appel em { display: block; font-style: normal; font-size: 14px; color: #7dff9a; }
+#appel.decroche .tel { animation: none; }
+@keyframes vibre { from { transform: rotate(-14deg) translateX(-1px); } to { transform: rotate(14deg) translateX(1px); } }
+
+/* Sébastien en vignette pendant le monologue (en bas à gauche, à la place du joystick) */
+#vignette-seb {
+  position: absolute; left: calc(12px + env(safe-area-inset-left)); bottom: calc(34px + env(safe-area-inset-bottom));
+  display: none; pointer-events: none; z-index: 2;
+}
+body.phase-jeu #vignette-seb { display: block; }
+#vignette-seb .portrait {
+  width: 64px; height: 81px; image-rendering: pixelated; background-repeat: no-repeat;
+  border: 2px solid var(--bord); background-color: rgba(20, 24, 38, .85); box-shadow: 2px 2px 0 #0c0e16;
+}
+#vignette-seb .bulle-seb {
+  position: absolute; left: 76px; bottom: 50px; margin: 0; width: max-content; max-width: 150px; padding: 4px 8px;
+  background: var(--creme); color: var(--encre); border: 2px solid var(--encre); border-radius: 3px;
+  font: 500 12px/1.3 "Inter Jeu", system-ui, sans-serif; opacity: 0; transition: opacity .2s;
+}
+#vignette-seb .bulle-seb.visible { opacity: 1; }
+
+/* jauge du volume (comme celle des toilettes de Jérémie), à gauche : Florent est à droite de la vue */
+#jauge-volume {
+  position: absolute; left: calc(16px + env(safe-area-inset-left)); top: 24%; height: 38%; width: 22px;
+  background: #2b3047; border: 3px solid var(--bord); box-shadow: 2px 2px 0 #0c0e16; display: none; z-index: 4;
+}
+body.phase-jeu #jauge-volume { display: block; }
+#jauge-volume i {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 0;
+  background: linear-gradient(0deg, #4fb33a, #c8d83a 50%, #f0a030 75%, #e3292a);
+  background-size: 100% var(--plein, 100px); background-position: bottom;
+}
+#jauge-volume span { position: absolute; top: -30px; left: 50%; transform: translateX(-50%); font-size: 20px; }
+
+/* bulles */
+.bulle-perso.petite { font-size: 12px; max-width: 170px; padding: 4px 7px; }
+.bulle-perso.voix { font-weight: 700; background: #fff2d0; max-width: 300px; }
+.bulle-perso.voix.fort { font-weight: 800; background: #ffe0c0; border-color: #8a1a10; }
+
+/* gros plan sur l'écran : le dialogue ne voile pas l'écran, pas de « pause » */
+body.plan-pc #dialogue { background: transparent; }
+body.plan-pc #dlg-pause { display: none; }
+
+/* pendant le mini-jeu, pas d'aide « bouger / agir » (l'aide du mégaphone la remplace) */
+body.phase-jeu #aide { display: none !important; }
+/* compte à rebours tout en haut pendant le mini-jeu (les scores n'y apparaissent pas) */
+body.phase-jeu #chrono { top: calc(10px + env(safe-area-inset-top)); }

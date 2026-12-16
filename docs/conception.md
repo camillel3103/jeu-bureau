@@ -64,7 +64,7 @@ Scène écrite (`jeu/intro.html`, textes dans `jeu/textes_intro.js`, scénario d
 | 2 | 9h00 | Eric | bureau, bureau de Guillaume, écran d'Eric | « La Visio du dernier recours » : chiffrer un estimatif en appelant Vincent (ancien collègue économiste) en visio | écrit (voir ci-dessous) : doubler les 6 estimations de Vincent en arrêtant une jauge sur x2 | Demander à ChatGPT (une fois) : +3 d'office sur le lot en cours |
 | 3 | 9h30 | Chrystelle | accueil, bureau de Marc | « Une aide inattendue » : trois collègues lui demandent un service ; sa chienne Lyra monte la garde pour qu'on ne lui en donne pas plus | écrit (voir ci-dessous) : 60 s de garde, on contrôle Lyra, les collègues reculent quand elle approche | « Attaque Lyra ! » : crocs, tous les collègues reculent (recharge 15 s, ambiance -1) |
 | 4 | 10h00 | Héléna | bureau, puis appartements du Rosais (OPR) | « Les Progrès de la Médecine » : photographier un maximum de réserves dans les appartements à réceptionner, en 60 s | écrit (voir ci-dessous) : photo automatique en s'approchant, CA +1 toutes les 2 réserves | Jambe bionique : vitesse x2 pendant 8 s, une fois toutes les 20 s |
-| 5 | 10h30 | Florent | bureau | Débugger son PC, en appelant un autre ancien collègue | à définir | à définir |
+| 5 | 10h30 | Florent | écran de Florent, bureau | « L'Homme et la Machine » : faire réparer son PC planté (écran bleu) ; tous les collègues refusent, il appelle Sébastien (ancien collègue, son pote) | écrit (voir ci-dessous) : tournée des 11 collègues, puis 44 s de monologue dont on monte le volume (jauge qui se vide seule) | Voix d'ange (📢) : monte le volume ; CA et ambiance + arrondi(10 x volume final) |
 | 6 | 11h00 | Alexandre | extérieur : chantier | Prendre des cotes au mètre laser et passer un ferroscan ; Adelson (PNJ) note les cotes et s'endort parfois | ferroscan : tracer au doigt des lignes les plus droites possible sur une grille (précision) ; une cote prise quand Adelson dort ne compte pas | Réveiller Adelson |
 | 7 | 11h30 | Alexandre K | extérieur : route | Urgence au Rosais, plus de voiture : rejoindre le chantier en 2CV | défilement vertical, slalom entre les voitures | Klaxon : les voitures s'écartent pendant un temps |
 | 8 | 14h00 | Jean-Michel | bureau | Poser un dossier sur chaque bureau sans être vu ; plus de dossiers posés = plus de points | infiltration : chaque collègue a un champ de vision qui tourne aléatoirement | Parler longuement pour endormir un collègue et poser le dossier tranquillement |
@@ -202,6 +202,34 @@ dialogues et suggestions validés dans un document de conception à part.
    Marc (13.2) : « 12437 réserves » ; il part chez Chrystelle en semant des cœurs ; la caméra reste
    sur Héléna ; fondu, fin du niveau (scores).
 
+**Niveau 5, Florent (10h30, « L'Homme et la Machine »)** : `jeu/niveau5.html`, textes dans
+`jeu/textes_niveau5.js` ; scénario de Camille du 2026-12-16, trame, dialogues et suggestions validés
+dans un document de conception à part (avec ses retouches).
+
+1. Horloge à 10h30 sous le titre ; gros plan sur l'écran de Florent : Revit et la maquette d'un
+   bâtiment, un clic sur une poutre, cinq erreurs Revit ; « Quel logiciel pourri ! ». Chaque erreur
+   fermée laisse place à une erreur Windows, la dernière à l'écran bleu (en fait une fenêtre, avec une
+   minuscule croix en haut à droite).
+2. Tournée : toucher chaque collègue (bulle de Florent, puis refus) ; compteur « Collègues : 11 ·
+   Restants : n » ; Camille refuse trois fois (« Demande à nouveau à Camille », « Demande une troisième
+   fois à Camille ») ; Christina et Eric (RDC) ; Marc est chez Chrystelle (petits cœurs) ; bureau de
+   Guillaume glacé. Arnaud est sur chantier, Jean-Michel et Michel hors carte.
+3. Retour au poste, disque sur le téléphone : appel de Sébastien (portraits seuls,
+   `sprites/ancien02_portraits.py`) : jours MM, potes de sanglier, explication « d'enfant de 5 ans »,
+   voix d'ange.
+4. Mini-jeu, 44 s (11 phrases, une toutes les 4 s : la SAAB, le sanglier, les pièces, le blind test) ;
+   vue élargie sur tout l'étage ; 📢 / Espace / C / E monte le volume (+2,5 %), qui redescend seul
+   (4,8 %/s + 12 %/s x volume, soit ~6,7 appuis/s pour tenir 100 %) ; la bulle de Florent grossit (majuscules au-dessus de 70 %) ; les
+   collègues râlent au fil du volume (Christina et Eric d'en bas, depuis le vide) ; l'écran et les
+   vitres du garde-corps tremblent au-dessus de 85 % ; Sébastien en vignette. Score : CA et ambiance
+   + arrondi(10 x volume final).
+5. Camille (« Bon. Ça suffit. ») vient au poste de Florent : gros plan, clic sur la croix de l'écran
+   bleu, « Fallait juste cliquer sur la croix, Florent. » ; en repartant : « Un ingénieur structure
+   qui fait la hotline… ».
+6. « Bon. Au boulot. », pensée pour Sébastien, défilé de 6 souvenirs en gros pixels (photos
+   pixellisées à 128 px de large, `sprites/souvenirs.py`), « FLOB + SEB 4 LIFE » en dernier ; fondu
+   au noir, fin (volume final et scores).
+
 ### Scores
 
 Deux scores seulement, en **points sans borne, à faire monter le plus haut possible** (plus de
@@ -266,7 +294,7 @@ Un moteur commun en vue de dessus sur les cartes RDC/étage pour les niveaux au 
 
 ### Éléments graphiques à prévoir (hors 15 collègues, déjà dessinés)
 
-Lyra (chienne de Chrystelle, faite : `sprites/lyra.py`, marche 4 directions et crocs, portraits `lyra_portraits.py`), appareil photo d'Héléna (fait : `sprites/appareil_photo.py`), enfants de la cour de récré (faits : `sprites/enfants.py`, 3 enfants de profil, 2 poses), deux anciens collègues (appels : portrait ; Vincent fait : `sprites/ancien01_portraits.py`, 3 expressions de référence),
+Lyra (chienne de Chrystelle, faite : `sprites/lyra.py`, marche 4 directions et crocs, portraits `lyra_portraits.py`), appareil photo d'Héléna (fait : `sprites/appareil_photo.py`), enfants de la cour de récré (faits : `sprites/enfants.py`, 3 enfants de profil, 2 poses), deux anciens collègues (appels : portrait ; Vincent fait : `sprites/ancien01_portraits.py`, 3 expressions de référence ; Sébastien fait : `sprites/ancien02_portraits.py`, 6 expressions, planche 4 vues gardée pour plus tard), souvenirs du niveau 5 (faits : `sprites/souvenirs.py`, photos pixellisées par `sprites/outils/pixeliser_photo.py`),
 ouvriers du chantier, 2CV et voitures vues de dessus, décors extérieurs (appartements
 du Rosais faits : `maps/rosais_map.py` ; chantier, route, cour de récré).
 

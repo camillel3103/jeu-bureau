@@ -53,6 +53,17 @@ jambe bionique (vitesse x2 pendant 8 s, toutes les 20 s). Retour : aller vers Ch
 puis donner le rapport à Marc. Textes : `textes_niveau4.js`. Tests : `?depuis=libre|porte|jeu|retour|marc`,
 `?vite=4`, `?debug=1` (zones de photo en vert), `?tactile=1`, `?ca=N&amb=N`.
 
+## Niveau 5 : Florent
+
+`niveau5.html` (même dossier) : 10h30, « L'Homme et la Machine ». Gros plan sur l'écran de Florent
+(Revit, erreurs, erreurs Windows, écran bleu), puis demander de l'aide à tous les collègues (toucher
+chacun ; compteur en haut ; Camille trois fois). Retour au poste, disque sur le téléphone : appel de
+Sébastien. Mini-jeu de 44 s (une phrase du monologue toutes les 4 s) : 📢, Espace, C ou E monte le
+volume, qui redescend tout seul ; CA et ambiance + arrondi(10 x volume final). Camille vient cliquer
+sur la croix de l'écran bleu, puis défilé de souvenirs (`donnees/souvenirs.js`, `sprites/souvenirs.png`).
+Textes : `textes_niveau5.js`. Tests : `?depuis=libre|appel|jeu|camille|souvenirs`, `?vol=0.8` (avec
+`camille`), `?vite=4`, `?debug=1`, `?tactile=1`, `?ca=N&amb=N`.
+
 ## Scène d'introduction
 
 `intro.html` (même dossier) : scène non jouable de 8h00 (horloge, écran d'Arnaud, réunion à
@@ -106,7 +117,8 @@ de `maps/rendu3d.py`), et par `jeu/export_persos.py` :
   un personnage placé à côté ;
 - `<niveau>_collisions.png` : contrôle visuel des zones bloquées (rouge) sur la carte ;
 - `tasses.png` : tasses amovibles (une par couleur) ;
-- `persos.js` : prénoms et ancrage de la main des 15 collègues.
+- `persos.js` : prénoms et ancrage de la main des 15 collègues ;
+- `souvenirs.js` : position des souvenirs du niveau 5 dans `sprites/souvenirs.png` (`sprites/souvenirs.py`).
 
 Bloqué : murs et leurs faces visibles, vitrages, mobilier (empreinte au sol déclarée par
 `bloque()` dans les primitives de `rendu3d.py`), zones hors jeu (vide de l'étage, partie basse

@@ -56,6 +56,11 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
   - `ancien01_portraits.py` (Vincent, ancien collègue appelé en visio au niveau 2) : portraits seuls,
     3 expressions de référence (neutre, surprise, joie), les 3 autres cases remplies par la plus proche.
     Anciens collègues : fichiers `ancienNN_portraits.py`, pas de sprite de marche.
+    `ancien02_portraits.py` (Sébastien, ami de Florent, appelé au niveau 5) : 6 expressions.
+  - `souvenirs.py` (niveau 5) : 6 photos de Florent et Sébastien pixellisées (128 px de large, palette
+    et pixels en texte) -> `souvenirs.png` (bande) + `jeu/donnees/souvenirs.js` (positions) ; produit par
+    `outils/pixeliser_photo.py` (réduction BOX + k-means 24 couleurs, pancarte réécrite en police 5x7).
+    Les photos ne sont jamais versionnées.
   - `lyra.py` (Lyra, chienne shih tzu de Chrystelle, niveau 3) : cadre 40x36, pieds ligne 33 ; vues
     extraites par `outils/extraire_lyra.py` (réduction BOX + k-means, contour reposé au rendu) ;
     pas A / B = pattes décalées par script ; `lyra_sheet.png` (marche 3x4), `lyra_attaque.png` (crocs).
@@ -109,6 +114,10 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
     Camille, dossier sous la pile, mini-jeu photo des réserves sur la carte du Rosais, jambe bionique,
     Chrystelle qui fait peur, Marc et ses cœurs) ; textes dans `textes_niveau4.js` ;
     `?depuis=libre|porte|jeu|retour|marc`, `?vite=4`, `?ca=N&amb=N`.
+  - `niveau5.html` + `niveau5.js` (+ `niveau5.css`, qui complète `niveau4.css`) : niveau 5, Florent (écran Revit,
+    erreurs et écran bleu dessinés au canevas, tournée des collègues avec compteur, appel de Sébastien,
+    mini-jeu du volume de 44 s, Camille et la croix, défilé de souvenirs) ; textes dans `textes_niveau5.js` ;
+    `?depuis=libre|appel|jeu|camille|souvenirs`, `?vol=0.8`, `?vite=4`, `?ca=N&amb=N`.
   - `intro.html` + `intro.js` : scène d'introduction (non jouable, page à part) ; textes dans
     `textes_intro.js` ; bureaux des collègues (`BUREAUX`, cf. `docs/conception.md` § 2) ; chemins
     calculés par A* sur la grille de collision ; `?depuis=ecran|carte|reunion|depart` et `?vite=4` pour tester.
