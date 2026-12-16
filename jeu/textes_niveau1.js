@@ -42,7 +42,7 @@ window.TEXTES_NIVEAU1 = {
     { qui: "pnj", expr: "neutre", texte: "Fort longtemps il y a, les bâtisseurs de cet endroit ont omis d'isoler le plafond. Au long des siècles, le Mage Glacé je suis devenu." },
     { qui: "joueur", expr: "neutre", texte: "Ah ouais, problème de clim quoi." },
     { qui: "pnj", expr: "neutre", texte: "Ici, le temple du savoir c'est devenu. Le froid conserve le savoir ancestral. Tout au long de tes quêtes, me consulter tu pourras." },
-    { qui: "joueur", expr: "colere", texte: "OK merci Guillaume mais j'ai un problème avec les mioches dehors, t'as pas une idée pour leur rabattre le claquet ?" },
+    { qui: "joueur", expr: "colere", texte: "OK merci Guillaume mais j'ai un problème avec les mioches dehors, t'as pas une idée pour leur rabattre le caquet ?" },
     { qui: "pnj", expr: "neutre", texte: "Beaucoup de force vocale ils ont. Mais beaucoup de force physique nous avons. Au jardin tu dois partir, et tes réponses tu trouveras." },
     { qui: "joueur", expr: "joie", texte: "OK merci Guigui !" },
   ],
