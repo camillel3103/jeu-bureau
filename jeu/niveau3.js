@@ -52,6 +52,9 @@
   // mini-jeu (réglages de difficulté)
   const DUREE_JEU = 60;                // s
   const TICK_CA = 10, GAIN_CA = 3, PERTE_DEPOT = 6;
+  const DELAI_BULLE_DEPOT = 3, DUREE_BULLE_DEPOT = 3.4;   // bulle du collègue 3 s après son dépôt
+  const VITESSE_DEPART_LYRA = 170;           // Lyra file vers la sortie (le chemin est long)
+  const TAILLE_COEUR = 1.5;                  // cœur rose autour de Chrystelle et Marc
   const VITESSE_LYRA = 128;            // 2 m/s
   // réglages des collègues (exposés pour les tests de difficulté)
   const R = {
@@ -773,6 +776,11 @@
     ui.pouvoir.style.setProperty("--charge", `${Math.round((1 - mj.recharge / RECHARGE_POUVOIR) * 360)}deg`);
 
     for (const c of collegues) {
+      // bulle du dépôt différée (moins de bulles à l'écran pendant la garde)
+      if (c.bulleDepot && temps >= c.bulleDepot) {
+        c.bulleDepot = 0;
+        if (!mj.fini) dire(c, T.depot[c.num], DUREE_BULLE_DEPOT);
+      }
       if (c.etat === "approche") {
         if (mj.actif && temps >= (c.elan || 0) && dist(c, lyra) < rayon(c)) {
           effrayer(c, dureeFuite(c), [lyra.x, lyra.y]);
@@ -808,7 +816,8 @@
         c.bouge = false; c.anim = 0;
         if (temps >= c.finDepot) { c.etat = "retour"; aller(c, SOURCES[c.source]); }
       } else if (c.etat === "retour") {
-        if (suivre(c, dt, R.vitesse * 1.15) && c.alpha >= 1) {
+        // arrivé, il attend la fin de sa bulle de dépôt avant de disparaître
+        if (suivre(c, dt, R.vitesse * 1.15) && c.alpha >= 1 && !c.bulleDepot && temps >= (c.finBulle || 0)) {
           animer(c, "alpha", 0, 0.35).then(() => { if (c.etat === "retour") c.etat = "parti"; });
         }
       }
@@ -822,7 +831,7 @@
     c.finDepot = temps + 1.1;
     mj.depots++;
     modifier({ ca: -PERTE_DEPOT });
-    dire(c, T.depot[c.num], 3.4);
+    c.bulleDepot = temps + DELAI_BULLE_DEPOT;
     joueur.tremble = 0.7;
   }
   function finGarde() {
@@ -1139,7 +1148,7 @@
   function dessinerRose() {
     const m = marc();
     const cx = (joueur.x + m.x) / 2, cy = (joueur.y + m.y) / 2 - 30;
-    const s = (Math.max(36, Math.hypot(joueur.x - m.x, joueur.y - m.y) / 2 + 34) / 16) * (1 + 0.06 * Math.sin(temps * 2 * Math.PI * 1.1));
+    const s = TAILLE_COEUR * (Math.max(36, Math.hypot(joueur.x - m.x, joueur.y - m.y) / 2 + 34) / 16) * (1 + 0.06 * Math.sin(temps * 2 * Math.PI * 1.1));
     ctx.fillStyle = `rgba(255, 150, 200, ${0.7 * rose.v})`;
     ctx.beginPath();
     ctx.rect(cam.x - 2, cam.y - 2, vueW + 4, vueH + 4);
@@ -1312,7 +1321,7 @@
     for (const t of T.jalouse) { await dire(lyra, t); await attendre(0.2); }
     lyra.pleure = false;
     cam.cible = lyra;
-    lyra.vitesse = 70;
+    lyra.vitesse = VITESSE_DEPART_LYRA;
     aller(lyra, SEUIL);
     await quand(() => !lyra.chemin.length);
     lyra.dir = "haut";                    // se retourne une seconde sur le seuil…
