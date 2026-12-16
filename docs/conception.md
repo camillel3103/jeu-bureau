@@ -219,7 +219,7 @@ dans un document de conception à part (avec ses retouches).
    voix d'ange.
 4. Mini-jeu, 44 s (11 phrases, une toutes les 4 s : la SAAB, le sanglier, les pièces, le blind test) ;
    vue élargie sur tout l'étage ; 📢 / Espace / C / E monte le volume (+2,5 %), qui redescend seul
-   (4 %/s + 10 %/s x volume) ; la bulle de Florent grossit (majuscules au-dessus de 70 %) ; les
+   (4,8 %/s + 12 %/s x volume, soit ~6,7 appuis/s pour tenir 100 %) ; la bulle de Florent grossit (majuscules au-dessus de 70 %) ; les
    collègues râlent au fil du volume (Christina et Eric d'en bas, depuis le vide) ; l'écran et les
    vitres du garde-corps tremblent au-dessus de 85 % ; Sébastien en vignette. Score : CA et ambiance
    + arrondi(10 x volume final).

@@ -52,7 +52,8 @@
   // mini-jeu de la voix d'ange (jauge comme celle des toilettes du niveau 1)
   const DUREE_PHRASE = 4;              // s par bulle du monologue (11 bulles : 44 s)
   const VOL_APPUI = 0.025;             // +2,5 % par appui
-  const VOL_FUITE = 0.04, VOL_FUITE2 = 0.10;   // se vide de 4 %/s + 10 %/s x volume
+  // se vide de 4,8 %/s + 12 %/s x volume (difficulté +20 % le 2026-12-16 : ~6,7 appuis/s pour tenir 100 %)
+  const VOL_FUITE = 0.048, VOL_FUITE2 = 0.12;
   const VOL_MAJ = 0.7;                 // majuscules au-dessus de 70 %
   const VOL_TREMBLE = 0.85;            // l'écran (et les vitres) tremblent au-dessus de 85 %
   const GAIN_MAX = 10;                 // CA et ambiance + arrondi(10 x volume final)
@@ -606,6 +607,21 @@
     const prec = new Int32Array(W * H).fill(-1);
     prec[a] = a;
     const file = [a];
+    // départ collé à un meuble (grille de 8 px trop grossière) : premier pas vers toute case libre
+    // à moins de 2 cases
+    const ax = a % W, ay = Math.floor(a / W);
+    for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
+      const x = ax + dx, y = ay + dy, j = y * W + x;
+      if ((dx || dy) && x >= 0 && x < W && y >= 0 && y < H && prec[j] < 0 && libreCase(j)
+        && !bloqueCarte(c, de[0] + (x * k - de[0]) / 2, de[1] + (y * k - de[1]) / 2)) { prec[j] = a; file.push(j); }
+    }
+    // arrivée collée à un meuble : on y va depuis toute case libre à moins de 2 cases, en ligne droite
+    const arrivee = new Set(), bx = b % W, by = Math.floor(b / W);
+    for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
+      const x = bx + dx, y = by + dy, j = y * W + x;
+      if ((dx || dy) && x >= 0 && x < W && y >= 0 && y < H && libreCase(j)
+        && !bloqueCarte(c, vers[0] + (x * k - vers[0]) / 2, vers[1] + (y * k - vers[1]) / 2)) arrivee.add(j);
+    }
     for (let n = 0; n < file.length && prec[b] < 0; n++) {
       const i = file[n], x = i % W, y = Math.floor(i / W);
       for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) {
@@ -614,6 +630,7 @@
         if (!libreCase(j) && j !== b) continue;
         if (dx && dy && (!libreCase(y * W + x + dx) || !libreCase((y + dy) * W + x))) continue;
         prec[j] = i; file.push(j);
+        if (prec[b] < 0 && arrivee.has(j)) prec[b] = j;   // dernier pas direct vers une arrivée collée
       }
     }
     if (prec[b] < 0) return null;                 // inaccessible
