@@ -56,6 +56,8 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
   - `ancien01_portraits.py` (Vincent, ancien collègue appelé en visio au niveau 2) : portraits seuls,
     3 expressions de référence (neutre, surprise, joie), les 3 autres cases remplies par la plus proche.
     Anciens collègues : fichiers `ancienNN_portraits.py`, pas de sprite de marche.
+  - `appareil_photo.py` : appareil photo d'Héléna (face, profil, flash) + ancrage de sa main droite
+    sur les frames de marche (pixels de peau) -> `jeu/donnees/appareil.js`.
   - `effets.py` : effets partagés (zZ animé 16x16, glyphe zZ des portraits).
   - `enfants.py` : gamins de la cour de récré (niveau 1) : profil regard à gauche, 2 poses (accoudé,
     bras levé), 3 palettes ; `enfants.png` = 3 lignes x 2 colonnes de cadres 48x64.
@@ -78,6 +80,10 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
   - `rdc_map.py` : carte du rez-de-chaussée (depuis le plan d'archi, tourné de 90° horaire).
   - `etage_map.py` : carte de l'étage, même repère que le RDC (superposition au pixel près).
     Utilise `rdc_map.png` estompé en fond : **lancer `rdc_map.py` avant `etage_map.py`**.
+  - `rosais_map.py` : appartements du Rosais (niveau 4, Héléna) : couloir des parties communes à droite,
+    5 appartements vides (sauf la cuisine) à gauche, palier et ascenseur en bas ; 6 réserves dessinées
+    par appartement, exportées dans `C.points["reserves"]` (point photo + gommette). `export_jeu(...,
+    escalier=None)` pour une carte sans escalier hélicoïdal.
 - `jeu/` : prototype jouable (HTML + Canvas + JS sans dépendance), voir `jeu/LISEZMOI.md`.
   - `jeu.js` : boucle, déplacement, collisions, escalier, commandes clavier et tactiles.
   - `donnees/` : **généré** par les scripts de cartes (collisions, calques de profondeur des objets).
@@ -91,6 +97,10 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
   - `niveau2.html` + `niveau2.js` (+ `niveau2.css`, qui complète `niveau1.css`) : niveau 2, Eric (visio avec
     Vincent, mini-jeu de la jauge x2 sur l'écran, copieur et leurre de Christina) ; textes dans
     `textes_niveau2.js` ; chemin des PNJ par `chemin()` (grille de collision) ; `?depuis=libre|guillaume|visio|jeu|imprimer`, `?vite=4`, `?ca=N&amb=N` (scores de départ).
+  - `niveau4.html` + `niveau4.js` (+ `niveau4.css`, qui complète `niveau2.css`) : niveau 4, Héléna (Marc,
+    Camille, dossier sous la pile, mini-jeu photo des réserves sur la carte du Rosais, jambe bionique,
+    Chrystelle qui fait peur, Marc et ses cœurs) ; textes dans `textes_niveau4.js` ;
+    `?depuis=libre|porte|jeu|retour|marc`, `?vite=4`, `?ca=N&amb=N`.
   - `intro.html` + `intro.js` : scène d'introduction (non jouable, page à part) ; textes dans
     `textes_intro.js` ; bureaux des collègues (`BUREAUX`, cf. `docs/conception.md` § 2) ; chemins
     calculés par A* sur la grille de collision ; `?depuis=ecran|carte|reunion|depart` et `?vite=4` pour tester.

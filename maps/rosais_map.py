@@ -15,7 +15,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 from rendu3d import *  # noqa: F401,F403  (moteur commun)
-from rendu3d import C, set_img, render_walls, draw_queue, grille, bloque, shadow, add, face_bottom, face_top
+from rendu3d import C, set_img, render_walls, draw_queue, grille, bloque, shadow, add, face_bottom, face_top, export_jeu
 
 OUT = Path(__file__).parent
 random.seed(4)
@@ -494,6 +494,7 @@ add(1203, extincteur, XK1 - 8, 1200)
 add(424, extincteur, XK1 - 8, 420)
 add(820, pots_peinture, XK1 - 22, 816)
 add(1626, escabeau, XK1 - 14, 1622)
+C.capture = True          # chaque objet devient aussi un calque de profondeur pour le jeu
 draw_queue()
 
 img = C.img
@@ -514,6 +515,14 @@ for (nom, typ, px, py, dx, dy) in RESERVES:
     gd.text((X + 16, Y - 16), LETTRE[typ], fill=(255, 255, 255), font=font, stroke_width=3, stroke_fill=(200, 0, 0))
 grid.save(OUT / "rosais_grille.png")
 
-C.points["reserves"] = [{"app": n, "type": t, "x": px, "y": py} for (n, t, px, py, _, _) in RESERVES]
-C.points["depart"] = {"x": 336, "y": 2000}
+# ======================= DONNÉES DU JEU =======================
+# réserves : point photo (x, y : au sol, là où Héléna doit s'approcher) et défaut (gx, gy : gommette)
+import numpy as np                                                       # noqa: E402
+ordre = {a["nom"]: k for k, a in enumerate(APPARTS)}
+C.points["reserves"] = [{"app": n, "type": t, "x": round(px), "y": round(py), "gx": round(dx), "gy": round(dy)}
+                        for (n, t, px, py, dx, dy) in sorted(RESERVES, key=lambda r: (ordre[r[0]], r[1]))]
+interdit = np.zeros((H, W), bool)
+interdit[:, XE + 12:] = True                                             # hors jeu
+interdit[YP + 14:YB, XF:215] = True                                      # escalier droit (hors jeu)
+export_jeu("rosais", interdit, None, depart=(336, 1996))
 print("OK", img.size, len(RESERVES), "réserves")
