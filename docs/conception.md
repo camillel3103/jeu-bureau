@@ -132,7 +132,7 @@ Propositions de Claude pour les cases « à définir » (non retenues) :
 4. Mini-jeu sur l'estimatif partagé (texte d'explication en haut de l'écran) : 6 lots (gros-œuvre,
    charpente, menuiseries, cloisonnement, couverture, peinture) ; Vincent donne son estimation et
    une phrase (boîte de dialogue sous l'écran) ; une jauge verticale va et vient entre x0 et x4
-   (2 s par trajet au 1er lot, puis 1,8 / 1,55 / 1,3 / 1,1 / 0,9 s) ; bouton STOP (Espace).
+   (1,67 s par trajet au 1er lot, puis 1,5 / 1,29 / 1,08 / 0,92 / 0,75 s) ; bouton STOP (Espace).
    Points de CA selon l'écart e = |r - 2| : e ≤ 0,12 : +3 (zone verte) ; ≤ 0,25 : +2 ; ≤ 0,4 : +1 ;
    ≤ 0,55 : 0 ; ≤ 0,75 : -1 ; ≤ 1 : -2 ; au-delà (sous x1, au-dessus de x3) : -3. Paliers proposés
    par Claude, à ajuster. Verdict affiché après chaque STOP (« Pile ! », « Catastrophe ! »…).
@@ -143,7 +143,8 @@ Propositions de Claude pour les cases « à définir » (non retenues) :
    touchant), dialogue : elle a 837 factures à imprimer, Eric attendra son tour. Deux bulles de
    pensée d'Eric (nuage, italique). Disque sur le bureau de Christina (accueil, 19.8) : « Arnaud
    appelle sur ton portable ! » ; Christina court à son bureau (chemin calculé sur la grille de
-   collision) et fouille ses tiroirs en suant, bulles en boucle ; pensée d'Eric : téléphone scotché
+   collision) et fouille ses tiroirs en suant : allers-retours au hasard devant son bureau, arrêts
+   bras tendu, bulles en boucle ; 6,6 s après son arrivée, pensée d'Eric : téléphone scotché
    sous son siège. Disque sur le copieur : Eric prend l'estimatif ; disque sur le bureau d'Arnaud
    (16.3) : il le pose (feuille visible sur le bureau), « mission accomplie », fin du niveau.
    Scores de départ : 10 et 10, ou `?ca=N&amb=N` en attendant les codes de sauvegarde.

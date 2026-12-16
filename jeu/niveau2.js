@@ -55,8 +55,8 @@
   const PALIERS = [[0.12, 3], [0.25, 2], [0.4, 1], [0.55, 0], [0.75, -1], [1.0, -2]];
   const COULEURS = { 3: "#2fbf4a", 2: "#8fd14f", 1: "#d6e04a", 0: "#f2c94c", "-1": "#f2994a", "-2": "#e8663d", "-3": "#c8322c" };
   const RATIO_MAX = 4;
-  // s pour aller de x0 à x4, par lot : de plus en plus vite
-  const TRAJETS = [2.0, 1.8, 1.55, 1.3, 1.1, 0.9];
+  // s pour aller de x0 à x4, par lot : de plus en plus vite (vitesses relevées de 20 % le 2026-12-16)
+  const TRAJETS = [2.0, 1.8, 1.55, 1.3, 1.1, 0.9].map((t) => t / 1.2);
   const TRAJET = (i) => TRAJETS[Math.min(i, TRAJETS.length - 1)];
   const points = (r) => { const e = Math.abs(r - 2); for (const [s, p] of PALIERS) if (e <= s) return p; return -3; };
 
@@ -69,6 +69,7 @@
   const CHRISTINA_COPIEUR = [136, 1612];                               // à droite du copieur
   const BUREAU_CHRISTINA = { x: 470, y: 1196, sol: 1220, portee: 90 }; // accueil, côté Christina
   const POSTE_CHRISTINA = [490, 1140];
+  const FOUILLE_X0 = 432, FOUILLE_X1 = 548;                            // allers-retours devant son bureau
   const BUREAU_ARNAUD = { x: 168, y: 960, sol: 984, portee: 70 };      // bureau du dirigeant, 16.3
   const ZONE_GUILLAUME = { x0: 56, y0: 462, x1: 236, y1: 630 };   // pieds dans le bureau 02 (9.2)
   const CADRE_GUILLAUME = { x0: 42, y0: 411, x1: 246, y1: 636 };  // non blanchi (murs compris)
@@ -667,7 +668,7 @@
     c.vitesse = VITESSE * 1.5;                   // elle court
     await quand(() => !c.chemin.length);
     c.dir = "bas"; c.fouille = true; c.prochaineBulle = temps;
-    await attendre(1.6);
+    await attendre(6.6);
     await penser(T.pensee_scotch);
   }
   function prendreEstimatif() {
@@ -706,9 +707,25 @@
       c.bouge = true; c.anim += dt * 10;
     } else { c.bouge = false; c.anim = 0; }
     if (c.fouille) {
-      if (temps >= (c.prochainGeste || 0)) {
-        c.prochainGeste = temps + 0.35 + Math.random() * 0.4;
-        c.geste = hasard([["bas", 1], ["bas", 0], ["gauche", 1], ["droite", 1], ["bas", 1]]);
+      // allers-retours au hasard devant son bureau, arrêts pour fouiller un tiroir (bras tendu)
+      if (!c.chemin.length && temps >= (c.prochainPas || 0)) {
+        let x = c.x;
+        for (let n = 0; n < 12; n++) {
+          const essai = FOUILLE_X0 + Math.random() * (FOUILLE_X1 - FOUILLE_X0);
+          if (Math.abs(essai - c.x) > 18 && !bloqueCarte(cartes.rdc, essai, c.y)) { x = essai; break; }
+        }
+        c.chemin = [[Math.round(x), c.y]];
+        c.vitesse = VITESSE * 1.2;
+        c.arret = true;
+      }
+      if (!c.chemin.length && c.arret) {        // arrivée : se tourne vers le bureau et fouille
+        c.arret = false;
+        c.dir = "bas";
+        c.prochainPas = temps + 0.7 + Math.random() * 1.1;
+      }
+      if (!c.chemin.length && temps >= (c.prochainGeste || 0)) {
+        c.prochainGeste = temps + 0.25 + Math.random() * 0.25;
+        c.geste = [c.dir, c.geste && c.geste[1] ? 0 : 1];
       }
       if (temps >= c.prochaineBulle && temps >= (c.finBulle || 0) + 0.6) {
         c.iBulle = ((c.iBulle ?? -1) + 1) % T.fouille.length;
@@ -1073,7 +1090,7 @@
   function dessinerCollegue(c) {
     let x = Math.round(c.x) - PIED_X;
     const y = Math.round(c.y) - PIED_Y;
-    if (c.fouille) {                     // fouille les tiroirs : gestes au hasard, tremblement
+    if (c.fouille && !c.chemin.length) { // fouille un tiroir : bras tendu par à-coups, tremblement
       x += Math.floor(temps * 24) % 2 ? 1 : -1;
       const [dir, col] = c.geste || ["bas", 0];
       if (col) ctx.drawImage(imActionChristina, SPR_W, LIGNES[dir] * SPR_H, SPR_W, SPR_H, x, y, SPR_W, SPR_H);
