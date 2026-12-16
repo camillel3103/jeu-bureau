@@ -12,6 +12,15 @@ Les personnages viennent directement de `sprites/collegueNN_sheet.png` et `_acti
 - Ou, pour tester sur téléphone sur le réseau local : à la racine du dépôt,
   `python3 -m http.server 8000`, puis ouvrir `http://<ip-du-pc>:8000/jeu/`.
 
+## Niveau 1 : Jérémie
+
+`niveau1.html` (même dossier) : 8h30, « Le prix du silence ». Sortir des toilettes en martelant le
+bouton rouge (ou Espace / E), puis bureau libre : pouvoir = péter (Espace, bouton 💨), clic sur
+les collègues, disque sur le bureau de Jérémie (étage), dialogue avec Guillaume dans son bureau
+glacé, puis 3 ballons à lancer sur les gamins du jardin (clic sur le ballon, « Lancer » ou Espace
+quand la flèche vise). Textes : `textes_niveau1.js`. Tests : `?depuis=wc|libre|guillaume|jardin`,
+`?vite=4`, `?debug=1`, `?tactile=1`.
+
 ## Scène d'introduction
 
 `intro.html` (même dossier) : scène non jouable de 8h00 (horloge, écran d'Arnaud, réunion à
