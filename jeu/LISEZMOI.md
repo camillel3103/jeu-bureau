@@ -32,6 +32,17 @@ RDC), l'éloigner par le disque sur son bureau (accueil), reprendre l'estimatif 
 poser sur le bureau d'Arnaud. Textes : `textes_niveau2.js`. Tests : `?depuis=libre|guillaume|visio|jeu|imprimer`,
 `?vite=4`, `?debug=1`, `?tactile=1` ; `?ca=N&amb=N` fixe les scores de départ (10 par défaut).
 
+## Niveau 3 : Chrystelle
+
+`niveau3.html` (même dossier) : 9h30, « Une aide inattendue ». Trois appels à la suite (Marc,
+Camille, Guillaume), panique, puis Chrystelle appelle sa chienne Lyra, qui entre par la porte
+d'entrée. Mini-jeu de 60 s : on dirige Lyra (flèches, ZQSD, joystick) pour faire peur aux
+collègues qui viennent poser un dossier sur le bureau de Chrystelle ; C, Espace ou bouton 🐕 :
+« Attaque Lyra ! » (tous reculent, recharge 15 s, ambiance -1). Ensuite, aller voir Marc (RDC,
+pôle chantier, 13.2) et le toucher : scène rose, puis Lyra s'en va. Textes : `textes_niveau3.js`.
+Tests : `?depuis=jeu|libre|marc`, `?vite=4`, `?debug=1` (rayons de peur et places de dépôt),
+`?tactile=1`, `?ca=N&amb=N`.
+
 ## Scène d'introduction
 
 `intro.html` (même dossier) : scène non jouable de 8h00 (horloge, écran d'Arnaud, réunion à

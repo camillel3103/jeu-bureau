@@ -56,6 +56,11 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
   - `ancien01_portraits.py` (Vincent, ancien collègue appelé en visio au niveau 2) : portraits seuls,
     3 expressions de référence (neutre, surprise, joie), les 3 autres cases remplies par la plus proche.
     Anciens collègues : fichiers `ancienNN_portraits.py`, pas de sprite de marche.
+  - `lyra.py` (Lyra, chienne shih tzu de Chrystelle, niveau 3) : cadre 40x36, pieds ligne 33 ; vues
+    extraites par `outils/extraire_lyra.py` (réduction BOX + k-means, contour reposé au rendu) ;
+    pas A / B = pattes décalées par script ; `lyra_sheet.png` (marche 3x4), `lyra_attaque.png` (crocs).
+    `lyra_portraits.py` : 4 expressions de référence (neutre, grogne = `colere`, pleurs,
+    `attaque` en 7e case), cases manquantes remplies par la plus proche.
   - `effets.py` : effets partagés (zZ animé 16x16, glyphe zZ des portraits).
   - `enfants.py` : gamins de la cour de récré (niveau 1) : profil regard à gauche, 2 poses (accoudé,
     bras levé), 3 palettes ; `enfants.png` = 3 lignes x 2 colonnes de cadres 48x64.
@@ -91,6 +96,9 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
   - `niveau2.html` + `niveau2.js` (+ `niveau2.css`, qui complète `niveau1.css`) : niveau 2, Eric (visio avec
     Vincent, mini-jeu de la jauge x2 sur l'écran, copieur et leurre de Christina) ; textes dans
     `textes_niveau2.js` ; chemin des PNJ par `chemin()` (grille de collision) ; `?depuis=libre|guillaume|visio|jeu|imprimer`, `?vite=4`, `?ca=N&amb=N` (scores de départ).
+  - `niveau3.html` + `niveau3.js` (+ `niveau3.css`) : niveau 3, Chrystelle (appels, Lyra, mini-jeu de garde
+    de 60 s, scène rose avec Marc) ; textes dans `textes_niveau3.js` ; réglages de difficulté dans l'objet `R`
+    de `niveau3.js` ; `?depuis=jeu|libre|marc`, `?vite=4`.
   - `intro.html` + `intro.js` : scène d'introduction (non jouable, page à part) ; textes dans
     `textes_intro.js` ; bureaux des collègues (`BUREAUX`, cf. `docs/conception.md` § 2) ; chemins
     calculés par A* sur la grille de collision ; `?depuis=ecran|carte|reunion|depart` et `?vite=4` pour tester.
