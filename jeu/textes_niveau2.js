@@ -86,5 +86,32 @@ window.TEXTES_NIVEAU2 = {
     { qui: "joueur", expr: "joie", texte: "C'était un peu laborieux, mais merci pour ton aide !" },
     { qui: "pnj", expr: "joie", texte: "Et t'oublies pas mon nougat hein !" },
   ],
+  // retour au bureau : imprimer l'estimatif et le poser sur le bureau d'Arnaud
+  imprimer: "Et voilà, ça c'est fait. J'imprime et je pose sur le bureau du chef.",
+  copieur: [
+    { qui: "joueur", expr: "neutre", texte: "Je viens d'imprimer mon estimatif. Je peux le récupérer, s'il te plaît ?" },
+    { qui: "pnj", expr: "colere", texte: "J'ai 837 factures à imprimer et à envoyer, alors tu prends ton mal en patience et tu attends ton tour !" },
+  ],
+  // bulles de pensée d'Eric (dans l'ordre)
+  pensees_copieur: [
+    "Elle commence à me chauffer celle-là… Il faut que je trouve un moyen de la dégager du copieur.",
+    "Allons voir à son bureau.",
+  ],
+  christina_copieur: "Attends ton tour, j'ai dit !",   // clic sur Christina au copieur, après le dialogue
+  // clic sur le bureau de Christina (elle est au copieur, Eric l'appelle de loin)
+  leurre: [
+    { qui: "joueur", expr: "neutre", texte: "Christina, Arnaud appelle sur ton portable !" },
+    { qui: "pnj", expr: "peur", texte: "Hein ? Oui oui j'arrive !" },
+  ],
+  // Christina fouille ses tiroirs (bulles en boucle)
+  fouille: [
+    "Où j'ai mis mon téléphone ?",
+    "J'étais sûre qu'il était là…",
+    "C'est pas possible, je suis tête en l'air !",
+  ],
+  pensee_scotch: "Je l'ai scotché sous son siège, je suis tranquille un bon moment.",
+  pris: "Estimatif récupéré",
+  mission: "Et voilà, mission accomplie. C'est moi l'employé du mois.",
+
   fin: "Niveau 2 terminé",
 };

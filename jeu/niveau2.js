@@ -13,9 +13,14 @@
  *    estimation ; STOP pile sur x2 : CA +3 ; sous x1 ou au-dessus de x3 : CA -3 ; paliers entre
  *    les deux (zones de couleur). Super pouvoir (une seule fois) : demander à ChatGPT -> dialogue,
  *    +3 d'office sur le lot en cours.
- * 5. Fin de la visio (nougat), retour sur la carte, fin du niveau (scores).
+ * 5. Fin de la visio (nougat), retour sur la carte : Eric veut imprimer l'estimatif et le poser sur
+ *    le bureau d'Arnaud. Au copieur (RDC 26.2), Christina photocopie ses factures et l'envoie
+ *    promener ; bulles de pensée d'Eric ; disque sur le bureau de Christina (accueil, 19.8) : Eric
+ *    lui fait croire qu'Arnaud l'appelle sur son portable ; elle court à son bureau et fouille ses
+ *    tiroirs en suant (bulles en boucle). Eric récupère l'estimatif au copieur et le pose sur le
+ *    bureau d'Arnaud (16.3) : « mission accomplie », fin du niveau (scores).
  *
- * Textes : textes_niveau2.js. Tests : ?depuis=libre|guillaume|visio|jeu, ?vite=4, ?debug=1,
+ * Textes : textes_niveau2.js. Tests : ?depuis=libre|guillaume|visio|jeu|imprimer, ?vite=4, ?debug=1,
  * ?tactile=1 ; ?ca=N&amb=N : scores de départ (10 et 10 par défaut, en attendant les codes).
  */
 (() => {
@@ -50,21 +55,30 @@
   const PALIERS = [[0.12, 3], [0.25, 2], [0.4, 1], [0.55, 0], [0.75, -1], [1.0, -2]];
   const COULEURS = { 3: "#2fbf4a", 2: "#8fd14f", 1: "#d6e04a", 0: "#f2c94c", "-1": "#f2994a", "-2": "#e8663d", "-3": "#c8322c" };
   const RATIO_MAX = 4;
-  const TRAJET = (i) => 2.0 - 0.1 * i; // s pour aller de x0 à x4 (le 1er lot est le plus lent)
+  // s pour aller de x0 à x4, par lot : de plus en plus vite
+  const TRAJETS = [2.0, 1.8, 1.55, 1.3, 1.1, 0.9];
+  const TRAJET = (i) => TRAJETS[Math.min(i, TRAJETS.length - 1)];
   const points = (r) => { const e = Math.abs(r - 2); for (const [s, p] of PALIERS) if (e <= s) return p; return -3; };
 
   // lieux (px de carte ; cases « ligne.colonne » de maps/rdc_grille.png et etage_grille.png)
   const centreCase = (c) => { const [l, k] = c.split(".").map(Number); return [(k - 0.5) * M, (l - 0.5) * M]; };
   const POSTE_ERIC = [320, 520];                       // RDC 9.6, devant sa chaise, face à l'écran
   const BUREAU_ERIC = { x: 320, y: 528, sol: 526 };    // disque sur l'écran (vu de dos)
+  // suite après la visio : copieur, bureau de Christina, bureau d'Arnaud (disques avec leur portée)
+  const COPIEUR = { x: 96, y: 1600, sol: 1628, portee: 60 };          // copieur, RDC 26.2
+  const CHRISTINA_COPIEUR = [136, 1612];                               // à droite du copieur
+  const BUREAU_CHRISTINA = { x: 470, y: 1196, sol: 1220, portee: 90 }; // accueil, côté Christina
+  const POSTE_CHRISTINA = [490, 1140];
+  const BUREAU_ARNAUD = { x: 168, y: 960, sol: 984, portee: 70 };      // bureau du dirigeant, 16.3
   const ZONE_GUILLAUME = { x0: 56, y0: 462, x1: 236, y1: 630 };   // pieds dans le bureau 02 (9.2)
   const CADRE_GUILLAUME = { x0: 42, y0: 411, x1: 246, y1: 636 };  // non blanchi (murs compris)
   // collègues présents : n°, niveau, position (case ou [x, y]), orientation ; Arnaud est sur
   // chantier, Jean-Michel et Michel sont partis par l'escalier du sas ; Adelson est retourné à son
   // bureau et travaille normalement ; Jérémie est à son poste
+  const CHRISTINA = 10;
   const COLLEGUES = [
     [8, "rdc", [120, 520], "bas"], [6, "rdc", [124, 842], "haut"],
-    [10, "rdc", [490, 1140], "bas"], [9, "rdc", [487, 1302], "haut"],
+    [CHRISTINA, "rdc", POSTE_CHRISTINA, "bas"], [9, "rdc", [487, 1302], "haut"],
     [GUILLAUME, "etage", "9.2", "droite"], [14, "etage", "12.2", "droite"], [4, "etage", "9.9", "bas"],
     [ADELSON, "etage", "9.7", "bas"], [JEREMIE, "etage", [521, 668], "haut"],
     [5, "etage", "13.9", "bas"], [2, "etage", "15.9", "haut"],
@@ -131,6 +145,27 @@
     sprite(["W"], { W: "#ffffff" }),
     sprite(["w.w", ".W.", "w.w"], { w: "rgba(230,244,255,.8)", W: "#ffffff" }),
   ];
+  const GOUTTE = sprite([
+    "..o..",
+    ".obo.",
+    ".obo.",
+    "owbbo",
+    "owbbo",
+    "obbbo",
+    ".ooo.",
+  ], { o: "#2f79b8", b: "#7fd0ff", w: "#ffffff" });
+  // estimatif imprimé, posé sur le bureau d'Arnaud (7x9)
+  const FEUILLE = sprite([
+    "kkkkkk.",
+    "kwwwwkk",
+    "kwggwwk",
+    "kwwwwwk",
+    "kwgggwk",
+    "kwwwwwk",
+    "kwgggwk",
+    "kwwwwwk",
+    "kkkkkkk",
+  ], { k: "#8a8f96", w: "#fbfbf6", g: "#9fa6ae" });
   // icônes de la barre de visio (micro, caméra, raccrocher), 9x9
   const ICONES = {
     micro: sprite([
@@ -305,11 +340,16 @@
   const etat = {
     phase: "noir", plan: "noir",
     guillaumeParle: false, dansBureauG: false, froid: 0,
+    // après la visio : "avant", "imprimer", "chasser" (disque sur le bureau de Christina),
+    // "leurre" (Christina part fouiller), "porter" (estimatif en main), "fini"
+    etape: "avant", depose: false,
   };
-  const joueur = { num: ERIC, x: 0, y: 0, dir: "bas", anim: 0, bouge: false, tremble: 0, grelotte: false, haut: PIED_Y };
+  const joueur = { num: ERIC, x: 0, y: 0, dir: "bas", anim: 0, bouge: false, tremble: 0, grelotte: false, geste: 0, haut: PIED_Y };
   let collegues = [];
   const flocons = [];
   const planches = {}, portraits = {};
+  let imActionChristina = null, imActionEric = null;
+  const gouttes = [];
 
   const versDir = (dx, dy) => (Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? "gauche" : "droite") : (dy < 0 ? "haut" : "bas"));
   const distance = (x, sol) => Math.hypot(joueur.x - x, joueur.y - sol);
@@ -421,12 +461,12 @@
     minuterieBulle = setTimeout(() => ui.bulle.classList.remove("visible"), 1300);
   }
   const parleurs = new Set();
-  function dire(qui, texte, duree) {
+  function dire(qui, texte, duree, pensee) {
     if (!qui.elBulle) {
       qui.elBulle = document.createElement("div");
-      qui.elBulle.className = "bulle-perso";
       ui.bulles.appendChild(qui.elBulle);
     }
+    qui.elBulle.className = "bulle-perso" + (pensee ? " pensee" : "");
     qui.elBulle.textContent = texte;
     qui.finBulle = temps + (duree || 1.5 + texte.length * 0.05);
     parleurs.add(qui);
@@ -435,7 +475,9 @@
   function majBulles() {
     const k = echelle / dpr;
     for (const q of parleurs) {
-      const visible = temps < q.finBulle && (q.niveau || joueur.niveau) === niv.cle && !dlg && etat.plan === "carte";
+      const ex = (q.x - cam.x) * k, ey = (q.y - cam.y) * k;                // pieds à l'écran
+      const vu = ex > -12 && ex < largeur + 12 && ey > 0 && ey < hauteur + 40;  // personnage à l'écran
+      const visible = vu && temps < q.finBulle && (q.niveau || joueur.niveau) === niv.cle && !dlg && etat.plan === "carte";
       q.elBulle.style.display = visible ? "block" : "none";
       if (temps >= q.finBulle) { parleurs.delete(q); q.elBulle.style.display = "none"; continue; }
       if (!visible) continue;
@@ -447,6 +489,7 @@
     }
   }
   const cacherBulles = () => parleurs.forEach((p) => { p.finBulle = 0; });
+  const penser = (texte) => dire(joueur, texte, 2 + texte.length * 0.055, true);
 
   // ---------------- dialogues longs (bandeau du jeu) ----------------
   const PRENOM = (id) => (id === VINCENT ? "Vincent" : window.PERSOS[id - 1].prenom);
@@ -533,10 +576,11 @@
   function initCollegues() {
     collegues = COLLEGUES.map(([num, n, pos, dir]) => {
       const [x, y] = libre(cartes[n], ...(typeof pos === "string" ? centreCase(pos) : pos));
-      return { num, niveau: n, x, y, dir, haut: PIED_Y, bulleRecente: -1 };
+      return { num, niveau: n, x, y, dir, haut: PIED_Y, bulleRecente: -1, chemin: [], anim: 0, bouge: false };
     });
   }
   function parlerA(c) {
+    if (c.num === CHRISTINA && etat.etape !== "avant") { parlerChristina(c); return; }
     c.dir = versDir(joueur.x - c.x, joueur.y - c.y);
     if (c.num === GUILLAUME && !etat.guillaumeParle) { dialogueGuillaume(c); return; }
     if (c.num === GUILLAUME) { dire(c, T.guillaume_apres); return; }
@@ -549,6 +593,141 @@
     joueur.dir = versDir(c.x - joueur.x, c.y - joueur.y);
     await ouvrirDialogue(T.guillaume, GUILLAUME);
     etat.guillaumeParle = true;
+  }
+
+  // ---------------- après la visio : copieur, Christina, bureau d'Arnaud ----------------
+  const christina = () => collegues.find((c) => c.num === CHRISTINA);
+
+  // chemin sur la grille de collision (cases de 8 px, 8 voisins), lissé à vue
+  function chemin(c, de, vers) {
+    const k = 8, W = Math.ceil(c.d.largeur / k), H = Math.ceil(c.d.hauteur / k);
+    const id = (x, y) => Math.round(y / k) * W + Math.round(x / k);
+    const libreCase = (i) => !bloqueCarte(c, (i % W) * k, Math.floor(i / W) * k);
+    const a = id(...de), b = id(...vers);
+    const prec = new Int32Array(W * H).fill(-1);
+    prec[a] = a;
+    const file = [a];
+    for (let n = 0; n < file.length && prec[b] < 0; n++) {
+      const i = file[n], x = i % W, y = Math.floor(i / W);
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) {
+        const j = (y + dy) * W + x + dx;
+        if (x + dx < 0 || x + dx >= W || y + dy < 0 || y + dy >= H || prec[j] >= 0) continue;
+        if (!libreCase(j) && j !== b) continue;
+        if (dx && dy && (!libreCase(y * W + x + dx) || !libreCase((y + dy) * W + x))) continue;
+        prec[j] = i; file.push(j);
+      }
+    }
+    if (prec[b] < 0) return null;                 // inaccessible
+    const pts = [];
+    for (let i = b; i !== a; i = prec[i]) pts.push([(i % W) * k, Math.floor(i / W) * k]);
+    pts.reverse(); pts[pts.length - 1] = vers;
+    // lissage : on saute les points visibles en ligne droite
+    const vue = (p, q) => {
+      const n = Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]) / 2);
+      for (let t = 1; t < n; t++) if (bloqueCarte(c, p[0] + (q[0] - p[0]) * t / n, p[1] + (q[1] - p[1]) * t / n)) return false;
+      return true;
+    };
+    const lisse = [];
+    let cur = de;
+    for (let i = 0; i < pts.length;) {
+      let j = pts.length - 1;
+      while (j > i && !vue(cur, pts[j])) j--;
+      lisse.push(pts[j]); cur = pts[j]; i = j + 1;
+    }
+    return lisse;
+  }
+
+  async function sceneCopieur() {
+    if (etat.etape !== "imprimer" || dlg || etat.phase !== "libre") return;
+    etat.etape = "dispute";
+    phase("cine");
+    const c = christina();
+    c.dir = versDir(joueur.x - c.x, joueur.y - c.y);
+    joueur.dir = versDir(c.x - joueur.x, c.y - joueur.y);
+    c.photocopie = false;
+    await ouvrirDialogue(T.copieur, CHRISTINA);
+    c.dir = "gauche"; c.photocopie = true;
+    phase("libre");
+    etat.etape = "chasser";
+    for (const t of T.pensees_copieur) { await penser(t); await attendre(0.3); }
+  }
+  function parlerChristina(c) {
+    if (etat.etape === "imprimer") { sceneCopieur(); return; }
+    if (c.fouille) { dire(c, hasard(T.fouille)); return; }
+    if (c.chemin.length) return;
+    dire(c, T.christina_copieur);
+  }
+  async function sceneLeurre() {
+    if (etat.etape !== "chasser" || dlg) return;
+    etat.etape = "leurre";
+    const c = christina();
+    await ouvrirDialogue(T.leurre, CHRISTINA);
+    c.photocopie = false;
+    c.chemin = chemin(cartes.rdc, [c.x, c.y], POSTE_CHRISTINA) || [POSTE_CHRISTINA];
+    c.vitesse = VITESSE * 1.5;                   // elle court
+    await quand(() => !c.chemin.length);
+    c.dir = "bas"; c.fouille = true; c.prochaineBulle = temps;
+    await attendre(1.6);
+    await penser(T.pensee_scotch);
+  }
+  function prendreEstimatif() {
+    if (etat.etape !== "leurre") return;
+    etat.etape = "porter";
+    joueur.geste = 0.4;
+    info(T.pris);
+  }
+  async function deposerEstimatif() {
+    if (etat.etape !== "porter") return;
+    etat.etape = "fini";
+    joueur.geste = 0.4;
+    etat.depose = true;
+    phase("cine");
+    await attendre(0.5);
+    await dire(joueur, T.mission);
+    await attendre(0.6);
+    await sceneFin();
+  }
+  // arrivé près du copieur : la dispute se lance toute seule
+  function majCopieur() {
+    if (etat.etape === "imprimer" && etat.phase === "libre" && !dlg && niv.cle === "rdc"
+        && distance(COPIEUR.x, COPIEUR.sol) < 70) sceneCopieur();
+  }
+  // Christina : course vers son bureau, photocopies, fouille des tiroirs (gestes, sueur, bulles)
+  function majChristina(dt) {
+    const c = christina();
+    if (c.chemin.length) {
+      let reste = (c.vitesse || VITESSE) * dt;
+      while (reste > 0 && c.chemin.length) {
+        const [cx, cy] = c.chemin[0], dx = cx - c.x, dy = cy - c.y, d = Math.hypot(dx, dy);
+        if (d > 0.01) c.dir = versDir(dx, dy);
+        if (d <= reste) { c.x = cx; c.y = cy; reste -= d; c.chemin.shift(); }
+        else { c.x += dx / d * reste; c.y += dy / d * reste; reste = 0; }
+      }
+      c.bouge = true; c.anim += dt * 10;
+    } else { c.bouge = false; c.anim = 0; }
+    if (c.fouille) {
+      if (temps >= (c.prochainGeste || 0)) {
+        c.prochainGeste = temps + 0.35 + Math.random() * 0.4;
+        c.geste = hasard([["bas", 1], ["bas", 0], ["gauche", 1], ["droite", 1], ["bas", 1]]);
+      }
+      if (temps >= c.prochaineBulle && temps >= (c.finBulle || 0) + 0.6) {
+        c.iBulle = ((c.iBulle ?? -1) + 1) % T.fouille.length;
+        c.prochaineBulle = temps + 3.2;
+        dire(c, T.fouille[c.iBulle], 2.6);
+      }
+      if (temps >= (c.prochaineGoutte || 0)) {
+        c.prochaineGoutte = temps + 0.1 + Math.random() * 0.14;
+        const cote = Math.random() < 0.5 ? -1 : 1;
+        gouttes.push({ x: c.x + cote * (6 + Math.random() * 5), y: c.y - 54 - Math.random() * 6,
+          vx: cote * (30 + Math.random() * 35), vy: -70 - Math.random() * 50, vie: 0.8 });
+      }
+    }
+    for (let i = gouttes.length - 1; i >= 0; i--) {
+      const g = gouttes[i];
+      g.vy += 260 * dt; g.x += g.vx * dt; g.y += g.vy * dt; g.vie -= dt;
+      if (g.vie <= 0) gouttes.splice(i, 1);
+    }
+    if (joueur.geste > 0) joueur.geste = Math.max(0, joueur.geste - dt);
   }
 
   // ---------------- bureau de Guillaume : froid (comme au niveau 1) ----------------
@@ -583,8 +762,14 @@
   function actions() {
     const l = [];
     if (etat.phase !== "libre" || dlg) return l;
-    if (niv.cle === "rdc" && etat.guillaumeParle)
+    if (niv.cle !== "rdc") return l;
+    const disque = (cle, libelle, o, effet) => l.push([cle, libelle, o.x, o.y, o.sol, effet, false, null, o.portee]);
+    if (etat.etape === "avant" && etat.guillaumeParle)
       l.push(["bureau", "Appeler Vincent", BUREAU_ERIC.x, BUREAU_ERIC.y, BUREAU_ERIC.sol, sceneVisio]);
+    if (etat.etape === "imprimer") disque("copieur", "Copieur", COPIEUR, sceneCopieur);
+    if (etat.etape === "chasser") disque("christina", "Bureau de Christina", BUREAU_CHRISTINA, sceneLeurre);
+    if (etat.etape === "leurre" && christina().fouille) disque("copieur", "Prendre l'estimatif", COPIEUR, prendreEstimatif);
+    if (etat.etape === "porter") disque("arnaud", "Bureau d'Arnaud", BUREAU_ARNAUD, deposerEstimatif);
     return l;
   }
   function personnes() {
@@ -602,9 +787,10 @@
     ecran.style.cursor = etat.phase === "libre" && !surCommande(e.clientX, e.clientY) && cibleSous(e.clientX, e.clientY) ? "pointer" : "";
   });
 
+  const portee = (a) => a[8] || (a[6] ? PORTEE_PERSO : PORTEE);
   function agir(a) {
-    const [, , x, , sol, effet, perso] = a;
-    if (distance(x, sol) > (perso ? PORTEE_PERSO : PORTEE)) { info("Trop loin : approche-toi"); return; }
+    const [, , x, , sol, effet] = a;
+    if (distance(x, sol) > portee(a)) { info("Trop loin : approche-toi"); return; }
     joueur.dir = versDir(x - joueur.x, sol - joueur.y);
     effet();
   }
@@ -633,7 +819,7 @@
       b.style.top = `${(y - cam.y) * k}px`;
       const z = ui.jeu.getBoundingClientRect();
       b.hidden = surCommande(z.left + (x - cam.x) * k, z.top + (y - cam.y) * k);   // sous une commande
-      b.classList.toggle("proche", distance(x, sol) <= PORTEE);
+      b.classList.toggle("proche", distance(x, sol) <= portee(a));
       vus.add(cle);
     }
     for (const [cle, b] of boutons) if (!vus.has(cle)) { b.remove(); boutons.delete(cle); }
@@ -755,6 +941,8 @@
     }
     if (etat.plan !== "carte") return;
     majFroid(dt);
+    majChristina(dt);
+    majCopieur();
     if (joueur.tremble > 0) joueur.tremble = Math.max(0, joueur.tremble - dt);
 
     if (etat.phase === "libre" && !transition) {
@@ -854,6 +1042,15 @@
         ctx.drawImage(niv.imObjets, ax, ay, ow, oh, x, y, ow, oh);
       }
     }
+    // estimatif posé sur le bureau d'Arnaud ; sueur de Christina
+    if (niv.cle === "rdc") {
+      if (etat.depose) ctx.drawImage(FEUILLE, BUREAU_ARNAUD.x - 4, BUREAU_ARNAUD.y - 2);
+      for (const g of gouttes) {
+        ctx.globalAlpha = Math.min(1, g.vie / 0.3);
+        ctx.drawImage(GOUTTE, Math.round(g.x) - 2, Math.round(g.y) - 3);
+      }
+      ctx.globalAlpha = 1;
+    }
     // bureau de Guillaume : flocons, puis le reste de la carte blanchit
     if (niv.cle === "etage") dessinerFroid();
     majBoutons();
@@ -864,14 +1061,30 @@
     const pl = planches[ERIC];
     const dx = joueur.tremble > 0 || joueur.grelotte ? (Math.floor(temps * 30) % 2 ? 1 : -1) : 0;
     const x = Math.round(joueur.x) - PIED_X + dx, y = Math.round(joueur.y) - PIED_Y;
+    if (joueur.geste > 0) {               // prend ou pose l'estimatif : bras tendu
+      ctx.drawImage(imActionEric, SPR_W, LIGNES[joueur.dir] * SPR_H, SPR_W, SPR_H, x, y, SPR_W, SPR_H);
+      return [x, y, SPR_W, SPR_H];
+    }
     const col = joueur.bouge ? CYCLE[Math.floor(joueur.anim) % 4] : 0;
     ctx.drawImage(pl, col * SPR_W, LIGNES[joueur.dir] * SPR_H, SPR_W, SPR_H, x, y, SPR_W, SPR_H);
     return [x, y, SPR_W, SPR_H];
   }
 
   function dessinerCollegue(c) {
-    const x = c.x - PIED_X, y = c.y - PIED_Y;
-    ctx.drawImage(planches[c.num], 0, LIGNES[c.dir] * SPR_H, SPR_W, SPR_H, x, y, SPR_W, SPR_H);
+    let x = Math.round(c.x) - PIED_X;
+    const y = Math.round(c.y) - PIED_Y;
+    if (c.fouille) {                     // fouille les tiroirs : gestes au hasard, tremblement
+      x += Math.floor(temps * 24) % 2 ? 1 : -1;
+      const [dir, col] = c.geste || ["bas", 0];
+      if (col) ctx.drawImage(imActionChristina, SPR_W, LIGNES[dir] * SPR_H, SPR_W, SPR_H, x, y, SPR_W, SPR_H);
+      else ctx.drawImage(planches[c.num], 0, LIGNES[dir] * SPR_H, SPR_W, SPR_H, x, y, SPR_W, SPR_H);
+    } else if (c.photocopie) {           // au copieur : le bras va et vient
+      const col = Math.floor(temps / 0.6) % 2;
+      ctx.drawImage(imActionChristina, col * SPR_W, LIGNES[c.dir] * SPR_H, SPR_W, SPR_H, x, y, SPR_W, SPR_H);
+    } else {
+      const col = c.bouge ? CYCLE[Math.floor(c.anim) % 4] : 0;
+      ctx.drawImage(planches[c.num], col * SPR_W, LIGNES[c.dir] * SPR_H, SPR_W, SPR_H, x, y, SPR_W, SPR_H);
+    }
     return [x, y, SPR_W, SPR_H];
   }
 
@@ -1153,6 +1366,25 @@
     phase("libre");
   }
 
+  // fin de la visio : retour à la carte, Eric veut imprimer ; Christina est déjà au copieur
+  async function retourBureau() {
+    phase("cine");
+    await fondre(1, 1);
+    etat.plan = "carte";
+    entrer("rdc", ...POSTE_ERIC, "bas");
+    placerChristinaCopieur();
+    await fondre(0, 1);
+    await attendre(0.4);
+    await dire(joueur, T.imprimer);
+    etat.etape = "imprimer";
+    phase("libre");
+  }
+  function placerChristinaCopieur() {
+    const c = christina();
+    [c.x, c.y] = libre(cartes.rdc, ...CHRISTINA_COPIEUR);
+    c.dir = "gauche"; c.photocopie = true;
+  }
+
   async function sceneVisio() {
     if (etat.phase !== "libre") return;
     phase("cine");
@@ -1172,16 +1404,12 @@
     pc.mode = "partage";
     await fondre(0, 0.35);
     await miniJeu();
-    await sceneFin();
+    await retourBureau();
   }
 
   async function sceneFin() {
     phase("fin");
-    await fondre(1, 1);
-    etat.plan = "carte";
-    entrer("rdc", ...POSTE_ERIC, "bas");
-    await fondre(0, 1);
-    await attendre(1.5);
+    await attendre(1.2);
     ui.fin.querySelector(".titre").textContent = T.fin;
     ui.fin.querySelector(".score").innerHTML =
       `Chiffre d'affaires : ${jauges.ca.v}<br>Ambiance : ${jauges.amb.v}`;
@@ -1191,20 +1419,22 @@
   async function demarrer() {
     redimensionner();
     const nums = [ERIC, ...COLLEGUES.map((c) => c[0])];
-    const [marches, ports, ims] = await Promise.all([
+    const [marches, ports, ims, actionsIm] = await Promise.all([
       Promise.all(nums.map((n) => charger(`${SPRITES}collegue${num2(n)}_sheet.png`))),
-      Promise.all([`collegue${num2(ERIC)}`, `collegue${num2(GUILLAUME)}`, "ancien01"].map((n) => charger(`${SPRITES}${n}_portraits.png`))),
+      Promise.all([`collegue${num2(ERIC)}`, `collegue${num2(GUILLAUME)}`, "ancien01", `collegue${num2(CHRISTINA)}`].map((n) => charger(`${SPRITES}${n}_portraits.png`))),
       Promise.all(Object.values(cartes).flatMap((c) => [charger(c.src), charger(c.objets)])),
+      Promise.all([CHRISTINA, ERIC].map((n) => charger(`${SPRITES}collegue${num2(n)}_action.png`))),
     ]);
+    [imActionChristina, imActionEric] = actionsIm;
     nums.forEach((n, i) => { planches[n] = marches[i]; });
-    [portraits[ERIC], portraits[GUILLAUME], portraits[VINCENT]] = ports;
+    [portraits[ERIC], portraits[GUILLAUME], portraits[VINCENT], portraits[CHRISTINA]] = ports;
     Object.values(cartes).forEach((c, i) => { c.im = ims[2 * i]; c.imObjets = ims[2 * i + 1]; c.grille = decoderCollisions(c.d); });
     afficherJauge(jauges.ca); afficherJauge(jauges.amb);
     initCollegues();
     initFlocons();
     [POSTE_ERIC[0], POSTE_ERIC[1]] = libre(cartes.rdc, ...POSTE_ERIC);
     window.__niveau = { etat, joueur, collegues, jauges, cam, mj, pc, get niveau() { return niv.cle; }, get dlg() { return dlg; },
-      entrer, agir, actions, personnes, parlerA, modifier, arreter, demanderChatGPT, sceneVisio, points };   // tests
+      entrer, agir, actions, personnes, parlerA, modifier, arreter, demanderChatGPT, sceneVisio, points, chemin, cartes };   // tests
     requestAnimationFrame(boucle);
 
     if (DEPUIS === "debut") { await sceneTitre(); await sceneBureau(); return; }
@@ -1213,14 +1443,15 @@
     ecranNoir.v = 0;
     if (DEPUIS === "guillaume") { entrer("etage", 290, 496, "gauche"); phase("libre"); return; }
     entrer("rdc", ...POSTE_ERIC, "bas");
-    if (DEPUIS === "visio" || DEPUIS === "jeu") etat.guillaumeParle = true;
+    if (DEPUIS === "visio" || DEPUIS === "jeu" || DEPUIS === "imprimer") etat.guillaumeParle = true;
+    if (DEPUIS === "imprimer") { placerChristinaCopieur(); etat.etape = "imprimer"; }
     phase("libre");
     if (DEPUIS === "visio") { sceneVisio(); return; }
     if (DEPUIS === "jeu") {
       phase("cine");
       etat.plan = "pc"; pc.mode = "partage"; pc.partage = 1;
       await miniJeu();
-      await sceneFin();
+      await retourBureau();
     }
   }
 

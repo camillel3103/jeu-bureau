@@ -27,7 +27,9 @@ quand la flèche vise). Textes : `textes_niveau1.js`. Tests : `?depuis=wc|libre|
 lui-même, puis bureau libre : aller voir Guillaume à l'étage (bureau glacé), revenir au bureau
 d'Eric (RDC) et toucher le disque sur son écran : visio avec Vincent, puis mini-jeu sur
 l'estimatif partagé (STOP ou Espace quand la jauge est sur x2 ; 🤖 ou C : demander à ChatGPT,
-une seule fois). Textes : `textes_niveau2.js`. Tests : `?depuis=libre|guillaume|visio|jeu`,
+une seule fois). Ensuite : imprimer l'estimatif (Christina occupe le copieur, au fond à gauche du
+RDC), l'éloigner par le disque sur son bureau (accueil), reprendre l'estimatif au copieur et le
+poser sur le bureau d'Arnaud. Textes : `textes_niveau2.js`. Tests : `?depuis=libre|guillaume|visio|jeu|imprimer`,
 `?vite=4`, `?debug=1`, `?tactile=1` ; `?ca=N&amb=N` fixe les scores de départ (10 par défaut).
 
 ## Scène d'introduction

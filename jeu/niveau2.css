@@ -59,3 +59,17 @@ body.dialogue-actif #aide-jeu { display: none !important; }
   padding: 2px 8px; border-radius: 6px; background: rgba(0, 0, 0, .45);
   color: #fff; font: 500 11px "Pixelify Sans", system-ui, sans-serif; white-space: nowrap;
 }
+
+/* ---------- bulle de pensée (Eric pense tout haut) : nuage arrondi, italique, petits ronds ---------- */
+.bulle-perso.pensee {
+  border-radius: 16px; font-style: italic; background: #f3f6ff; color: #2a2f45; border-color: #2a2f45;
+  transform: translate(-50%, calc(-100% - 22px));
+}
+.bulle-perso.pensee::after {
+  left: var(--queue, 50%); bottom: -11px; margin-left: -5px; width: 8px; height: 8px; box-sizing: border-box;
+  border: 2px solid #2a2f45; border-radius: 50%; background: #f3f6ff;
+}
+.bulle-perso.pensee::before {
+  content: ""; position: absolute; left: var(--queue, 50%); bottom: -19px; margin-left: -8px; width: 5px; height: 5px;
+  box-sizing: border-box; border: 2px solid #2a2f45; border-radius: 50%; background: #f3f6ff;
+}

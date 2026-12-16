@@ -89,8 +89,8 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
   - `niveau1.html` + `niveau1.js` (+ `niveau1.css`) : niveau 1, Jérémie (page à part, moteur repris de
     `jeu.js` et `intro.js`) ; textes dans `textes_niveau1.js` ; `?depuis=wc|libre|guillaume|jardin`, `?vite=4`.
   - `niveau2.html` + `niveau2.js` (+ `niveau2.css`, qui complète `niveau1.css`) : niveau 2, Eric (visio avec
-    Vincent, mini-jeu de la jauge x2 sur l'écran) ; textes dans `textes_niveau2.js` ;
-    `?depuis=libre|guillaume|visio|jeu`, `?vite=4`, `?ca=N&amb=N` (scores de départ).
+    Vincent, mini-jeu de la jauge x2 sur l'écran, copieur et leurre de Christina) ; textes dans
+    `textes_niveau2.js` ; chemin des PNJ par `chemin()` (grille de collision) ; `?depuis=libre|guillaume|visio|jeu|imprimer`, `?vite=4`, `?ca=N&amb=N` (scores de départ).
   - `intro.html` + `intro.js` : scène d'introduction (non jouable, page à part) ; textes dans
     `textes_intro.js` ; bureaux des collègues (`BUREAUX`, cf. `docs/conception.md` § 2) ; chemins
     calculés par A* sur la grille de collision ; `?depuis=ecran|carte|reunion|depart` et `?vite=4` pour tester.
