@@ -61,7 +61,7 @@ Scène écrite (`jeu/intro.html`, textes dans `jeu/textes_intro.js`, scénario d
 | N° | Heure | Collègue | Lieu | Mission | Mécanique (si définie) | Super pouvoir |
 |---|---|---|---|---|---|---|
 | 1 | 8h30 | Jérémie | toilettes, bureau, bureau de Guillaume, jardin | « Le prix du silence » : faire taire les enfants de la cour de récré à côté du jardin | écrit (voir ci-dessous) : sortir des toilettes en martelant un bouton, conseil de Guillaume, tirs de ballon sur les gamins | Péter : ambiance +1 tous les 2 pets, CA -1 tous les 3 (10 points au plus chacun) |
-| 2 | 9h00 | Eric | bureau | Mener à bien un travail d'économie, en appelant un ancien collègue | à définir | à définir |
+| 2 | 9h00 | Eric | bureau, bureau de Guillaume, écran d'Eric | « La Visio du dernier recours » : chiffrer un estimatif en appelant Vincent (ancien collègue économiste) en visio | écrit (voir ci-dessous) : doubler les 6 estimations de Vincent en arrêtant une jauge sur x2 | Demander à ChatGPT (une fois) : +3 d'office sur le lot en cours |
 | 3 | 9h30 | Chrystelle | bureau | Travailler sans être dérangée : on contrôle son chien, qui fait peur aux collègues venant lui donner du travail | contrôle du chien (Lyra) | « Attaque Lyra ! » : le chien va plus vite pendant un temps |
 | 4 | 10h00 | Héléna | extérieur : réception du chantier « Le Rosais » | Photographier un maximum de réserves dans les appartements à réceptionner, en temps limité | contre la montre | Jambe bionique : Héléna accélère pendant un temps |
 | 5 | 10h30 | Florent | bureau | Débugger son PC, en appelant un autre ancien collègue | à définir | à définir |
@@ -118,6 +118,28 @@ Propositions de Claude pour les cases « à définir » (non retenues) :
    (`sprites/enfants.py`). Clic sur un ballon (à portée) : Jérémie le ramasse, une flèche balaie
    de haut en bas, « Lancer » le jette. Gamin touché : « HEADSHOT ! », CA +3, ambiance +1, projeté
    à droite hors de l'écran. Après 3 tirs, bulle de fin, retour au bureau, fin du niveau (scores).
+
+**Niveau 2, Eric (9h00, « La Visio du dernier recours »)** : `jeu/niveau2.html`, textes dans
+`jeu/textes_niveau2.js`, scénario de Camille du 2026-12-16.
+
+1. Fondu sur l'horloge à 9h00 sous le titre ; Eric à son bureau (RDC 9.6), scores affichés puis
+   masqués ; dialogue avec lui-même (« Aïe aïe aïe… », « j'en connais un là-haut… »).
+2. Bureau libre : Adelson est retourné à son bureau (étage 9.7) et travaille normalement, Jérémie
+   est à son poste ; clic sur un collègue = bulle « je travaille ». Bureau de Guillaume : froid et
+   flocons comme au niveau 1 ; dialogue du Mage Glacé, qui envoie Eric vers Vincent, « l'économiste ».
+3. Disque sur l'écran d'Eric (après Guillaume) : gros plan sur l'écran, sonnerie, visio avec Vincent
+   (« Bargain Economie », portrait en grand, vignette d'Eric), kebab et 100 g de nougat, partage d'écran.
+4. Mini-jeu sur l'estimatif partagé (texte d'explication en haut de l'écran) : 6 lots (gros-œuvre,
+   charpente, menuiseries, cloisonnement, couverture, peinture) ; Vincent donne son estimation et
+   une phrase (boîte de dialogue sous l'écran) ; une jauge verticale va et vient entre x0 et x4
+   (2 s par trajet au 1er lot, 0,1 s de moins à chaque lot) ; bouton STOP (Espace).
+   Points de CA selon l'écart e = |r - 2| : e ≤ 0,12 : +3 (zone verte) ; ≤ 0,25 : +2 ; ≤ 0,4 : +1 ;
+   ≤ 0,55 : 0 ; ≤ 0,75 : -1 ; ≤ 1 : -2 ; au-delà (sous x1, au-dessus de x3) : -3. Paliers proposés
+   par Claude, à ajuster. Verdict affiché après chaque STOP (« Pile ! », « Catastrophe ! »…).
+5. Super pouvoir, une seule fois (bouton 🤖 en bas à droite, touche C) : dialogue ChatGPT (« T'es
+   resté en francs ? »), lot en cours compté x2 exact, +3.
+6. Fin de la visio (« Et t'oublies pas mon nougat hein ! »), retour sur la carte, fin du niveau.
+   Scores de départ : 10 et 10, ou `?ca=N&amb=N` en attendant les codes de sauvegarde.
 
 ### Scores
 
@@ -183,8 +205,8 @@ Un moteur commun en vue de dessus sur les cartes RDC/étage pour les niveaux au 
 
 ### Éléments graphiques à prévoir (hors 15 collègues, déjà dessinés)
 
-Lyra (chien de Chrystelle), enfants de la cour de récré (faits : `sprites/enfants.py`, 3 enfants de profil, 2 poses), deux anciens collègues (appels : portrait
-seulement ?), ouvriers du chantier, 2CV et voitures vues de dessus, décors extérieurs (appartements
+Lyra (chien de Chrystelle), enfants de la cour de récré (faits : `sprites/enfants.py`, 3 enfants de profil, 2 poses), deux anciens collègues (appels : portrait ; Vincent fait : `sprites/ancien01_portraits.py`, 3 expressions de référence),
+ouvriers du chantier, 2CV et voitures vues de dessus, décors extérieurs (appartements
 du Rosais, chantier, route, cour de récré).
 
 ### Pistes antérieures (non retenues comme fil conducteur)
@@ -312,8 +334,8 @@ l'écran (face) ou plus haut (dos) : la main suit. Position de la main par frame
 
 ## 10. Questions ouvertes
 
-1. Cases « à définir » du déroulé : mécaniques (niveaux 1, 2, 5, 10, 13, 14), super pouvoirs
-   (Eric, Florent, Adelson, Michel, Arnaud), niveau de Camille.
+1. Cases « à définir » du déroulé : mécaniques (niveaux 5, 10, 13, 14), super pouvoirs
+   (Florent, Adelson, Michel, Arnaud), niveau de Camille.
 2. Durée : 14 niveaux en 30 à 45 min = 2 à 3 min par niveau, ou durée visée à revoir.
 3. Fins : seuils des jauges, cas « les deux basses », textes du débriefing.
 4. Hébergement et mode de partage.

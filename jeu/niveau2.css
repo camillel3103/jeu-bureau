@@ -1,0 +1,61 @@
+/* Niveau 2 (Eric) : complète jeu.css et niveau1.css (scores, bulles, fin du niveau). */
+
+body.niveau:not(.controle) #aide { display: none !important; }
+
+/* ---------- mini-jeu : boîte de Vincent, bouton STOP, super pouvoir ChatGPT ---------- */
+#vincent, #stop, #chatgpt, #aide-jeu { display: none; }
+body.phase-jeu #vincent, body.phase-jeu #stop, body.phase-jeu #chatgpt { display: block; }
+body.phase-jeu:not(.tactile-actif) #aide-jeu { display: block; }
+body.dialogue-actif #vincent, body.dialogue-actif #stop, body.dialogue-actif #chatgpt,
+body.dialogue-actif #aide-jeu { display: none !important; }
+
+#vincent {
+  position: absolute; left: 10px; right: 10px; bottom: calc(142px + env(safe-area-inset-bottom)); height: 96px;
+  box-sizing: border-box; padding: 26px 12px 8px 84px; background: var(--navy);
+  border: 2px solid var(--bord); box-shadow: 2px 2px 0 #0c0e16;
+}
+#vincent .portrait {
+  position: absolute; left: 8px; bottom: 0; width: 64px; height: 81px; image-rendering: pixelated;
+  background-repeat: no-repeat;
+}
+#vincent .nom {
+  position: absolute; top: 4px; left: 84px; padding: 1px 10px; background: var(--or); color: var(--encre);
+  border: 2px solid var(--encre); font: 700 12px "Pixelify Sans", system-ui, sans-serif;
+}
+#vincent .texte {
+  margin: 0; color: #f6f4ec; font: 500 14px/1.32 "Inter Jeu", system-ui, sans-serif;
+  font-feature-settings: "cv01", "cv05", "cv08";
+}
+
+#stop {
+  position: absolute; left: calc(18px + env(safe-area-inset-left)); bottom: calc(34px + env(safe-area-inset-bottom));
+  width: min(190px, calc(100% - 160px)); height: 84px; padding: 0; cursor: pointer; touch-action: none;
+  border: 4px solid #5a0f12; border-radius: 14px; color: #fff; letter-spacing: 1px;
+  background: linear-gradient(#f0483a, #b51d1f); box-shadow: 0 6px 0 #5a0f12, 0 8px 10px rgba(0, 0, 0, .5);
+  font: 700 26px "Pixelify Sans", system-ui, sans-serif; text-shadow: 0 2px 0 #5a0f12;
+}
+#stop.appui { transform: translateY(5px); box-shadow: 0 1px 0 #5a0f12, 0 2px 4px rgba(0, 0, 0, .5); }
+#stop:disabled { filter: grayscale(.8) brightness(.7); cursor: default; }
+
+/* super pouvoir, une seule fois : bouton rond en bas à droite (comme #pouvoir) */
+#chatgpt {
+  position: absolute; right: calc(32px + env(safe-area-inset-right)); bottom: calc(34px + env(safe-area-inset-bottom));
+  width: 84px; height: 84px; border-radius: 50%; padding: 0; cursor: pointer; touch-action: none;
+  border: 3px solid #ffd36a; color: #fff; background: radial-gradient(circle at 40% 35%, #3fae8c, #10624f);
+  box-shadow: 0 0 14px rgba(120, 255, 200, .55);
+}
+#chatgpt span { display: block; font-size: 30px; line-height: 1; margin-top: 4px; }
+#chatgpt small { display: block; font: 700 11px "Pixelify Sans", system-ui, sans-serif; margin-top: 3px; }
+#chatgpt i {
+  position: absolute; top: -4px; right: -4px; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--or); color: var(--encre); border: 2px solid var(--encre); box-sizing: border-box;
+  font: 700 12px/18px "Pixelify Sans", system-ui, sans-serif; font-style: normal;
+}
+#chatgpt:disabled { filter: grayscale(1) brightness(.6); box-shadow: none; cursor: default; }
+#chatgpt.utilise i { background: #6e7280; }
+
+#aide-jeu {
+  position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%);
+  padding: 2px 8px; border-radius: 6px; background: rgba(0, 0, 0, .45);
+  color: #fff; font: 500 11px "Pixelify Sans", system-ui, sans-serif; white-space: nowrap;
+}
