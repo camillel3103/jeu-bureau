@@ -1,0 +1,2 @@
+// généré par sprites/souvenirs.py : rectangles des souvenirs dans sprites/souvenirs.png
+window.SOUVENIRS = [{"nom": "chantier", "x": 0, "y": 0, "w": 128, "h": 96}, {"nom": "bureau", "x": 130, "y": 0, "w": 128, "h": 132}, {"nom": "muscu", "x": 260, "y": 0, "w": 128, "h": 147}, {"nom": "bar", "x": 390, "y": 0, "w": 128, "h": 78}, {"nom": "piscine", "x": 520, "y": 0, "w": 128, "h": 110}, {"nom": "plage", "x": 650, "y": 0, "w": 128, "h": 114}];
