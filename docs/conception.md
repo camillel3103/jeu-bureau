@@ -296,7 +296,7 @@ Un moteur commun en vue de dessus sur les cartes RDC/étage pour les niveaux au 
 
 Lyra (chienne de Chrystelle, faite : `sprites/lyra.py`, marche 4 directions et crocs, portraits `lyra_portraits.py`), appareil photo d'Héléna (fait : `sprites/appareil_photo.py`), enfants de la cour de récré (faits : `sprites/enfants.py`, 3 enfants de profil, 2 poses), deux anciens collègues (appels : portrait ; Vincent fait : `sprites/ancien01_portraits.py`, 3 expressions de référence ; Sébastien fait : `sprites/ancien02_portraits.py`, 6 expressions, planche 4 vues gardée pour plus tard), souvenirs du niveau 5 (faits : `sprites/souvenirs.py`, photos pixellisées par `sprites/outils/pixeliser_photo.py`),
 ouvriers du chantier, 2CV et voitures vues de dessus, décors extérieurs (appartements
-du Rosais faits : `maps/rosais_map.py` ; chantier, route, cour de récré).
+du Rosais faits : `maps/rosais_map.py` ; chantier du niveau 6 fait, à valider : `maps/chantier_map.py` ; route, cour de récré).
 
 ### Pistes antérieures (non retenues comme fil conducteur)
 
