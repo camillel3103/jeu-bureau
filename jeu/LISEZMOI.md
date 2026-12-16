@@ -43,6 +43,16 @@ pôle chantier, 13.2) et le toucher : scène rose, puis Lyra s'en va. Textes : `
 Tests : `?depuis=jeu|libre|marc`, `?vite=4`, `?debug=1` (rayons de peur et places de dépôt),
 `?tactile=1`, `?ca=N&amb=N`.
 
+## Niveau 4 : Héléna
+
+`niveau4.html` (même dossier) : 10h00, « Les Progrès de la Médecine ». Marc monte demander les OPR
+du Rosais ; aller voir Camille (étage, 12.2), glisser le dossier de Jean-Michel sous la pile (disque
+sur le bureau d'Héléna), puis toucher le disque de la porte d'entrée (RDC). Mini-jeu de 60 s dans
+les appartements : s'approcher d'une réserve la photographie (flash, gommette, compteur) ; 🦿 ou C :
+jambe bionique (vitesse x2 pendant 8 s, toutes les 20 s). Retour : aller vers Chrystelle (accueil),
+puis donner le rapport à Marc. Textes : `textes_niveau4.js`. Tests : `?depuis=libre|porte|jeu|retour|marc`,
+`?vite=4`, `?debug=1` (zones de photo en vert), `?tactile=1`, `?ca=N&amb=N`.
+
 ## Scène d'introduction
 
 `intro.html` (même dossier) : scène non jouable de 8h00 (horloge, écran d'Arnaud, réunion à

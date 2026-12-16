@@ -664,7 +664,7 @@ def export_jeu(nom, interdit, escalier, depart=None):
     - <nom>_collisions.png : contrôle visuel (zones bloquées en rouge sur la carte).
     interdit : tableau booléen (H, W) des zones non praticables propres au niveau
     (extérieur hors jeu, vide, porte fermée...). S'y ajoutent murs, faces de murs et obstacles.
-    escalier : (cx, cy, r) du disque de l'escalier hélicoïdal (zone de changement de niveau).
+    escalier : (cx, cy, r) du disque de l'escalier hélicoïdal (zone de changement de niveau), ou None.
     """
     import base64
     import json
@@ -680,10 +680,11 @@ def export_jeu(nom, interdit, escalier, depart=None):
     if C.obst is not None:
         bloc |= np.asarray(C.obst) > 0
     bloc |= interdit
-    cx, cy, r = escalier                                      # l'escalier reste praticable
-    yy, xx = np.mgrid[0:H, 0:W]
-    bloc &= ~((xx - cx) ** 2 + (yy - cy) ** 2 <= (r - 2) ** 2)
-    bloc[round(cy - 22):round(cy + 22), round(cx):round(cx + r + 10)] = False   # palier (est)
+    if escalier:                                              # l'escalier reste praticable
+        cx, cy, r = escalier
+        yy, xx = np.mgrid[0:H, 0:W]
+        bloc &= ~((xx - cx) ** 2 + (yy - cy) ** 2 <= (r - 2) ** 2)
+        bloc[round(cy - 22):round(cy + 22), round(cx):round(cx + r + 10)] = False   # palier (est)
 
     nc, nl = W // CASE, H // CASE
     grille_ = bloc.reshape(nl, CASE, nc, CASE).mean(axis=(1, 3)) >= 0.5
@@ -722,7 +723,7 @@ def export_jeu(nom, interdit, escalier, depart=None):
 
     data = {"largeur": W, "hauteur": H, "case": CASE, "colonnes": nc, "lignes": nl,
             "collisions": base64.b64encode(octets.tobytes()).decode(),
-            "objets": objets, "escalier": {"x": round(cx), "y": round(cy), "r": round(r)}}
+            "objets": objets, "escalier": {"x": round(cx), "y": round(cy), "r": round(r)} if escalier else None}
     if depart:
         data["depart"] = {"x": depart[0], "y": depart[1]}
     if C.points:
@@ -736,6 +737,7 @@ def export_jeu(nom, interdit, escalier, depart=None):
     big = np.kron(grille_, np.ones((CASE, CASE), bool))
     rouge[big] = (255, 0, 0, 110)
     ctrl.alpha_composite(Image.fromarray(rouge, "RGBA"))
-    ImageDraw.Draw(ctrl).ellipse([cx - r, cy - r, cx + r, cy + r], outline=(0, 120, 255, 255), width=2)
+    if escalier:
+        ImageDraw.Draw(ctrl).ellipse([cx - r, cy - r, cx + r, cy + r], outline=(0, 120, 255, 255), width=2)
     ctrl.convert("RGB").save(out / f"{nom}_collisions.png")
     return grille_

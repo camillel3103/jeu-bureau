@@ -1,0 +1,24 @@
+/* Niveau 4 (Héléna) : complète jeu.css, niveau1.css et niveau2.css. */
+
+/* super pouvoir (jambe bionique) seulement pendant le mini-jeu ; sur PC, il marche aussi au clavier */
+body.niveau:not(.phase-jeu) #pouvoir { display: none !important; }
+body.phase-jeu #aide { display: none !important; }
+body.niveau.phase-jeu:not(.tactile-actif) #pouvoir { display: block !important; }
+
+/* ---------- compte à rebours et compteur de réserves (sous les scores) ---------- */
+#chrono, #compteur {
+  position: absolute; left: 50%; transform: translateX(-50%); box-sizing: border-box; text-align: center;
+  background: rgba(20, 24, 38, .82); border: 2px solid var(--bord); box-shadow: 2px 2px 0 #0c0e16;
+  color: #f4ecd6; font: 700 26px "Pixelify Sans", system-ui, sans-serif; letter-spacing: 1px;
+  display: none; pointer-events: none; z-index: 2;
+}
+#chrono { top: calc(84px + env(safe-area-inset-top)); min-width: 92px; padding: 2px 12px; }
+#compteur { top: calc(126px + env(safe-area-inset-top)); min-width: 72px; padding: 0 10px; font-size: 20px; }
+#chrono.visible, #compteur.visible { display: block; }
+#chrono.urgent { color: #ff6b5e; animation: battre .5s ease-in-out infinite alternate; }
+#compteur.plus b { color: #7dff9a; }
+@keyframes battre { from { transform: translateX(-50%) scale(1); } to { transform: translateX(-50%) scale(1.12); } }
+#consigne { white-space: normal; width: max-content; max-width: calc(100% - 28px); text-align: center; font-size: 16px; }
+
+/* ---------- bulles ---------- */
+.bulle-perso.cri { font-weight: 800; font-size: 18px; background: #fff2d0; }

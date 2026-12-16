@@ -63,7 +63,7 @@ Scène écrite (`jeu/intro.html`, textes dans `jeu/textes_intro.js`, scénario d
 | 1 | 8h30 | Jérémie | toilettes, bureau, bureau de Guillaume, jardin | « Le prix du silence » : faire taire les enfants de la cour de récré à côté du jardin | écrit (voir ci-dessous) : sortir des toilettes en martelant un bouton, conseil de Guillaume, tirs de ballon sur les gamins | Péter : ambiance +1 tous les 2 pets, CA -1 tous les 3 (10 points au plus chacun) |
 | 2 | 9h00 | Eric | bureau, bureau de Guillaume, écran d'Eric | « La Visio du dernier recours » : chiffrer un estimatif en appelant Vincent (ancien collègue économiste) en visio | écrit (voir ci-dessous) : doubler les 6 estimations de Vincent en arrêtant une jauge sur x2 | Demander à ChatGPT (une fois) : +3 d'office sur le lot en cours |
 | 3 | 9h30 | Chrystelle | accueil, bureau de Marc | « Une aide inattendue » : trois collègues lui demandent un service ; sa chienne Lyra monte la garde pour qu'on ne lui en donne pas plus | écrit (voir ci-dessous) : 60 s de garde, on contrôle Lyra, les collègues reculent quand elle approche | « Attaque Lyra ! » : crocs, tous les collègues reculent (recharge 15 s, ambiance -1) |
-| 4 | 10h00 | Héléna | extérieur : réception du chantier « Le Rosais » | Photographier un maximum de réserves dans les appartements à réceptionner, en temps limité | contre la montre | Jambe bionique : Héléna accélère pendant un temps |
+| 4 | 10h00 | Héléna | bureau, puis appartements du Rosais (OPR) | « Les Progrès de la Médecine » : photographier un maximum de réserves dans les appartements à réceptionner, en 60 s | écrit (voir ci-dessous) : photo automatique en s'approchant, CA +1 toutes les 2 réserves | Jambe bionique : vitesse x2 pendant 8 s, une fois toutes les 20 s |
 | 5 | 10h30 | Florent | bureau | Débugger son PC, en appelant un autre ancien collègue | à définir | à définir |
 | 6 | 11h00 | Alexandre | extérieur : chantier | Prendre des cotes au mètre laser et passer un ferroscan ; Adelson (PNJ) note les cotes et s'endort parfois | ferroscan : tracer au doigt des lignes les plus droites possible sur une grille (précision) ; une cote prise quand Adelson dort ne compte pas | Réveiller Adelson |
 | 7 | 11h30 | Alexandre K | extérieur : route | Urgence au Rosais, plus de voiture : rejoindre le chantier en 2CV | défilement vertical, slalom entre les voitures | Klaxon : les voitures s'écartent pendant un temps |
@@ -178,6 +178,30 @@ Propositions de Claude pour les cases « à définir » (non retenues) :
    cœurs ; ambiance +2. Le rose s'efface ; Lyra, jalouse, pleure, part vers la porte d'entrée, se
    retourne sur le seuil, y laisse une flaque et sort. Fondu lent sur Chrystelle et Marc, fin (scores).
 
+**Niveau 4, Héléna (10h00, « Les Progrès de la Médecine »)** : `jeu/niveau4.html`, textes dans
+`jeu/textes_niveau4.js`, carte `maps/rosais_map.py` ; scénario de Camille du 2026-12-16, trame,
+dialogues et suggestions validés dans un document de conception à part.
+
+1. Horloge à 10h00 sous le titre ; Héléna à son bureau (étage 13.9). Marc monte par l'escalier
+   hélicoïdal : il ne s'en sort pas avec le Rosais, Héléna fera les OPR, « pas pour tout de suite » :
+   dans dix minutes ; il redescend (« 400 mails »). Héléna seule : le dossier de Jean-Michel.
+2. Camille (12.2) : mettre le dossier de Jean-Michel en dessous de la pile (« le mien y est depuis
+   2019 »). Disque sur le bureau d'Héléna : le dossier passe sous la pile, ambiance -1. Disque sur
+   la porte d'entrée (la flaque de Lyra du niveau 3 est toujours sur le seuil : « Beurk… ») ;
+   carton « Résidence Le Rosais, 10h15 ».
+3. Mini-jeu, 60 s, carte des appartements (couloir à droite, A01 à A05 à gauche, 6 réserves
+   chacun : carreau fissuré, trace sur un mur blanc, évier sale, tache au sol, vitre rayée, meuble
+   de cuisine de travers). À 75 cm d'une réserve : bras tendu, flash, compteur +1, gommette fluo ;
+   CA +1 toutes les 2 réserves ; bulles au hasard. Appareil photo dans la main droite, aussi
+   pendant la marche. Jambe bionique (🦿, touche C) : vitesse x2 pendant 8 s, clignotement jaune,
+   recharge 20 s depuis l'activation ; bulles « Gogo gadgeto JAMBE ! », « Aïe, mes ligaments »,
+   et 10 s après la première activation « Incroyable cette jambe, on n'arrête pas le progrès ! ».
+   Fin : ambiance +4 si au moins 3 appartements sont complets.
+4. Retour sur le seuil de la porte d'entrée : à 2 m de Chrystelle, Héléna se fige, tremble et sue,
+   Chrystelle se retourne une seconde (émojis de colère) ; souvenir de Lyra : elle ira voir Marc.
+   Marc (13.2) : « 12437 réserves » ; il part chez Chrystelle en semant des cœurs ; la caméra reste
+   sur Héléna ; fondu, fin du niveau (scores).
+
 ### Scores
 
 Deux scores seulement, en **points sans borne, à faire monter le plus haut possible** (plus de
@@ -242,9 +266,9 @@ Un moteur commun en vue de dessus sur les cartes RDC/étage pour les niveaux au 
 
 ### Éléments graphiques à prévoir (hors 15 collègues, déjà dessinés)
 
-Lyra (chienne de Chrystelle, faite : `sprites/lyra.py`, marche 4 directions et crocs, portraits `lyra_portraits.py`), enfants de la cour de récré (faits : `sprites/enfants.py`, 3 enfants de profil, 2 poses), deux anciens collègues (appels : portrait ; Vincent fait : `sprites/ancien01_portraits.py`, 3 expressions de référence),
+Lyra (chienne de Chrystelle, faite : `sprites/lyra.py`, marche 4 directions et crocs, portraits `lyra_portraits.py`), appareil photo d'Héléna (fait : `sprites/appareil_photo.py`), enfants de la cour de récré (faits : `sprites/enfants.py`, 3 enfants de profil, 2 poses), deux anciens collègues (appels : portrait ; Vincent fait : `sprites/ancien01_portraits.py`, 3 expressions de référence),
 ouvriers du chantier, 2CV et voitures vues de dessus, décors extérieurs (appartements
-du Rosais, chantier, route, cour de récré).
+du Rosais faits : `maps/rosais_map.py` ; chantier, route, cour de récré).
 
 ### Pistes antérieures (non retenues comme fil conducteur)
 
