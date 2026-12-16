@@ -56,6 +56,11 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
   - `ancien01_portraits.py` (Vincent, ancien collègue appelé en visio au niveau 2) : portraits seuls,
     3 expressions de référence (neutre, surprise, joie), les 3 autres cases remplies par la plus proche.
     Anciens collègues : fichiers `ancienNN_portraits.py`, pas de sprite de marche.
+  - `lyra.py` (Lyra, chienne shih tzu de Chrystelle, niveau 3) : cadre 40x36, pieds ligne 33 ; vues
+    extraites par `outils/extraire_lyra.py` (réduction BOX + k-means, contour reposé au rendu) ;
+    pas A / B = pattes décalées par script ; `lyra_sheet.png` (marche 3x4), `lyra_attaque.png` (crocs).
+    `lyra_portraits.py` : 4 expressions de référence (neutre, grogne = `colere`, pleurs,
+    `attaque` en 7e case), cases manquantes remplies par la plus proche.
   - `appareil_photo.py` : appareil photo d'Héléna (face, profil, flash) + ancrage de sa main droite
     sur les frames de marche (pixels de peau) -> `jeu/donnees/appareil.js`.
   - `effets.py` : effets partagés (zZ animé 16x16, glyphe zZ des portraits).
@@ -97,6 +102,9 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
   - `niveau2.html` + `niveau2.js` (+ `niveau2.css`, qui complète `niveau1.css`) : niveau 2, Eric (visio avec
     Vincent, mini-jeu de la jauge x2 sur l'écran, copieur et leurre de Christina) ; textes dans
     `textes_niveau2.js` ; chemin des PNJ par `chemin()` (grille de collision) ; `?depuis=libre|guillaume|visio|jeu|imprimer`, `?vite=4`, `?ca=N&amb=N` (scores de départ).
+  - `niveau3.html` + `niveau3.js` (+ `niveau3.css`) : niveau 3, Chrystelle (appels, Lyra, mini-jeu de garde
+    de 60 s, scène rose avec Marc) ; textes dans `textes_niveau3.js` ; réglages de difficulté dans l'objet `R`
+    de `niveau3.js` ; `?depuis=jeu|libre|marc`, `?vite=4`.
   - `niveau4.html` + `niveau4.js` (+ `niveau4.css`, qui complète `niveau2.css`) : niveau 4, Héléna (Marc,
     Camille, dossier sous la pile, mini-jeu photo des réserves sur la carte du Rosais, jambe bionique,
     Chrystelle qui fait peur, Marc et ses cœurs) ; textes dans `textes_niveau4.js` ;
