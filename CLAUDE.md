@@ -53,6 +53,9 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
     Portraits : `fond=strict` (chemise blanche collée au fond blanc), 58 px de large recadrés à 81 lignes.
   - `collegue15.py` (Arnaud) : chemise manches retroussées (`manche_courte()` avec manche plus longue) ;
     profils en miroir ; face et dos, jambe gauche en miroir. Portraits : 64 px recadrés à 81 lignes.
+  - `ancien01_portraits.py` (Vincent, ancien collègue appelé en visio au niveau 2) : portraits seuls,
+    3 expressions de référence (neutre, surprise, joie), les 3 autres cases remplies par la plus proche.
+    Anciens collègues : fichiers `ancienNN_portraits.py`, pas de sprite de marche.
   - `effets.py` : effets partagés (zZ animé 16x16, glyphe zZ des portraits).
   - `enfants.py` : gamins de la cour de récré (niveau 1) : profil regard à gauche, 2 poses (accoudé,
     bras levé), 3 palettes ; `enfants.png` = 3 lignes x 2 colonnes de cadres 48x64.
@@ -85,6 +88,9 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
   - `dialogues.js` : textes des bulles courtes et des dialogues longs (réplique = qui, expression, texte).
   - `niveau1.html` + `niveau1.js` (+ `niveau1.css`) : niveau 1, Jérémie (page à part, moteur repris de
     `jeu.js` et `intro.js`) ; textes dans `textes_niveau1.js` ; `?depuis=wc|libre|guillaume|jardin`, `?vite=4`.
+  - `niveau2.html` + `niveau2.js` (+ `niveau2.css`, qui complète `niveau1.css`) : niveau 2, Eric (visio avec
+    Vincent, mini-jeu de la jauge x2 sur l'écran, copieur et leurre de Christina) ; textes dans
+    `textes_niveau2.js` ; chemin des PNJ par `chemin()` (grille de collision) ; `?depuis=libre|guillaume|visio|jeu|imprimer`, `?vite=4`, `?ca=N&amb=N` (scores de départ).
   - `intro.html` + `intro.js` : scène d'introduction (non jouable, page à part) ; textes dans
     `textes_intro.js` ; bureaux des collègues (`BUREAUX`, cf. `docs/conception.md` § 2) ; chemins
     calculés par A* sur la grille de collision ; `?depuis=ecran|carte|reunion|depart` et `?vite=4` pour tester.
