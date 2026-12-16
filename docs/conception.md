@@ -62,7 +62,7 @@ Scène écrite (`jeu/intro.html`, textes dans `jeu/textes_intro.js`, scénario d
 |---|---|---|---|---|---|---|
 | 1 | 8h30 | Jérémie | toilettes, bureau, bureau de Guillaume, jardin | « Le prix du silence » : faire taire les enfants de la cour de récré à côté du jardin | écrit (voir ci-dessous) : sortir des toilettes en martelant un bouton, conseil de Guillaume, tirs de ballon sur les gamins | Péter : ambiance +1 tous les 2 pets, CA -1 tous les 3 (10 points au plus chacun) |
 | 2 | 9h00 | Eric | bureau, bureau de Guillaume, écran d'Eric | « La Visio du dernier recours » : chiffrer un estimatif en appelant Vincent (ancien collègue économiste) en visio | écrit (voir ci-dessous) : doubler les 6 estimations de Vincent en arrêtant une jauge sur x2 | Demander à ChatGPT (une fois) : +3 d'office sur le lot en cours |
-| 3 | 9h30 | Chrystelle | bureau | Travailler sans être dérangée : on contrôle son chien, qui fait peur aux collègues venant lui donner du travail | contrôle du chien (Lyra) | « Attaque Lyra ! » : le chien va plus vite pendant un temps |
+| 3 | 9h30 | Chrystelle | accueil, bureau de Marc | « Une aide inattendue » : trois collègues lui demandent un service ; sa chienne Lyra monte la garde pour qu'on ne lui en donne pas plus | écrit (voir ci-dessous) : 60 s de garde, on contrôle Lyra, les collègues reculent quand elle approche | « Attaque Lyra ! » : crocs, tous les collègues reculent (recharge 15 s, ambiance -1) |
 | 4 | 10h00 | Héléna | extérieur : réception du chantier « Le Rosais » | Photographier un maximum de réserves dans les appartements à réceptionner, en temps limité | contre la montre | Jambe bionique : Héléna accélère pendant un temps |
 | 5 | 10h30 | Florent | bureau | Débugger son PC, en appelant un autre ancien collègue | à définir | à définir |
 | 6 | 11h00 | Alexandre | extérieur : chantier | Prendre des cotes au mètre laser et passer un ferroscan ; Adelson (PNJ) note les cotes et s'endort parfois | ferroscan : tracer au doigt des lignes les plus droites possible sur une grille (précision) ; une cote prise quand Adelson dort ne compte pas | Réveiller Adelson |
@@ -149,6 +149,35 @@ Propositions de Claude pour les cases « à définir » (non retenues) :
    (16.3) : il le pose (feuille visible sur le bureau), « mission accomplie », fin du niveau.
    Scores de départ : 10 et 10, ou `?ca=N&amb=N` en attendant les codes de sauvegarde.
 
+**Niveau 3, Chrystelle (9h30, « Une aide inattendue »)** : `jeu/niveau3.html`, textes dans
+`jeu/textes_niveau3.js`, scénario et textes de Camille validés le 2026-12-16.
+
+1. Horloge à 9h30 sous le titre ; Chrystelle à son bureau (RDC 21.8). Trois appels à la suite
+   (écran « Appel entrant », sonnerie, puis dialogue) : Marc (compte-rendu du Rosais pour 10h, notes
+   « déjà sur ton bureau »), Camille (concours de ce soir, mail oublié depuis trois semaines),
+   Guillaume (proposition d'étude structure sans aucune info).
+2. Panique, idée, « LYRAAA ! » : Lyra (chienne shih tzu de Chrystelle, `sprites/lyra.py`) entre par
+   la porte d'entrée et court jusqu'à elle ; dialogue gaga ; elle monte la garde à sa gauche (21.7).
+   Lyra ne parle que par onomatopées, sauf à la fin.
+3. Garde, 60 s (compte à rebours) : on contrôle Lyra (2 m/s), limitée à l'accueil, à l'attente, à
+   l'entrée et au sas. Neuf collègues arrivent par vagues (Jérémie, Eric, Camille, Alexandre K, Héléna,
+   Florent, Guillaume, Alexandre, Adelson ; ni Arnaud, ni Marc, ni Christina, ni Michel, ni
+   Jean-Michel) : escalier hélicoïdal, couloir du pôle chantier, porte d'entrée (Alexandre K, à
+   pied). Chacun vise la place de dépôt la plus éloignée de Lyra (4 places autour de Chrystelle) en
+   la contournant ; Lyra à moins de 1,25 m : il recule (bulle de peur, Camille : « Saleté de
+   serpillière ! »). Difficulté (réglages `R` de `niveau3.js`, proposés par Claude) : à chaque fuite,
+   ou après 2,5 s à hésiter devant Lyra, le collègue s'enhardit (peur de 9 px plus près, jusqu'à
+   30 px ; recul plus court ; plus rapide ; quelques dixièmes de seconde sans peur en repartant).
+   CA +3 toutes les 10 s ; dossier posé : bulle propre à chacun, CA -6, la pile grossit sur le
+   comptoir, le collègue ne revient plus. Super pouvoir « Attaque Lyra ! » (C, Espace, bouton 🐕) :
+   portrait enragé en vignette, tous reculent 2,2 s et perdent 2 de courage ; ambiance -1 ; recharge
+   15 s. Flèches au bord de l'écran vers les collègues hors champ ; vue élargie pendant la garde.
+4. Temps écoulé : chacun retourne à son poste ; on reprend Chrystelle (« Ça y est, c'est terminé… »),
+   Lyra la suit. Clic sur un collègue : bulle rancunière ; Christina : ses 837 factures.
+5. Marc (13.2) : dialogue ; la carte vire au rose (70 %) sauf un cœur qui bat autour d'eux ; petits
+   cœurs ; ambiance +2. Le rose s'efface ; Lyra, jalouse, pleure, part vers la porte d'entrée, se
+   retourne sur le seuil, y laisse une flaque et sort. Fondu lent sur Chrystelle et Marc, fin (scores).
+
 ### Scores
 
 Deux scores seulement, en **points sans borne, à faire monter le plus haut possible** (plus de
@@ -213,7 +242,7 @@ Un moteur commun en vue de dessus sur les cartes RDC/étage pour les niveaux au 
 
 ### Éléments graphiques à prévoir (hors 15 collègues, déjà dessinés)
 
-Lyra (chien de Chrystelle), enfants de la cour de récré (faits : `sprites/enfants.py`, 3 enfants de profil, 2 poses), deux anciens collègues (appels : portrait ; Vincent fait : `sprites/ancien01_portraits.py`, 3 expressions de référence),
+Lyra (chienne de Chrystelle, faite : `sprites/lyra.py`, marche 4 directions et crocs, portraits `lyra_portraits.py`), enfants de la cour de récré (faits : `sprites/enfants.py`, 3 enfants de profil, 2 poses), deux anciens collègues (appels : portrait ; Vincent fait : `sprites/ancien01_portraits.py`, 3 expressions de référence),
 ouvriers du chantier, 2CV et voitures vues de dessus, décors extérieurs (appartements
 du Rosais, chantier, route, cour de récré).
 

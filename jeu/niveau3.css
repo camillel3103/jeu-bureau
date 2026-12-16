@@ -1,0 +1,48 @@
+/* Niveau 3 (Chrystelle) : complète jeu.css, niveau1.css et niveau2.css. */
+
+/* super pouvoir seulement pendant le mini-jeu */
+body.niveau:not(.phase-jeu) #pouvoir { display: none !important; }
+body.phase-jeu:not(.tactile-actif) #aide-jeu { display: block; }
+body.phase-jeu #aide { display: none !important; }
+
+/* ---------- compte à rebours (sous les scores) ---------- */
+#chrono {
+  position: absolute; top: calc(84px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%);
+  min-width: 92px; padding: 2px 12px; box-sizing: border-box; text-align: center;
+  background: rgba(20, 24, 38, .82); border: 2px solid var(--bord); box-shadow: 2px 2px 0 #0c0e16;
+  color: #f4ecd6; font: 700 26px "Pixelify Sans", system-ui, sans-serif; letter-spacing: 1px;
+  display: none; pointer-events: none; z-index: 2;
+}
+#chrono.visible { display: block; }
+#chrono.urgent { color: #ff6b5e; animation: battre .5s ease-in-out infinite alternate; }
+@keyframes battre { from { transform: translateX(-50%) scale(1); } to { transform: translateX(-50%) scale(1.12); } }
+#consigne { white-space: normal; width: max-content; max-width: calc(100% - 28px); text-align: center; font-size: 16px; }
+
+/* ---------- appel entrant ---------- */
+#appel {
+  position: absolute; top: calc(48px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 12px; padding: 10px 18px 10px 14px; z-index: 3;
+  background: rgba(20, 24, 38, .92); border: 2px solid var(--bord); box-shadow: 2px 2px 0 #0c0e16;
+  color: #f4ecd6; font: 700 15px "Pixelify Sans", system-ui, sans-serif; pointer-events: none;
+}
+#appel[hidden] { display: none; }
+#appel .tel { font-size: 30px; display: inline-block; animation: vibre .09s linear infinite alternate; }
+#appel small { display: block; font-size: 12px; color: #9fb0d0; }
+#appel b { display: block; font-size: 20px; color: var(--or); }
+#appel em { display: block; font-style: normal; font-size: 14px; color: #7dff9a; }
+#appel.decroche .tel { animation: none; }
+@keyframes vibre { from { transform: rotate(-14deg) translateX(-1px); } to { transform: rotate(14deg) translateX(1px); } }
+
+/* ---------- vignette du super pouvoir (portrait enragé) ---------- */
+#vignette {
+  position: absolute; left: 50%; top: 26%; transform: translate(-50%, -50%) scale(.6); opacity: 0;
+  image-rendering: pixelated; background-repeat: no-repeat; pointer-events: none; z-index: 2;
+  border: 3px solid #c8322c; box-shadow: 0 0 22px rgba(255, 60, 40, .7); background-color: rgba(60, 10, 10, .55);
+  transition: opacity .15s, transform .15s;
+}
+#vignette.visible { opacity: 1; transform: translate(-50%, -50%) scale(1); animation: secoue .07s linear infinite alternate; }
+@keyframes secoue { from { margin-left: -3px; } to { margin-left: 3px; } }
+
+/* ---------- bulles : cri (plus gros), pouvoir ---------- */
+.bulle-perso.cri { font-weight: 800; font-size: 18px; background: #fff2d0; }
+.bulle-perso.petite { font-size: 12px; max-width: 170px; padding: 4px 7px; }
