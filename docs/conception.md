@@ -257,7 +257,7 @@ dialogues et suggestions validés dans un document de conception à part (avec s
    p = f·max(0, 1 − e/0,3) (f = part de la grille parcourue, e = écart moyen en cases ; passe à
    refaire si f < 0,5) ; CA + arrondi(10 · moyenne des p).
 6. Retour au bureau : Adelson part se recoucher ; « Bon, plus qu'à rédiger le diag. » Déposer le sac
-   (meuble), rendre les clés (Christina), noter la position de la Mégane sur le plan, poser le
+   (meuble), rendre les clés (Christina), retirer la punaise de la Mégane sur le plan (« c'est MA voiture ! »), poser le
    Ferroscan à côté du bureau. S'asseoir avant : CA -1 et une bulle (réarmé à 2 m). Chute : écran
    Word « DIAG_v1_FINAL_def.docx » vide, « … Bon. Un café d'abord. » ; fin (cotes, Ferroscan /10,
    scores). Marc est revenu à sa place.

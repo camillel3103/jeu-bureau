@@ -107,7 +107,7 @@ window.TEXTES_NIVEAU6 = {
   depot_sac: "Le mètre laser reste dans le sac. On ne sait jamais.",
   depot_cles: "Et le plein, il est fait ?",
   depot_cles_alexandre: "…",
-  depot_plan: "Je l'ai garée plus près cette fois.",
+  depot_plan: "J'enlève la punaise. Je garde sa position secrète, c'est MA voiture !",
   depot_mallette: "Et le Ferroscan à sa place.",
   // assis trop tôt (CA -1) : bulle selon le premier oubli, dans cet ordre
   oubli: {

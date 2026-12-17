@@ -1212,7 +1212,7 @@
   function lirePlan() { etat.items.plan = true; dire(joueur, T.plan, 3.6); }
   function poserMallette() { etat.depots.mallette = true; joueur.mallette = false; dire(joueur, T.depot_mallette, 2); }
   function deposerSac() { etat.depots.sac = true; dire(joueur, T.depot_sac, 2.6); }
-  function noterPlan() { etat.depots.plan = true; dire(joueur, T.depot_plan, 2.4); }
+  function noterPlan() { etat.depots.plan = true; dire(joueur, T.depot_plan, 3.6); }
   const ORDRE = ["cles", "sac", "plan", "mallette"];
   // porte d'entrée : CA -1 à chaque tentative incomplète (première bulle seulement), réarmée à 2 m
   function verifierPorte() {
