@@ -1,0 +1,11 @@
+/* Niveau 6 (Alexandre) : complète jeu.css, niveau1.css, niveau2.css et niveau4.css. */
+
+/* chanson Disney : bulle en italique, teinte lilas */
+.bulle-perso.chant { font-style: italic; background: #f1e6ff; border-color: #6b4f9a; }
+
+/* gros plan du Ferroscan : on trace au doigt, pas de joystick ni d'aide clavier */
+body.phase-ferroscan #joystick, body.phase-ferroscan #pouvoir, body.phase-ferroscan #aide { display: none !important; }
+body.phase-ferroscan #compteur { display: block; }
+
+/* bouton du pouvoir grisé pendant la recharge */
+#pouvoir.recharge { opacity: .45; filter: grayscale(1); }

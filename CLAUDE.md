@@ -94,6 +94,9 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
     5 appartements vides (sauf la cuisine) à gauche, palier et ascenseur en bas ; 6 réserves dessinées
     par appartement, exportées dans `C.points["reserves"]` (point photo + gommette). `export_jeu(...,
     escalier=None)` pour une carte sans escalier hélicoïdal.
+  - `chantier_map.py` : plateau béton du niveau 6 (Alexandre) : voiles banchés gris (`render_walls(mask, teintes)`),
+    poteaux, noyau d'escalier, trémie, local, cour avec la Mégane ; carte de 640 x 1088 (`rendu3d.taille()` avant
+    tout dessin) ; 20 points de mesure au mètre laser exportés dans `C.points["mesures"]` (longueur calculée sur la carte).
 - `jeu/` : prototype jouable (HTML + Canvas + JS sans dépendance), voir `jeu/LISEZMOI.md`.
   - `jeu.js` : boucle, déplacement, collisions, escalier, commandes clavier et tactiles.
   - `donnees/` : **généré** par les scripts de cartes (collisions, calques de profondeur des objets).
@@ -118,6 +121,10 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
     erreurs et écran bleu dessinés au canevas, tournée des collègues avec compteur, appel de Sébastien,
     mini-jeu du volume de 44 s, Camille et la croix, défilé de souvenirs) ; textes dans `textes_niveau5.js` ;
     `?depuis=libre|appel|jeu|camille|souvenirs`, `?vol=0.8`, `?vite=4`, `?ca=N&amb=N`.
+  - `niveau6.html` + `niveau6.js` (+ `niveau6.css`, qui complète `niveau4.css`) : niveau 6, Alexandre (projeteurs,
+    Adelson qui suit et se rendort, préparatifs dont la porte du local dessinée par le jeu, chantier en vue entière :
+    mètre laser 60 s, chant, pigeons ; gros plan Ferroscan 8 passes ; retour et dépôts) ; textes dans `textes_niveau6.js` ;
+    `?depuis=libre|prep|porte|jeu|grille|ferroscan|retour`, `?vite=4`, `?ca=N&amb=N`.
   - `intro.html` + `intro.js` : scène d'introduction (non jouable, page à part) ; textes dans
     `textes_intro.js` ; bureaux des collègues (`BUREAUX`, cf. `docs/conception.md` § 2) ; chemins
     calculés par A* sur la grille de collision ; `?depuis=ecran|carte|reunion|depart` et `?vite=4` pour tester.

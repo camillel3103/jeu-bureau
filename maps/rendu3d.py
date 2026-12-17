@@ -56,6 +56,12 @@ class C:
     points = {}          # points d'intérêt exportés pour le jeu (objets amovibles, actions)
 
 
+def taille(w, h):
+    """Change la taille des cartes (par défaut 640 x 2080) : à appeler avant tout dessin."""
+    global W, H
+    W, H = w, h
+
+
 def set_img(im):
     C.img = im
     C.d = ImageDraw.Draw(im)
@@ -107,8 +113,18 @@ CAP, CAP_HI, CAP_OUT = (236, 234, 228), (250, 249, 245), (96, 90, 82)
 FACE_A, FACE_B, BASE, BASE_D, FACE_EDGE = (246, 244, 239), (226, 223, 215), (176, 166, 150), (120, 112, 100), (196, 192, 184)
 
 
-def render_walls(mask):
-    """Dessine dessus + faces des murs du masque sur C.img ; mémorise C.mpx / C.face."""
+def render_walls(mask, teintes=None):
+    """Dessine dessus + faces des murs du masque sur C.img ; mémorise C.mpx / C.face.
+
+    teintes : couleurs à remplacer (clés cap, cap_hi, cap_out, face_a, face_b, base, base_d,
+    edge, arete) ; par défaut, murs blancs à plinthe du bureau.
+    """
+    g = globals()
+    t_ = dict(cap=g["CAP"], cap_hi=g["CAP_HI"], cap_out=g["CAP_OUT"], face_a=g["FACE_A"], face_b=g["FACE_B"],
+              base=g["BASE"], base_d=g["BASE_D"], edge=g["FACE_EDGE"], arete=(206, 202, 194))
+    t_.update(teintes or {})
+    CAP, CAP_HI, CAP_OUT, FACE_A, FACE_B, BASE, BASE_D, FACE_EDGE = (
+        t_[k] for k in ("cap", "cap_hi", "cap_out", "face_a", "face_b", "base", "base_d", "edge"))
     C.mask = mask
     mpx = C.mpx = mask.load()
     ipx = C.img.load()
@@ -122,7 +138,7 @@ def render_walls(mask):
                         break
                     face[x][yy] = True
                     if k == 1:
-                        c = (206, 202, 194)
+                        c = t_["arete"]
                     elif k >= FACE_H - 1:
                         c = BASE_D if k == FACE_H else BASE
                     else:
