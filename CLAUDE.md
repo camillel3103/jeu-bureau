@@ -97,6 +97,12 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
   - `chantier_map.py` : plateau béton du niveau 6 (Alexandre) : voiles banchés gris (`render_walls(mask, teintes)`),
     poteaux, noyau d'escalier, trémie, local, cour avec la Mégane ; carte de 640 x 1088 (`rendu3d.taille()` avant
     tout dessin) ; 20 points de mesure au mètre laser exportés dans `C.points["mesures"]` (longueur calculée sur la carte).
+  - `route_map.py` (niveau 7, Alexandre K) : deux cartes. `route_map.png` = rue à sens unique de 640 x 4096 qui
+    boucle (le haut suit le bas ; objets de bande dessinés en 3 exemplaires y-L, y, y+L par `per()`), 4 tronçons de
+    1024 px (centre-ville, carrefour à feux, pavillons, travaux de voirie) ; colonnes : immeubles x < 80 et x >= 560,
+    trottoirs 80..143 et 496..559 (praticables), chaussée 144..495. `arrivee_map.png` = impasse, clôture et cour du
+    chantier du Rosais (640 x 1088) ; son bas se pose juste au-dessus de la ligne 0 de la route (tirets en phase).
+    Points : `travaux`, `voies` ; `arret`, `porte`, `trottinette`, `chutes`.
 - `jeu/` : prototype jouable (HTML + Canvas + JS sans dépendance), voir `jeu/LISEZMOI.md`.
   - `jeu.js` : boucle, déplacement, collisions, escalier, commandes clavier et tactiles.
   - `donnees/` : **généré** par les scripts de cartes (collisions, calques de profondeur des objets).

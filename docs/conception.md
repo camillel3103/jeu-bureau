@@ -66,7 +66,7 @@ Scène écrite (`jeu/intro.html`, textes dans `jeu/textes_intro.js`, scénario d
 | 4 | 10h00 | Héléna | bureau, puis appartements du Rosais (OPR) | « Les Progrès de la Médecine » : photographier un maximum de réserves dans les appartements à réceptionner, en 60 s | écrit (voir ci-dessous) : photo automatique en s'approchant, CA +1 toutes les 2 réserves | Jambe bionique : vitesse x2 pendant 8 s, une fois toutes les 20 s |
 | 5 | 10h30 | Florent | écran de Florent, bureau | « L'Homme et la Machine » : faire réparer son PC planté (écran bleu) ; tous les collègues refusent, il appelle Sébastien (ancien collègue, son pote) | écrit (voir ci-dessous) : tournée des 11 collègues, puis 44 s de monologue dont on monte le volume (jauge qui se vide seule) | Voix d'ange (📢) : monte le volume ; CA et ambiance + arrondi(10 x volume final) |
 | 6 | 11h00 | Alexandre | bureau, puis chantier (plateau béton) | « Les Mesures Impossibles » : trouver un projeteur pour le relevé du diagnostic qui traîne depuis 2 mois ; préparer le départ ; cotes au mètre laser puis Ferroscan | écrit (voir ci-dessous) : 60 s de cotes (CA +1, -2 si Adelson dort), puis 8 passes de Ferroscan tracées au doigt (CA jusqu'à +10) | Chanson Disney (🎤) : Adelson reste éveillé 10 s, toutes les 25 s, ambiance -1 |
-| 7 | 11h30 | Alexandre K | extérieur : route | Urgence au Rosais, plus de voiture : rejoindre le chantier en 2CV | défilement vertical, slalom entre les voitures | Klaxon : les voitures s'écartent pendant un temps |
+| 7 | 11h30 | Alexandre K | bureau, route, chantier du Rosais | « Un travail d'équipe » : urgence au Rosais, plus de voiture (Mégane introuvable, Alexandre de mauvaise foi) : partir dans la 2CV d'Arnaud, Guillaume sur le toit | en cours de validation (voir ci-dessous) : 60 s de route qui défile, slalom entre les voitures, choc CA -2, arrivée CA +10 | Banane de Guillaume (🍌) : la voiture de devant part en toupie dans le décor, toutes les 10 s, ambiance +2 |
 | 8 | 14h00 | Jean-Michel | bureau | Poser un dossier sur chaque bureau sans être vu ; plus de dossiers posés = plus de points | infiltration : chaque collègue a un champ de vision qui tourne aléatoirement | Parler longuement pour endormir un collègue et poser le dossier tranquillement |
 | 9 | 14h30 | Christina | bureau | Faire faire la facturation à Camille, Guillaume, Alexandre et Jean-Michel | poursuite dans le bureau, temps imparti | Fouet : le collègue touché est convaincu et retourne faire sa facturation |
 | 10 | 15h00 | Adelson | bureau | Se débarrasser de Florent, qui le suit partout en posant des questions sur Revit | à définir | à définir |
@@ -262,6 +262,20 @@ dialogues et suggestions validés dans un document de conception à part (avec s
    Word « DIAG_v1_FINAL_def.docx » vide, « … Bon. Un café d'abord. » ; fin (cotes, Ferroscan /10,
    scores). Marc est revenu à sa place.
 
+**Niveau 7, Alexandre K (11h30, « Un travail d'équipe »)** : scénario de Camille du 2026-12-17 ; trame,
+dialogues et suggestions proposés dans un document de conception à part (en attente de validation) ; cartes
+`maps/route_map.py` (route qui boucle, 4 tronçons, et arrivée au chantier du Rosais), à valider.
+
+1. Appel au bureau (RDC 9.2), bulles d'Alexandre K seulement : problèmes loufoques au Rosais, lot par lot, avec
+   les entreprises du chantier ; sa voiture est au garage.
+2. Christina donne les clés de la Mégane et l'envoie au plan de la porte du local : plus de punaise (retirée par
+   Alexandre au niveau 6). Le joueur devine d'aller voir Alexandre (étage 15.9) : mauvaise foi, il garde la Mégane.
+3. Le joueur devine d'aller au garage : la 2CV d'Arnaud (voiture perso), hésitation puis départ. La porte de garage
+   s'ouvre, la 2CV recule sur le trottoir ; Guillaume sort en courant et saute sur le toit (bananes).
+4. Affiche « Super Urgence : Le Rosais » qui tourne et grossit jusqu'au plein écran ; mini-jeu de la route, 60 s.
+5. Arrivée au Rosais : Alexandre K part régler les problèmes (CA +10) ; Guillaume sort une trottinette du coffre
+   (celle de Jérémie), chute deux fois sur le chantier, jure et rentre au bureau.
+
 ### Scores
 
 Deux scores seulement, en **points sans borne, à faire monter le plus haut possible** (plus de
@@ -328,7 +342,7 @@ Un moteur commun en vue de dessus sur les cartes RDC/étage pour les niveaux au 
 
 Lyra (chienne de Chrystelle, faite : `sprites/lyra.py`, marche 4 directions et crocs, portraits `lyra_portraits.py`), appareil photo d'Héléna (fait : `sprites/appareil_photo.py`), enfants de la cour de récré (faits : `sprites/enfants.py`, 3 enfants de profil, 2 poses), deux anciens collègues (appels : portrait ; Vincent fait : `sprites/ancien01_portraits.py`, 3 expressions de référence ; Sébastien fait : `sprites/ancien02_portraits.py`, 6 expressions, planche 4 vues gardée pour plus tard), souvenirs du niveau 5 (faits : `sprites/souvenirs.py`, photos pixellisées par `sprites/outils/pixeliser_photo.py`),
 ouvriers du chantier, 2CV et voitures vues de dessus, décors extérieurs (appartements
-du Rosais faits : `maps/rosais_map.py` ; chantier du niveau 6 fait et validé : `maps/chantier_map.py` ; route, cour de récré).
+du Rosais faits : `maps/rosais_map.py` ; chantier du niveau 6 fait et validé : `maps/chantier_map.py` ; route et arrivée au Rosais faites, à valider : `maps/route_map.py` ; cour de récré).
 
 ### Pistes antérieures (non retenues comme fil conducteur)
 
