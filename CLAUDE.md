@@ -68,6 +68,14 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
     `attaque` en 7e case), cases manquantes remplies par la plus proche.
   - `appareil_photo.py` : appareil photo d'Héléna (face, profil, flash) + ancrage de sa main droite
     sur les frames de marche (pixels de peau) -> `jeu/donnees/appareil.js`.
+  - `route.py` (niveau 7) : véhicules vus de dessus, nez au nord (2CV reprise de `rdc_map.deux_cv`, citadines, berline,
+    utilitaire, voiturette, tracteur, toupie béton ; ombre incluse, caisse = (0, 0, l, h)), dessinés à l'échelle K = 0,72
+    sur la route (`Ech` : coordonnées écrites à pleine échelle ; 2CV et Guillaume aussi à pleine échelle pour le garage,
+    suffixe `_p` = échelle route), Guillaume couché sur le toit (2 frames + lancer), banane et peau, Guillaume en
+    trottinette de profil (cadre 56 x 68, profil debout de `collegue12`, variante sans chapeau, chutes, chapeau seul ;
+    `_g` = miroir vers la gauche) -> `route_sprites.png` + `jeu/donnees/route_sprites.js` (rectangles de l'atlas, tailles, vitesses).
+  - `affiche.py` (niveau 7) : affiche « Super Urgence : Le Rosais » pixellisée (192 x 256, palette et pixels en texte) par
+    `outils/pixeliser_affiche.py` ; marques d'origine remplacées par la parodie « ECB ». L'image d'origine n'est jamais versionnée.
   - `effets.py` : effets partagés (zZ animé 16x16, glyphe zZ des portraits).
   - `enfants.py` : gamins de la cour de récré (niveau 1) : profil regard à gauche, 2 poses (accoudé,
     bras levé), 3 palettes ; `enfants.png` = 3 lignes x 2 colonnes de cadres 48x64.
@@ -97,6 +105,14 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
   - `chantier_map.py` : plateau béton du niveau 6 (Alexandre) : voiles banchés gris (`render_walls(mask, teintes)`),
     poteaux, noyau d'escalier, trémie, local, cour avec la Mégane ; carte de 640 x 1088 (`rendu3d.taille()` avant
     tout dessin) ; 20 points de mesure au mètre laser exportés dans `C.points["mesures"]` (longueur calculée sur la carte).
+  - `route_map.py` (niveau 7, Alexandre K) : deux cartes. `route_map.png` = rue à sens unique de 640 x 4096 qui
+    boucle (le haut suit le bas ; objets de bande dessinés en 3 exemplaires y-L, y, y+L par `per()`), 4 tronçons de
+    1024 px (centre-ville, carrefour à feux, pavillons, travaux de voirie) ; colonnes : immeubles x < 80 et x >= 560,
+    trottoirs 80..143 et 496..559 (praticables), chaussée 144..495. `arrivee_map.png` = impasse, clôture et cour du
+    chantier du Rosais (640 x 1088) ; son bas se pose juste au-dessus de la ligne 0 de la route (tirets en phase).
+    Lampadaires et poubelles (`poubelle()`) sur les trottoirs, hors zones `SANS_OBSTACLE` (carrefour, passages piétons,
+    travaux, raccord). Points : `travaux`, `voies`, `obstacles` ; `arret`, `porte`, `trottinette` (zigzag ; points 1 et 2
+    = chutes), `chutes`.
 - `jeu/` : prototype jouable (HTML + Canvas + JS sans dépendance), voir `jeu/LISEZMOI.md`.
   - `jeu.js` : boucle, déplacement, collisions, escalier, commandes clavier et tactiles.
   - `donnees/` : **généré** par les scripts de cartes (collisions, calques de profondeur des objets).
@@ -125,6 +141,11 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
     Adelson qui suit et se rendort, préparatifs dont la porte du local dessinée par le jeu, chantier en vue entière :
     mètre laser 60 s, chant, pigeons ; gros plan Ferroscan 8 passes ; retour et dépôts) ; textes dans `textes_niveau6.js` ;
     `?depuis=libre|prep|porte|jeu|grille|ferroscan|retour`, `?vite=4`, `?ca=N&amb=N`.
+  - `niveau7.html` + `niveau7.js` (+ `niveau7.css`, qui complète `niveau4.css`) : niveau 7, Alexandre K (appel en bulles,
+    Christina, plan sans punaise, Alexandre, 2CV d'Arnaud qui quitte le garage (sol nu : `donnees/rdc_garage_vide.png`
+    exporté par `rdc_map.py`, la 2CV est dessinée par le jeu), Guillaume sur le toit, affiche, route de 60 s qui boucle
+    (vue sur 640 px de large, trafic, bananes, chocs), arrivée et trottinette) ; textes dans `textes_niveau7.js` ;
+    `?depuis=libre|plan|alexandre|voiture|depart|affiche|jeu|arrivee`, `?vite=4`, `?ca=N&amb=N`.
   - `intro.html` + `intro.js` : scène d'introduction (non jouable, page à part) ; textes dans
     `textes_intro.js` ; bureaux des collègues (`BUREAUX`, cf. `docs/conception.md` § 2) ; chemins
     calculés par A* sur la grille de collision ; `?depuis=ecran|carte|reunion|depart` et `?vite=4` pour tester.
