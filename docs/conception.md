@@ -65,7 +65,7 @@ Scène écrite (`jeu/intro.html`, textes dans `jeu/textes_intro.js`, scénario d
 | 3 | 9h30 | Chrystelle | accueil, bureau de Marc | « Une aide inattendue » : trois collègues lui demandent un service ; sa chienne Lyra monte la garde pour qu'on ne lui en donne pas plus | écrit (voir ci-dessous) : 60 s de garde, on contrôle Lyra, les collègues reculent quand elle approche | « Attaque Lyra ! » : crocs, tous les collègues reculent (recharge 15 s, ambiance -1) |
 | 4 | 10h00 | Héléna | bureau, puis appartements du Rosais (OPR) | « Les Progrès de la Médecine » : photographier un maximum de réserves dans les appartements à réceptionner, en 60 s | écrit (voir ci-dessous) : photo automatique en s'approchant, CA +1 toutes les 2 réserves | Jambe bionique : vitesse x2 pendant 8 s, une fois toutes les 20 s |
 | 5 | 10h30 | Florent | écran de Florent, bureau | « L'Homme et la Machine » : faire réparer son PC planté (écran bleu) ; tous les collègues refusent, il appelle Sébastien (ancien collègue, son pote) | écrit (voir ci-dessous) : tournée des 11 collègues, puis 44 s de monologue dont on monte le volume (jauge qui se vide seule) | Voix d'ange (📢) : monte le volume ; CA et ambiance + arrondi(10 x volume final) |
-| 6 | 11h00 | Alexandre | extérieur : chantier | Prendre des cotes au mètre laser et passer un ferroscan ; Adelson (PNJ) note les cotes et s'endort parfois | ferroscan : tracer au doigt des lignes les plus droites possible sur une grille (précision) ; une cote prise quand Adelson dort ne compte pas | Réveiller Adelson |
+| 6 | 11h00 | Alexandre | bureau, puis chantier (plateau béton) | « Les Mesures Impossibles » : trouver un projeteur pour le relevé du diagnostic qui traîne depuis 2 mois ; préparer le départ ; cotes au mètre laser puis Ferroscan | écrit (voir ci-dessous) : 60 s de cotes (CA +1, -2 si Adelson dort), puis 8 passes de Ferroscan tracées au doigt (CA jusqu'à +10) | Chanson Disney (🎤) : Adelson reste éveillé 10 s, toutes les 25 s, ambiance -1 |
 | 7 | 11h30 | Alexandre K | extérieur : route | Urgence au Rosais, plus de voiture : rejoindre le chantier en 2CV | défilement vertical, slalom entre les voitures | Klaxon : les voitures s'écartent pendant un temps |
 | 8 | 14h00 | Jean-Michel | bureau | Poser un dossier sur chaque bureau sans être vu ; plus de dossiers posés = plus de points | infiltration : chaque collègue a un champ de vision qui tourne aléatoirement | Parler longuement pour endormir un collègue et poser le dossier tranquillement |
 | 9 | 14h30 | Christina | bureau | Faire faire la facturation à Camille, Guillaume, Alexandre et Jean-Michel | poursuite dans le bureau, temps imparti | Fouet : le collègue touché est convaincu et retourne faire sa facturation |
@@ -230,6 +230,38 @@ dans un document de conception à part (avec ses retouches).
    pixellisées à 128 px de large, `sprites/souvenirs.py`), « FLOB + SEB 4 LIFE » en dernier ; fondu
    au noir, fin (volume final et scores).
 
+**Niveau 6, Alexandre (11h00, « Les Mesures Impossibles »)** : `jeu/niveau6.html`, textes dans
+`jeu/textes_niveau6.js`, carte `maps/chantier_map.py` ; scénario de Camille du 2026-12-16, trame,
+dialogues et suggestions validés dans un document de conception à part (avec ses retouches).
+
+1. Ouverture au bureau d'Alexandre (étage, 15.9), dialogue avec lui-même : le diagnostic traîne
+   depuis deux mois, il lui faut un projeteur.
+2. Bulles automatiques à moins de 3 m (réarmées à 4 m) : Héléna (jambe bionique à recharger),
+   Jérémie (rendez-vous aux toilettes), Florent (son retard, maintenant que son PC marche). Adelson
+   dort debout (9.7) ; on ne peut le réveiller (le toucher) qu'après les trois refus. Il suit
+   Alexandre en bâillant, se rendort parfois en chemin (le toucher le réveille).
+3. Préparatifs, dans l'ordre qu'on veut, sans liste à l'écran : mallette rouge du Ferroscan (au sol à
+   gauche du bureau), sac à dos (meuble de l'entrée, au-dessus du copieur : « le mètre laser est
+   dans le sac, pour une fois »), clés de la Mégane (Christina), plan du stationnement scotché sur la
+   porte du local rangement, derrière Chrystelle (seule porte intérieure dessinée, par le jeu). Porte
+   d'entrée sans tout : CA -1 à chaque tentative et une bulle pour le premier oubli (clés, sac, plan,
+   mallette), réarmée à 2 m ; sans Adelson réveillé à côté, on ne part pas.
+4. Chantier, vue entière du plateau : Adelson au centre à sa table (papier, crayon). 60 s : un disque
+   apparaît à 75 cm d'un des 20 points de mesure ; tir laser visible (0,6 s) ; CA +1 si Adelson note,
+   -2 s'il dort. Il s'endort toutes les 5 à 9 s (bâillement 1 s avant) ; le toucher le secoue.
+   Chanson Disney (🎤 / C) : 10 s éveillé, recharge 25 s, ambiance -1. Les pigeons s'envolent quand
+   on approche.
+5. Grille du Ferroscan sur le voile du noyau (Adelson suit) ; gros plan : gabarit blanc de 4 x 4
+   cases, 4 passes horizontales puis 4 verticales dans l'ordre, au centre des cases ; le Ferroscan
+   (marque HILTI) suit le doigt, tourné de 90° pour les passes verticales. Passe k :
+   p = f·max(0, 1 − e/0,3) (f = part de la grille parcourue, e = écart moyen en cases ; passe à
+   refaire si f < 0,5) ; CA + arrondi(10 · moyenne des p).
+6. Retour au bureau : Adelson part se recoucher ; « Bon, plus qu'à rédiger le diag. » Déposer le sac
+   (meuble), rendre les clés (Christina), noter la position de la Mégane sur le plan, poser le
+   Ferroscan à côté du bureau. S'asseoir avant : CA -1 et une bulle (réarmé à 2 m). Chute : écran
+   Word « DIAG_v1_FINAL_def.docx » vide, « … Bon. Un café d'abord. » ; fin (cotes, Ferroscan /10,
+   scores). Marc est revenu à sa place.
+
 ### Scores
 
 Deux scores seulement, en **points sans borne, à faire monter le plus haut possible** (plus de
@@ -296,7 +328,7 @@ Un moteur commun en vue de dessus sur les cartes RDC/étage pour les niveaux au 
 
 Lyra (chienne de Chrystelle, faite : `sprites/lyra.py`, marche 4 directions et crocs, portraits `lyra_portraits.py`), appareil photo d'Héléna (fait : `sprites/appareil_photo.py`), enfants de la cour de récré (faits : `sprites/enfants.py`, 3 enfants de profil, 2 poses), deux anciens collègues (appels : portrait ; Vincent fait : `sprites/ancien01_portraits.py`, 3 expressions de référence ; Sébastien fait : `sprites/ancien02_portraits.py`, 6 expressions, planche 4 vues gardée pour plus tard), souvenirs du niveau 5 (faits : `sprites/souvenirs.py`, photos pixellisées par `sprites/outils/pixeliser_photo.py`),
 ouvriers du chantier, 2CV et voitures vues de dessus, décors extérieurs (appartements
-du Rosais faits : `maps/rosais_map.py` ; chantier du niveau 6 fait, à valider : `maps/chantier_map.py` ; route, cour de récré).
+du Rosais faits : `maps/rosais_map.py` ; chantier du niveau 6 fait et validé : `maps/chantier_map.py` ; route, cour de récré).
 
 ### Pistes antérieures (non retenues comme fil conducteur)
 

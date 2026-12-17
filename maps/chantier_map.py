@@ -10,7 +10,8 @@ Points exportés pour le jeu (C.points) :
   du tir sur le plan, extrémité visible, longueur en m calculée sur la carte) ;
 - "adelson" : place d'Adelson (au centre, papier et crayon) ;
 - "ferroscan" : grille blanche de 16 cases scotchée sur le voile du noyau ;
-- "megane" : portière conducteur de la Mégane.
+- "megane" : portière conducteur de la Mégane ;
+- "pigeons" : deux pigeons posés (dessinés par le jeu, ils s'envolent).
 Sorties : chantier_map.png (1x), chantier_map_x2.png, chantier_grille.png (quadrillage 1 m + tirs laser).
 """
 import math
@@ -422,18 +423,6 @@ def echafaudage(x, y):
         d.ellipse([xx - 3, b - 1, xx + 3, b + 3], fill=(36, 36, 40))
 
 
-def pigeon(x, y, regard=1):
-    shadow("ellipse", [x - 5, y - 1, x + 7, y + 3])
-    d.ellipse([x - 6, y - 7, x + 4, y + 1], fill=(130, 134, 150), outline=(70, 72, 84))
-    d.ellipse([x + 1 * regard, y - 11, x + 6 * regard, y - 5] if regard > 0 else [x - 6, y - 11, x - 1, y - 5],
-              fill=(110, 116, 136), outline=(60, 62, 76))
-    ex = x + 4 if regard > 0 else x - 4
-    d.point((ex, y - 9), fill=(230, 120, 40))
-    d.point((ex + regard * 2, y - 8), fill=(220, 180, 120))
-    d.line([(x - 4, y - 4), (x + 1, y - 4)], fill=(80, 150, 120))                       # reflet du cou
-    d.line([(x - 1, y + 1), (x - 1, y + 3)], fill=(220, 110, 90))
-
-
 def fientes(x, y):
     r2 = random.Random(y)
     for _ in range(9):
@@ -510,8 +499,8 @@ add(484, cone, 170, 480)
 add(705, seau, 390, 700)
 add(826, echafaudage, 120, 800)
 add(760, seau, 40, 760)
-add(630, pigeon, 26, 626, 1)
-add(372, pigeon, 610, 368, -1)
+# pigeons : dessinés par le jeu (ils s'envolent quand Alexandre approche) ; leurs fientes restent
+C.points["pigeons"] = [{"x": 26, "y": 626, "regard": 1}, {"x": 610, "y": 368, "regard": -1}]
 fientes(30, 640)
 fientes(600, 380)
 add(980, panneau_chantier, 30, 980)

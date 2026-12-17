@@ -64,6 +64,18 @@ sur la croix de l'écran bleu, puis défilé de souvenirs (`donnees/souvenirs.js
 Textes : `textes_niveau5.js`. Tests : `?depuis=libre|appel|jeu|camille|souvenirs`, `?vol=0.8` (avec
 `camille`), `?vite=4`, `?debug=1`, `?tactile=1`, `?ca=N&amb=N`.
 
+## Niveau 6 : Alexandre
+
+`niveau6.html` (même dossier) : 11h00, « Les Mesures Impossibles ». Approcher Héléna, Jérémie et
+Florent (bulles automatiques), puis toucher Adelson qui dort (9.7) : il suit Alexandre. Prendre la
+mallette rouge (à gauche du bureau), le sac (meuble de l'entrée), les clés (Christina) et regarder le
+plan sur la porte du local derrière Chrystelle, puis porte d'entrée. Chantier (`donnees/chantier.js`,
+`maps/chantier_map.py`), 60 s : E ou le disque près d'un point de mesure tire au mètre laser ;
+toucher Adelson le réveille ; 🎤 ou C : chanson Disney (10 s, toutes les 25 s). Puis grille du
+Ferroscan : 8 passes tracées au doigt ou à la souris. Retour : tout ranger avant de s'asseoir.
+Textes : `textes_niveau6.js`. Tests : `?depuis=libre|prep|porte|jeu|grille|ferroscan|retour`,
+`?vite=4`, `?debug=1`, `?tactile=1`, `?ca=N&amb=N`.
+
 ## Scène d'introduction
 
 `intro.html` (même dossier) : scène non jouable de 8h00 (horloge, écran d'Arnaud, réunion à
