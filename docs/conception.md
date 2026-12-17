@@ -289,7 +289,8 @@ dialogues, règles et suggestions validés par Camille le 2026-12-17 dans un doc
    Retouches de Camille (2026-12-17, après essai) : véhicules de la route, 2CV comprise, dessinés à 0,72 de
    l'échelle des cartes (place pour passer) ; trafic moins dense ; lampadaires et poubelles sur les trottoirs
    (chocs), sauf au carrefour, sur les passages piétons et le long des travaux (voie bouchée) ; affiche laissée
-   3 s de plus ; trottinette de Guillaume de profil, trajet en zigzag, gros plan (x 1,8) qui le suit.
+   3 s de plus ; trottinette de Guillaume de profil, trajet en zigzag, gros plan (x 1,8) qui le suit ; à la fin,
+   il continue en zigzag sur la route jusqu’à sortir de l’écran.
    Sprites : `sprites/route.py` (véhicules vus de dessus, Guillaume sur le toit, banane, trottinette) et
    `sprites/affiche.py` (affiche pixellisée, marques remplacées par la parodie « ECB »).
 

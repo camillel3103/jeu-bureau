@@ -1737,7 +1737,7 @@
     const g = arr.g = persoArrivee(GUILLAUME);
     route.sansGuillaume = true;
     Object.assign(g, { x: ax + CV.l / 2 + 11, y: ay + 20, dir: "bas", pose: null });
-    arr.ents.push({ get y() { return g.y; }, dessin: () => (g.pose ? dessinerTrottinette(g) : dessinerCollegue(g)) });
+    arr.ents.push({ get y() { return g.y; }, dessin: () => (g.cache ? null : g.pose ? dessinerTrottinette(g) : dessinerCollegue(g)) });
     await dire(g, T.descend, 2.2);
     // le coffre
     await parcourir(g, [[ax + CV.l / 2 + 11, ay + CV.h / 2 + 30], [PTS.trottinette[0].x, OY + PTS.trottinette[0].y]], VITESSE);
@@ -1774,9 +1774,14 @@
     g.pose = "trot";
     dire(g, T.repart, 2.4);
     await parcourir(g, P.slice(3, -1), 1.8 * M);
-    parcourir(g, P.slice(-1), 1.8 * M);
+    // il continue en zigzag sur la route jusqu'à sortir de l'écran (par le bas), sans s'arrêter
+    const suite = [];
+    for (let i = 0, y = P[P.length - 2][1]; i < 40; i++) suite.push([i % 2 ? 384 : 256, (y += 96)]);
+    parcourir(g, suite, 1.8 * M);
     await animer(arr.zoom, "v", 1, 1.2);                       // retour à la vue entière
-    await quand(() => !g.chemin.length);
+    await quand(() => g.y - TROT.h > cam.y + vueH);
+    g.chemin = [];
+    g.cache = true;
     // voix du hall, puis fin
     const hall = { x: PTS.porte.x, y: OY + PTS.porte.y, haut: 40, niveau: "route" };
     await dire(hall, T.hall, 2.8, "cri");
