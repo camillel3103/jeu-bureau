@@ -263,8 +263,8 @@ dialogues et suggestions validés dans un document de conception à part (avec s
    scores). Marc est revenu à sa place.
 
 **Niveau 7, Alexandre K (11h30, « Un travail d'équipe »)** : scénario de Camille du 2026-12-17 ; trame,
-dialogues et suggestions proposés dans un document de conception à part (en attente de validation) ; cartes
-`maps/route_map.py` (route qui boucle, 4 tronçons, et arrivée au chantier du Rosais), à valider.
+dialogues, règles et suggestions validés par Camille le 2026-12-17 dans un document de conception à part ; cartes
+`maps/route_map.py` (route qui boucle, 4 tronçons, et arrivée au chantier du Rosais). Construit : `jeu/niveau7.html`.
 
 1. Appel au bureau (RDC 9.2), bulles d'Alexandre K seulement : problèmes loufoques au Rosais, lot par lot, avec
    les entreprises du chantier ; sa voiture est au garage.
@@ -275,6 +275,19 @@ dialogues et suggestions proposés dans un document de conception à part (en at
 4. Affiche « Super Urgence : Le Rosais » qui tourne et grossit jusqu'au plein écran ; mini-jeu de la route, 60 s.
 5. Arrivée au Rosais : Alexandre K part régler les problèmes (CA +10) ; Guillaume sort une trottinette du coffre
    (celle de Jérémie), chute deux fois sur le chantier, jure et rentre au bureau.
+
+   Réglages retenus (doc validé) : vue sur toute la largeur de la rue (~18 m de route visibles) ; 2CV au tiers bas,
+   joystick gauche-droite (4,7 m/s) et haut-bas sur la moitié basse (accélérer, freiner) ; défilement de 5 à 8 m/s ;
+   trafic dans notre sens (1,6 à 3,4 m/s ; tracteur, voiturette, toupie béton), une voiture toutes les 1,4 s puis
+   0,8 s, changements de voie avec clignotant 0,6 s avant dans la 2e moitié, rabattement à gauche avant les travaux ;
+   choc (voiture ou décor) CA -2, 1,2 s de clignotement sans nouveau malus ; banane 🍌 (C, Espace) toutes les 10 s
+   sur la voiture la plus proche devant à moins de 6 m (bouton éteint sans cible), ambiance +2, la peau reste sur la
+   route (glissade de 1 s) ; feu du carrefour qui passe au rouge (piéton qui râle, sans pénalité) ; indices :
+   Guillaume à son bureau après le refus d'Alexandre, pensée de secours 60 s après le plan ; porte d'entrée sans
+   voiture : « À pied ? Pas possible. » ; à la 2e chute, le chapeau de Guillaume s'envole et revient d'un geste du
+   bâton ; voix du hall avant le fondu ; écran de fin avec voitures dépassées, bananes, chocs.
+   Sprites : `sprites/route.py` (véhicules vus de dessus, Guillaume sur le toit, banane, trottinette) et
+   `sprites/affiche.py` (affiche pixellisée, marques remplacées par la parodie « ECB »).
 
 ### Scores
 

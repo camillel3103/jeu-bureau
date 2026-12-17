@@ -745,7 +745,10 @@ def deux_cv(x0, y0):
 
 
 bloque([389, 1666, 479, 1888])
+GARAGE_VIDE = (384, 1648, 490, 1906)       # niveau 7 : la 2CV part, le jeu recouvre la carte du sol nu
+sol_sous_2cv = C.img.crop(GARAGE_VIDE)
 capture(1652 + 240, lambda: set_img(deux_cv(387, 1652)))
+calque_2cv = C.sprites[-1]
 img = C.img
 d = C.d
 
@@ -794,6 +797,14 @@ for i in range(5):
 bush(566, 1966, 26, (64, 128, 68))
 
 img.save(OUT / "rdc_map.png")
+# sol du garage sans la 2CV : pixels de la carte finale, sauf ceux de la voiture (calque capturé),
+# repris d'avant son dessin -> ../jeu/donnees/rdc_garage_vide.png (posé en GARAGE_VIDE[:2])
+vide = img.crop(GARAGE_VIDE).convert("RGBA")
+_, cl, ct, calque, _ = calque_2cv
+masque = Image.new("L", vide.size, 0)
+masque.paste(calque.getchannel("A"), (cl - GARAGE_VIDE[0], ct - GARAGE_VIDE[1]))
+vide.paste(sol_sous_2cv.convert("RGBA"), (0, 0), masque)
+vide.save(Path(__file__).parent.parent / "jeu" / "donnees" / "rdc_garage_vide.png")
 img.resize((W * 2, H * 2), Image.NEAREST).save(OUT / "rdc_map_x2.png")
 
 # ======================= IMAGE QUADRILLÉE =======================

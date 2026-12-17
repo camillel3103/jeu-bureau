@@ -76,6 +76,18 @@ Ferroscan : 8 passes tracées au doigt ou à la souris. Retour : tout ranger ava
 Textes : `textes_niveau6.js`. Tests : `?depuis=libre|prep|porte|jeu|grille|ferroscan|retour`,
 `?vite=4`, `?debug=1`, `?tactile=1`, `?ca=N&amb=N`.
 
+## Niveau 7 : Alexandre K
+
+`niveau7.html` (même dossier) : 11h30, « Un travail d'équipe ». L'appel (toucher l'écran ou une touche
+passe à la bulle suivante), puis Christina (clés de la Mégane), le plan sur la porte du local (plus de
+punaise), Alexandre (étage 15.9), et la 2CV d'Arnaud au garage (disque à gauche de la voiture, par le sas).
+Route (`donnees/route.js`, `maps/route_map.py`), 60 s : ZQSD / flèches ou joystick pour conduire (haut et
+bas : accélérer, freiner) ; 🍌, C ou Espace : banane de Guillaume (toutes les 10 s, s'il y a une voiture
+devant). Arrivée (`donnees/arrivee.js`) et trottinette de Guillaume, en cinématique. Sprites :
+`sprites/route.py` (`donnees/route_sprites.js`) et `sprites/affiche.py`.
+Textes : `textes_niveau7.js`. Tests : `?depuis=libre|plan|alexandre|voiture|depart|affiche|jeu|arrivee`,
+`?vite=4`, `?debug=1`, `?tactile=1`, `?ca=N&amb=N`.
+
 ## Scène d'introduction
 
 `intro.html` (même dossier) : scène non jouable de 8h00 (horloge, écran d'Arnaud, réunion à

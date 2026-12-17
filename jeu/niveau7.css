@@ -1,0 +1,11 @@
+/* Niveau 7 (Alexandre K) : complète jeu.css, niveau1.css, niveau2.css et niveau4.css. */
+
+/* bulles du mini-jeu de la route : plus petites, pour laisser la place au graphisme */
+.bulle-perso.petite { font-size: 11px; line-height: 1.25; padding: 3px 6px; max-width: 150px; }
+.bulle-perso.cri { font-weight: 800; font-size: 18px; background: #fff2d0; }
+
+/* banane : bouton éteint sans cible, et pendant la recharge (jauge circulaire) */
+#pouvoir.eteint { opacity: .45; filter: grayscale(1); }
+
+/* l'appel : rien à l'écran que le personnage et ses bulles */
+body.phase-appel #aide { display: none !important; }

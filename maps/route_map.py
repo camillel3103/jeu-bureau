@@ -806,10 +806,10 @@ C.capture = True
 draw_queue()
 img = C.img
 
-C.points["arret"] = {"x": 320, "y": 560}                 # centre de la 2CV garée (nez au nord)
+C.points["arret"] = {"x": 320, "y": 470}                 # centre de la 2CV garée (nez au nord), coffre ~y 592
 C.points["porte"] = {"x": 300, "y": BAT[3] + 4}          # hall de la résidence
-C.points["trottinette"] = [{"x": 330, "y": 690}, {"x": 318, "y": 640}, {"x": 300, "y": 700},
-                           {"x": 296, "y": 742}, {"x": 320, "y": 800}, {"x": 320, "y": H2 + 40}]
+C.points["trottinette"] = [{"x": 344, "y": 612}, {"x": 318, "y": 640}, {"x": 296, "y": 742},
+                           {"x": 320, "y": 800}, {"x": 320, "y": H2 + 40}]
 C.points["chutes"] = [{"x": x, "y": y, "type": k} for (x, y, k) in CHUTES]
 C.points["raccord"] = {"route_y": 0, "note": "le bas de cette carte se pose juste au-dessus de la ligne 0 de route_map"}
 
@@ -818,5 +818,5 @@ img.resize((W * 2, H2 * 2), Image.NEAREST).save(OUT / "arrivee_map_x2.png")
 ROOMS = [("RÉSIDENCE", (320, 120)), ("BASE VIE", (88, 440)), ("RUE", (320, 1000))]
 grid = grille(img, ROOMS, OUT / "arrivee_grille.png")
 interdit = np.zeros((H2, W), bool)
-rendu3d.export_jeu("arrivee", interdit, None, depart=(320, 560))
+rendu3d.export_jeu("arrivee", interdit, None, depart=(320, 470))
 print("arrivée OK", img.size)
