@@ -69,9 +69,11 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
   - `appareil_photo.py` : appareil photo d'Héléna (face, profil, flash) + ancrage de sa main droite
     sur les frames de marche (pixels de peau) -> `jeu/donnees/appareil.js`.
   - `route.py` (niveau 7) : véhicules vus de dessus, nez au nord (2CV reprise de `rdc_map.deux_cv`, citadines, berline,
-    utilitaire, voiturette, tracteur, toupie béton ; ombre incluse, caisse = (0, 0, l, h)), Guillaume couché sur le toit
-    (2 frames + lancer), banane et peau, Guillaume en trottinette (vue de face de `collegue12`, variante sans chapeau,
-    chutes, chapeau seul) -> `route_sprites.png` + `jeu/donnees/route_sprites.js` (rectangles de l'atlas, tailles, vitesses).
+    utilitaire, voiturette, tracteur, toupie béton ; ombre incluse, caisse = (0, 0, l, h)), dessinés à l'échelle K = 0,72
+    sur la route (`Ech` : coordonnées écrites à pleine échelle ; 2CV et Guillaume aussi à pleine échelle pour le garage,
+    suffixe `_p` = échelle route), Guillaume couché sur le toit (2 frames + lancer), banane et peau, Guillaume en
+    trottinette de profil (cadre 56 x 68, profil debout de `collegue12`, variante sans chapeau, chutes, chapeau seul ;
+    `_g` = miroir vers la gauche) -> `route_sprites.png` + `jeu/donnees/route_sprites.js` (rectangles de l'atlas, tailles, vitesses).
   - `affiche.py` (niveau 7) : affiche « Super Urgence : Le Rosais » pixellisée (192 x 256, palette et pixels en texte) par
     `outils/pixeliser_affiche.py` ; marques d'origine remplacées par la parodie « ECB ». L'image d'origine n'est jamais versionnée.
   - `effets.py` : effets partagés (zZ animé 16x16, glyphe zZ des portraits).
@@ -108,7 +110,9 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
     1024 px (centre-ville, carrefour à feux, pavillons, travaux de voirie) ; colonnes : immeubles x < 80 et x >= 560,
     trottoirs 80..143 et 496..559 (praticables), chaussée 144..495. `arrivee_map.png` = impasse, clôture et cour du
     chantier du Rosais (640 x 1088) ; son bas se pose juste au-dessus de la ligne 0 de la route (tirets en phase).
-    Points : `travaux`, `voies` ; `arret`, `porte`, `trottinette`, `chutes`.
+    Lampadaires et poubelles (`poubelle()`) sur les trottoirs, hors zones `SANS_OBSTACLE` (carrefour, passages piétons,
+    travaux, raccord). Points : `travaux`, `voies`, `obstacles` ; `arret`, `porte`, `trottinette` (zigzag ; points 1 et 2
+    = chutes), `chutes`.
 - `jeu/` : prototype jouable (HTML + Canvas + JS sans dépendance), voir `jeu/LISEZMOI.md`.
   - `jeu.js` : boucle, déplacement, collisions, escalier, commandes clavier et tactiles.
   - `donnees/` : **généré** par les scripts de cartes (collisions, calques de profondeur des objets).

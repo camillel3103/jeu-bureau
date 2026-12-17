@@ -278,14 +278,18 @@ dialogues, règles et suggestions validés par Camille le 2026-12-17 dans un doc
 
    Réglages retenus (doc validé) : vue sur toute la largeur de la rue (~18 m de route visibles) ; 2CV au tiers bas,
    joystick gauche-droite (4,7 m/s) et haut-bas sur la moitié basse (accélérer, freiner) ; défilement de 5 à 8 m/s ;
-   trafic dans notre sens (1,6 à 3,4 m/s ; tracteur, voiturette, toupie béton), une voiture toutes les 1,4 s puis
-   0,8 s, changements de voie avec clignotant 0,6 s avant dans la 2e moitié, rabattement à gauche avant les travaux ;
+   trafic dans notre sens (1,6 à 3,4 m/s ; tracteur, voiturette, toupie béton), une voiture toutes les 2 s puis
+   1,25 s (deux côte à côte : 15 % des cas, 2e moitié seulement), changements de voie avec clignotant 0,6 s avant dans la 2e moitié, rabattement à gauche avant les travaux ;
    choc (voiture ou décor) CA -2, 1,2 s de clignotement sans nouveau malus ; banane 🍌 (C, Espace) toutes les 10 s
    sur la voiture la plus proche devant à moins de 6 m (bouton éteint sans cible), ambiance +2, la peau reste sur la
    route (glissade de 1 s) ; feu du carrefour qui passe au rouge (piéton qui râle, sans pénalité) ; indices :
    Guillaume à son bureau après le refus d'Alexandre, pensée de secours 60 s après le plan ; porte d'entrée sans
    voiture : « À pied ? Pas possible. » ; à la 2e chute, le chapeau de Guillaume s'envole et revient d'un geste du
    bâton ; voix du hall avant le fondu ; écran de fin avec voitures dépassées, bananes, chocs.
+   Retouches de Camille (2026-12-17, après essai) : véhicules de la route, 2CV comprise, dessinés à 0,72 de
+   l'échelle des cartes (place pour passer) ; trafic moins dense ; lampadaires et poubelles sur les trottoirs
+   (chocs), sauf au carrefour, sur les passages piétons et le long des travaux (voie bouchée) ; affiche laissée
+   3 s de plus ; trottinette de Guillaume de profil, trajet en zigzag, gros plan (x 1,8) qui le suit.
    Sprites : `sprites/route.py` (véhicules vus de dessus, Guillaume sur le toit, banane, trottinette) et
    `sprites/affiche.py` (affiche pixellisée, marques remplacées par la parodie « ECB »).
 

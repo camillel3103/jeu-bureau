@@ -83,7 +83,8 @@ passe à la bulle suivante), puis Christina (clés de la Mégane), le plan sur l
 punaise), Alexandre (étage 15.9), et la 2CV d'Arnaud au garage (disque à gauche de la voiture, par le sas).
 Route (`donnees/route.js`, `maps/route_map.py`), 60 s : ZQSD / flèches ou joystick pour conduire (haut et
 bas : accélérer, freiner) ; 🍌, C ou Espace : banane de Guillaume (toutes les 10 s, s'il y a une voiture
-devant). Arrivée (`donnees/arrivee.js`) et trottinette de Guillaume, en cinématique. Sprites :
+devant) ; lampadaires et poubelles des trottoirs = chocs. Arrivée (`donnees/arrivee.js`) et trottinette de
+Guillaume (de profil, en zigzag, gros plan), en cinématique. Sprites :
 `sprites/route.py` (`donnees/route_sprites.js`) et `sprites/affiche.py`.
 Textes : `textes_niveau7.js`. Tests : `?depuis=libre|plan|alexandre|voiture|depart|affiche|jeu|arrivee`,
 `?vite=4`, `?debug=1`, `?tactile=1`, `?ca=N&amb=N`.

@@ -251,7 +251,7 @@ def arbre(cx, cy, r, rnd, col=(56, 118, 60)):
 
 def lampadaire(x, y, vers):
     """Candélabre dans la bande, crosse au-dessus du trottoir (vers = +1 : vers la droite)."""
-    bloque([x - 2, y - 2, x + 2, y + 2])
+    bloque([x - 3, y - 3, x + 3, y + 3])
     shadow("ellipse", [x - 2, y - 1, x + 10, y + 4])
     C.d.line([(x, y), (x, y - 40)], fill=(60, 64, 70), width=3)
     C.d.line([(x, y - 40), (x + 10 * vers, y - 44)], fill=(60, 64, 70), width=2)
@@ -283,6 +283,16 @@ def panneau_rond(x, y, kind):
         C.d.rectangle([x - 6, y - 42, x + 42, y - 30], fill=(250, 250, 246), outline=(40, 40, 44))
         texte35(x - 3, y - 39, "LE ROSAIS", (30, 30, 34))
         C.d.polygon([(x + 34, y - 39), (x + 39, y - 36), (x + 34, y - 33)], fill=(30, 30, 34))
+
+
+def poubelle(x, y, col):
+    """Bac roulant (couvercle vers la rue) posé sur le trottoir ; (x, y) = milieu du bord bas."""
+    top = box3d([x - 8, y - 12, x + 8, y], 20, lighter(col), col, outline=darker(col))
+    l, t, r, b = top
+    C.d.rectangle([l, t, r, t + 3], fill=darker(col))                          # charnière du couvercle
+    C.d.line([(l + 3, b - 3), (r - 3, b - 3)], fill=lighter(col))
+    C.d.rectangle([x - 8, y - 1, x - 6, y + 1], fill=(30, 30, 32))           # roues
+    C.d.rectangle([x + 6, y - 1, x + 8, y + 1], fill=(30, 30, 32))
 
 
 def potelet(x, y):
@@ -481,6 +491,27 @@ add(TA + 2, barriere, XT, XD - 4, TA)
 add(TA + 200, panneau_rond, XD + 16, TA + 200, "travaux")
 add(TB + 200, panneau_rond, XD + 16, TB + 200, "travaux")
 bloque([XT, TA - 4, XD - 1, TB + 4])
+
+# --- obstacles sur les trottoirs (retouche de Camille du 2026-12-17) : lampadaires et poubelles, jamais là où
+# une voie est bouchée (travaux) ni dans le carrefour, sur les passages piétons ou près du raccord avec l'arrivée.
+SANS_OBSTACLE = [(0, 120), (480, 720), (Y0 - 200, Y1 + 200), (TA - 420, TB + 320), (L - 120, L)]
+POUBELLES = [(64, 120, 70), (70, 86, 96), (150, 120, 40), (110, 112, 118)]
+r_obs = random.Random(23)
+OBSTACLES = []
+for cote, (xa, xb) in (("g", (98, 126)), ("d", (514, 542))):
+    y = r_obs.randint(140, 300)
+    while y < L - 60:
+        if not any(a <= y <= b for a, b in SANS_OBSTACLE):
+            x = r_obs.randint(xa, xb)
+            if r_obs.random() < .45:
+                per(y + 3, lambda dy, x=x, y=y, v=1 if cote == "g" else -1: lampadaire(x, y + dy, v))
+                OBSTACLES.append(("lampadaire", x, y))
+            else:
+                col = r_obs.choice(POUBELLES)
+                per(y, lambda dy, x=x, y=y, c=col: poubelle(x, y + dy, c))
+                OBSTACLES.append(("poubelle", x, y))
+        y += r_obs.randint(250, 400)
+C.points["obstacles"] = len(OBSTACLES)
 C.points["travaux"] = {"x0": XT, "y0": TA, "x1": XD - 1, "y1": TB}
 C.points["voies"] = [round((CH0 + XM) / 2), round((XM + CH1) / 2)]
 C.points["troncons"] = ["centre-ville", "carrefour", "pavillons", "travaux"]
@@ -799,7 +830,7 @@ add(YC, cloture, 0, PORTAIL[0], YC)
 add(YC, cloture, PORTAIL[1], W - 1, YC)
 add(YC + 1, panneau_pc, 30, YC + 1)
 add(YC + 2, panneau_rond, 520, YC + 2, "travaux")
-CHUTES = [(318, 640, "nid"), (296, 742, "planche")]
+CHUTES = [(404, 646, "nid"), (244, 744, "planche")]
 for (x, y, k) in CHUTES:
     bosse(x, y, k)
 C.capture = True
@@ -808,8 +839,10 @@ img = C.img
 
 C.points["arret"] = {"x": 320, "y": 470}                 # centre de la 2CV garée (nez au nord), coffre ~y 592
 C.points["porte"] = {"x": 300, "y": BAT[3] + 4}          # hall de la résidence
-C.points["trottinette"] = [{"x": 344, "y": 612}, {"x": 318, "y": 640}, {"x": 296, "y": 742},
-                           {"x": 320, "y": 800}, {"x": 320, "y": H2 + 40}]
+# trajet en zigzag (Guillaume vu de profil) ; les points 1 et 2 sont les deux chutes
+C.points["trottinette"] = [{"x": 330, "y": 588}, {"x": CHUTES[0][0], "y": CHUTES[0][1]},
+                           {"x": CHUTES[1][0], "y": CHUTES[1][1]}, {"x": 404, "y": 848}, {"x": 248, "y": 944},
+                           {"x": 384, "y": 1032}, {"x": 320, "y": H2 + 40}]
 C.points["chutes"] = [{"x": x, "y": y, "type": k} for (x, y, k) in CHUTES]
 C.points["raccord"] = {"route_y": 0, "note": "le bas de cette carte se pose juste au-dessus de la ligne 0 de route_map"}
 

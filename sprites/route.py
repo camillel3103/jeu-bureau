@@ -3,16 +3,18 @@
 Produit :
   - `route_sprites.png` : atlas (2CV d'Arnaud, voitures de la ville vues de dessus, nez au nord,
     tracteur, toupie béton, Guillaume couché sur le toit, banane, peau de banane, Guillaume en
-    trottinette de face, chutes, chapeau seul) ;
-  - `route_sprites_x4.png` : contrôle agrandi ;
+    trottinette de profil, chutes, chapeau seul ; « _g » = miroir) ;
+  - `route_sprites_x2.png` : contrôle agrandi ;
   - `../jeu/donnees/route_sprites.js` : `window.ROUTE_SPRITES` = { nom: [x, y, l, h, ...] } et les
     caractéristiques des véhicules (taille de la caisse, feux, vitesse).
 
-Échelle : 64 px = 1 m comme les cartes. Les véhicules de la ville sont un peu plus étroits que nature
-(citadine 1,55 m au lieu de 1,70) pour laisser passer la 2CV (1,48 m) sur une voie de 2,75 m.
+Échelle : sur la route, les véhicules sont dessinés au facteur K = 0,72 de l'échelle des cartes (64 px = 1 m),
+pour laisser de la place entre les voitures (retouche de Camille du 2026-12-17 : « il n'y a pas la place où
+passer »). Les coordonnées de dessin restent écrites en pixels « pleine échelle » et passent par `Ech`.
+La 2CV et Guillaume couché existent aussi à pleine échelle (`deux_cv`, `guillaume_toit_0`…) pour le garage.
 Les véhicules portent leur ombre (décalée de 4, 5 px) : la caisse est le rectangle (0, 0, l, h).
 La 2CV reprend le dessin de `maps/rdc_map.py` (`deux_cv`), au pixel près.
-Guillaume en trottinette part de la vue de face de `collegue12.py` (texte des vues), sans chapeau
+Guillaume en trottinette part du profil debout de `collegue12.py` (texte des vues), sans chapeau
 pour la 2e chute (le chapeau s'envole : sprite à part, ramené d'un geste du bâton).
 """
 import json
@@ -25,6 +27,56 @@ import collegue12 as G
 
 ICI = Path(__file__).parent
 OMBRE = (4, 5)
+K = 0.72                    # échelle des véhicules sur la route
+
+
+class Ech:
+    """ImageDraw dont toutes les coordonnées (et rayons, épaisseurs) sont multipliées par k."""
+
+    def __init__(self, im, k=1.0):
+        self.d, self.k = ImageDraw.Draw(im), k
+
+    def _v(self, v):
+        return int(round(v * self.k))
+
+    def _pts(self, pts):
+        if pts and isinstance(pts[0], (tuple, list)):
+            return [(self._v(x), self._v(y)) for x, y in pts]
+        return [self._v(v) for v in pts]
+
+    def _box(self, b):
+        x0, y0, x1, y1 = [self._v(v) for v in b]
+        return [x0, y0, max(x0, x1), max(y0, y1)]
+
+    def _w(self, kw):
+        if "width" in kw:
+            kw = dict(kw, width=max(1, self._v(kw["width"])))
+        return kw
+
+    def rounded_rectangle(self, b, r, **kw):
+        self.d.rounded_rectangle(self._box(b), max(1, self._v(r)), **self._w(kw))
+
+    def rectangle(self, b, **kw):
+        self.d.rectangle(self._box(b), **kw)
+
+    def ellipse(self, b, **kw):
+        self.d.ellipse(self._box(b), **kw)
+
+    def line(self, pts, **kw):
+        self.d.line(self._pts(pts), **self._w(kw))
+
+    def polygon(self, pts, **kw):
+        self.d.polygon(self._pts(pts), **kw)
+
+    def arc(self, b, a0, a1, **kw):
+        self.d.arc(self._box(b), a0, a1, **self._w(kw))
+
+    def point(self, pts, **kw):
+        self.d.point(self._pts(pts if isinstance(pts, list) else [pts]), **kw)
+
+
+def toile(w, h, k):
+    return Image.new("RGBA", (int(round(w * k)), int(round(h * k))), (0, 0, 0, 0))
 
 
 def fonce(c, k=0.7):
@@ -52,9 +104,9 @@ BLK, BLK_L = (30, 30, 34), (64, 64, 72)
 CHROME, CHROME_D = (214, 218, 222), (140, 146, 152)
 
 
-def deux_cv(recul=False):
-    car = Image.new("RGBA", (95, 245), (0, 0, 0, 0))
-    c = ImageDraw.Draw(car)
+def deux_cv(recul=False, k=1.0):
+    car = toile(95, 245, k)
+    c = Ech(car, k)
     c.rounded_rectangle([1, 14, 30, 84], 12, fill=BLK, outline=(10, 10, 12))
     c.rounded_rectangle([64, 14, 93, 84], 12, fill=BLK, outline=(10, 10, 12))
     c.rounded_rectangle([2, 168, 28, 236], 10, fill=BLK, outline=(10, 10, 12))
@@ -102,10 +154,10 @@ def roues(c, w, h, ys, ep=4, lg=None):
             c.rounded_rectangle([x0, y, x0 + ep, y + lg], 2, fill=PNEU)
 
 
-def voiture(w, h, col, forme="citadine"):
+def voiture(w, h, col, forme="citadine", k=K):
     """Voiture vue de dessus, nez en haut. Proportions en fraction de la longueur."""
-    car = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    c = ImageDraw.Draw(car)
+    car = toile(w, h, k)
+    c = Ech(car, k)
     out = fonce(col, 0.45)
     if forme == "utilitaire":
         pare, toit, lun = (0.10, 0.19), (0.19, 0.99), None
@@ -148,12 +200,12 @@ def voiture(w, h, col, forme="citadine"):
     return car
 
 
-def tracteur():
+def tracteur(k=K):
     w, h = 132, 236
     vert, vert_c, vert_d = (58, 126, 52), (96, 168, 78), (30, 72, 30)
     jaune = (224, 186, 40)
-    car = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    c = ImageDraw.Draw(car)
+    car = toile(w, h, k)
+    c = Ech(car, k)
     # roues arrière (grosses, à crampons) et avant
     for x0 in (0, w - 32):
         c.rounded_rectangle([x0, 140, x0 + 31, 230], 8, fill=PNEU)
@@ -185,13 +237,13 @@ def tracteur():
     return car
 
 
-def toupie(phase=0):
+def toupie(phase=0, k=K):
     w, h = 140, 440
     cab, cab_d = (236, 236, 232), (120, 120, 116)
     orange = (232, 118, 30)
     gris, gris_c, gris_d = (150, 154, 160), (196, 200, 206), (92, 96, 104)
-    car = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    c = ImageDraw.Draw(car)
+    car = toile(w, h, k)
+    c = Ech(car, k)
     for y in (34, 270, 340):
         for x0 in (0, w - 7):
             c.rounded_rectangle([x0, y, x0 + 7, y + 52], 3, fill=PNEU)
@@ -207,20 +259,20 @@ def toupie(phase=0):
     c.rounded_rectangle([10, 1, 24, 5], 2, fill=PHARE)
     c.rounded_rectangle([w - 25, 1, w - 11, 5], 2, fill=PHARE)
     # toupie : tambour vu de dessus, rayures en biais qui défilent (rotation)
-    tamb = Image.new("RGBA", (w - 24, 290), (0, 0, 0, 0))
-    t = ImageDraw.Draw(tamb)
+    tamb = toile(w - 24, 290, k)
+    t = Ech(tamb, k)
     t.rounded_rectangle([0, 0, w - 25, 289], 50, fill=gris, outline=gris_d)
     m = Image.new("L", tamb.size, 0)
-    ImageDraw.Draw(m).rounded_rectangle([1, 1, w - 26, 288], 49, fill=255)
+    Ech(m, k).rounded_rectangle([1, 1, w - 26, 288], 49, fill=255)
     bandes = Image.new("RGBA", tamb.size, (0, 0, 0, 0))
-    b = ImageDraw.Draw(bandes)
-    for k in range(-8, 14):
-        y = k * 40 + phase * 20
+    b = Ech(bandes, k)
+    for n in range(-8, 14):
+        y = n * 40 + phase * 20
         b.polygon([(0, y), (w - 24, y - 50), (w - 24, y - 36), (0, y + 14)], fill=orange)
     tamb.paste(bandes, (0, 0), Image.composite(bandes, Image.new("RGBA", tamb.size), m))
     t.line([(10, 40), (10, 250)], fill=gris_c, width=3)
     t.line([(w - 36, 40), (w - 36, 250)], fill=gris_d, width=3)
-    car.alpha_composite(tamb, (12, 118))
+    car.alpha_composite(tamb, (int(round(12 * k)), int(round(118 * k))))
     # goulotte
     c.rounded_rectangle([w // 2 - 12, 404, w // 2 + 12, 438], 4, fill=gris_d, outline=(50, 52, 56))
     c.rectangle([8, h - 6, 20, h - 2], fill=FEU_AR)
@@ -233,11 +285,11 @@ P = {k: v[0] for k, v in G.PAL.items()}
 CT = G.CONTOUR
 
 
-def guillaume_toit(etape=0, lance=False):
+def guillaume_toit(etape=0, lance=False, k=1.0):
     """64 x 124, tête vers l'avant (en haut) ; etape 0/1 : la robe flotte au vent ;
     lance : le bras droit (à droite de l'image) se tend vers l'avant, banane en main."""
-    im = Image.new("RGBA", (64, 124), (0, 0, 0, 0))
-    c = ImageDraw.Draw(im)
+    im = toile(64, 124, k)
+    c = Ech(im, k)
     oh, ob, op, os_ = CT["haut"], CT["baton"], CT["skin"], CT["shoe"]
     # bâton couché le long du corps, à gauche
     c.line([(9, 26), (9, 116)], fill=P["U"], width=3)
@@ -268,7 +320,7 @@ def guillaume_toit(etape=0, lance=False):
         c.line([(46, 44), (57, 10)], fill=oh, width=10)
         c.line([(46, 44), (57, 10)], fill=P["C"], width=7)
         c.ellipse([53, 4, 61, 12], fill=P["s"], outline=op)
-        colle_banane(im, 50, -2)
+        colle_banane(im, int(round(50 * k)), 0, k)
     else:
         c.line([(46, 44), (51, 14)], fill=oh, width=10)
         c.line([(46, 44), (51, 14)], fill=P["C"], width=7)
@@ -302,8 +354,11 @@ def banane():
     return im
 
 
-def colle_banane(im, x, y):
-    im.alpha_composite(banane().rotate(70, expand=True), (x, max(0, y)))
+def colle_banane(im, x, y, k=1.0):
+    b = banane().rotate(70, expand=True)
+    if k != 1.0:
+        b = b.resize((max(1, round(b.width * k)), max(1, round(b.height * k))), Image.NEAREST)
+    im.alpha_composite(b, (x, max(0, y)))
 
 
 def peau():
@@ -318,83 +373,106 @@ def peau():
     return im
 
 
-# ======================= GUILLAUME EN TROTTINETTE (vue de face, cadre 48 x 64) =======================
+# ======================= GUILLAUME EN TROTTINETTE (de profil, cadre 56 x 68) =======================
+# Retouche de Camille du 2026-12-17 : la trottinette de face se distinguait mal ; Guillaume roule en
+# zigzag, vu de profil (regard à droite ; la version « _g » est le miroir).
 HAUT = set("abBcCDeEF")
+TW, TH = 56, 68
+OX_PROFIL = 4                                  # colonne de la grille de profil dans le cadre
+PLATEAU, PLATEAU_C, LISERE = (40, 42, 50), (70, 74, 86), (232, 120, 40)
+COLONNE, COLONNE_S = (178, 182, 192), (96, 100, 112)
+MOYEU, PHARE = (150, 152, 160), (250, 226, 90)
 
 
-def sans_chapeau():
-    """Vue de face sans le chapeau : lettres du chapeau retirées (lignes 0-24), calotte de cheveux
-    blancs dessinée au-dessus du front, mèches sur les côtés."""
-    g = perso48.grille(G.VUE_FACE)
-    chap = perso48.grille(G.VUE_FACE)
-    for y in range(len(g)):
+def profil_sans_chapeau():
+    """Profil debout, bâton devant ; sans le chapeau : lettres du chapeau retirées (lignes 0-24),
+    calotte de cheveux blancs posée sur le crâne. Renvoie (grille sans chapeau, grille du chapeau seul)."""
+    g = G.baton(G.profil("debout"), "profil", True)
+    chap = [["."] * len(g[0]) for _ in g]
+    for y in range(25):
         for x in range(len(g[y])):
-            dans = y <= 24 and g[y][x] in HAUT
-            if dans:
-                g[y][x] = "."
-            elif chap[y][x] != ".":
-                chap[y][x] = "."
-    cx, top = 24, 12
-    for y in range(top, 19):
-        hw = int(round(11 * (1 - ((19 - y) / 8.5) ** 2) ** 0.5))
-        for x in range(cx - hw, cx + hw + 1):
+            if g[y][x] in HAUT:
+                chap[y][x], g[y][x] = g[y][x], "."
+    # calotte : demi-ellipse au-dessus du visage (colonnes 9-27), plus longue vers la nuque (à gauche)
+    cx, rx, top, bas = 18, 9.5, 11, 21
+    for y in range(top, bas + 1):
+        t = (bas - y) / (bas - top)
+        hw = rx * (1 - t * t) ** 0.5
+        for x in range(int(cx - hw), int(cx + hw) + 1):
             if g[y][x] == ".":
-                g[y][x] = "m" if (x > cx + hw - 3 or y == 18) else ("n" if y > top + 1 else "I")
-    for y in range(18, 25):                      # mèches au-dessus des oreilles
-        for x in (12, 13, 14, 34, 35, 36):
-            if g[y][x] == "." and (x not in (12, 36) or y < 23):
-                g[y][x] = "m" if x in (13, 35) else "I"
+                bord = y == top or x <= cx - hw + 1 or x >= cx + hw - 1
+                g[y][x] = "i" if bord else ("m" if x > cx + 2 or y > bas - 3 else "n")
+    for y in range(21, 27):                         # cheveux sur la nuque
+        for x in range(9, 12):
+            if g[y][x] == ".":
+                g[y][x] = "m" if x == 11 else "I"
     return g, chap
 
 
-def trottinette(fig, dy=3):
-    """Monte la figure (48 x 64) de dy px et dessine la trottinette de face devant elle."""
-    out = Image.new("RGBA", (48, 64), (0, 0, 0, 0))
+def trottinette(fig):
+    """Figure de profil (cadre 48 x 64, pieds ligne 61) posée sur la trottinette (cadre 56 x 68)."""
+    out = Image.new("RGBA", (TW, TH), (0, 0, 0, 0))
     c = ImageDraw.Draw(out)
-    c.ellipse([13, 58, 35, 63], fill=(0, 0, 0, 70))                 # ombre
-    c.rectangle([16, 58, 32, 60], fill=(44, 46, 52), outline=(20, 20, 24))   # plateau
-    out.alpha_composite(fig.crop((0, dy, 48, 64)), (0, 0))
+    c.ellipse([4, 62, 54, 67], fill=(0, 0, 0, 70))                       # ombre
+    # colonne (derrière la figure) : du pied de fourche (47, 62) au guidon (42, 37)
+    c.line([(47, 62), (42, 37)], fill=COLONNE_S, width=4)
+    c.line([(46, 62), (41, 37)], fill=COLONNE, width=2)
+    out.alpha_composite(fig, (0, 0))
     c = ImageDraw.Draw(out)
-    c.rounded_rectangle([21, 53, 26, 63], 2, fill=PNEU, outline=(10, 10, 12))   # roue avant
-    c.line([(23, 53), (23, 58)], fill=(70, 72, 80))
-    c.rectangle([22, 36, 25, 53], fill=(150, 154, 166), outline=(60, 62, 72))     # colonne
-    c.rectangle([22, 47, 25, 49], fill=(214, 60, 52))                             # bague rouge
-    c.rectangle([11, 33, 36, 35], fill=(120, 124, 136), outline=(50, 52, 60))     # guidon
-    for x0 in (9, 34):
-        c.rectangle([x0, 32, x0 + 4, 36], fill=(30, 30, 34))
+    # plateau sous les pieds, liseré orange
+    c.rounded_rectangle([6, 61, 46, 64], 1, fill=PLATEAU, outline=(16, 16, 20))
+    c.line([(8, 62), (44, 62)], fill=LISERE)
+    c.line([(7, 61), (45, 61)], fill=PLATEAU_C)
+    # garde-boue arrière, roues
+    c.arc([3, 58, 17, 70], 180, 270, fill=COLONNE_S, width=2)
+    for x in (10, 47):
+        c.ellipse([x - 4, 60, x + 4, 67], fill=PNEU, outline=(8, 8, 10))
+        c.ellipse([x - 1, 62, x + 1, 64], fill=MOYEU)
+    # guidon : poignée noire vers le cycliste, phare jaune devant la colonne
+    c.line([(36, 37), (43, 36)], fill=COLONNE_S, width=2)
+    c.rectangle([34, 35, 38, 38], fill=(26, 26, 30))
+    c.rectangle([45, 44, 47, 46], fill=PHARE, outline=(140, 110, 30))
     return out
 
 
 def chute(fig):
-    """Guillaume tombé sur le côté (tête à gauche), la trottinette couchée au-delà de ses pieds
-    (cadre 84 x 48)."""
-    out = Image.new("RGBA", (84, 48), (0, 0, 0, 0))
+    """Guillaume tombé en avant (tête à droite), la trottinette couchée derrière lui (cadre 100 x 48)."""
+    out = Image.new("RGBA", (100, 48), (0, 0, 0, 0))
     c = ImageDraw.Draw(out)
-    c.ellipse([4, 38, 82, 46], fill=(0, 0, 0, 60))
-    c.rectangle([60, 40, 80, 42], fill=(44, 46, 52), outline=(20, 20, 24))      # plateau
-    c.rectangle([58, 30, 60, 42], fill=(150, 154, 166), outline=(60, 62, 72))    # colonne
-    c.rectangle([55, 26, 57, 34], fill=(30, 30, 34))                             # guidon
-    c.rounded_rectangle([76, 37, 83, 45], 3, fill=PNEU)
-    c.rounded_rectangle([60, 37, 67, 45], 3, fill=PNEU)
-    corps = fig.rotate(90, expand=True)
+    c.ellipse([2, 37, 98, 46], fill=(0, 0, 0, 60))
+    # trottinette couchée, guidon vers le haut de l'écran
+    c.line([(31, 41), (14, 27)], fill=COLONNE_S, width=4)       # colonne couchée en biais
+    c.line([(30, 40), (13, 26)], fill=COLONNE, width=2)
+    c.line([(10, 31), (17, 22)], fill=COLONNE_S, width=2)       # guidon en travers
+    c.rectangle([8, 30, 12, 34], fill=(26, 26, 30))
+    c.rectangle([15, 20, 19, 24], fill=(26, 26, 30))
+    c.rounded_rectangle([2, 39, 32, 43], 1, fill=PLATEAU, outline=(16, 16, 20))
+    c.line([(4, 41), (30, 41)], fill=LISERE)
+    for x in (4, 32):
+        c.ellipse([x - 4, 38, x + 4, 45], fill=PNEU, outline=(8, 8, 10))
+        c.ellipse([x - 1, 40, x + 1, 42], fill=MOYEU)
+    corps = fig.rotate(-90, expand=True)                 # tête à droite, pieds à gauche
     corps = corps.crop(corps.getbbox())
-    out.alpha_composite(corps, (2, 45 - corps.height))
+    out.alpha_composite(corps, (100 - corps.width - 1, 45 - corps.height))
     return out
 
 
 def figures_trottinette():
-    base = perso48.image(G.baton(perso48.grille(G.VUE_FACE), "face"), G)
-    g, chap = sans_chapeau()
-    nue = perso48.image(G.baton(g, "face"), G)
-    chapeau = perso48.rendu(perso48.nettoie(chap, G), G)
+    """Trottinette avec et sans chapeau, chutes, chapeau seul ; versions « _g » en miroir."""
+    avec = G.baton(G.profil("debout"), "profil", True)
+    nue, chap = profil_sans_chapeau()
+    fig = lambda g: perso48.rendu(perso48.nettoie(g, G), G, ox=OX_PROFIL)
+    fa, fn = fig(avec), fig(nue)
+    chapeau = perso48.rendu(chap, G, ox=OX_PROFIL)
     b = chapeau.getbbox()
-    nue_sans_ombre = perso48.rendu(perso48.nettoie(G.baton(sans_chapeau()[0], "face"), G), G)
-    base_sans_ombre = perso48.rendu(perso48.nettoie(G.baton(perso48.grille(G.VUE_FACE), "face"), G), G)
-    return {
-        "trot": trottinette(base), "trot_nu": trottinette(nue),
-        "chute": chute(base_sans_ombre), "chute_nu": chute(nue_sans_ombre),
-        "chapeau": chapeau.crop(b),
-    }, (b[0], b[1] - 3)   # position du chapeau dans le cadre de la trottinette (figure montée de 3 px)
+    imgs = {"trot": trottinette(fa), "trot_nu": trottinette(fn),
+            "chute": chute(fa), "chute_nu": chute(fn), "chapeau": chapeau.crop(b)}
+    for nom in list(imgs):
+        imgs[nom + "_g"] = imgs[nom].transpose(Image.FLIP_LEFT_RIGHT)
+    meta = {"chapeau": {"x": b[0], "y": b[1], "xg": TW - b[2]},
+            "trot": {"l": TW, "h": TH, "px": 27, "py": 66},
+            "chute": {"l": 100, "h": 48}}
+    return imgs, meta
 
 
 # ======================= ATLAS =======================
@@ -414,9 +492,14 @@ VEHICULES = {
 
 def atlas():
     imgs, meta = {}, {}
-    imgs["deux_cv"] = avec_ombre(deux_cv())
+    imgs["deux_cv"] = avec_ombre(deux_cv())                 # pleine échelle : garage du RDC
     imgs["deux_cv_recul"] = avec_ombre(deux_cv(True))
     meta["deux_cv"] = {"l": 95, "h": 245}
+    cv = deux_cv(k=K)                                       # échelle de la route
+    imgs["deux_cv_p"] = avec_ombre(cv)
+    meta["deux_cv_p"] = {"l": cv.width, "h": cv.height, "k": K,
+                         # Guillaume couché : coin haut-gauche sur la caisse ; départ de la banane lancée
+                         "toit": [round(15 * K), round(84 * K)], "lance": [round(22 * K), round(-96 * K)]}
     for nom, (f, vit, poids) in VEHICULES.items():
         car = f()
         imgs[nom] = avec_ombre(car)
@@ -425,10 +508,13 @@ def atlas():
     for e in (0, 1):
         imgs[f"guillaume_toit_{e}"] = guillaume_toit(e)
     imgs["guillaume_lance"] = guillaume_toit(0, True)
+    for e in (0, 1):
+        imgs[f"guillaume_toit_p_{e}"] = guillaume_toit(e, k=K)
+    imgs["guillaume_lance_p"] = guillaume_toit(0, True, k=K)
     imgs["banane"], imgs["peau"] = banane(), peau()
-    trot, pos_chapeau = figures_trottinette()
+    trot, m = figures_trottinette()
     imgs.update(trot)
-    meta["chapeau"] = {"x": pos_chapeau[0], "y": pos_chapeau[1]}
+    meta.update(m)
     # rangement en étagères
     largeur, x, y, hl, rects = 1024, 0, 0, 0, {}
     for nom in sorted(imgs, key=lambda n: -imgs[n].height):

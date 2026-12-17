@@ -68,8 +68,12 @@
   const TRAVAUX = { x0: 326, y0: 3330, x1: 559, y1: 3800 };
   const DEFILE = [5 * M, 8 * M];       // défilement : 5 m/s au départ, 8 m/s à la fin
   const LATERAL = 4.7 * M, AVANCE = 3 * M;   // 2CV : de côté, et haut/bas sur la moitié basse
-  const CV = { l: 95, h: 245, dl: 38, dh: 112 };   // caisse et demi-boîte de choc (rentrée)
-  const APPARITION = [1.4, 0.8];       // s entre deux voitures, au départ et à la fin
+  // 2CV à l'échelle de la route (x 0,72, comme les autres véhicules) : caisse et demi-boîte de choc (rentrée)
+  const MCV = RS.meta.deux_cv_p;
+  const ZOOM_TROTTINETTE = 1.8;
+  const CV = { l: MCV.l, h: MCV.h, dl: Math.round(MCV.l / 2 - 8), dh: Math.round(MCV.h / 2 - 10) };
+  const APPARITION = [2.0, 1.25];      // s entre deux voitures, au départ et à la fin
+  const COTE_A_COTE = 0.15;            // proba. d'accepter deux voitures côte à côte (2e moitié)
   const CLIGNO = 0.6, CHANGE_VOIE = 1.2 * M;
   const CHOC_CA = 2, CHOC_CLIGNE = 1.2, CHOC_FREIN = 0.8, CHOC_RALENTI = 0.3;
   const BANANE_RECHARGE = 10, BANANE_PORTEE = 6 * M, BANANE_VOL = 0.5, BANANE_AMB = 2;
@@ -99,7 +103,7 @@
   // ---------------- canevas ----------------
   const ecran = document.getElementById("ecran");
   const ctx = ecran.getContext("2d");
-  let dpr = 1, largeur = 0, hauteur = 0, echelle = 2, vueW = 0, vueH = 0, vueRoute = false;
+  let dpr = 1, largeur = 0, hauteur = 0, echelle = 2, vueW = 0, vueH = 0, vueRoute = false, zoomRoute = 1;
   function redimensionner() {
     dpr = window.devicePixelRatio || 1;
     largeur = Math.min(innerWidth, Math.round(innerHeight * 9 / 16));
@@ -108,7 +112,8 @@
     ecran.width = Math.round(largeur * dpr);
     ecran.height = Math.round(hauteur * dpr);
     // bureau : ~6 m de large, comme jeu.js ; route : toute la largeur de la rue (10 m)
-    echelle = vueRoute ? ecran.width / 640 : Math.max(2, Math.round(ecran.width / 384));
+    // (zoomRoute > 1 : gros plan sur Guillaume en trottinette, à l'arrivée)
+    echelle = vueRoute ? ecran.width / 640 * zoomRoute : Math.max(2, Math.round(ecran.width / 384));
     vueW = ecran.width / echelle;
     vueH = ecran.height / echelle;
   }
@@ -834,7 +839,7 @@
   const VEH = Object.keys(RS.meta).filter((n) => RS.meta[n].poids);
   const pieton = { x: 112, y: 0, haut: 14, niveau: "route", etat: "", k: null };
   // Guillaume sur le toit (route) : sert de « parleur » pour les bulles
-  const guilToit = { x: 0, y: 0, haut: 140, niveau: "route", decalBulle: 36 };
+  const guilToit = { x: 0, y: 0, haut: 100, niveau: "route", decalBulle: 32 };
 
   const vitesseDefile = () => DEFILE[0] + (DEFILE[1] - DEFILE[0]) * Math.min(1, route.t / DUREE_JEU);
   // décor de la route : immeubles, travaux, cônes, poteaux (grille de la bande, y modulo L)
@@ -845,9 +850,9 @@
     return !!cartes.route.grille[j * d.colonnes + i];
   }
   function cvDansDecor(x, y) {
-    for (let dy = -CV.dh; dy <= CV.dh; dy += 14)
+    for (let dy = -CV.dh; dy <= CV.dh; dy += 6)        // pas de 6 px : un lampadaire ne passe pas entre deux tests
       if (decor(x - CV.dl, y + dy) || decor(x + CV.dl, y + dy)) return true;
-    for (let dx = -CV.dl + 12; dx < CV.dl; dx += 14)
+    for (let dx = -CV.dl + 6; dx < CV.dl; dx += 6)
       if (decor(x + dx, y - CV.dh) || decor(x + dx, y + CV.dh)) return true;
     return false;
   }
@@ -886,7 +891,7 @@
       if (!voieLibre(voie, y - m.h / 2 - 260, y + m.h / 2 + 260)) continue;
       // jamais plus de 2 côte à côte : il reste toujours un passage (trottoirs praticables)
       const cote = !voieLibre(1 - voie, y - m.h / 2 - 40, y + m.h / 2 + 40);
-      if (cote && !(deuxiemeMoitie && Math.random() < 0.3)) continue;
+      if (cote && !(deuxiemeMoitie && Math.random() < COTE_A_COTE)) continue;
       const v = { type, l: m.l, h: m.h, x: VOIES[voie], y, v: entre(m.vit) * M, etat: "roule", angle: 0,
         depasse: false, haut: m.h / 2, niveau: "route", alpha: 1, cligno: null, vers: null,
         changement: deuxiemeMoitie && Math.random() < 0.35 ? temps + entre([0.8, 3]) : 0 };
@@ -959,7 +964,7 @@
     route.recharge = BANANE_RECHARGE;
     route.bananes++;
     route.poseLance = temps + 0.4;
-    route.banane = { cible: c, t0: temps, x0: cv.x + 22, y0: cv.y - 96 };
+    route.banane = { cible: c, t0: temps, x0: cv.x + MCV.lance[0], y0: cv.y + MCV.lance[1] };
     dire(guilToit, hasard(T.banane), 1.8, "petite");
   }
   function majBanane() {
@@ -1028,7 +1033,8 @@
     if (route.recharge > 0) route.recharge = Math.max(0, route.recharge - dt);
     // défilement : la caméra monte à vitesse croissante ; à l'arrivée, elle s'arrête sur la carte du chantier
     let v = route.actif ? vitesseDefile() : route.defile;
-    if (route.B !== null) {
+    if (route.cameraLibre) v = 0;                            // gros plan de l'arrivée : la caméra suit Guillaume
+    else if (route.B !== null) {
       const reste = cam.y - route.OY;
       if (reste > 2600) v = Math.max(v, reste / 4);            // ne pas faire attendre trop longtemps
       v = Math.min(v, Math.max(0, reste) * 3);
@@ -1059,7 +1065,7 @@
       if (route.actif && temps >= cv.cligne)
         for (const o of route.voitures) {
           if (o.etat !== "roule" || o.alpha < 1) continue;
-          if (Math.abs(o.x - cv.x) < CV.dl + o.l / 2 - 10 && Math.abs(o.y - cv.y) < CV.dh + o.h / 2 - 8) {
+          if (Math.abs(o.x - cv.x) < CV.dl + o.l / 2 - 7 && Math.abs(o.y - cv.y) < CV.dh + o.h / 2 - 6) {
             choc();
             let s = Math.sign(cv.x - o.x) || (Math.random() < 0.5 ? -1 : 1);
             if (cvDansDecor(cv.x + s * 60, cv.y)) s = -s;
@@ -1279,10 +1285,12 @@
     ctx.drawImage(imRS, sx, sy, w, h, Math.round(x), Math.round(y), w, h);
     return [x, y, w, h];
   }
-  // Guillaume couché sur le toit (vue de dessus), posé sur la 2CV dont le coin haut gauche est (x, y)
-  function dessinerGuillaumeToit(x, y) {
-    const nom = temps < route.poseLance ? "guillaume_lance" : `guillaume_toit_${Math.floor(temps / 0.15) % 2}`;
-    dessinerRS(nom, x + 15, y + 84);
+  // Guillaume couché sur le toit (vue de dessus), posé sur la 2CV dont le coin haut gauche est (x, y) ;
+  // route = true : 2CV et Guillaume à l'échelle de la route (suffixe « _p »)
+  function dessinerGuillaumeToit(x, y, route_ = false) {
+    const p = route_ ? "_p" : "", [ox, oy] = route_ ? MCV.toit : [15, 84];
+    const nom = temps < route.poseLance ? `guillaume_lance${p}` : `guillaume_toit${p}_${Math.floor(temps / 0.15) % 2}`;
+    dessinerRS(nom, x + ox, y + oy);
   }
 
   function dessinerCarte() {
@@ -1392,15 +1400,16 @@
     return [v.x - v.l / 2 - 20, v.y - v.h / 2 - 20, v.l + 40, v.h + 40];
   }
   function dessinerCV() {
-    if (temps < cv.cligne && Math.floor(temps * 10) % 2 === 0) return [cv.x - 50, cv.y - 125, 100, 250];
+    const boite = [cv.x - CV.l / 2 - 10, cv.y - CV.h / 2 - 10, CV.l + 20, CV.h + 20];
+    if (temps < cv.cligne && Math.floor(temps * 10) % 2 === 0) return boite;
     ctx.save();
     ctx.translate(cv.x, cv.y);
     ctx.rotate(cv.angle);
-    const [sx, sy, w, h] = imRect("deux_cv");
+    const [sx, sy, w, h] = imRect("deux_cv_p");
     ctx.drawImage(imRS, sx, sy, w, h, -CV.l / 2, -CV.h / 2, w, h);
-    if (!route.sansGuillaume) dessinerGuillaumeToit(-CV.l / 2, -CV.h / 2);
+    if (!route.sansGuillaume) dessinerGuillaumeToit(-CV.l / 2, -CV.h / 2, true);
     ctx.restore();
-    return [cv.x - 60, cv.y - 130, 120, 260];
+    return boite;
   }
   function dessinerFeux() {
     for (const [k, f] of Object.entries(route.feux)) {
@@ -1461,11 +1470,18 @@
   }
 
   // ---------------- arrivée : Alexandre K file dans le hall, Guillaume et la trottinette ----------------
-  const arr = { ents: [], k: null, g: null, chapeau: null };
+  const arr = { ents: [], k: null, g: null, chapeau: null, zoom: { v: 1 }, suivi: null };
   const persoArrivee = (num) => ({ num, x: 0, y: 0, dir: "bas", anim: 0, bouge: false, haut: PIED_Y, niveau: "route",
     etat: "", chemin: [], alpha: 1, vitesse: VITESSE });
   function majArrivee(dt) {
     for (const p of [arr.k, arr.g]) if (p && p.chemin.length) suivre(p, dt, p.vitesse);
+    if (arr.zoom.v !== zoomRoute) { zoomRoute = arr.zoom.v; redimensionner(); }
+    if (arr.suivi) {             // caméra sur Guillaume, bornée à la carte du chantier (et au début de la rue)
+      const e = arr.suivi, OY = route.OY, k = 1 - Math.exp(-dt * 5);
+      const tx = Math.max(0, Math.min(e.x - vueW / 2, 640 - vueW));
+      const ty = Math.max(OY, Math.min(e.y - 30 - vueH / 2, OY + 1288 - vueH));
+      cam.x += (tx - cam.x) * k; cam.y += (ty - cam.y) * k;
+    }
     const c = arr.chapeau;
     if (c) {
       const k = Math.min(1, (temps - c.t0) / c.duree);
@@ -1474,20 +1490,35 @@
       c.a = c.a0 + (c.a1 - c.a0) * k;
     }
   }
+  // trottinette de profil : regard du côté où il roule (sprites « _g » = miroir, vers la gauche)
+  const TROT = RS.meta.trot, CHUTE = RS.meta.chute;
+  function coteTrottinette(g) {
+    if (g.chemin.length) {
+      const dx = g.chemin[0][0] - g.x;
+      if (Math.abs(dx) > 1) g.cote = dx > 0 ? "" : "_g";
+    }
+    return g.cote || "";
+  }
+  function piedsTrottinette(g) {
+    const s = coteTrottinette(g);
+    return [s ? TROT.l - TROT.px : TROT.px, TROT.py, s];
+  }
   function dessinerTrottinette(g) {
     const x = Math.round(g.x), y = Math.round(g.y);
     if (g.pose === "chute" || g.pose === "chute_nu") {
-      dessinerRS(g.pose, x - 42, y - 45);
-      return [x - 42, y - 45, 84, 48];
+      const s = coteTrottinette(g), cx = x - CHUTE.l / 2, cy = y - CHUTE.h + 3;
+      dessinerRS(g.pose + s, cx, cy);
+      return [cx, cy, CHUTE.l, CHUTE.h];
     }
+    const [px, py, s] = piedsTrottinette(g);
     const bob = g.bouge ? Math.round(Math.abs(Math.sin(temps * 9))) : 0;
-    dessinerRS(g.pose, x - PIED_X, y - PIED_Y - bob);
-    return [x - PIED_X, y - PIED_Y, SPR_W, SPR_H];
+    dessinerRS(g.pose + s, x - px, y - py - bob);
+    return [x - px, y - py, TROT.l, TROT.h];
   }
   function dessinerChapeau() {
     const c = arr.chapeau;
     if (!c) return null;
-    const [sx, sy, w, h] = imRect("chapeau");
+    const [sx, sy, w, h] = imRect(c.nom || "chapeau");
     ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(c.a);
     ctx.drawImage(imRS, sx, sy, w, h, -w / 2, -h / 2, w, h);
     ctx.restore();
@@ -1651,7 +1682,7 @@
     etat.plan = "affiche";
     affiche.t0 = temps;
     ecranNoir.v = 0;
-    await attendre(1.8 + 1.5);
+    await attendre(1.8 + 4.5);                                  // affiche laissée 3 s de plus (retouche)
     await fondre(1, 0.6);
     await demarrerRoute();
   }
@@ -1696,21 +1727,25 @@
     await attendre(0.5);
     // Alexandre K sort (portière gauche) et file dans le hall de la résidence
     const k = arr.k = persoArrivee(ALEX_K);
-    Object.assign(k, { x: ax - 58, y: ay - 6, dir: "gauche" });
+    Object.assign(k, { x: ax - CV.l / 2 - 11, y: ay - 6, dir: "gauche" });
     arr.ents.push({ get y() { return k.y; }, dessin: () => (k.alpha > 0 ? dessinerCollegue(k) : null) });
     modifier({ ca: ARRIVEE_CA });
     await dire(k, T.sortie, 2.4);
-    await parcourir(k, [[ax - 58, OY + PTS.porte.y + 40], [PTS.porte.x, OY + PTS.porte.y + 10]], 2.2 * M);
+    await parcourir(k, [[ax - CV.l / 2 - 11, OY + PTS.porte.y + 40], [PTS.porte.x, OY + PTS.porte.y + 10]], 2.2 * M);
     await animer(k, "alpha", 0, 0.3);
     // Guillaume descend du toit
     const g = arr.g = persoArrivee(GUILLAUME);
     route.sansGuillaume = true;
-    Object.assign(g, { x: ax + 58, y: ay + 20, dir: "bas", pose: null });
+    Object.assign(g, { x: ax + CV.l / 2 + 11, y: ay + 20, dir: "bas", pose: null });
     arr.ents.push({ get y() { return g.y; }, dessin: () => (g.pose ? dessinerTrottinette(g) : dessinerCollegue(g)) });
     await dire(g, T.descend, 2.2);
     // le coffre
-    await parcourir(g, [[ax + 58, ay + 118], [PTS.trottinette[0].x, OY + PTS.trottinette[0].y]], VITESSE);
+    await parcourir(g, [[ax + CV.l / 2 + 11, ay + CV.h / 2 + 30], [PTS.trottinette[0].x, OY + PTS.trottinette[0].y]], VITESSE);
     g.dir = "haut";
+    // gros plan sur Guillaume pour la trottinette (vue de la route : 10 m de large, trop petit sur téléphone)
+    route.cameraLibre = true;
+    arr.suivi = g;
+    animer(arr.zoom, "v", ZOOM_TROTTINETTE, 1);
     await attendre(0.4);
     await dire(g, T.coffre, 3);
     g.pose = "trot"; g.dir = "bas";
@@ -1722,21 +1757,26 @@
     g.pose = "trot";
     await parcourir(g, [P[2]], 1.6 * M);
     g.pose = "chute_nu";
-    const ch = RS.meta.chapeau;
-    arr.chapeau = { x0: g.x - 30, y0: g.y - 30, x1: g.x + 70, y1: g.y - 120, haut: 30, a0: -1.6, a1: 2.6, t0: temps, duree: 0.8, x: g.x, y: g.y, a: 0 };
+    const ch = RS.meta.chapeau, sens = g.cote ? -1 : 1;                 // le chapeau part vers l'avant
+    arr.chapeau = { x0: g.x + sens * 30, y0: g.y - 30, x1: g.x + sens * 90, y1: g.y - 120, haut: 30, a0: sens * 1.6,
+      a1: sens * 2.6, t0: temps, duree: 0.8, x: g.x, y: g.y, a: 0, nom: "chapeau" + (g.cote || "") };
     arr.ents.push({ y: 1e9, dessin: dessinerChapeau });
     await dire(g, T.chute2, 2.4);
     g.pose = "trot_nu";
     await attendre(0.3);
     // d'un geste du bâton, le chapeau revient sur sa tête
     const [, , cw, chh] = imRect("chapeau");
-    Object.assign(arr.chapeau, { x0: arr.chapeau.x, y0: arr.chapeau.y, x1: g.x - PIED_X + ch.x + cw / 2,
-      y1: g.y - PIED_Y + ch.y + chh / 2, haut: 24, a0: arr.chapeau.a, a1: 0, t0: temps, duree: 0.7 });
+    const [tpx, tpy] = piedsTrottinette(g);
+    Object.assign(arr.chapeau, { x0: arr.chapeau.x, y0: arr.chapeau.y, x1: g.x - tpx + (g.cote ? ch.xg : ch.x) + cw / 2,
+      y1: g.y - tpy + ch.y + chh / 2, haut: 24, a0: arr.chapeau.a, a1: 0, t0: temps, duree: 0.7 });
     await attendre(0.7);
     arr.chapeau = null;
     g.pose = "trot";
     dire(g, T.repart, 2.4);
-    await parcourir(g, P.slice(3), 1.8 * M);
+    await parcourir(g, P.slice(3, -1), 1.8 * M);
+    parcourir(g, P.slice(-1), 1.8 * M);
+    await animer(arr.zoom, "v", 1, 1.2);                       // retour à la vue entière
+    await quand(() => !g.chemin.length);
     // voix du hall, puis fin
     const hall = { x: PTS.porte.x, y: OY + PTS.porte.y, haut: 40, niveau: "route" };
     await dire(hall, T.hall, 2.8, "cri");
