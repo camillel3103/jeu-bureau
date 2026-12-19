@@ -1,0 +1,17 @@
+/* Niveau 9 (Christina) : complète jeu.css, niveau1.css, niveau2.css, niveau4.css et niveau8.css. */
+
+/* compteur des collègues convaincus, sous le compte à rebours (comme au niveau 4) */
+#compteur { white-space: nowrap; top: calc(126px + env(safe-area-inset-top)); }
+
+/* bouton du fouet : petite icône en pixel art (sprites/fouet.py) */
+#pouvoir .icone-fouet {
+  width: 48px; height: 48px; vertical-align: middle; margin-top: -4px;
+  background: url("../sprites/fouet_icone.png") 0 0 / 100% 100%; image-rendering: pixelated;
+}
+#pouvoir.recharge .icone-fouet { opacity: .45; }
+
+/* le cri de Christina : comme celui de Michel au niveau 8, en rouge colère */
+#cri { color: #ff7a5e; }
+
+/* pendant la poursuite, la consigne passe sous le compte à rebours et le compteur */
+body.phase-jeu #consigne { top: calc(168px + env(safe-area-inset-top)); }
