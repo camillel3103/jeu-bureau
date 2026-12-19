@@ -57,7 +57,7 @@ Scène écrite (`jeu/intro.html`, textes dans `jeu/textes_intro.js`, scénario d
 |---|---|
 | RDC | Alexandre K 9.2 ; Eric 9.6 ; Marc 13.2 ; Arnaud 16.2 ; Christina 18.8 ; Chrystelle 21.8 |
 | Étage | Guillaume 9.2 ; Adelson 9.7 ; Florent 9.9 ; Jérémie 11.9 ; Camille 12.2 ; Héléna 13.9 ; Alexandre 15.9 |
-| Ailleurs | Jean-Michel et Michel ne sont pas dans ces bureaux (ils arrivent par la porte d'entrée) |
+| Ailleurs | Jean-Michel et Michel ne sont pas dans ces bureaux (ils arrivent par la porte d'entrée) ; à partir du niveau 9, Jean-Michel occupe provisoirement le poste étage 11.7 (en face d'Adelson) |
 
 | N° | Heure | Collègue | Lieu | Mission | Mécanique (si définie) | Super pouvoir |
 |---|---|---|---|---|---|---|
@@ -69,7 +69,7 @@ Scène écrite (`jeu/intro.html`, textes dans `jeu/textes_intro.js`, scénario d
 | 6 | 11h00 | Alexandre | bureau, puis chantier (plateau béton) | « Les Mesures Impossibles » : trouver un projeteur pour le relevé du diagnostic qui traîne depuis 2 mois ; préparer le départ ; cotes au mètre laser puis Ferroscan | écrit (voir ci-dessous) : 60 s de cotes (CA +1, -2 si Adelson dort), puis 8 passes de Ferroscan tracées au doigt (CA jusqu'à +10) | Chanson Disney (🎤) : Adelson reste éveillé 10 s, toutes les 25 s, ambiance -1 |
 | 7 | 11h30 | Alexandre K | bureau, route, chantier du Rosais | « Un travail d'équipe » : urgence au Rosais, plus de voiture (Mégane introuvable, Alexandre de mauvaise foi) : partir dans la 2CV d'Arnaud, Guillaume sur le toit | en cours de validation (voir ci-dessous) : 60 s de route qui défile, slalom entre les voitures, choc CA -2, arrivée CA +10 | Banane de Guillaume (🍌) : la voiture de devant part en toupie dans le décor, toutes les 10 s, ambiance +2 |
 | 8 | 14h00 | Jean-Michel et Michel | entrée, accueil, étage, bureau d'Arnaud, salle de pause | « Agents infiltrés » : Jean-Michel pose ses dossiers sur 6 bureaux sans être vu ; Michel pirate le PC d'Arnaud pour rendre les jours MM | écrit (voir ci-dessous) : cônes de vision de 75° qui balaient 180° ; dossier posé CA +3, vu ambiance -2 ; mot de passe, post-it, jours MM (CA et ambiance + max(7 - abs(n - 7), -5)) | « Voilà voilà » (🗣️, une seule fois) : le collègue le plus proche s'endort 5 s |
-| 9 | 15h00 | Christina | bureau | Faire faire la facturation à Camille, Guillaume, Alexandre et Jean-Michel | poursuite dans le bureau, temps imparti | Fouet : le collègue touché est convaincu et retourne faire sa facturation |
+| 9 | 15h00 | Christina | accueil, meuble de l'entrée, étage | « Du Beurre dans les Épinards » : un mois de retard sur la facturation ; faire faire la facturation à Guillaume, Camille, Alexandre et Jean-Michel | écrit (voir ci-dessous) : 60 s de poursuite à l'étage, fouet à 1,50 m environ ; touché CA +7, ambiance -1 | Fouet (toutes les 2 s) : le collègue touché est convaincu et retourne faire sa facturation |
 | 10 | 15h30 | Adelson | bureau | Se débarrasser de Florent, qui le suit partout en posant des questions sur Revit | à définir | à définir |
 | 11 | 16h00 | Camille | à définir | à définir | à définir | à définir |
 | 12 | 16h30 | Marc | écran de mails | Démolir les mails en retard, les relances et les appels client | shoot'em up vertical | Chrystelle vient en renfort |
@@ -332,6 +332,28 @@ Michel, 16h30) ; scénario de Camille du 2026-12-18 ; trame, dialogues, règles 
    `sprites/jaquette1.py` et `jaquette2.py` (jaquettes pixellisées par `outils/pixeliser_affiche.py`, marques
    remplacées par la parodie « ECB » ; images d'origine jamais versionnées).
 
+**Niveau 9, Christina (15h00, « Du Beurre dans les Épinards »)** : scénario de Camille du 2026-12-19 ; trame, textes,
+règles et suggestions validés par Camille le 2026-12-19 dans un document de conception à part. Construit : `jeu/niveau9.html`.
+
+1. Horloge à 15h00 et titre ; gros plan sur l'écran de Christina : « Facturation_mois_dernier.xls » (le fichier de l'intro),
+   colonne « Ce mois-ci » pleine de « ? » pour Jean-Michel, Guillaume, Camille et Alexandre ; l'écran tremble.
+2. Accueil : dialogue de Christina avec elle-même (le mois de retard, « les grands moyens », un outil).
+3. RDC libre : meuble de l'entrée (25.1) : perceuse, mètre, niveau à bulle, puis le fouet (claquement à vide) ; il reste
+   dans sa main pendant la marche. Bulles des collègues du bas, différentes avec le fouet. 2CV cabossée et flaque au garage.
+4. Étage : « ET VOTRE FACTURATION, LES GARS, ALORS ?! » ; les quatre fuient, Adelson dort, Florent, Jérémie et Héléna
+   restent assis (une bulle chacun à 2 m).
+5. Poursuite, 60 s, vue élargie, escalier fermé : fouet (bouton pixel art, Espace, E, C) toutes les 2 s dans la dernière
+   direction (8 directions) ; il touche entre 1,20 et 1,80 m à ± 30° (croix au sol à 1,50 m, verte quand c'est bon ;
+   « Trop près ! »). Fuyards : 0,96 m/s au calme, en panique à moins de 3,5 m (Alexandre 1,68 m/s, Camille 1,56,
+   Jean-Michel 1,44, Guillaume 1,38 ; Christina 1,5) vers un point loin de Christina, pause de 0,8 s toutes les 3 à 5 s de course. Touché : CA +7,
+   ambiance -1, « D'accord, je vais faire la facturation… », retour à son bureau par la grille de collision. Petites bulles
+   (« Facturation LB en premier ! »), flèches vers les fuyards hors champ.
+6. À 60 s ou au 4e touché, les autres rentrent (sans malus). Ranger le fouet (meuble), s'asseoir (« Le fouet d'abord »
+   sinon) : gros plan, les montants des collègues touchés arrivent ; bulles de satisfaction ; bilan (convaincus, coups,
+   coups dans le vide, temps restant, scores).
+
+   Sprites : `sprites/fouet.py` (fouet enroulé, manche, icône ; la mèche du coup est tracée par le jeu).
+
 ### Scores
 
 Deux scores seulement, en **points sans borne, à faire monter le plus haut possible** (plus de
@@ -398,7 +420,7 @@ Un moteur commun en vue de dessus sur les cartes RDC/étage pour les niveaux au 
 
 Lyra (chienne de Chrystelle, faite : `sprites/lyra.py`, marche 4 directions et crocs, portraits `lyra_portraits.py`), appareil photo d'Héléna (fait : `sprites/appareil_photo.py`), enfants de la cour de récré (faits : `sprites/enfants.py`, 3 enfants de profil, 2 poses), deux anciens collègues (appels : portrait ; Vincent fait : `sprites/ancien01_portraits.py`, 3 expressions de référence ; Sébastien fait : `sprites/ancien02_portraits.py`, 6 expressions, planche 4 vues gardée pour plus tard), souvenirs du niveau 5 (faits : `sprites/souvenirs.py`, photos pixellisées par `sprites/outils/pixeliser_photo.py`),
 ouvriers du chantier, 2CV et voitures vues de dessus, décors extérieurs (appartements
-du Rosais faits : `maps/rosais_map.py` ; chantier du niveau 6 fait et validé : `maps/chantier_map.py` ; route et arrivée au Rosais faites : `maps/route_map.py` ; 2CV cabossée, jaquettes du niveau 8 : `sprites/agents.py`, `sprites/jaquette1.py`, `jaquette2.py` ; cour de récré).
+du Rosais faits : `maps/rosais_map.py` ; chantier du niveau 6 fait et validé : `maps/chantier_map.py` ; route et arrivée au Rosais faites : `maps/route_map.py` ; 2CV cabossée, jaquettes du niveau 8 : `sprites/agents.py`, `sprites/jaquette1.py`, `jaquette2.py` ; fouet du niveau 9 : `sprites/fouet.py` ; cour de récré).
 
 ### Pistes antérieures (non retenues comme fil conducteur)
 
