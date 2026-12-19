@@ -80,6 +80,8 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
     `outils/pixeliser_affiche.py <image> <nom> "<titre>"` (même gabarit de parodie « ECB » que l'affiche) ; images d'origine jamais versionnées.
   - `agents.py` (niveau 8) : atlas `agents_sprites.png` (2CV cabossée tirée de `route.deux_cv()` à pleine échelle, dossier,
     pack de bières, bouteille) + ancrage des mains de Jean-Michel et Michel sur les frames de marche -> `jeu/donnees/agents.js`.
+  - `lunettes_noires.py` (niveau 8) : portraits de Jean-Michel et Michel avec lunettes de soleil (texte posé sur chaque case)
+    -> `collegue01_portraits_lunettes.png`, `collegue13_portraits_lunettes.png`, + `etoile_lunettes.png` (étoile animée par le CSS).
   - `effets.py` : effets partagés (zZ animé 16x16, glyphe zZ des portraits).
   - `enfants.py` : gamins de la cour de récré (niveau 1) : profil regard à gauche, 2 poses (accoudé,
     bras levé), 3 palettes ; `enfants.png` = 3 lignes x 2 colonnes de cadres 48x64.
