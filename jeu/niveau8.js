@@ -9,7 +9,7 @@
  *    s'arrêtent dans l'entrée : briefing façon film d'espionnage. Jaquette « Mich et Jean-Mich » (sprites/jaquette1).
  * 4. Accueil : Christina ; Michel part voir la « nouvelle déco » du bureau d'Arnaud ; on prend Jean-Michel.
  * 5. Infiltration à l'étage : chaque collègue (Camille, Alexandre, Héléna, Jérémie, Adelson, Florent) a un cône
- *    de vision de 60° (2,5 m) qui balaie 180° au hasard. À 1,5 m de son bureau, Jean-Michel sort le dossier :
+ *    de vision de 75° (2,5 m) qui balaie 180° au hasard. À 1,5 m de son bureau, Jean-Michel sort le dossier :
  *    s'il est alors dans le cône de ce collègue, il est vu (ambiance -2, refus définitif) ; sinon, disque sur
  *    le coin du bureau, geste de 1 s, dossier posé (CA +3). Un essai par bureau. Bulles de banalités en
  *    approchant (3 m, réarmées à 4 m). Bureau de Guillaume : on n'entre pas (froid, flocons).
@@ -55,7 +55,7 @@
   const DUREE_JAUGES = 3;
 
   // infiltration (réglages proposés dans le document du niveau, à ajuster après essai)
-  const CONE = 60 * Math.PI / 180;     // ouverture du champ de vision
+  const CONE = 75 * Math.PI / 180;     // ouverture du champ de vision (60° au départ, élargi le 2026-12-19)
   const BALAYAGE = Math.PI / 2;        // ± 90° autour de la direction de l'écran
   const PORTEE_VUE = 2.5 * M;
   const VITESSE_BALAYAGE = [30, 90];   // °/s
@@ -421,7 +421,8 @@
   const alexK = mkPerso(ALEX_K, "rdc");
   let joueur = jm;
   let collegues = [];
-  const planches = {}, actionsIm = {}, portraits = {};
+  const planches = {}, actionsIm = {}, portraits = {}, lunettesIm = {};
+  let lunettes = false;                // regard complice de la fin : portraits à lunettes noires
   let imDodo = null, imZz = null, imRS = null, imAG = null, imGarage = null, imJaq1 = null, imJaq2 = null;
   const cvRdc = { x: CV_RDC[0], y: 2120, visible: false, fume: false };
   const porteGarage = { p: 0 };
@@ -611,8 +612,21 @@
     dlg.n = dlg.repliques[dlg.i].texte.length;
     afficherReplique();
   }
+  // étoile qui scintille sur les lunettes noires (x, y dans la case 64x81 du portrait)
+  const ETOILE_LUNETTES = { [JM]: [44, 41], [MICHEL]: [44, 35] };
   function portraitStyle(el, id, expr, k) {
-    const im = portraits[id];
+    const lu = lunettes && lunettesIm[id];
+    const im = lu || portraits[id];
+    let et = el.querySelector(".etoile");
+    if (lu && !et) { et = document.createElement("i"); et.className = "etoile"; el.appendChild(et); }
+    if (et) {
+      et.hidden = !lu;
+      if (lu) {
+        const [ex, ey] = ETOILE_LUNETTES[id];
+        Object.assign(et.style, { left: `${(ex - 3.5) * k}px`, top: `${(ey - 3.5) * k}px`, width: `${7 * k}px`, height: `${7 * k}px`,
+          animationDelay: id === JM ? "0.7s" : "0s" });
+      }
+    }
     el.style.backgroundImage = `url(${im.src})`;
     el.style.backgroundSize = `${im.naturalWidth * k}px ${81 * k}px`;
     el.style.backgroundPosition = `${-Math.max(0, EXPR.indexOf(expr)) * 64 * k}px 0`;
@@ -711,6 +725,25 @@
       lisse.push(pts[j]); cur = pts[j]; i = j + 1;
     }
     return lisse;
+  }
+  // chemin qui tolère un départ ou une arrivée collés à un meuble (cases de 8 px) : on essaie les points voisins
+  function cheminSouple(c, de, vers) {
+    const autour = [[0, 0], [0, -8], [0, 8], [-8, 0], [8, 0], [-8, -8], [8, -8], [-8, 8], [8, 8], [0, -16], [0, 16], [-16, 0], [16, 0]];
+    for (const [dx, dy] of autour) {
+      const d2 = [de[0] + dx, de[1] + dy];
+      if ((dx || dy) && bloqueCarte(c, ...d2)) continue;
+      for (const [ex, ey] of autour) {
+        const v2 = [vers[0] + ex, vers[1] + ey];
+        if ((ex || ey) && bloqueCarte(c, ...v2)) continue;
+        const ch = chemin(c, d2, v2);
+        if (ch) {
+          if (dx || dy) ch.unshift(d2);
+          if (ex || ey) ch.push([...vers]);
+          return ch;
+        }
+      }
+    }
+    return null;
   }
   // avance une entité le long de son chemin ; renvoie vrai à l'arrivée
   function suivre(e, dt, v) {
@@ -1665,7 +1698,8 @@
     await fondre(0, d);
   }
   const vers = (p, pt, v) => {
-    const ch = chemin(cartes[p.niveau], [p.x, p.y], pt);
+    const ch = cheminSouple(cartes[p.niveau], [p.x, p.y], pt);
+    if (!ch) console.warn("Pas de chemin pour", PRENOM(p.num), [p.x, p.y], "->", pt);
     return parcourir(p, ch || [pt], v || VITESSE);
   };
   const qui = (num) => (num === JM ? jm : num === MICHEL ? mi : perso(num));
@@ -1700,7 +1734,10 @@
     Object.assign(alexK, { niveau: "rdc", x: SORTIE_CV[0], y: SORTIE_CV[1], dir: "haut", etat: "", alpha: 0 });
     await animer(alexK, "alpha", 1, 0.3);
     (async () => {
-      await vers(alexK, POSTES[ALEX_K][1], 1.3 * VITESSE);
+      // son bureau (RDC 9.2) : approche par le couloir au-dessus du bureau, puis sa place
+      const pk = perso(ALEX_K).poste;
+      await vers(alexK, [pk.x, pk.y - 22], 1.3 * VITESSE);
+      await parcourir(alexK, [[pk.x, pk.y]], VITESSE);
       alexK.etat = "absent";
       perso(ALEX_K).etat = "poste";
     })();
@@ -1909,7 +1946,8 @@
     const esc = cartes.etage.d.escalier, bas = [esc.x + esc.r + 14, esc.y];
     murer(cartes.etage, BLOC_GUILLAUME, 0);
     const partants = collegues.filter((c) => c.niveau === "etage" && c.etat === "poste");
-    const chemins = new Map(partants.map((c) => [c, chemin(cartes.etage, [c.x, c.y], bas)]));
+    const chemins = new Map(partants.map((c) => [c, cheminSouple(cartes.etage, [c.x, c.y], bas)]));
+    for (const [c, ch] of chemins) if (!ch) console.warn("Pas de chemin vers l'escalier pour", PRENOM(c.num));
     murer(cartes.etage, BLOC_GUILLAUME, 1);
     partants.forEach((c, i) => {
       attendre(i * 0.25).then(async () => {
@@ -1970,7 +2008,9 @@
     await attendre(0.5);
     jm.eclat = temps + 1.2;
     await attendre(1.4);
+    lunettes = true;
     await ouvrirDialogue(T.complices, MICHEL);
+    lunettes = false;
     await fondre(1, 1);
     await sceneFin();
   }
@@ -1979,7 +2019,7 @@
     etat.etape = "fin";
     cacherBulles();
     consigne("");
-    await montrerJaquette(imJaq2, 3);
+    await montrerJaquette(imJaq2, 6);
     phase("fin");
     corps.add("fin-jaquette");
     ui.fin.querySelector(".titre").textContent = T.fin;
@@ -2014,7 +2054,7 @@
     redimensionner();
     const nums = [JM, ALEXANDRE, ADELSON, FLORENT, HELENA, MARC, ERIC, ALEX_K, CHRYSTELLE, CHRISTINA, JEREMIE, GUILLAUME, MICHEL, CAMILLE];
     const PORTRAITS = [JM, MICHEL, CHRISTINA, CAMILLE];
-    const [marches, ports, ims, action, dodo, zz, ag, j1, j2, garage] = await Promise.all([
+    const [marches, ports, ims, action, dodo, zz, ag, j1, j2, garage, lu] = await Promise.all([
       Promise.all(nums.map((n) => charger(`${SPRITES}collegue${num2(n)}_sheet.png`))),
       Promise.all(PORTRAITS.map((n) => charger(`${SPRITES}collegue${num2(n)}_portraits.png`))),
       Promise.all(Object.values(cartes).flatMap((c) => [charger(c.src), charger(c.objets)])),
@@ -2025,7 +2065,9 @@
       charger(`${SPRITES}jaquette1.png`),
       charger(`${SPRITES}jaquette2.png`),
       charger("donnees/rdc_garage_vide.png"),
+      Promise.all([JM, MICHEL].map((n) => charger(`${SPRITES}collegue${num2(n)}_portraits_lunettes.png`))),
     ]);
+    lunettesIm[JM] = lu[0]; lunettesIm[MICHEL] = lu[1];
     nums.forEach((n, i) => { planches[n] = marches[i]; });
     PORTRAITS.forEach((n, i) => { portraits[n] = ports[i]; });
     Object.values(cartes).forEach((c, i) => { c.im = ims[2 * i]; c.imObjets = ims[2 * i + 1]; c.grille = decoderCollisions(c.d); });

@@ -68,7 +68,7 @@ Scène écrite (`jeu/intro.html`, textes dans `jeu/textes_intro.js`, scénario d
 | 5 | 10h30 | Florent | écran de Florent, bureau | « L'Homme et la Machine » : faire réparer son PC planté (écran bleu) ; tous les collègues refusent, il appelle Sébastien (ancien collègue, son pote) | écrit (voir ci-dessous) : tournée des 11 collègues, puis 44 s de monologue dont on monte le volume (jauge qui se vide seule) | Voix d'ange (📢) : monte le volume ; CA et ambiance + arrondi(10 x volume final) |
 | 6 | 11h00 | Alexandre | bureau, puis chantier (plateau béton) | « Les Mesures Impossibles » : trouver un projeteur pour le relevé du diagnostic qui traîne depuis 2 mois ; préparer le départ ; cotes au mètre laser puis Ferroscan | écrit (voir ci-dessous) : 60 s de cotes (CA +1, -2 si Adelson dort), puis 8 passes de Ferroscan tracées au doigt (CA jusqu'à +10) | Chanson Disney (🎤) : Adelson reste éveillé 10 s, toutes les 25 s, ambiance -1 |
 | 7 | 11h30 | Alexandre K | bureau, route, chantier du Rosais | « Un travail d'équipe » : urgence au Rosais, plus de voiture (Mégane introuvable, Alexandre de mauvaise foi) : partir dans la 2CV d'Arnaud, Guillaume sur le toit | en cours de validation (voir ci-dessous) : 60 s de route qui défile, slalom entre les voitures, choc CA -2, arrivée CA +10 | Banane de Guillaume (🍌) : la voiture de devant part en toupie dans le décor, toutes les 10 s, ambiance +2 |
-| 8 | 14h00 | Jean-Michel et Michel | entrée, accueil, étage, bureau d'Arnaud, salle de pause | « Agents infiltrés » : Jean-Michel pose ses dossiers sur 6 bureaux sans être vu ; Michel pirate le PC d'Arnaud pour rendre les jours MM | écrit (voir ci-dessous) : cônes de vision de 60° qui balaient 180° ; dossier posé CA +3, vu ambiance -2 ; mot de passe, post-it, jours MM (CA et ambiance + max(7 - abs(n - 7), -5)) | « Voilà voilà » (🗣️, une seule fois) : le collègue le plus proche s'endort 5 s |
+| 8 | 14h00 | Jean-Michel et Michel | entrée, accueil, étage, bureau d'Arnaud, salle de pause | « Agents infiltrés » : Jean-Michel pose ses dossiers sur 6 bureaux sans être vu ; Michel pirate le PC d'Arnaud pour rendre les jours MM | écrit (voir ci-dessous) : cônes de vision de 75° qui balaient 180° ; dossier posé CA +3, vu ambiance -2 ; mot de passe, post-it, jours MM (CA et ambiance + max(7 - abs(n - 7), -5)) | « Voilà voilà » (🗣️, une seule fois) : le collègue le plus proche s'endort 5 s |
 | 9 | 15h00 | Christina | bureau | Faire faire la facturation à Camille, Guillaume, Alexandre et Jean-Michel | poursuite dans le bureau, temps imparti | Fouet : le collègue touché est convaincu et retourne faire sa facturation |
 | 10 | 15h30 | Adelson | bureau | Se débarrasser de Florent, qui le suit partout en posant des questions sur Revit | à définir | à définir |
 | 11 | 16h00 | Camille | à définir | à définir | à définir | à définir |
@@ -307,8 +307,8 @@ Michel, 16h30) ; scénario de Camille du 2026-12-18 ; trame, dialogues, règles 
    Mich, oreillettes, montres synchronisées). Jaquette « Mich et Jean-Mich : Agents infiltrés » (parodie « ECB »).
 3. Accueil : Christina les accueille comme des visiteurs (« bureaux de Saint-Malo ») ; Michel va voir la
    « nouvelle déco » du bureau d'Arnaud ; on prend Jean-Michel, qui monte à l'étage.
-4. Infiltration : Camille, Alexandre, Héléna, Jérémie, Adelson et Florent ont chacun un cône de vision (60°,
-   2,5 m) qui balaie 180° au hasard (30 à 90 °/s, pauses de 0,3 à 1,5 s), borné à leur pièce. À 1,5 m d'un bureau,
+4. Infiltration : Camille, Alexandre, Héléna, Jérémie, Adelson et Florent ont chacun un cône de vision (75° depuis le
+   2026-12-19, 60° au départ ; 2,5 m) qui balaie 180° au hasard (30 à 90 °/s, pauses de 0,3 à 1,5 s), borné à leur pièce. À 1,5 m d'un bureau,
    Jean-Michel sort le dossier : s'il est dans le cône de ce collègue (0,2 s), il est vu (ambiance -2, le collègue
    le renvoie avec son dossier) ; sinon, disque sur le coin du bureau, geste de 1 s, dossier posé (CA +3). Un seul
    essai par bureau. Bulles de banalités en approchant (3 m). Bureau de Guillaume : on n'entre pas (« Brrr ! »),
@@ -323,10 +323,12 @@ Michel, 16h30) ; scénario de Camille du 2026-12-18 ; trame, dialogues, règles 
 7. Retour à Jean-Michel ; Michel n'est plus visible. Avant le dernier essai : « J'AI RAMENÉ DES BIÈÈÈÈRES ! » en
    gros, tout l'étage descend en courant, le dernier bureau est libre. Salle de pause : tout le monde autour de la
    table, Jean-Michel prend une bière, bulles (Guillaume, Alexandre K et la flaque, Eric, Florent, Christina et la
-   note de frais), cœurs de Marc et Chrystelle, « Santé ! », regard complice (éclat sur les lunettes),
-   jaquette « Mission Saint-Malo réussie » avec le bilan par-dessus (dossiers, fois vu, jours MM, scores).
+   note de frais), cœurs de Marc et Chrystelle, « Santé ! », regard complice (éclat sur les lunettes ; dans le
+   dialogue « Mission accomplie », portraits à lunettes noires avec une étoile qui scintille),
+   jaquette « Mission Saint-Malo réussie » (6 s) avec le bilan par-dessus (dossiers, fois vu, jours MM, scores).
 
    Sprites : `sprites/agents.py` (2CV cabossée, dossier, pack, bouteille, mains de Jean-Michel et Michel en marche),
+   `sprites/lunettes_noires.py` (portraits à lunettes noires des deux agents, étoile),
    `sprites/jaquette1.py` et `jaquette2.py` (jaquettes pixellisées par `outils/pixeliser_affiche.py`, marques
    remplacées par la parodie « ECB » ; images d'origine jamais versionnées).
 

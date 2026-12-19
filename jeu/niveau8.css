@@ -87,3 +87,15 @@ body.fin-jaquette #fin-niveau .score { background: rgba(10, 12, 24, .78); paddin
 
 /* compteur des dossiers sur une ligne */
 #compteur { white-space: nowrap; top: calc(168px + env(safe-area-inset-top)); }
+
+/* regard complice : étoile qui scintille sur les lunettes noires des agents */
+.dlg-portrait .etoile {
+  position: absolute; background: url("../sprites/etoile_lunettes.png") 0 0 / 100% 100%; image-rendering: pixelated;
+  pointer-events: none; animation: scintiller 1.4s ease-in-out infinite; transform: scale(0);
+}
+.dlg-portrait .etoile[hidden] { display: none; }
+@keyframes scintiller {
+  0%, 55%, 100% { transform: scale(0) rotate(0deg); opacity: 0; }
+  70% { transform: scale(1.25) rotate(45deg); opacity: 1; }
+  85% { transform: scale(.7) rotate(90deg); opacity: .9; }
+}
