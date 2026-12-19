@@ -57,7 +57,9 @@
   const CA_TOUCHE = 7, AMB_TOUCHE = 1;
   const PANIQUE = 3.5 * M;                     // en deçà, les fuyards paniquent
   const V_CALME = 0.8 * M, V_RETOUR = 1 * M;
-  const V_FUITE = { [ALEXANDRE]: 1.4 * M, [CAMILLE]: 1.3 * M, [JM]: 1.2 * M, [GUILLAUME]: 1.15 * M };
+  // Fuyards accélérés de 20 % (demande de Camille) : errance 0,96 m/s, panique 1,38 à 1,68 m/s
+  const ACCEL = 1.2, V_ERRE = ACCEL * V_CALME;
+  const V_FUITE = { [ALEXANDRE]: ACCEL * 1.4 * M, [CAMILLE]: ACCEL * 1.3 * M, [JM]: ACCEL * 1.2 * M, [GUILLAUME]: ACCEL * 1.15 * M };
   const COURSE_SOUFFLE = [3, 5], DUREE_SOUFFLE = 0.8;
   const BULLE_CHRISTINA = [5, 7], BULLE_FUITE = [4, 8];
   const RAYON_ASSIS = 2 * M;
@@ -767,7 +769,7 @@
         else { planifier(c, false); c.attente = entre([0.5, 1.5]); }
       }
       c.panique = panique;
-      if (c.chemin.length) suivre(c, dt, panique ? V_FUITE[c.num] : V_CALME);
+      if (c.chemin.length) suivre(c, dt, panique ? V_FUITE[c.num] : V_ERRE);
       else { c.bouge = false; c.anim = 0; }
       // petites bulles de fuite
       if (temps >= c.prochaineBulle) {

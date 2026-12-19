@@ -344,8 +344,8 @@ règles et suggestions validés par Camille le 2026-12-19 dans un document de co
    restent assis (une bulle chacun à 2 m).
 5. Poursuite, 60 s, vue élargie, escalier fermé : fouet (bouton pixel art, Espace, E, C) toutes les 2 s dans la dernière
    direction (8 directions) ; il touche entre 1,20 et 1,80 m à ± 30° (croix au sol à 1,50 m, verte quand c'est bon ;
-   « Trop près ! »). Fuyards : 0,8 m/s au calme, en panique à moins de 3,5 m (Alexandre 1,4 m/s, Camille 1,3, Jean-Michel
-   1,2, Guillaume 1,15) vers un point loin de Christina, pause de 0,8 s toutes les 3 à 5 s de course. Touché : CA +7,
+   « Trop près ! »). Fuyards : 0,96 m/s au calme, en panique à moins de 3,5 m (Alexandre 1,68 m/s, Camille 1,56,
+   Jean-Michel 1,44, Guillaume 1,38 ; Christina 1,5) vers un point loin de Christina, pause de 0,8 s toutes les 3 à 5 s de course. Touché : CA +7,
    ambiance -1, « D'accord, je vais faire la facturation… », retour à son bureau par la grille de collision. Petites bulles
    (« Facturation LB en premier ! »), flèches vers les fuyards hors champ.
 6. À 60 s ou au 4e touché, les autres rentrent (sans malus). Ranger le fouet (meuble), s'asseoir (« Le fouet d'abord »
