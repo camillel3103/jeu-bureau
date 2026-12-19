@@ -91,6 +91,13 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
     script, pile sur la tête ; ancrage de la pile dans `colosse03.json`). `colosse03_portraits.py` : colere seul.
   - `archives.py` (niveau 10) : brassée d'archives et tas en 5 stades (0,8 à 2 m) -> `archives_sprites.png` +
     `jeu/donnees/archives.js` (rectangles, ancres et demi-axes de l'empreinte du tas, données du colosse, main de Camille).
+  - `dezoom.py` (scène finale) : dézoom de la fin -> `dezoom.png` (7 couches côte à côte) + `jeu/donnees/dezoom.js`
+    (position de chaque couche en mètres autour de la 2CV, mètres par pixel, couches Google à créditer). Couches 1 à 6 :
+    captures satellite pixellisées (`satellite_donnees.py`, produit par `outils/pixeliser_satellite.py` : 180 px de large,
+    32 couleurs, point bleu de position effacé, échelle tirée des barres d'échelle, recalage par corrélation des gradients) ;
+    couche 7 : Bretagne redessinée (`bretagne_donnees.py`, masque terre/mer produit par `outils/carte_bretagne.py` depuis
+    Natural Earth 1:10m, domaine public, recalé sur la dernière capture). Captures et GeoJSON jamais versionnés.
+    Afficher « Images satellite © Google » tant qu'une capture est visible.
   - `effets.py` : effets partagés (zZ animé 16x16, glyphe zZ des portraits).
   - `enfants.py` : gamins de la cour de récré (niveau 1) : profil regard à gauche, 2 poses (accoudé,
     bras levé), 3 palettes ; `enfants.png` = 3 lignes x 2 colonnes de cadres 48x64.
@@ -177,6 +184,11 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
     (6 m/s, empreinte 10 x 9 px, vue élargie) et tas d'archives qui bloque l'étage (`murerTas`), rayonnages du garage qui se
     vident (points `rayonnages` et `machine_cafe` de `maps/rdc_map.py`)) ; textes dans `textes_niveau10.js` ;
     `?depuis=libre|calcul|logiciel|guillaume|pause|cafe|reveil|archives|depot4|depot5|retour|fin`, `?vite=4`, `?ca=N&amb=N`.
+  - `fin.html` + `fin.js` (+ `fin.css`, qui complète `niveau2.css`) : scène finale « Le Bilan » (17h30, non jouable, une seule
+    fin) : arrivée d'Arnaud, réunion aux places de l'intro et revue de chacun, écran des chiffres dessiné au canevas,
+    salle de pause, garage et 2CV cabossée, dézoom (monde en mètres, x vers l'est, origine sur la 2CV ; carte du jeu
+    tournée de 180°), générique, scène après le générique ; textes dans `textes_fin.js` ;
+    `?depuis=arrivee|reunion|chiffres|pause|garage|dezoom|generique|apres`, `?vite=4`, `?ca=N&amb=N`.
   - `intro.html` + `intro.js` : scène d'introduction (non jouable, page à part) ; textes dans
     `textes_intro.js` ; bureaux des collègues (`BUREAUX`, cf. `docs/conception.md` § 2) ; chemins
     calculés par A* sur la grille de collision ; `?depuis=ecran|carte|reunion|depart` et `?vite=4` pour tester.

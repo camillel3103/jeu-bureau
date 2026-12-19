@@ -131,6 +131,14 @@ toucher l'écran, Entrée ou Espace passe à la suivante ; « Passer » (ou Éch
 Textes : `textes_intro.js`. Tests : `?depuis=ecran|carte|reunion|depart` démarre à une étape,
 `?vite=4` accélère tout.
 
+## Scène finale « Le Bilan »
+
+`fin.html` (même dossier) : scène non jouable de 17h30 (arrivée d'Arnaud, réunion générale et revue de chacun,
+chiffres, salle de pause, garage, dézoom jusqu'à la Bretagne, générique, scène après le générique).
+Une seule fin. Textes : `textes_fin.js`. Carte du dézoom : `donnees/dezoom.js` + `../sprites/dezoom.png`
+(produits par `sprites/dezoom.py`). Tests : `?depuis=arrivee|reunion|chiffres|pause|garage|dezoom|generique|apres`,
+`?vite=4`, `?ca=N&amb=N` (scores affichés, 10 par défaut).
+
 ## Commandes
 
 | | PC | Tactile |
