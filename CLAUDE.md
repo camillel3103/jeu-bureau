@@ -80,6 +80,9 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
     `outils/pixeliser_affiche.py <image> <nom> "<titre>"` (même gabarit de parodie « ECB » que l'affiche) ; images d'origine jamais versionnées.
   - `agents.py` (niveau 8) : atlas `agents_sprites.png` (2CV cabossée tirée de `route.deux_cv()` à pleine échelle, dossier,
     pack de bières, bouteille) + ancrage des mains de Jean-Michel et Michel sur les frames de marche -> `jeu/donnees/agents.js`.
+  - `fouet.py` (niveau 9) : fouet de Christina (enroulé tenu en marche, manche seul pendant le coup, icône du bouton
+    `fouet_icone.png`) + ancrage de sa main sur les frames de marche -> `fouet_sprites.png` + `jeu/donnees/fouet.js` ;
+    la mèche déroulée du coup est tracée par le jeu dans les mêmes couleurs.
   - `lunettes_noires.py` (niveau 8) : portraits de Jean-Michel et Michel avec lunettes de soleil (texte posé sur chaque case)
     -> `collegue01_portraits_lunettes.png`, `collegue13_portraits_lunettes.png`, + `etoile_lunettes.png` (étoile animée par le CSS).
   - `colosse03.py` (niveau 10) : Adelson en colosse, extrait à ~60 px de la planche de Camille par `outils/extraire_colosse.py`
@@ -163,6 +166,11 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
     à l'étage avec cônes de vision bornés à la pièce de chaque collègue (`CIBLES`) ; Michel : gros plans du PC d'Arnaud (verrou,
     clavier, bureau, fenêtre « Congés MM ») et du tas de post-it ; oreillette = bandeau de dialogue `radio` ; ruée et salle de
     pause) ; textes dans `textes_niveau8.js` ; `?depuis=accueil|libre|jeu|michel|camille|mdp|suite|ruee|pause|fin`, `?vite=4`, `?ca=N&amb=N`.
+  - `niveau9.html` + `niveau9.js` (+ `niveau9.css`, qui complète `niveau8.css`) : niveau 9, Christina (gros plan du tableau
+    de facturation dessiné au canevas, meuble de l'entrée et fouet, cri à l'étage, poursuite de 60 s : fuyards qui errent ou
+    fuient sur les points libres de l'étage (`calculerPoints()`, `planifier()`), fouet en 8 directions qui touche entre 1,20 et
+    1,80 m à ± 30°, escalier muré pendant le jeu, vue élargie ; montants qui arrivent, bilan) ; textes dans `textes_niveau9.js` ;
+    `?depuis=libre|monter|jeu|ranger|bureau|fin`, `?vite=4`, `?ca=N&amb=N`. Jean-Michel occupe le poste étage 11.7.
   - `niveau10.html` + `niveau10.js` (+ `niveau10.css`, qui complète `niveau8.css`) : niveau 10 commun, Adelson et Camille
     (tremblements toutes les 8 s, vignette « vue en coupe » de la charpente dessinée au canevas, gros plans du calcul qui ne
     converge pas et du logiciel de calcul (glisser-déposer appuis, charges, section), Guillaume, café, transformation, colosse

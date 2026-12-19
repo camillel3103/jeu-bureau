@@ -101,6 +101,16 @@ Entrée). Fin en salle de pause (disque sur la table : bière). Sprites : `sprit
 Textes : `textes_niveau8.js`. Tests : `?depuis=accueil|libre|jeu|michel|camille|mdp|suite|ruee|pause|fin`,
 `?vite=4`, `?debug=1`, `?tactile=1`, `?ca=N&amb=N`.
 
+## Niveau 9 : Christina
+
+`niveau9.html` (même dossier) : 15h00, « Du Beurre dans les Épinards ». Gros plan sur le tableau de facturation
+(le mois dernier !), dialogue de Christina, meuble de l'entrée (disque : le fouet). À l'étage, poursuite de 60 s :
+fouet (bouton, Espace, E ou C), toutes les 2 s, dans la dernière direction ; il touche les collègues à 1,50 m environ
+(entre 1,20 et 1,80 m, croix au sol verte quand c'est bon). Guillaume, Camille, Alexandre et Jean-Michel : CA +7 et
+ambiance -1 chacun. Puis ranger le fouet (meuble) et s'asseoir (disque sur son bureau). Sprites : `sprites/fouet.py`
+(`donnees/fouet.js`). Textes : `textes_niveau9.js`. Tests : `?depuis=libre|monter|jeu|ranger|bureau|fin`,
+`?vite=4`, `?debug=1` (zone qui touche, points de fuite), `?tactile=1`, `?ca=N&amb=N`.
+
 ## Niveau 10 : Adelson et Camille
 
 `niveau10.html` (même dossier) : 15h30, « Les Bricoleurs du Dimanche », niveau commun. Camille : l'étage tremble
