@@ -89,6 +89,18 @@ Guillaume (de profil, en zigzag, gros plan), en cinématique. Sprites :
 Textes : `textes_niveau7.js`. Tests : `?depuis=libre|plan|alexandre|voiture|depart|affiche|jeu|arrivee`,
 `?vite=4`, `?debug=1`, `?tactile=1`, `?ca=N&amb=N`.
 
+## Niveau 8 : Jean-Michel et Michel
+
+`niveau8.html` (même dossier) : 14h00, « Agents infiltrés », niveau commun. Cinématique du garage (2CV
+cabossée), briefing, jaquette, accueil. À l'étage, Jean-Michel pose un dossier sur 6 bureaux (disque sur le
+coin du bureau, E ou toucher) sans être dans le cône jaune du collègue visé ; 🗣️ ou C : « Voilà voilà »,
+une seule fois. Michel, dans le bureau d'Arnaud : PC (mot de passe au clavier ou à l'écran), tas de post-it
+(glisser au doigt ou à la souris pour les écarter), dossier « Congés MM » (▲ ▼ ou flèches, Valider ou
+Entrée). Fin en salle de pause (disque sur la table : bière). Sprites : `sprites/agents.py`
+(`donnees/agents.js`), `sprites/jaquette1.py`, `sprites/jaquette2.py`.
+Textes : `textes_niveau8.js`. Tests : `?depuis=accueil|libre|jeu|michel|camille|mdp|suite|ruee|pause|fin`,
+`?vite=4`, `?debug=1`, `?tactile=1`, `?ca=N&amb=N`.
+
 ## Scène d'introduction
 
 `intro.html` (même dossier) : scène non jouable de 8h00 (horloge, écran d'Arnaud, réunion à

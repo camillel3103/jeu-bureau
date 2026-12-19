@@ -2,6 +2,8 @@
 
 Usage :
   python3 -I pixeliser_affiche.py <affiche.jpeg> > ../affiche.py
+  python3 -I pixeliser_affiche.py <image.jpeg> <nom> "<titre>" > ../<nom>.py   (même gabarit de jaquette ;
+  utilisé pour les jaquettes du niveau 8 : jaquette1, jaquette2)
 L'image d'origine (illustration fournie par Camille) n'est JAMAIS versionnée ; seul le texte produit
 l'est, comme pour les souvenirs du niveau 5.
 
@@ -67,6 +69,8 @@ def ecrire35(a, x, y, txt, coul):
 
 
 def main():
+    nom = sys.argv[2] if len(sys.argv) > 2 else "affiche"
+    titre = sys.argv[3] if len(sys.argv) > 3 else "Affiche du niveau 7 (« Super Urgence : Le Rosais »)"
     img = Image.open(sys.argv[1]).convert("RGB").resize((LARG, HAUT), Image.BOX)
     a = np.asarray(img).copy()
     pal, lab = kmeans(a.reshape(-1, 3), K)
@@ -109,11 +113,11 @@ def main():
             cols.append(c)
     assert len(cols) <= len(SYMBOLES), len(cols)
     sym = {c: SYMBOLES[i] for i, c in enumerate(cols)}
-    print('"""Affiche du niveau 7 (« Super Urgence : Le Rosais »), 192 x 256, en gros pixels.')
+    print(f'"""{titre}, 192 x 256, en gros pixels.')
     print()
     print("Générée par outils/pixeliser_affiche.py depuis l'illustration fournie par Camille (jamais versionnée),")
     print("marques de la console d'origine remplacées par une parodie ECB. Retouchable en texte.")
-    print("Relancer ce fichier pour régénérer affiche.png (1x) et affiche_x4.png.")
+    print(f"Relancer ce fichier pour régénérer {nom}.png (1x) et {nom}_x4.png.")
     print('"""')
     print("from pathlib import Path")
     print("from PIL import Image")
@@ -130,8 +134,8 @@ def main():
     print("    lignes = PIXELS.strip().split(\"\\n\")")
     print("    im = Image.new(\"RGB\", (len(lignes[0]), len(lignes)))")
     print("    im.putdata([PAL[c] for l in lignes for c in l])")
-    print("    im.save(ICI / \"affiche.png\")")
-    print("    im.resize((im.width * 4, im.height * 4), Image.NEAREST).save(ICI / \"affiche_x4.png\")")
+    print(f"    im.save(ICI / \"{nom}.png\")")
+    print(f"    im.resize((im.width * 4, im.height * 4), Image.NEAREST).save(ICI / \"{nom}_x4.png\")")
     print()
     print()
     print('if __name__ == "__main__":')
