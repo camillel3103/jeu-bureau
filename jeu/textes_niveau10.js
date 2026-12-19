@@ -64,6 +64,7 @@ window.TEXTES_NIVEAU10 = {
     { qui: 14, expr: "neutre", texte: "Guillaume. Lui saura." },
   ],
   consigne_guillaume: "Va voir Guillaume.",
+  froid: "Brrr… Il fait toujours aussi froid ici !",
 
   // ---------------- bureau de Guillaume ----------------
   guillaume: [
@@ -90,6 +91,7 @@ window.TEXTES_NIVEAU10 = {
   // ---------------- réveil d'Adelson (colosse à gauche, Camille à droite) ----------------
   glou: "GLOU GLOU GLOU",
   graaah: "GRAAAAH !",
+  pas_froid: "Adelson pas froid !",               // le colosse entre dans le bureau glacé de Guillaume
   reveil1: [
     { qui: 103, expr: "colere", texte: "GRAAAH ! QUI RÉVEILLER ADELSON ?!" },
     { qui: 14, expr: "peur", texte: "C'est… c'est moi. Je t'ai apporté un café. Bien serré." },

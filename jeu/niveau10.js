@@ -10,7 +10,7 @@
  * 4. Logiciel de calcul (gros plan dessiné au canevas) : glisser 2 appuis, 6 charges (G, neige, vent sur les deux
  *    arbalétriers) et la section, puis Calculer. Calculer trop tôt : message d'erreur détaillé, CA -1 ; après
  *    2 erreurs, les cibles vides clignotent. Résultat : taux de travail 637 %, déformée exagérée.
- * 5. Guillaume (bureau 02, porte fermée, froid et flocons) : la « nouvelle ressource » et le breuvage approprié.
+ * 5. Guillaume (bureau 02 glacé : flocons, masque blanc autour quand Camille y entre) : la « nouvelle ressource » et le breuvage approprié.
  * 6. Salle de pause (RDC) : post-it sur la machine à café, Camille prend un café (il déteste ça) ; Adelson !
  * 7. Bureau d'Adelson (9.7) : il dort ; Camille pose le café ; GLOU GLOU GLOU, éclair vert, colosse 2 fois plus
  *    grand ; GRAAAAH ! ; dialogue. Carton « 16h00 ».
@@ -84,9 +84,8 @@
   const ATTENTE_FLORENT = [218, 1122];                                // en haut de l'escalier, en plein passage
   const CV_RDC = [387, 1652];                                         // 2CV cabossée (niveau 8), garée au garage
   const GARAGE_VIDE = [384, 1648];
-  const BLOC_GUILLAUME = { x0: 232, x1: 252, y0: 472, y1: 520 };      // porte du bureau 02 (étage), fermée
-  const SEUIL_GUILLAUME = [262, 496];
-  const CADRE_GUILLAUME = { x0: 42, y0: 411, x1: 246, y1: 636 };      // flocons en suspension
+  const ZONE_GUILLAUME = { x0: 56, y0: 462, x1: 236, y1: 630 };      // pieds dans le bureau 02 (étage 9.2), comme aux niveaux 1-2
+  const CADRE_GUILLAUME = { x0: 42, y0: 411, x1: 246, y1: 636 };      // flocons en suspension ; seul cadre non blanchi par le froid
   const TASSE = { w: 12, h: 12, ax: 6, ay: 9, couleur: 2 };           // vignettes de donnees/tasses.png (blanche)
   const POSTES = {
     [ALEX_K]: ["rdc", [120, 520], "bas"], [ERIC]: ["rdc", [320, 520], "haut"], [MARC]: ["rdc", [124, 842], "haut"],
@@ -377,7 +376,7 @@
     // "retour" (Camille retourne à son poste), "fin"
     etape: "intro",
     tremble: false, prochainTremblement: 0, finTremblement: 0, secoue: 0,
-    pauseVue: false, guillaumeArme: true, escalierVu: false, voitureVue: false,
+    pauseVue: false, dansBureauG: false, colosseBureauG: false, froid: 0, escalierVu: false, voitureVue: false,
     prises: 0, depots: 0, trajet: 0, chrono: 0, bousculades: 0, erreurs: 0, pouvoirPret: 0, eclair: 0,
   };
   // vignette « vue en coupe » : visible, ouverture en grand (0 à 1), flexion (0 à 1), stade du tas (0 à 5), diagonale flambée
@@ -733,6 +732,7 @@
   const perso = (n) => collegues.find((c) => c.num === n);
   function parlerA(c) {
     if (c.etat !== "poste" || joueur !== ca) return;
+    if (c.num === GUILLAUME && etat.etape === "guillaume") { sceneGuillaume(); return; }
     c.dir = versDir(ca.x - c.x, ca.y - c.y);
     if (ca.tient === "tasse") dire(c, c.niveau === "etage" ? T.cafe_etage : T.cafe[c.num] || T.cafe_etage, 2.2);
     else if (c.niveau === "etage" && T.etage[c.num]) dire(c, T.etage[c.num], 2.4);
@@ -777,8 +777,13 @@
     }
   }
 
-  // ---------------- bureau de Guillaume : porte fermée, froid, flocons ----------------
+  // ---------------- bureau de Guillaume : froid (masque blanc autour du bureau, comme aux niveaux 1-2), flocons ----------------
+  const dansZone = (z, x, y) => x >= z.x0 && x <= z.x1 && y >= z.y0 && y <= z.y1;
   function majFlocons(dt) {
+    // Camille grelotte dans le bureau et l'écran blanchit autour ; le colosse, lui, n'a pas froid
+    const dedans = joueur === ca && niv.cle === "etage" && ca.niveau === "etage" && dansZone(ZONE_GUILLAUME, ca.x, ca.y);
+    if (dedans) ca.grelotte = temps + 0.15;
+    etat.froid = dedans ? Math.min(1, etat.froid + dt / 1.6) : Math.max(0, etat.froid - dt / 0.8);
     for (const f of flocons) {
       f.t += dt;
       f.x += (f.vx + Math.sin(f.t * f.w) * 6) * dt;
@@ -800,13 +805,12 @@
     if (joueur !== ca || etat.phase !== "libre") return;
     if (niv.cle === "etage") {
       if (etat.etape === "milieu" && distance(TAS.x, TAS.y) < 80) { sceneMilieu(); return; }
-      const d = distance(...SEUIL_GUILLAUME);
-      if (d > 2 * M) etat.guillaumeArme = true;
-      if (etat.guillaumeArme && d < 36) {
-        etat.guillaumeArme = false;
-        ca.grelotte = temps + 1.6;
-        if (etat.etape === "guillaume") sceneGuillaume();
-      }
+      const dedans = dansZone(ZONE_GUILLAUME, ca.x, ca.y);
+      if (dedans && !etat.dansBureauG && etat.etape !== "guillaume") { dire(ca, T.froid, 2.4); ca.secousse = temps + 1.5; }
+      etat.dansBureauG = dedans;
+      // la scène se lance près de Guillaume (ou en le touchant, cf. parlerA)
+      const g = perso(GUILLAUME);
+      if (dedans && etat.etape === "guillaume" && Math.hypot(g.x - ca.x, g.y - ca.y) < 1.6 * M) { sceneGuillaume(); return; }
     } else if (etat.etape === "pause" && !etat.pauseVue) {
       const z = SALLE_PAUSE;
       if (ca.x > z.x0 && ca.x < z.x1 && ca.y > z.y0 && ca.y < z.y1) { etat.pauseVue = true; dire(ca, T.pause_entree, 3.4, "pensee"); }
@@ -984,6 +988,10 @@
       etat.voitureVue = true;
       dire(ad, T.voiture, 2);
     }
+    // le colosse entre dans le bureau glacé de Guillaume (à chaque entrée)
+    const chezG = ad.niveau === "etage" && dansZone(ZONE_GUILLAUME, ad.x, ad.y);
+    if (chezG && !etat.colosseBureauG) dire(ad, T.pas_froid, 1.8, "cri");
+    etat.colosseBureauG = chezG;
     majFlorent(dt);
   }
   function bousculer(c) {
@@ -1222,7 +1230,14 @@
     ctx.drawImage(imTasses, TASSE.couleur * TASSE.w, 0, TASSE.w, TASSE.h, Math.round(x) - TASSE.ax, Math.round(y) - TASSE.ay, TASSE.w, TASSE.h);
   }
   function dessinerFroid() {
+    const z = CADRE_GUILLAUME;
     for (const f of flocons) ctx.drawImage(FLOCONS[f.s], Math.round(f.x), Math.round(f.y));
+    if (etat.froid <= 0) return;
+    ctx.fillStyle = `rgba(250,252,255,${0.94 * etat.froid})`;
+    ctx.beginPath();
+    ctx.rect(cam.x - 8, cam.y - 8, vueW + 16, vueH + 16);
+    ctx.rect(z.x0, z.y0, z.x1 - z.x0, z.y1 - z.y0);
+    ctx.fill("evenodd");
   }
 
   function dessinerCarte() {
@@ -1937,7 +1952,6 @@
     phase("libre");
     await fondre(0, 0.35);
     etat.etape = "guillaume";
-    etat.guillaumeArme = true;
     consigne(T.consigne_guillaume, 5);
   }
 
@@ -1946,10 +1960,10 @@
     etat.etape = "guillaume_vu";
     phase("cine");
     consigne("");
-    ca.dir = "gauche";
     const g = perso(GUILLAUME);
-    g.dir = "droite";
-    cam.cible = { x: (g.x + ca.x) / 2, y: (g.y + ca.y) / 2 };          // Guillaume derrière sa porte fermée
+    ca.dir = versDir(g.x - ca.x, g.y - ca.y);
+    g.dir = versDir(ca.x - g.x, ca.y - g.y);
+    cam.cible = { x: (g.x + ca.x) / 2, y: (g.y + ca.y) / 2 };
     await attendre(0.5);
     await ouvrirDialogue(T.guillaume, CAMILLE);
     cam.cible = null;
@@ -2157,7 +2171,6 @@
     portraits[COLOSSE] = portColosse;
     Object.values(cartes).forEach((c, i) => { c.im = ims[2 * i]; c.imObjets = ims[2 * i + 1]; c.grille = decoderCollisions(c.d); });
     imDodo = dodo; imZz = zz; imAG = ag; imGarage = garage; imColosse = colosse; imPorte = porte; imArchives = archives; imTasses = tasses;
-    murer(cartes.etage, BLOC_GUILLAUME, 1);
     initFlocons();
     afficherJauge(jauges.ca); afficherJauge(jauges.amb);
     initCollegues();

@@ -115,7 +115,8 @@ ambiance -1 chacun. Puis ranger le fouet (meuble) et s'asseoir (disque sur son b
 
 `niveau10.html` (même dossier) : 15h30, « Les Bricoleurs du Dimanche », niveau commun. Camille : l'étage tremble
 toutes les 8 s ; milieu de l'étage, puis logiciel de calcul (glisser les outils de la barre de droite sur la
-charpente au doigt ou à la souris, puis Calculer) ; Guillaume ; café en salle de pause (disque sur la machine) ;
+charpente au doigt ou à la souris, puis Calculer) ; Guillaume (bureau glacé, masque blanc autour quand Camille y entre ;
+le colosse y crie « Adelson pas froid ! ») ; café en salle de pause (disque sur la machine) ;
 disque sur le bureau d'Adelson. Adelson en colosse : 5 allers-retours entre les rayonnages du garage et le tas
 au milieu de l'étage (disques) ; 💪, C ou Espace : « GRAAAH ! » (recharge 8 s). Sprites : `sprites/colosse03.py`,
 `sprites/colosse03_portraits.py`, `sprites/archives.py` (`donnees/archives.js`).

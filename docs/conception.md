@@ -371,7 +371,9 @@ Scénario de Camille, trame et suggestions validées le 2026-12-19 (document de 
    la bibliothèque d'Alexandre), puis Calculer. Trop tôt : message détaillé (modèle instable, aucun cas de charge,
    cas de charge incomplets, barres sans section), CA -1 ; compteur « Appuis · Charges · Section » ; après 2 erreurs,
    les cibles vides clignotent. Résultat : taux de travail 637 %, arbalétriers en rouge, déformée exagérée.
-4. Guillaume (porte fermée, froid, flocons) : la « nouvelle ressource », le « breuvage approprié ».
+4. Guillaume (bureau ouvert et glacé comme aux niveaux 1-2 : flocons, Camille grelotte, masque blanc autour du bureau ; la
+   scène se lance à moins de 1,6 m de Guillaume ou en le touchant) : la « nouvelle ressource », le « breuvage approprié ».
+   Le colosse qui entre dans ce bureau crie « Adelson pas froid ! » (à chaque entrée, sans masque blanc).
 5. Salle de pause : post-it d'Arnaud sur la machine (« NE PAS DONNER DE CAFÉ À ADELSON ») ; Camille (qui déteste
    le café) prend une tasse et comprend : Adelson.
 6. Bureau d'Adelson (9.7) : il dort ; Camille pose le café ; GLOU GLOU GLOU, éclair vert, il grandit jusqu'à
