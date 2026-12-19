@@ -55,6 +55,7 @@ window.TEXTES_NIVEAU8 = {
     { qui: 1, expr: "joie", texte: "Et moi, je monte dire bonjour aux collègues là-haut. Voilà voilà." },
   ],
   christina_apres: "Bonne visite !",
+  consigne_monter: "Monte à l'étage par l'escalier en colimaçon.",
   consigne: "Pose un dossier sur 6 bureaux de l'étage sans te faire voir.",
   compteur: "Dossiers : ",
 
@@ -103,6 +104,7 @@ window.TEXTES_NIVEAU8 = {
 
   // Michel dans le bureau d'Arnaud
   deco: "Pas mal, la nouvelle déco.",
+  consigne_michel: "Fouille le bureau d'Arnaud.",
   sortir: "Pas avant la fin de la mission.",
   pc: "Un mot de passe. Évidemment.",
   pc_pensee: "4 lettres, 3 lettres, 7 lettres…",
@@ -182,6 +184,7 @@ window.TEXTES_NIVEAU8 = {
   cri: "J'AI RAMENÉ DES BIÈÈÈÈRES !",
   ruee: { 11: "Des bières ?!", 4: "BIÈRES !", 5: "Gogo gadgeto jambe !", 3: "… Bière ?", 2: "J'arrive !",
     14: "Enfin une bonne nouvelle.", 12: "Fraîches, elles seront." },
+  consigne_dernier: "Tout le monde descend : pose le dernier dossier.",
   champ_libre: "Champ libre. Voilà voilà.",
   biere: "Mission accomplie. Une petite bière ? Voilà voilà.",
   consigne_pause: "Rejoins les autres en salle de pause.",

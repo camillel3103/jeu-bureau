@@ -1,0 +1,89 @@
+/* Niveau 8 (Jean-Michel et Michel) : complète jeu.css, niveau1.css, niveau2.css et niveau4.css. */
+
+/* ---------- bandes noires des cinématiques ---------- */
+#bandes i {
+  position: absolute; left: 0; right: 0; height: 0; background: #000; pointer-events: none;
+  transition: height .5s ease-in-out;
+}
+#bandes i:first-child { top: 0; }
+#bandes i:last-child { bottom: 0; }
+body.cinema #bandes i { height: 9%; }
+
+/* ---------- bulles ---------- */
+.bulle-perso.cri { font-weight: 800; font-size: 18px; background: #fff2d0; }
+.bulle-perso.petite { font-size: 11px; line-height: 1.25; padding: 3px 6px; max-width: 150px; }
+.bulle-perso.chuchote { font-style: italic; font-size: 12px; background: #e9eef7; border-style: dashed; }
+
+/* texte des gros plans : bulle sans personnage, en bas de l'écran */
+#texte-ecran { display: none; left: 50%; top: auto; bottom: 18%; transform: translateX(-50%); z-index: 3; max-width: 80%; }
+#texte-ecran.visible { display: block; }
+#texte-ecran::after, #texte-ecran::before { display: none; }
+body.saisie #texte-ecran { bottom: calc(196px + env(safe-area-inset-bottom)); }
+
+/* ---------- le cri de Michel : énorme, qui tremble ---------- */
+#cri {
+  position: absolute; left: 4%; right: 4%; top: 38%; text-align: center; display: none; pointer-events: none;
+  color: #ffd34d; font: 700 34px/1.15 "Pixelify Sans", system-ui, sans-serif; letter-spacing: 1px;
+  text-shadow: 3px 3px 0 #5a1f0a, -2px -2px 0 #5a1f0a, 2px -2px 0 #5a1f0a, -2px 2px 0 #5a1f0a; z-index: 3;
+}
+#cri.visible { display: block; animation: trembler .08s linear infinite alternate, grossir .5s ease-out; }
+@keyframes trembler { from { transform: translate(-3px, 1px) rotate(-1deg); } to { transform: translate(3px, -1px) rotate(1deg); } }
+@keyframes grossir { from { font-size: 8px; } }
+
+/* ---------- super pouvoir « Voilà voilà » : une seule fois ---------- */
+#pouvoir.utilise { opacity: .4; filter: grayscale(1); pointer-events: none; }
+
+/* ---------- oreillette : grésillement radio sur le bandeau ---------- */
+#dialogue.radio #dlg-bandeau {
+  background-image: repeating-linear-gradient(0deg, rgba(255, 255, 255, .05) 0 2px, transparent 2px 4px);
+  animation: gresiller .25s steps(2) infinite;
+}
+#dialogue.radio #dlg-nom::before { content: "📻 "; }
+.dlg-portrait.distant { filter: grayscale(.6) contrast(1.1) brightness(.9); }
+.dlg-portrait.distant.actif { filter: grayscale(.35) contrast(1.15); animation: gresiller .2s steps(2) infinite; }
+@keyframes gresiller { 50% { transform: translateX(1px); } }
+
+/* ---------- clavier à l'écran (mot de passe d'Arnaud) ---------- */
+#clavier {
+  position: absolute; left: 6px; right: 6px; bottom: calc(10px + env(safe-area-inset-bottom));
+  display: none; flex-direction: column; gap: 5px; z-index: 2;
+}
+body.saisie #clavier { display: flex; }
+#clavier .rang { display: flex; gap: 4px; justify-content: center; }
+#clavier .touche {
+  flex: 1 1 0; max-width: 40px; height: 42px; padding: 0; border: 2px solid #1a1c24; border-radius: 4px;
+  background: #e9e6dc; color: #22242c; font: 700 16px "Inter Jeu", system-ui, sans-serif; cursor: pointer;
+  box-shadow: 0 3px 0 #8c8a82; touch-action: manipulation;
+}
+#clavier .touche:active { transform: translateY(2px); box-shadow: 0 1px 0 #8c8a82; }
+#clavier .touche.large { flex-grow: 1.6; max-width: 64px; }
+#clavier .touche.ok { background: var(--or); }
+
+/* ---------- fenêtre « Congés MM » ---------- */
+#conges {
+  position: absolute; transform: translate(-50%, -50%); box-sizing: border-box; z-index: 2;
+  background: #eef0f4; border: 2px solid #1a1c24; box-shadow: 4px 4px 0 rgba(0, 0, 0, .45);
+  font: 500 13px "Inter Jeu", system-ui, sans-serif; color: #22242c; text-align: center; padding-bottom: 10px;
+}
+#conges[hidden] { display: none; }
+#conges .titre-fenetre {
+  display: flex; justify-content: space-between; padding: 4px 8px; background: #1d4fd8; color: #fff; font-weight: 700;
+}
+#conges p { margin: 10px 8px 6px; }
+#conges .reglage { display: flex; align-items: center; justify-content: center; gap: 14px; }
+#conges .reglage b { min-width: 44px; font: 700 30px "Pixelify Sans", system-ui, sans-serif; }
+#conges .reglage button, #conges-ok {
+  padding: 0; border: 2px solid #1a1c24; background: #fff; cursor: pointer; font: 700 16px "Inter Jeu", system-ui, sans-serif;
+}
+#conges .reglage button { width: 40px; height: 36px; }
+#conges-ok { margin-top: 10px; padding: 5px 18px; background: var(--or); }
+
+/* ---------- gros plans : pas de commandes de déplacement ---------- */
+body.phase-ecran #aide, body.phase-ecran #joystick { display: none !important; }
+
+/* ---------- fin : le bilan par-dessus la jaquette ---------- */
+body.fin-jaquette #fin-niveau { background: rgba(0, 0, 0, .55); justify-content: flex-end; padding-bottom: 12%; }
+body.fin-jaquette #fin-niveau .score { background: rgba(10, 12, 24, .78); padding: 8px 16px; border: 2px solid var(--bord); }
+
+/* compteur des dossiers sur une ligne */
+#compteur { white-space: nowrap; top: calc(168px + env(safe-area-inset-top)); }

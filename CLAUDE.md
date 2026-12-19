@@ -76,6 +76,10 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
     `_g` = miroir vers la gauche) -> `route_sprites.png` + `jeu/donnees/route_sprites.js` (rectangles de l'atlas, tailles, vitesses).
   - `affiche.py` (niveau 7) : affiche « Super Urgence : Le Rosais » pixellisée (192 x 256, palette et pixels en texte) par
     `outils/pixeliser_affiche.py` ; marques d'origine remplacées par la parodie « ECB ». L'image d'origine n'est jamais versionnée.
+  - `jaquette1.py`, `jaquette2.py` (niveau 8) : jaquettes « Mich et Jean-Mich » pixellisées (192 x 256) par
+    `outils/pixeliser_affiche.py <image> <nom> "<titre>"` (même gabarit de parodie « ECB » que l'affiche) ; images d'origine jamais versionnées.
+  - `agents.py` (niveau 8) : atlas `agents_sprites.png` (2CV cabossée tirée de `route.deux_cv()` à pleine échelle, dossier,
+    pack de bières, bouteille) + ancrage des mains de Jean-Michel et Michel sur les frames de marche -> `jeu/donnees/agents.js`.
   - `effets.py` : effets partagés (zZ animé 16x16, glyphe zZ des portraits).
   - `enfants.py` : gamins de la cour de récré (niveau 1) : profil regard à gauche, 2 poses (accoudé,
     bras levé), 3 palettes ; `enfants.png` = 3 lignes x 2 colonnes de cadres 48x64.
@@ -146,6 +150,11 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
     exporté par `rdc_map.py`, la 2CV est dessinée par le jeu), Guillaume sur le toit, affiche, route de 60 s qui boucle
     (vue sur 640 px de large, trafic, bananes, chocs), arrivée et trottinette) ; textes dans `textes_niveau7.js` ;
     `?depuis=libre|plan|alexandre|voiture|depart|affiche|jeu|arrivee`, `?vite=4`, `?ca=N&amb=N`.
+  - `niveau8.html` + `niveau8.js` (+ `niveau8.css`, qui complète `niveau4.css`) : niveau 8 commun, Jean-Michel et Michel
+    (cinématique de la 2CV cabossée dessinée sur `donnees/rdc_garage_vide.png`, flaque d'huile, briefing, jaquettes ; infiltration
+    à l'étage avec cônes de vision bornés à la pièce de chaque collègue (`CIBLES`) ; Michel : gros plans du PC d'Arnaud (verrou,
+    clavier, bureau, fenêtre « Congés MM ») et du tas de post-it ; oreillette = bandeau de dialogue `radio` ; ruée et salle de
+    pause) ; textes dans `textes_niveau8.js` ; `?depuis=accueil|libre|jeu|michel|camille|mdp|suite|ruee|pause|fin`, `?vite=4`, `?ca=N&amb=N`.
   - `intro.html` + `intro.js` : scène d'introduction (non jouable, page à part) ; textes dans
     `textes_intro.js` ; bureaux des collègues (`BUREAUX`, cf. `docs/conception.md` § 2) ; chemins
     calculés par A* sur la grille de collision ; `?depuis=ecran|carte|reunion|depart` et `?vite=4` pour tester.

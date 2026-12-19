@@ -15,7 +15,8 @@ quêtes. Durée visée : 30 à 45 min.
 - **Fil conducteur** : Arnaud, le responsable, passe un savon à toute l'équipe car les résultats ne
   sont pas bons. Il supprime les congés supplémentaires de tout le monde (les « jours MM »), donne la
   journée pour tout remettre en ordre et part sur chantier ; il revient à 17h30.
-- **Relais de personnages** : **14 niveaux**, un par collègue, **ordre imposé** ; le joueur incarne
+- **Relais de personnages** : **13 niveaux** (14 au départ ; le niveau 8 est commun à Jean-Michel et Michel
+  depuis le 2026-12-18), un par collègue, **ordre imposé** ; le joueur incarne
   le collègue du niveau, avec une mission principale et un super pouvoir.
 - **Guillaume** n'a pas de niveau : **rôle transverse**, il guide les autres à travers leurs missions.
 - **Horloge** : un niveau par demi-heure, de 8h30 à 17h00 (pause déjeuner entre 11h30 et 14h00) ;
@@ -67,13 +68,12 @@ Scène écrite (`jeu/intro.html`, textes dans `jeu/textes_intro.js`, scénario d
 | 5 | 10h30 | Florent | écran de Florent, bureau | « L'Homme et la Machine » : faire réparer son PC planté (écran bleu) ; tous les collègues refusent, il appelle Sébastien (ancien collègue, son pote) | écrit (voir ci-dessous) : tournée des 11 collègues, puis 44 s de monologue dont on monte le volume (jauge qui se vide seule) | Voix d'ange (📢) : monte le volume ; CA et ambiance + arrondi(10 x volume final) |
 | 6 | 11h00 | Alexandre | bureau, puis chantier (plateau béton) | « Les Mesures Impossibles » : trouver un projeteur pour le relevé du diagnostic qui traîne depuis 2 mois ; préparer le départ ; cotes au mètre laser puis Ferroscan | écrit (voir ci-dessous) : 60 s de cotes (CA +1, -2 si Adelson dort), puis 8 passes de Ferroscan tracées au doigt (CA jusqu'à +10) | Chanson Disney (🎤) : Adelson reste éveillé 10 s, toutes les 25 s, ambiance -1 |
 | 7 | 11h30 | Alexandre K | bureau, route, chantier du Rosais | « Un travail d'équipe » : urgence au Rosais, plus de voiture (Mégane introuvable, Alexandre de mauvaise foi) : partir dans la 2CV d'Arnaud, Guillaume sur le toit | en cours de validation (voir ci-dessous) : 60 s de route qui défile, slalom entre les voitures, choc CA -2, arrivée CA +10 | Banane de Guillaume (🍌) : la voiture de devant part en toupie dans le décor, toutes les 10 s, ambiance +2 |
-| 8 | 14h00 | Jean-Michel | bureau | Poser un dossier sur chaque bureau sans être vu ; plus de dossiers posés = plus de points | infiltration : chaque collègue a un champ de vision qui tourne aléatoirement | Parler longuement pour endormir un collègue et poser le dossier tranquillement |
-| 9 | 14h30 | Christina | bureau | Faire faire la facturation à Camille, Guillaume, Alexandre et Jean-Michel | poursuite dans le bureau, temps imparti | Fouet : le collègue touché est convaincu et retourne faire sa facturation |
-| 10 | 15h00 | Adelson | bureau | Se débarrasser de Florent, qui le suit partout en posant des questions sur Revit | à définir | à définir |
-| 11 | 15h30 | Camille | à définir | à définir | à définir | à définir |
-| 12 | 16h00 | Marc | écran de mails | Démolir les mails en retard, les relances et les appels client | shoot'em up vertical | Chrystelle vient en renfort |
-| 13 | 16h30 | Michel | bureau d'Arnaud | Cracker le PC d'Arnaud pour rendre les jours MM à tout le monde : trouver le mot de passe | à définir | à définir |
-| 14 | 17h00 | Arnaud | extérieur : chantier | Engueuler les ouvriers qui n'avancent pas | à définir | à définir |
+| 8 | 14h00 | Jean-Michel et Michel | entrée, accueil, étage, bureau d'Arnaud, salle de pause | « Agents infiltrés » : Jean-Michel pose ses dossiers sur 6 bureaux sans être vu ; Michel pirate le PC d'Arnaud pour rendre les jours MM | écrit (voir ci-dessous) : cônes de vision de 60° qui balaient 180° ; dossier posé CA +3, vu ambiance -2 ; mot de passe, post-it, jours MM (CA et ambiance + max(7 - abs(n - 7), -5)) | « Voilà voilà » (🗣️, une seule fois) : le collègue le plus proche s'endort 5 s |
+| 9 | 15h00 | Christina | bureau | Faire faire la facturation à Camille, Guillaume, Alexandre et Jean-Michel | poursuite dans le bureau, temps imparti | Fouet : le collègue touché est convaincu et retourne faire sa facturation |
+| 10 | 15h30 | Adelson | bureau | Se débarrasser de Florent, qui le suit partout en posant des questions sur Revit | à définir | à définir |
+| 11 | 16h00 | Camille | à définir | à définir | à définir | à définir |
+| 12 | 16h30 | Marc | écran de mails | Démolir les mails en retard, les relances et les appels client | shoot'em up vertical | Chrystelle vient en renfort |
+| 13 | 17h00 | Arnaud | extérieur : chantier | Engueuler les ouvriers qui n'avancent pas | à définir | à définir |
 
 **Débriefing (17h30)** : Arnaud revient au bureau ; débriefing de chaque personnage selon son score,
 score total, scène de fin selon le score.
@@ -294,6 +294,42 @@ dialogues, règles et suggestions validés par Camille le 2026-12-17 dans un doc
    Sprites : `sprites/route.py` (véhicules vus de dessus, Guillaume sur le toit, banane, trottinette) et
    `sprites/affiche.py` (affiche pixellisée, marques remplacées par la parodie « ECB »).
 
+**Niveau 8, Jean-Michel et Michel (14h00, « Agents infiltrés »)** : niveau commun (absorbe l'ancien niveau 13 de
+Michel, 16h30) ; scénario de Camille du 2026-12-18 ; trame, dialogues, règles et suggestions validés par Camille le
+2026-12-18 dans un document de conception à part. Construit : `jeu/niveau8.html`.
+
+1. Horloge à 14h00 et titre ; bandes noires pendant les cinématiques. Caméra fixe sur le garage et l'entrée :
+   Alexandre K ramène la 2CV d'Arnaud cabossée (aile froissée, phare cassé, capote déchirée), le moteur fume gris
+   foncé ; il la gare sans un mot et rentre à son bureau ; une flaque d'huile s'étale. **La 2CV cabossée et la
+   flaque restent pour les niveaux suivants, jusqu'au débriefing de 17h30.**
+2. Jean-Michel et Michel reviennent de déjeuner par le boulevard (Michel porte un pack de bières), voient la 2CV
+   fumer (« On n'a rien vu. »), s'arrêtent dans l'entrée : briefing façon film d'espionnage (agents Jean-Mich et
+   Mich, oreillettes, montres synchronisées). Jaquette « Mich et Jean-Mich : Agents infiltrés » (parodie « ECB »).
+3. Accueil : Christina les accueille comme des visiteurs (« bureaux de Saint-Malo ») ; Michel va voir la
+   « nouvelle déco » du bureau d'Arnaud ; on prend Jean-Michel, qui monte à l'étage.
+4. Infiltration : Camille, Alexandre, Héléna, Jérémie, Adelson et Florent ont chacun un cône de vision (60°,
+   2,5 m) qui balaie 180° au hasard (30 à 90 °/s, pauses de 0,3 à 1,5 s), borné à leur pièce. À 1,5 m d'un bureau,
+   Jean-Michel sort le dossier : s'il est dans le cône de ce collègue (0,2 s), il est vu (ambiance -2, le collègue
+   le renvoie avec son dossier) ; sinon, disque sur le coin du bureau, geste de 1 s, dossier posé (CA +3). Un seul
+   essai par bureau. Bulles de banalités en approchant (3 m). Bureau de Guillaume : on n'entre pas (« Brrr ! »),
+   flocons en suspension en permanence. Super pouvoir « Voilà voilà » une seule fois.
+5. Après 3 essais, oreillette : on prend Michel dans le bureau d'Arnaud (il ne peut pas en sortir). PC verrouillé
+   (cases 4 + 3 + 7 lettres) ; tas de post-it loufoques à écarter au doigt ou à la souris jusqu'à
+   « Mot de passe : miam miam ». Oreillette : « Trouve-moi ce qu'Arnaud aime manger. »
+6. Jean-Michel va voir Camille (dialogue : viennoiseries le matin, pinard après 10 heures) ; oreillette
+   « Viennoiseries et vigne ». Michel tape « pain aux raisins » (clavier à l'écran ou physique ; pensée d'indice
+   après 3 erreurs, 1re lettre de chaque mot après 6), ouvre « Congés MM », règle les jours (0 à 30, flèches) :
+   CA et ambiance + max(7 - |n - 7|, -5). Oreillette : « Mission accomplie. Je vais t'aider à mon tour. »
+7. Retour à Jean-Michel ; Michel n'est plus visible. Avant le dernier essai : « J'AI RAMENÉ DES BIÈÈÈÈRES ! » en
+   gros, tout l'étage descend en courant, le dernier bureau est libre. Salle de pause : tout le monde autour de la
+   table, Jean-Michel prend une bière, bulles (Guillaume, Alexandre K et la flaque, Eric, Florent, Christina et la
+   note de frais), cœurs de Marc et Chrystelle, « Santé ! », regard complice (éclat sur les lunettes),
+   jaquette « Mission Saint-Malo réussie » avec le bilan par-dessus (dossiers, fois vu, jours MM, scores).
+
+   Sprites : `sprites/agents.py` (2CV cabossée, dossier, pack, bouteille, mains de Jean-Michel et Michel en marche),
+   `sprites/jaquette1.py` et `jaquette2.py` (jaquettes pixellisées par `outils/pixeliser_affiche.py`, marques
+   remplacées par la parodie « ECB » ; images d'origine jamais versionnées).
+
 ### Scores
 
 Deux scores seulement, en **points sans borne, à faire monter le plus haut possible** (plus de
@@ -360,7 +396,7 @@ Un moteur commun en vue de dessus sur les cartes RDC/étage pour les niveaux au 
 
 Lyra (chienne de Chrystelle, faite : `sprites/lyra.py`, marche 4 directions et crocs, portraits `lyra_portraits.py`), appareil photo d'Héléna (fait : `sprites/appareil_photo.py`), enfants de la cour de récré (faits : `sprites/enfants.py`, 3 enfants de profil, 2 poses), deux anciens collègues (appels : portrait ; Vincent fait : `sprites/ancien01_portraits.py`, 3 expressions de référence ; Sébastien fait : `sprites/ancien02_portraits.py`, 6 expressions, planche 4 vues gardée pour plus tard), souvenirs du niveau 5 (faits : `sprites/souvenirs.py`, photos pixellisées par `sprites/outils/pixeliser_photo.py`),
 ouvriers du chantier, 2CV et voitures vues de dessus, décors extérieurs (appartements
-du Rosais faits : `maps/rosais_map.py` ; chantier du niveau 6 fait et validé : `maps/chantier_map.py` ; route et arrivée au Rosais faites, à valider : `maps/route_map.py` ; cour de récré).
+du Rosais faits : `maps/rosais_map.py` ; chantier du niveau 6 fait et validé : `maps/chantier_map.py` ; route et arrivée au Rosais faites : `maps/route_map.py` ; 2CV cabossée, jaquettes du niveau 8 : `sprites/agents.py`, `sprites/jaquette1.py`, `jaquette2.py` ; cour de récré).
 
 ### Pistes antérieures (non retenues comme fil conducteur)
 
