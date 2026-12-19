@@ -364,6 +364,7 @@ def kitchenette():
     d.ellipse([tl + 17, tt + 2, tl + 21, tt + 6], fill=(200, 204, 210), outline=(90, 96, 102))  # robinet
     d.line([(tl + 19, tt + 4), (tl + 19, tt + 12)], fill=(200, 204, 210), width=2)
     mx = tl + 46                                                       # machine à café
+    C.points["machine_cafe"] = {"x": mx, "y": tt - 2, "sol": tb + 12}    # niveau 10 : Camille y prend un café
     d.rectangle([mx - 6, tt + 4, mx + 6, tb - 6], fill=(24, 24, 26), outline=(8, 8, 10))
     d.rectangle([mx - 6, tt - 8, mx + 6, tt + 4], fill=(36, 36, 40), outline=(8, 8, 10))
     d.rectangle([mx - 3, tt - 5, mx + 1, tt - 2], fill=(220, 60, 50))
@@ -651,6 +652,9 @@ add(0, sas)
 for box in [(1192, 1207, 101, 147), (1234, 1265, 101, 147), (1294, 1322, 101, 147),
             (1350, 1365, 101, 147), (1192, 1207, 250, 299), (1234, 1250, 250, 299)]:
     add(R(*box)[3], shelf3d, R(*box), 24, "x")
+# niveau 10 : rayonnages d'archives que le jeu vide peu à peu ([l, t, r, b, hauteur] en px de carte)
+C.points["rayonnages"] = [R(*box) + [24] for box in [(1192, 1207, 101, 147), (1234, 1265, 101, 147),
+                          (1294, 1322, 101, 147), (1350, 1365, 101, 147), (1192, 1207, 250, 299), (1234, 1250, 250, 299)]]
 
 
 def cartons():

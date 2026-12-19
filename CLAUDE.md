@@ -85,6 +85,12 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
     la mèche déroulée du coup est tracée par le jeu dans les mêmes couleurs.
   - `lunettes_noires.py` (niveau 8) : portraits de Jean-Michel et Michel avec lunettes de soleil (texte posé sur chaque case)
     -> `collegue01_portraits_lunettes.png`, `collegue13_portraits_lunettes.png`, + `etoile_lunettes.png` (étoile animée par le CSS).
+  - `colosse03.py` (niveau 10) : Adelson en colosse, extrait à ~60 px de la planche de Camille par `outils/extraire_colosse.py`
+    (réduction BOX + k-means 22 couleurs, halo gris retiré par remplissage depuis le fond), rendu en 48x64 puis agrandi x2 :
+    `colosse03_sheet.png` (marche, cadres 96x128, pieds (48, 122)) et `colosse03_porte.png` (bras levés redessinés par
+    script, pile sur la tête ; ancrage de la pile dans `colosse03.json`). `colosse03_portraits.py` : colere seul.
+  - `archives.py` (niveau 10) : brassée d'archives et tas en 5 stades (0,8 à 2 m) -> `archives_sprites.png` +
+    `jeu/donnees/archives.js` (rectangles, ancres et demi-axes de l'empreinte du tas, données du colosse, main de Camille).
   - `effets.py` : effets partagés (zZ animé 16x16, glyphe zZ des portraits).
   - `enfants.py` : gamins de la cour de récré (niveau 1) : profil regard à gauche, 2 poses (accoudé,
     bras levé), 3 palettes ; `enfants.png` = 3 lignes x 2 colonnes de cadres 48x64.
@@ -165,6 +171,12 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
     fuient sur les points libres de l'étage (`calculerPoints()`, `planifier()`), fouet en 8 directions qui touche entre 1,20 et
     1,80 m à ± 30°, escalier muré pendant le jeu, vue élargie ; montants qui arrivent, bilan) ; textes dans `textes_niveau9.js` ;
     `?depuis=libre|monter|jeu|ranger|bureau|fin`, `?vite=4`, `?ca=N&amb=N`. Jean-Michel occupe le poste étage 11.7.
+  - `niveau10.html` + `niveau10.js` (+ `niveau10.css`, qui complète `niveau8.css`) : niveau 10 commun, Adelson et Camille
+    (tremblements toutes les 8 s, vignette « vue en coupe » de la charpente dessinée au canevas, gros plans du calcul qui ne
+    converge pas et du logiciel de calcul (glisser-déposer appuis, charges, section), Guillaume, café, transformation, colosse
+    (6 m/s, empreinte 10 x 9 px, vue élargie) et tas d'archives qui bloque l'étage (`murerTas`), rayonnages du garage qui se
+    vident (points `rayonnages` et `machine_cafe` de `maps/rdc_map.py`)) ; textes dans `textes_niveau10.js` ;
+    `?depuis=libre|calcul|logiciel|guillaume|pause|cafe|reveil|archives|depot4|depot5|retour|fin`, `?vite=4`, `?ca=N&amb=N`.
   - `intro.html` + `intro.js` : scène d'introduction (non jouable, page à part) ; textes dans
     `textes_intro.js` ; bureaux des collègues (`BUREAUX`, cf. `docs/conception.md` § 2) ; chemins
     calculés par A* sur la grille de collision ; `?depuis=ecran|carte|reunion|depart` et `?vite=4` pour tester.
