@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#000000">
+<title>Jeu bureau : niveau 11 (Marc et Arnaud)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&display=swap">
+<link rel="stylesheet" href="jeu.css">
+<link rel="stylesheet" href="niveau1.css">
+<link rel="stylesheet" href="niveau2.css">
+<link rel="stylesheet" href="niveau4.css">
+<link rel="stylesheet" href="niveau8.css">
+<link rel="stylesheet" href="niveau11.css">
+</head>
+<body class="niveau">
+<div id="jeu">
+<canvas id="ecran"></canvas>
+
+<!-- scores (points) : apparaissent à chaque changement, puis remontent et disparaissent -->
+<div id="jauges">
+  <div class="jauge" id="j-ca"><span class="nom">Chiffre d'affaires</span><b class="val"></b><em class="delta"></em></div>
+  <div class="jauge" id="j-amb"><span class="nom">Ambiance</span><b class="val"></b><em class="delta"></em></div>
+</div>
+<div id="aide">ZQSD / flèches : bouger · E : parler</div>
+<div id="aide-jeu"></div>
+<div id="consigne"></div>
+<!-- bagarre : compte à rebours, personnage joué, barre de vie du boss, combo -->
+<div id="chrono"></div>
+<div id="tour"><span class="nom"></span><i class="jauge-tour"><b></b></i></div>
+<div id="vie"><span></span><i><b></b></i></div>
+<div id="combo"></div>
+<div id="bulle"></div>
+<div id="bulles"></div>
+<!-- appel entrant (téléphone de Marc) -->
+<div id="appel" hidden>
+  <span class="tel">📞</span>
+  <div><small></small><b></b><em></em></div>
+</div>
+<!-- cris (super pouvoirs), relais, cartons -->
+<div id="cri"></div>
+<div id="relais"></div>
+
+<!-- dialogue long : jeu en pause, bandeau en bas -->
+<div id="dialogue">
+  <div id="dlg-pause">❚❚ PAUSE</div>
+  <div id="dlg-gauche" class="dlg-portrait"></div>
+  <div id="dlg-droite" class="dlg-portrait"></div>
+  <div id="dlg-bandeau">
+    <div id="dlg-nom"></div>
+    <p id="dlg-texte"></p>
+    <div id="dlg-commandes">
+      <button id="dlg-prec" aria-label="Réplique précédente">◀</button>
+      <span id="dlg-num"></span>
+      <button id="dlg-suiv" aria-label="Réplique suivante">▶</button>
+      <button id="dlg-fin">Terminer ✕</button>
+    </div>
+  </div>
+</div>
+
+<!-- commandes tactiles : joystick, frapper (en bas à droite), super pouvoir (au-dessus) -->
+<div id="joystick" class="tactile">
+  <div id="manette"></div>
+</div>
+<button id="frapper" class="tactile" aria-label="Frapper"><span>👊</span></button>
+<button id="pouvoir" class="tactile" aria-label="Super pouvoir (une fois par relais)"><span id="pouvoir-icone">📢</span></button>
+
+<div id="fin-niveau" hidden>
+  <p class="titre"></p>
+  <p class="score"></p>
+  <button id="rejouer">Rejouer ↺</button>
+</div>
+</div>
+
+<script src="donnees/persos.js"></script>
+<script src="textes_niveau11.js"></script>
+<script src="donnees/rdc.js"></script>
+<script src="donnees/saint_aaron.js"></script>
+<script src="donnees/agents.js"></script>
+<script src="donnees/fouet.js"></script>
+<script src="donnees/ouvriers.js"></script>
+<script src="donnees/boss_crd.js"></script>
+<script src="niveau11.js"></script>
+</body>
+</html>

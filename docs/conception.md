@@ -15,8 +15,8 @@ quêtes. Durée visée : 30 à 45 min.
 - **Fil conducteur** : Arnaud, le responsable, passe un savon à toute l'équipe car les résultats ne
   sont pas bons. Il supprime les congés supplémentaires de tout le monde (les « jours MM »), donne la
   journée pour tout remettre en ordre et part sur chantier ; il revient à 17h30.
-- **Relais de personnages** : **13 niveaux** (14 au départ ; le niveau 8 est commun à Jean-Michel et Michel
-  depuis le 2026-12-18), un par collègue, **ordre imposé** ; le joueur incarne
+- **Relais de personnages** : **11 niveaux** (14 au départ ; niveaux communs : 8 Jean-Michel et Michel depuis le
+  2026-12-18, 10 Adelson et Camille, 11 Marc et Arnaud depuis le 2026-12-19), un par collègue, **ordre imposé** ; le joueur incarne
   le collègue du niveau, avec une mission principale et un super pouvoir.
 - **Guillaume** n'a pas de niveau : **rôle transverse**, il guide les autres à travers leurs missions.
 - **Horloge** : un niveau par demi-heure, de 8h30 à 17h00 (pause déjeuner entre 11h30 et 14h00) ;
@@ -71,15 +71,14 @@ Scène écrite (`jeu/intro.html`, textes dans `jeu/textes_intro.js`, scénario d
 | 8 | 14h00 | Jean-Michel et Michel | entrée, accueil, étage, bureau d'Arnaud, salle de pause | « Agents infiltrés » : Jean-Michel pose ses dossiers sur 6 bureaux sans être vu ; Michel pirate le PC d'Arnaud pour rendre les jours MM | écrit (voir ci-dessous) : cônes de vision de 75° qui balaient 180° ; dossier posé CA +3, vu ambiance -2 ; mot de passe, post-it, jours MM (CA et ambiance + max(7 - abs(n - 7), -5)) | « Voilà voilà » (🗣️, une seule fois) : le collègue le plus proche s'endort 5 s |
 | 9 | 15h00 | Christina | accueil, meuble de l'entrée, étage | « Du Beurre dans les Épinards » : un mois de retard sur la facturation ; faire faire la facturation à Guillaume, Camille, Alexandre et Jean-Michel | écrit (voir ci-dessous) : 60 s de poursuite à l'étage, fouet à 1,50 m environ ; touché CA +7, ambiance -1 | Fouet (toutes les 2 s) : le collègue touché est convaincu et retourne faire sa facturation |
 | 10 | 15h30 | Adelson et Camille | étage, logiciel de calcul, salle de pause, garage | « Les Bricoleurs du Dimanche » : la charpente de l'étage s'effondre (calcul d'Alexandre à 637 %) ; Camille réveille Adelson avec un café, Adelson devenu colosse étaie avec les archives du garage | écrit (voir ci-dessous) : modèle à compléter au logiciel (9 dépôts, erreur CA -1), puis 5 allers-retours du colosse (CA +10 et ambiance +10 à la fin, bonus de temps, collègue bousculé ambiance -1) | « GRAAAH ! » (💪) : les collègues à moins de 3 m s'écartent et se figent 2 s, recharge 8 s |
-| 11 | 16h30 | Marc | écran de mails | Démolir les mails en retard, les relances et les appels client | shoot'em up vertical | Chrystelle vient en renfort |
-| 12 | 17h00 | Arnaud | extérieur : chantier | Engueuler les ouvriers qui n'avancent pas | à définir | à définir |
+| 11 | 16h30 | Marc et Arnaud | RDC (bureau de Marc, accueil), chantier de Saint-Aaron (plateau béton) | « Imposer le Respect » (dernier niveau) : les équipes du chantier d'Arnaud se rebellent ; Marc, flatté, vient l'aider à « les mater » | écrit (voir ci-dessous) : bagarre de 100 s en relais Arnaud / Marc toutes les 20 s, salves de 8 ouvriers, 2 coups par ouvrier (+2 CA, +2 ambiance ; coup reçu -1 / -1), puis boss intérimaire CRD (40 coups, relais 10 s, CA +10 et ambiance +10) | Marc : coup de gueule (📢, 3 ouvriers au travail) ; Arnaud : menaces (☝️, un coup à 4 ouvriers) ; une fois par relais |
 
 **Débriefing (17h30)** : Arnaud revient au bureau ; débriefing de chaque personnage selon son score,
 score total, scène de fin selon le score.
 
 Fils qui relient les niveaux : le chantier du Rosais (niveaux 4 et 7) ; Adelson endormi (niveaux 6
 et 8, pose « endormi debout » déjà dessinée) ; Florent et ses questions (niveaux 5 et 10) ;
-Chrystelle (niveaux 3 et 11) ; les jours MM (introduction et niveau 8) ; la 2CV cabossée (niveaux 8 et 10) ;
+Chrystelle (niveaux 3 et 11) ; Christina et son fouet (niveaux 9 et 11) ; les jours MM (introduction et niveau 8) ; la 2CV cabossée (niveaux 8 et 10) ;
 le tas d'archives du niveau 10, gardé jusqu'au débriefing de 17h30.
 
 Propositions de Claude pour les cases « à définir » (non retenues) :
@@ -395,6 +394,39 @@ Scénario de Camille, trame et suggestions validées le 2026-12-19 (document de 
    plus grand), `sprites/archives.py` (brassée, tas en 5 stades, main de Camille pour la tasse). Les rayonnages du
    garage et la machine à café sont exportés en points par `maps/rdc_map.py` ; l'écran de calcul et la vignette sont
    dessinés par le jeu. Jean-Michel au poste provisoire 11.7, Michel absent.
+
+**Niveau 11, Marc et Arnaud (16h30, « Imposer le Respect »), dernier niveau** : `jeu/niveau11.html`, textes dans
+`jeu/textes_niveau11.js`. Niveau commun : il remplace les anciens niveaux 11 (Marc) et 12 (Arnaud) ; le jeu passe à
+11 niveaux. Scénario de Camille, trame, dialogues et suggestions validés le 2026-12-19 (document de conception du niveau).
+
+1. Horloge à 16h30 et titre. Bureau de Marc : appel d'Arnaud, paniqué (chantier de Saint-Aaron, les équipes se
+   rebellent) ; Marc refuse (il a le Rosais), puis cède quand Arnaud le dit « fort, charismatique, beau ».
+2. RDC libre : bulles de Marc en marchant (« Fort. », « Charismatique. », « Beau. »), des collègues du bas, de la 2CV
+   cabossée ; escalier refusé. Porte d'entrée sans avoir parlé à Chrystelle : « Je n'ai même pas dit un mot à
+   Chrystelle… ». Chrystelle (à 1,5 m ou en la touchant) : scène rose et cœurs comme au niveau 3, Marc
+   mélodramatique, « sois prudent » ; ambiance +2. Marc part par la porte d'entrée.
+3. Carton « Chantier de Saint-Aaron, 16h50 » ; écran noir, onomatopées de bagarre ; dialogue Marc / Arnaud (« Les
+   mater. »). Arnaud remet le courant : la lumière revient en clignotant sur 8 ouvriers. Affiche « Mortal Chantier :
+   St Aaron » (fournie par Camille, pixellisée, parodie « ECB ») qui tourne en grossissant, comme au niveau 7.
+4. Bagarre de 100 s sur le plateau béton de Saint-Aaron (`maps/saint_aaron_map.py` : 2 files de poteaux, noyau
+   d'escalier, trémie du sous-sol avec néon rose « SOUS-SOL ») : **Arnaud commence**, relais toutes les 20 s ; joystick,
+   bouton 👊 (Espace) et super pouvoir au-dessus (C), une fois par relais. Salves de 8 ouvriers (escalier du noyau et
+   trémie du sous-sol) ; 2 coups par ouvrier ; un ouvrier maté sur 3 reste assommé au sol, les autres vont travailler
+   (2 au plus par poste, sinon ils partent travailler ailleurs) ; +2 CA et +2 ambiance par ouvrier maté par le
+   personnage joué, -1 et -1 par coup reçu ; l'autre se bat seul sans marquer ni perdre de points. Compteur de combo
+   (sans effet sur les scores). Marc : coup de gueule (3 ouvriers au travail) ; Arnaud : menaces tour à tour (alcool
+   interdit ; Christina et son fouet, qui passe 2 s au bord de l'écran ; strip-teaseuses du sous-sol, le néon s'éteint),
+   un coup à 4 ouvriers au plus. Bulles plus petites pendant la bagarre.
+5. Boss : l'intérimaire de chez CRD (taille du colosse du niveau 10, « CRD » dans le dos), les autres retournent au
+   travail et l'encouragent ; 40 coups, barre de vie en haut, relais toutes les 10 s ; garde après 5 coups, frappe au
+   sol (cercle de 2 m) ; un super pouvoir lui retire 3 points. Assommé : CA +10, ambiance +10.
+6. Fin : lumière orangée de fin de journée, le chantier repart, Arnaud remercie Marc ; ils repartent côte à côte vers
+   le bureau (débriefing de 17h30) ; bilan (ouvriers matés par chacun, assommés, coups reçus, meilleur combo, temps du boss).
+
+   Sprites : `sprites/ouvriers.py` (3 ouvriers, casques orange, jaune et blanc, extraits de la planche de Camille par
+   `outils/extraire_ouvriers.py` : marche, coup, travail, assommé), `sprites/boss_crd.py` (boss 2 fois plus grand :
+   marche, coup, garde, assommé), `sprites/affiche_niveau11.py` (affiche, `outils/pixeliser_affiche11.py`). Christina
+   et son fouet reprennent `sprites/fouet.py`. Images de Camille jamais versionnées.
 
 ### Scores
 
