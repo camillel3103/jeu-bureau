@@ -1,0 +1,5 @@
+// Généré par sprites/archives.py : ne pas modifier à la main.
+// rects : atlas archives_sprites.png ; ancres : milieu du bas de l'empreinte du tas (px de l'image) ;
+// rayons : demi-axes de l'empreinte au sol ; colosse : cadre, pieds et ancrage de la pile (colosse03.json) ;
+// mains[14][dir][colonne] : bas de la main de Camille (tasse), marche.
+window.ARCHIVES = {"rects":{"brassee":[0,0,80,84],"tas_1":[82,0,75,49],"tas_2":[159,0,94,59],"tas_3":[255,0,114,94],"tas_4":[371,0,133,111],"tas_5":[506,0,152,121]},"ancres":{"tas_1":[37,43],"tas_2":[47,53],"tas_3":[57,88],"tas_4":[66,105],"tas_5":[76,115]},"rayons":{"tas_1":[25,14],"tas_2":[35,19],"tas_3":[45,25],"tas_4":[54,30],"tas_5":[64,35]},"colosse":{"cadre":[96,128],"pied":[48,122],"pile":{"face":[[48,4],[48,4],[48,4]],"gauche":[[48,4],[48,4],[48,4]],"droite":[[48,4],[48,4],[48,4]],"dos":[[48,4],[48,4],[48,4]]}},"mains":{"14":{"bas":[[12,48],[12,49],[12,48]],"gauche":[[22,47],[21,49],[21,49]],"droite":[[25,47],[26,49],[26,49]],"haut":[[34,48],[34,48],[34,49]]}}};

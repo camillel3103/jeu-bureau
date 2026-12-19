@@ -101,6 +101,17 @@ Entrée). Fin en salle de pause (disque sur la table : bière). Sprites : `sprit
 Textes : `textes_niveau8.js`. Tests : `?depuis=accueil|libre|jeu|michel|camille|mdp|suite|ruee|pause|fin`,
 `?vite=4`, `?debug=1`, `?tactile=1`, `?ca=N&amb=N`.
 
+## Niveau 10 : Adelson et Camille
+
+`niveau10.html` (même dossier) : 15h30, « Les Bricoleurs du Dimanche », niveau commun. Camille : l'étage tremble
+toutes les 8 s ; milieu de l'étage, puis logiciel de calcul (glisser les outils de la barre de droite sur la
+charpente au doigt ou à la souris, puis Calculer) ; Guillaume ; café en salle de pause (disque sur la machine) ;
+disque sur le bureau d'Adelson. Adelson en colosse : 5 allers-retours entre les rayonnages du garage et le tas
+au milieu de l'étage (disques) ; 💪, C ou Espace : « GRAAAH ! » (recharge 8 s). Sprites : `sprites/colosse03.py`,
+`sprites/colosse03_portraits.py`, `sprites/archives.py` (`donnees/archives.js`).
+Textes : `textes_niveau10.js`. Tests : `?depuis=libre|calcul|logiciel|guillaume|pause|cafe|reveil|archives|depot4|depot5|retour|fin`,
+`?vite=4`, `?debug=1`, `?tactile=1`, `?ca=N&amb=N`.
+
 ## Scène d'introduction
 
 `intro.html` (même dossier) : scène non jouable de 8h00 (horloge, écran d'Arnaud, réunion à

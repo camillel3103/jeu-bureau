@@ -1,0 +1,28 @@
+/* Niveau 10 (Adelson et Camille) : complète jeu.css, niveau1.css, niveau2.css, niveau4.css et niveau8.css. */
+
+/* le compteur des archives sur une ligne, sous le chronomètre */
+#compteur { white-space: nowrap; top: calc(126px + env(safe-area-inset-top)); }
+
+/* super pouvoir « GRAAAH ! » : recharge de 8 s affichée par un arc qui se remplit */
+#pouvoir { overflow: hidden; }
+#pouvoir-charge {
+  position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  background: conic-gradient(rgba(0, 0, 0, .55) var(--reste, 0%), transparent 0);
+}
+#pouvoir.recharge { border-color: #6a6f80; }
+
+/* GLOU GLOU GLOU, GRAAAAH ! : le cri du niveau 8, en vert pour le café et le colosse */
+#cri.glou { color: #d8b48a; text-shadow: 3px 3px 0 #3a2210, -2px -2px 0 #3a2210, 2px -2px 0 #3a2210, -2px 2px 0 #3a2210; }
+#cri.graaah { color: #9dff6a; font-size: 46px; }
+
+/* portrait du colosse : 1,25 fois plus grand, il déborde du bandeau */
+.dlg-portrait.colosse { bottom: calc(166px + env(safe-area-inset-bottom)); }
+
+/* post-it de la machine à café (texte au bas de l'écran) */
+#texte-ecran.postit { background: #fff27a; border-color: #6a5a10; font-weight: 700; transform: translateX(-50%) rotate(-2deg); }
+
+/* gros plan du logiciel de calcul : pas de commandes de déplacement */
+body.phase-ecran #aide, body.phase-ecran #joystick, body.phase-ecran #pouvoir { display: none !important; }
+
+/* pendant les allers-retours, la consigne passe sous le chronomètre et le compteur */
+body.phase-jeu #consigne { top: calc(166px + env(safe-area-inset-top)); }

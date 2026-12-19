@@ -70,17 +70,17 @@ Scène écrite (`jeu/intro.html`, textes dans `jeu/textes_intro.js`, scénario d
 | 7 | 11h30 | Alexandre K | bureau, route, chantier du Rosais | « Un travail d'équipe » : urgence au Rosais, plus de voiture (Mégane introuvable, Alexandre de mauvaise foi) : partir dans la 2CV d'Arnaud, Guillaume sur le toit | en cours de validation (voir ci-dessous) : 60 s de route qui défile, slalom entre les voitures, choc CA -2, arrivée CA +10 | Banane de Guillaume (🍌) : la voiture de devant part en toupie dans le décor, toutes les 10 s, ambiance +2 |
 | 8 | 14h00 | Jean-Michel et Michel | entrée, accueil, étage, bureau d'Arnaud, salle de pause | « Agents infiltrés » : Jean-Michel pose ses dossiers sur 6 bureaux sans être vu ; Michel pirate le PC d'Arnaud pour rendre les jours MM | écrit (voir ci-dessous) : cônes de vision de 75° qui balaient 180° ; dossier posé CA +3, vu ambiance -2 ; mot de passe, post-it, jours MM (CA et ambiance + max(7 - abs(n - 7), -5)) | « Voilà voilà » (🗣️, une seule fois) : le collègue le plus proche s'endort 5 s |
 | 9 | 15h00 | Christina | bureau | Faire faire la facturation à Camille, Guillaume, Alexandre et Jean-Michel | poursuite dans le bureau, temps imparti | Fouet : le collègue touché est convaincu et retourne faire sa facturation |
-| 10 | 15h30 | Adelson | bureau | Se débarrasser de Florent, qui le suit partout en posant des questions sur Revit | à définir | à définir |
-| 11 | 16h00 | Camille | à définir | à définir | à définir | à définir |
-| 12 | 16h30 | Marc | écran de mails | Démolir les mails en retard, les relances et les appels client | shoot'em up vertical | Chrystelle vient en renfort |
-| 13 | 17h00 | Arnaud | extérieur : chantier | Engueuler les ouvriers qui n'avancent pas | à définir | à définir |
+| 10 | 15h30 | Adelson et Camille | étage, logiciel de calcul, salle de pause, garage | « Les Bricoleurs du Dimanche » : la charpente de l'étage s'effondre (calcul d'Alexandre à 637 %) ; Camille réveille Adelson avec un café, Adelson devenu colosse étaie avec les archives du garage | écrit (voir ci-dessous) : modèle à compléter au logiciel (9 dépôts, erreur CA -1), puis 5 allers-retours du colosse (CA +10 et ambiance +10 à la fin, bonus de temps, collègue bousculé ambiance -1) | « GRAAAH ! » (💪) : les collègues à moins de 3 m s'écartent et se figent 2 s, recharge 8 s |
+| 11 | 16h30 | Marc | écran de mails | Démolir les mails en retard, les relances et les appels client | shoot'em up vertical | Chrystelle vient en renfort |
+| 12 | 17h00 | Arnaud | extérieur : chantier | Engueuler les ouvriers qui n'avancent pas | à définir | à définir |
 
 **Débriefing (17h30)** : Arnaud revient au bureau ; débriefing de chaque personnage selon son score,
 score total, scène de fin selon le score.
 
 Fils qui relient les niveaux : le chantier du Rosais (niveaux 4 et 7) ; Adelson endormi (niveaux 6
 et 8, pose « endormi debout » déjà dessinée) ; Florent et ses questions (niveaux 5 et 10) ;
-Chrystelle (niveaux 3 et 12) ; les jours MM (introduction et niveau 13).
+Chrystelle (niveaux 3 et 11) ; les jours MM (introduction et niveau 8) ; la 2CV cabossée (niveaux 8 et 10) ;
+le tas d'archives du niveau 10, gardé jusqu'au débriefing de 17h30.
 
 Propositions de Claude pour les cases « à définir » (non retenues) :
 
@@ -332,6 +332,46 @@ Michel, 16h30) ; scénario de Camille du 2026-12-18 ; trame, dialogues, règles 
    `sprites/jaquette1.py` et `jaquette2.py` (jaquettes pixellisées par `outils/pixeliser_affiche.py`, marques
    remplacées par la parodie « ECB » ; images d'origine jamais versionnées).
 
+**Niveau 10, Adelson et Camille (15h30, « Les Bricoleurs du Dimanche »)** : `jeu/niveau10.html`, textes dans
+`jeu/textes_niveau10.js`. Niveau commun : il absorbe l'ancien niveau 11 de Camille (le jeu passe à 12 niveaux,
+Marc 16h30 et Arnaud 17h00 inchangés) ; l'ancienne mission d'Adelson (fuir Florent) devient un clin d'œil.
+Scénario de Camille, trame et suggestions validées le 2026-12-19 (document de conception du niveau).
+
+1. Horloge à 15h30 et titre. Gros plan de l'écran de Camille : le calcul compliqué ne converge pas
+   (« Itération 4 237… »). Dialogue de Camille seul ; premier tremblement : tout l'étage tremble 2 s, puis toutes les
+   8 s jusqu'au 5e dépôt (bulle d'un collègue proche ; pendant un dialogue, la scène tremble, pas le bandeau).
+   Vignette « vue en coupe » de la charpente (d'après l'élévation fournie par Camille) en haut à droite : elle
+   fléchit à chaque tremblement, le tas d'archives y monte.
+2. Milieu de l'étage (centre du pôle structure, entre 12.6 et 13.7) : vignette en grand, diagonale flambée,
+   poussière et gravats ; « Un ingénieur ne panique pas. Un ingénieur vérifie. »
+3. Logiciel de calcul (Robot Structural Analysis, vrai nom ; fichier « Charpente_renforts_Alexandre.rtd ») :
+   glisser 2 appuis, 6 charges (G, neige, vent sur chaque arbalétrier) et la section (L 40x40x4, seule section de
+   la bibliothèque d'Alexandre), puis Calculer. Trop tôt : message détaillé (modèle instable, aucun cas de charge,
+   cas de charge incomplets, barres sans section), CA -1 ; compteur « Appuis · Charges · Section » ; après 2 erreurs,
+   les cibles vides clignotent. Résultat : taux de travail 637 %, arbalétriers en rouge, déformée exagérée.
+4. Guillaume (porte fermée, froid, flocons) : la « nouvelle ressource », le « breuvage approprié ».
+5. Salle de pause : post-it d'Arnaud sur la machine (« NE PAS DONNER DE CAFÉ À ADELSON ») ; Camille (qui déteste
+   le café) prend une tasse et comprend : Adelson.
+6. Bureau d'Adelson (9.7) : il dort ; Camille pose le café ; GLOU GLOU GLOU, éclair vert, il grandit jusqu'à
+   2 fois sa taille (sans devenir vert), « GRAAAAH ! », dialogue en homme des cavernes. Carton « 16h00 ».
+7. On prend le colosse (6 m/s, empreinte 1,5 fois, vue élargie à ~9 m) : 5 allers-retours entre les rayonnages du
+   garage (ils se vident) et le tas au milieu de l'étage (5 stades de 0,8 à 2 m, qui bloquent le passage) ; prise
+   et dépôt : disque, geste de 0,6 s ; brassée sur la tête. Chargé, il avance 2 fois moins vite pendant les
+   tremblements. Un collègue sur son chemin est bousculé (tourne, tombe 1 s ; ambiance -1 une fois par collègue et
+   par aller-retour) ; Florent le suit avec Revit et l'attend en haut de l'escalier. Bulles au premier passage
+   devant chaque collègue. 4e dépôt : Alexandre et la charge d'exploitation ; pensée de Camille : « 2,5 kN/m² en
+   bureaux… des archives, c'est plutôt 7,5. » (EC1, catégories B et E1).
+8. 5e dépôt : la charpente tient (vignette en grand, elle se redresse), plus de tremblement ; CA +10 et ambiance
+   +10 ; bonus de temps (65 s : CA +6, 80 s : CA +3 ; meilleur temps mesuré ~55 s) ; Adelson se dégonfle et
+   retourne dormir. Camille retourne à son poste ; bilan (erreurs du modèle, temps, collègues bousculés).
+   **Le tas d'archives reste jusqu'au débriefing de 17h30**, comme la 2CV cabossée et sa flaque d'huile.
+
+   Sprites : `sprites/colosse03.py` (colosse : marche et bras levés, extrait à ~60 px de la planche de Camille par
+   `outils/extraire_colosse.py` puis agrandi x2), `sprites/colosse03_portraits.py` (colere seul, affiché 1,25 fois
+   plus grand), `sprites/archives.py` (brassée, tas en 5 stades, main de Camille pour la tasse). Les rayonnages du
+   garage et la machine à café sont exportés en points par `maps/rdc_map.py` ; l'écran de calcul et la vignette sont
+   dessinés par le jeu. Jean-Michel au poste provisoire 11.7, Michel absent.
+
 ### Scores
 
 Deux scores seulement, en **points sans borne, à faire monter le plus haut possible** (plus de
@@ -398,7 +438,7 @@ Un moteur commun en vue de dessus sur les cartes RDC/étage pour les niveaux au 
 
 Lyra (chienne de Chrystelle, faite : `sprites/lyra.py`, marche 4 directions et crocs, portraits `lyra_portraits.py`), appareil photo d'Héléna (fait : `sprites/appareil_photo.py`), enfants de la cour de récré (faits : `sprites/enfants.py`, 3 enfants de profil, 2 poses), deux anciens collègues (appels : portrait ; Vincent fait : `sprites/ancien01_portraits.py`, 3 expressions de référence ; Sébastien fait : `sprites/ancien02_portraits.py`, 6 expressions, planche 4 vues gardée pour plus tard), souvenirs du niveau 5 (faits : `sprites/souvenirs.py`, photos pixellisées par `sprites/outils/pixeliser_photo.py`),
 ouvriers du chantier, 2CV et voitures vues de dessus, décors extérieurs (appartements
-du Rosais faits : `maps/rosais_map.py` ; chantier du niveau 6 fait et validé : `maps/chantier_map.py` ; route et arrivée au Rosais faites : `maps/route_map.py` ; 2CV cabossée, jaquettes du niveau 8 : `sprites/agents.py`, `sprites/jaquette1.py`, `jaquette2.py` ; cour de récré).
+du Rosais faits : `maps/rosais_map.py` ; chantier du niveau 6 fait et validé : `maps/chantier_map.py` ; route et arrivée au Rosais faites : `maps/route_map.py` ; 2CV cabossée, jaquettes du niveau 8 : `sprites/agents.py`, `sprites/jaquette1.py`, `jaquette2.py` ; colosse, archives du niveau 10 : `sprites/colosse03.py`, `sprites/archives.py` ; cour de récré).
 
 ### Pistes antérieures (non retenues comme fil conducteur)
 
