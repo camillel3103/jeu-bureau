@@ -455,9 +455,9 @@ Trame validée par Camille dans le document de la scène ; page `jeu/fin.html`, 
    Guillaume avant Adelson ; Adelson endormi (« … Pardon ? ») ; Marc « beau, fort et charismatique » (« Ça, c'est vrai »).
 4. Arnaud va voir les chiffres à son bureau : fichier « Bilan_17h30.xls », compteurs CA et ambiance (scores
    cumulés), « Quoi ?? », « Mais quelle bande de… de… GÉNIES ! ».
-5. « Réunion générale… en salle de pause ! » : tournée, Adelson somnambule, pack vide (« On n'a rien vu »),
+5. « Réunion générale… en salle de pause ! » : tournée, Adelson somnambule, pack vide (Michel),
    Arnaud va chercher des bières au garage : « Ma 2CV ?!?! » puis « AAAAAAAAHHHH !!!! ».
-6. Dézoom pendant le cri (échos, rotation jusqu'au nord en haut, marqueur sur le bureau) : carte du jeu ->
+6. Dézoom pendant le cri (échos et ondes partis d'Arnaud, rotation jusqu'au nord en haut, marqueur sur le bureau) : carte du jeu ->
    6 captures satellite pixellisées -> Bretagne redessinée d'après Natural Earth (domaine public).
    Mention « Images satellite © Google » affichée tant qu'une capture est visible (règles Google).
 7. Générique sur la carte : « ECB - Une journée ordinaire », « Une création originale de Studio Lemoine », « Avec : »,

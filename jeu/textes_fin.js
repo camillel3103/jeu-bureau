@@ -86,7 +86,6 @@ window.TEXTES_FIN = {
   bulles_pause: [[7, "Ouaiiis !"], [5, "Santé !"], [11, "Ouaiiis !"], [4, "Santé !"], [10, "Ouaiiis !"]],
   pack_fini: [13, "Euh… le pack de ce midi, il est fini."],
   reserve: "Pas de souci, j'ai une réserve au garage !",
-  rien_vu: [[8, "…"], [1, "On n'a rien vu."], [13, "On n'a rien vu."]],
 
   // garage
   ma_2cv: "Ma 2CV ?!?!",

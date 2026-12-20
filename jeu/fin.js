@@ -889,6 +889,7 @@
     dz.z1 = Math.max(ecran.width / 360000, ecran.width / (2 * Math.min(dz.c1[0] - bx0, bx1 - dz.c1[0])) * 1.02,
       ecran.height / (2 * Math.min(dz.c1[1] - by0, by1 - dz.c1[1])) * 1.02);
     dz.tete = versMonde(arnaud.x, arnaud.y - 60);
+    dz.arnaud = versMonde(arnaud.x, arnaud.y - 30);              // centre des ondes du cri
     Object.assign(dz, { u: 0, z: dz.z0, phi: Math.PI, c: dz.c0.slice(), echos: [], prochainEcho: 0, sombre: 0, cri: 1,
       criAlpha: 1, marqueur: 0, jeu: 1, actif: true });
   }
@@ -968,19 +969,20 @@
       ctx.fillStyle = "#e0262b"; ctx.fillRect(Math.round(bx - s / 2), Math.round(by - s / 2), s, s);
       ctx.globalAlpha = 1;
     }
-    // échos du cri : un « AAAH ! » de plus en plus petit qui s'éloigne, avec une onde
+    // échos du cri : un « AAAH ! » de plus en plus petit qui s'éloigne, avec une onde partie d'Arnaud
+    const [ox, oy] = versEcran(dz.arnaud || [0, 0]);
     for (let i = dz.echos.length - 1; i >= 0; i--) {
       const e = dz.echos[i], t = temps - e.t0;
       if (t > 1.4) { dz.echos.splice(i, 1); continue; }
       const al = 1 - t / 1.4, r = (24 + t * 150) * dpr, ang = e.n * 2.4 - 0.6;
       ctx.globalAlpha = al * 0.5;
       ctx.strokeStyle = "#fff2d0"; ctx.lineWidth = 2 * dpr;
-      ctx.beginPath(); ctx.arc(bx, by, r, 0, 7); ctx.stroke();
+      ctx.beginPath(); ctx.arc(ox, oy, r, 0, 7); ctx.stroke();
       ctx.globalAlpha = al;
       const taille = Math.max(9, 18 - e.n * 0.9) * dpr;
       ctx.font = `700 ${Math.round(taille)}px "Pixelify Sans", system-ui, sans-serif`;
       ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      const x = bx + Math.cos(ang) * r, y = by + Math.sin(ang) * r;
+      const x = ox + Math.cos(ang) * r, y = oy + Math.sin(ang) * r;
       ctx.lineWidth = 3 * dpr; ctx.strokeStyle = "#20140c"; ctx.strokeText(T.echo, x, y);
       ctx.fillStyle = "#fff2d0"; ctx.fillText(T.echo, x, y);
     }
@@ -1237,8 +1239,6 @@
     if (noir > 0) { cam.saut = true; majCamera(0); await fondre(0, 0.6); }
     ar.vitesse = 1.4;                                               // pressé d'aller chercher les bières
     const trajet = marcher(ar, libre(...DEVANT_2CV), { dirFin: "droite" }).then(() => { ar.vitesse = 1; });
-    await attendre(0.8);
-    for (const [n, texte] of T.rien_vu) { dire(acteur(n), texte, 2, "petite"); await attendre(0.7); }
     await trajet;
     await attendre(0.5);
     // « Ma 2CV ?!?! » : cri, vignette du portrait surpris
