@@ -41,7 +41,9 @@
   const EXPR = ["neutre", "peur", "surprise", "colere", "pleurs", "joie", "dormir"];
   const DUREE_LIGNE = 1.2;           // s pour écrire une ligne du bandeau (comme jeu.js)
   const M = 64;                      // 1 m en px de carte
-  const ADELSON = 3, ARNAUD = 15;
+  const ADELSON = 3, ARNAUD = 15, CHRYSTELLE = 9;
+  const LYRA = 16;                   // Lyra, la chienne de Chrystelle (niveau 3), acteur à part
+  const LY_W = 40, LY_H = 36, LY_PX = 20, LY_PY = 33;   // cadre de Lyra (sprites/lyra.py)
 
   // ---------------- lieux (px de carte RDC ; cases « ligne.colonne » de maps/rdc_grille.png) ----------------
   // Collègue n° -> [niveau, case ou point]. Jean-Michel occupe le poste provisoire de l'étage (11.7) depuis le
@@ -57,6 +59,9 @@
     [1308, [3, 5, 9, 4, 14]],
   ];
   const ARNAUD_REUNION = [244, 1390];               // case 22.4, de dos
+  const LYRA_BUREAU = [420, 1316];                  // à gauche de Chrystelle (21.7), comme au niveau 3
+  const LYRA_REUNION = [292, 1338];                 // devant Chrystelle, face à Arnaud
+  const LYRA_PAUSE = [446, 690];                    // entre les chaises de Chrystelle et Christina
   const ARNAUD_BUREAU = [96, 992];
   const DEHORS = [166, 2010];                       // trottoir, sous la porte d'entrée
   const DANS_ENTREE = [190, 1880];                  // juste passé la porte : il renifle
@@ -302,7 +307,8 @@
     else exprDroite[r.qui] = r.expr;
     ui.D.classList.toggle("vide", !droite);
     if (droite) {
-      portraitStyle(ui.D, portraits[droite - 1], colExpr(exprDroite[droite] || "neutre"), k);
+      const im = droite === LYRA ? invites[T.invites.findIndex((v) => v.nom === "Lyra")] : portraits[droite - 1];
+      portraitStyle(ui.D, im, colExpr(exprDroite[droite] || "neutre"), k);
       ui.D.classList.toggle("sans-miroir", droite === 12);
       dlgDroite = droite;
     }
@@ -353,6 +359,7 @@
       if (avant) avant(r);
       await replique(r);
       if (apres) apres(r);
+      if (r.apres && r.apres.attente) await attendre(r.apres.attente);
     }
   }
 
@@ -388,7 +395,7 @@
       const ex = (a.x - cam.x) * k, w = a.elBulle.offsetWidth;
       const x = Math.max(w / 2 + 4, Math.min(largeur - w / 2 - 4, ex));
       a.elBulle.style.left = `${x}px`;
-      a.elBulle.style.top = `${Math.max(a.elBulle.offsetHeight + 16, (a.y - 58 - cam.y) * k)}px`;
+      a.elBulle.style.top = `${Math.max(a.elBulle.offsetHeight + 16, (a.y - (a.tete || 58) - cam.y) * k)}px`;
       a.elBulle.style.setProperty("--queue", `${Math.max(8, Math.min(w - 8, w / 2 + ex - x))}px`);
     }
   }
@@ -482,7 +489,7 @@
   const acteur = (num) => acteurs.find((a) => a.num === num);
   const planches = [];
   let imDodo = null, imZz = null, imAction3 = null, dodoZz = [40, -4];
-  let imGarage = null, imAG = null, imDezoom = null;
+  let imGarage = null, imAG = null, imDezoom = null, imLyra = null, imLyraCrocs = null;
   const invites = [];
 
   function placer(num, x, y, dir, visible = true) {
@@ -790,7 +797,19 @@
       if (alea(i * 100 + 90 + k) < f) { ctx.fillStyle = "#9a9ea6"; ctx.fillRect(x, t - h + 2, Math.min(7, rr - 2 - x), b - t - 3); }
     return null;
   }
+  function dessinerLyra(a) {
+    const tr = a.crocs > temps ? (Math.floor(temps * 28) % 2 ? 1 : -1) : 0;
+    const px = Math.round(a.x) - LY_PX + tr, py = Math.round(a.y) - LY_PY;
+    if (a.crocs > temps)                                            // grogne : gueule ouverte
+      ctx.drawImage(imLyraCrocs, (Math.floor(temps * 8) % 2) * LY_W, LIGNES[a.dir] * LY_H, LY_W, LY_H, px, py, LY_W, LY_H);
+    else {
+      const col = a.chemin.length ? CYCLE[Math.floor(a.anim) % 4] : 0;
+      ctx.drawImage(imLyra, col * LY_W, LIGNES[a.dir] * LY_H, LY_W, LY_H, px, py, LY_W, LY_H);
+    }
+    return [px, py, LY_W, LY_H];
+  }
   function dessinerActeur(a) {
+    if (a.num === LYRA) return dessinerLyra(a);
     const tr = a.tremble > 0 ? (Math.floor(temps * 30) % 2 ? 1 : -1) : 0;
     const px = Math.round(a.x) - PIED_X + tr, py = Math.round(a.y) - PIED_Y;
     ctx.globalAlpha = a.alpha;
@@ -1032,8 +1051,11 @@
     Object.assign(ar, { x: dx, y: dy, dir: "haut", visible: true });
     const ad = acteur(ADELSON);
     Object.assign(ad, { somnambule: true, vitesse: 0.55 });
+    const ly = placer(LYRA, ...libre(...LYRA_BUREAU), "droite");
+    Object.assign(ly, { niveau: "rdc", tete: 30, crocs: 0 });
   }
   const place = (num) => {
+    if (num === LYRA) return libre(...LYRA_REUNION);
     for (const [y, nums] of RANGS) {
       const i = nums.indexOf(num);
       if (i >= 0) { const pas = 38, x0 = 288 - (nums.length - 1) * pas / 2; return libre(x0 + i * pas, y); }
@@ -1078,7 +1100,7 @@
     dire(ar, T.cri_reunion, 1.8, "cri");
     await attendre(0.4);
     cam.suit = null; cam.cible = CAM_REUNION;
-    const ordre = { 10: 0.2, 9: 0.4, 6: 0.7, 8: 1.2, 7: 1.4, 13: 1.0, 12: 1.6, 14: 2.1, 1: 2.6, 4: 3.1, 11: 3.6, 5: 4.1, 2: 4.6, 3: 5.4 };
+    const ordre = { 10: 0.2, 9: 0.4, [LYRA]: 0.55, 6: 0.7, 8: 1.2, 7: 1.4, 13: 1.0, 12: 1.6, 14: 2.1, 1: 2.6, 4: 3.1, 11: 3.6, 5: 4.1, 2: 4.6, 3: 5.4 };
     await Promise.all(Object.entries(ordre).map(([n, r]) => venir(acteur(+n), r)));
     await attendre(0.6);
   }
@@ -1090,6 +1112,13 @@
     (e.frissons || []).forEach((n) => { acteur(n).tremble = 1.8; });
     (e.sueur || []).forEach((n) => { acteur(n).sueur = temps + 2.6; });
     if (e.coeurs) { coeursDe = e.coeurs.map(acteur); coeursJusqua = temps + 3.2; }
+    if (e.grogne) {                                                 // Lyra grogne, Arnaud prend peur
+      const ly = acteur(LYRA), ar = acteur(ARNAUD);
+      ly.dir = "bas"; ly.crocs = temps + 2.4;
+      exprDroite[LYRA] = "colere";
+      dire(ly, e.grogne, 2.4);
+      attendre(0.5).then(() => { ar.tremble = 1.6; ar.sueur = temps + 2.4; }).catch(() => {});
+    }
   }
   async function sceneReunion() {
     await repliques(T.reunion, (r) => {
@@ -1171,6 +1200,9 @@
         if (n === ADELSON) Object.assign(a, { somnambule: false, dodo: true });
       });
     }));
+    const ly = acteur(LYRA);
+    ruee.push(attendre(0.5).then(() => { ly.vitesse = 1.5; return marcher(ly, libre(...LYRA_PAUSE), { dirFin: "droite" }); })
+      .then(() => { ly.vitesse = 1; }));
     await attendre(1.2);
     cam.suit = ar;
     await marcher(ar, libre(...ARNAUD_PAUSE), { dirFin: "haut" });
@@ -1195,6 +1227,8 @@
     }
     const ar = acteur(ARNAUD), [x, y] = libre(...ARNAUD_PAUSE);
     Object.assign(ar, { x, y, dir: "haut" });
+    const ly = acteur(LYRA), [lx, ly2] = libre(...LYRA_PAUSE);
+    Object.assign(ly, { x: lx, y: ly2, dir: "droite" });
   }
   async function sceneGarage() {
     plan = "carte";
@@ -1362,7 +1396,7 @@
     PERSOS = window.PERSOS.map((p) => p.prenom);
     const num = (i) => String(i + 1).padStart(2, "0");
     carte = { d: window.NIVEAUX.rdc };
-    const [marches, ports, invs, imC, imO, dodo, zz, dodoJson, action3, garage, ag, dezoom] = await Promise.all([
+    const [marches, ports, invs, imC, imO, dodo, zz, dodoJson, action3, garage, ag, dezoom, lySheet, lyCrocs] = await Promise.all([
       Promise.all(PERSOS.map((_, i) => charger(`${SPRITES}collegue${num(i)}_sheet.png`))),
       Promise.all(PERSOS.map((_, i) => charger(`${SPRITES}collegue${num(i)}_portraits.png`))),
       Promise.all(T.invites.map((v) => charger(SPRITES + v.image))),
@@ -1371,13 +1405,14 @@
       fetch(`${SPRITES}collegue03_dodo.json`).then((r) => r.json()).catch(() => null),
       charger(`${SPRITES}collegue03_action.png`), charger("donnees/rdc_garage_vide.png"),
       charger(`${SPRITES}agents_sprites.png`), charger(`${SPRITES}dezoom.png`),
+      charger(`${SPRITES}lyra_sheet.png`), charger(`${SPRITES}lyra_attaque.png`),
       document.fonts ? Promise.all([document.fonts.load('500 12px "Inter Jeu"'), document.fonts.load('700 12px "Pixelify Sans"')]).catch(() => null) : null,
     ]);
     planches.push(...marches);
     portraits.push(...ports);
     invites.push(...invs);
     Object.assign(carte, { imCarte: imC, imObjets: imO, grille: decoderCollisions(carte.d) });
-    imDodo = dodo; imZz = zz; imAction3 = action3; imGarage = garage; imAG = ag; imDezoom = dezoom;
+    imDodo = dodo; imZz = zz; imAction3 = action3; imGarage = garage; imAG = ag; imDezoom = dezoom; imLyra = lySheet; imLyraCrocs = lyCrocs;
     if (dodoJson && dodoJson.zz) dodoZz = dodoJson.zz;
     window.__fin = { get temps() { return temps; }, acteurs, cam, dz, get plan() { return plan; }, get dlg() { return dlg; },
       chemin, bloque, libre, passer, versMonde };

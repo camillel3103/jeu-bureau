@@ -416,7 +416,8 @@ Trame validée par Camille dans le document de la scène ; page `jeu/fin.html`, 
 1. Horloge 17h30. Marc est déjà à son poste ; Arnaud entre par la porte d'entrée, pensée « odeur d'essence ».
 2. « RÉUNION GÉNÉRALE !! » : tout le monde aux places de l'intro (2CV cabossée, flaque et tas d'archives restés).
 3. Revue : Arnaud interroge chacun dans l'ordre des niveaux ; chacun se justifie par la mission de son niveau
-   (sueur, bulles, frissons après Christina, cœurs après Marc). Alexandre K : « En covoiturage. Avec Guillaume. »
+   (sueur, bulles, frissons après Christina, cœurs après Marc). Lyra est là, devant Chrystelle : elle grogne
+   après la réponse de Chrystelle et Arnaud prend peur (« … Gentil, le chien. Gentil. ») ; elle suit en salle de pause. Alexandre K : « En covoiturage. Avec Guillaume. »
    Guillaume avant Adelson ; Adelson endormi (« … Pardon ? ») ; Marc « beau, fort et charismatique » (« Ça, c'est vrai »).
 4. Arnaud va voir les chiffres à son bureau : fichier « Bilan_17h30.xls », compteurs CA et ambiance (scores
    cumulés), « Quoi ?? », « Mais quelle bande de… de… GÉNIES ! ».
@@ -426,8 +427,8 @@ Trame validée par Camille dans le document de la scène ; page `jeu/fin.html`, 
    6 captures satellite pixellisées -> Bretagne redessinée d'après Natural Earth (domaine public).
    Mention « Images satellite © Google » affichée tant qu'une capture est visible (règles Google).
 7. Générique sur la carte : « ECB - Une journée ordinaire », « Une création originale de Studio Lemoine », « Avec : »,
-   chaque collègue (nom + portrait neutre, Adelson endormi), « avec la participation de » Lyra (enragée), Vincent,
-   Sébastien, « et Arnaud dans le rôle du patron » ; FIN, scores, « Merci d'avoir joué ».
+   chaque collègue (nom + portrait neutre, Adelson endormi), « avec la participation de » Vincent, Sébastien,
+   Lyra (enragée), puis « Arnaud, alias « Le Boss » » ; FIN, scores, « Merci d'avoir joué ».
 8. Après le générique : Alexandre K au garage devant la 2CV, « Je peux expliquer… ».
 
 Non retenues : flaque de Lyra, notation façon bureau de contrôle, 3 fins selon les jauges.

@@ -3,7 +3,7 @@
  * pour la relecture et la validation par les collègues concernés. Trame, dialogues et suggestions validés
  * par Camille le 2026-12-19 (document de conception de la scène finale).
  *
- * Répliques : qui = numéro du collègue (1 à 15, cf. docs/conception.md § 6), expr = portrait
+ * Répliques : qui = numéro du collègue (1 à 15, cf. docs/conception.md § 6), vers 16 = Lyra (portrait de droite), expr = portrait
  * (neutre, peur, surprise, colere, pleurs, joie, dormir), vers = collègue interpellé (portrait de droite
  * pendant la question d'Arnaud), tous = Arnaud s'adresse à tout le monde (pas de portrait à droite),
  * cri = texte crié (gros caractères, écran qui tremble), sueur = le collègue qui répond transpire,
@@ -26,11 +26,13 @@ window.TEXTES_FIN = {
     { qui: 15, expr: "neutre", vers: 7, texte: "Eric, ça a avancé, ton estimatif ?" },
     { qui: 7, expr: "peur", sueur: true, texte: "Euuuh… oui ! J'ai bien progressé en économie. J'ai appris une règle très simple : on prend un prix, et on fait fois deux." },
     { qui: 15, expr: "neutre", vers: 9, texte: "Chrystelle, mes 4 concours ?" },
-    { qui: 9, expr: "peur", sueur: true, texte: "Euuuh… j'ai trouvé un moyen d'améliorer ma concentration ! Plus personne n'ose venir me déranger. Personne." },
+    { qui: 9, expr: "peur", sueur: true, texte: "Euuuh… j'ai trouvé un moyen d'améliorer ma concentration ! Plus personne n'ose venir me déranger. Personne.",
+      apres: { grogne: "Grrrrrr…", attente: 1.2 } },
+    { qui: 15, expr: "peur", vers: 16, texte: "… Gentil, le chien. Gentil." },
     { qui: 15, expr: "neutre", vers: 5, texte: "Héléna, ces OPR au Rosais ?" },
     { qui: 5, expr: "peur", sueur: true, texte: "Euuuh… grâce aux nouvelles technologies, je suis beaucoup plus productive ! Je fais les réserves deux fois plus vite. Mes ligaments, un peu moins." },
     { qui: 15, expr: "neutre", vers: 4, texte: "Florent, ton PC fonctionne ?" },
-    { qui: 4, expr: "peur", sueur: true, texte: "Euuuh… oui ! Maintenant, quand je clique, mon ordinateur fait des trucs bien. Surtout quand je clique sur la croix." },
+    { qui: 4, expr: "peur", sueur: true, texte: "Euuuh… oui ! Maintenant, quand je clique, mon ordinateur fait des trucs bien. Surtout quand je clique sur la croix. C'est grâce à mon pote." },
     { qui: 15, expr: "neutre", vers: 2, texte: "Alexandre, ton diagnostic ?" },
     { qui: 2, expr: "peur", sueur: true, texte: "Euuuh… j'ai bien avancé sur mon diagnostic ! J'ai retrouvé le mètre laser. Et un projeteur. Qui a un peu dormi. Mais il a presque tout noté !" },
     { qui: 15, expr: "neutre", vers: 8, texte: "Alexandre K, ton problème de voiture ?" },
@@ -102,11 +104,11 @@ window.TEXTES_FIN = {
   ],
   participation: "Avec la participation de :",
   invites: [
-    { nom: "Lyra", image: "lyra_portraits.png", expr: 6 },        // portrait enragé (attaque)
     { nom: "Vincent", image: "ancien01_portraits.png", expr: 0 },
     { nom: "Sébastien", image: "ancien02_portraits.png", expr: 0 },
+    { nom: "Lyra", image: "lyra_portraits.png", expr: 6 },        // portrait enragé (attaque)
   ],
-  patron: "et Arnaud dans le rôle du patron",
+  patron: "Arnaud, alias « Le Boss »",
   fin: "FIN",
   scores: "Chiffre d'affaires : {ca} · Ambiance : {amb}",
   merci: "Merci d'avoir joué",
