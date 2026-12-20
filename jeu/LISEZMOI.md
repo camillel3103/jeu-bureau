@@ -123,6 +123,16 @@ au milieu de l'étage (disques) ; 💪, C ou Espace : « GRAAAH ! » (recharge 8
 Textes : `textes_niveau10.js`. Tests : `?depuis=libre|calcul|logiciel|guillaume|pause|cafe|reveil|archives|depot4|depot5|retour|fin`,
 `?vite=4`, `?debug=1`, `?tactile=1`, `?ca=N&amb=N`.
 
+## Niveau 11 : Marc et Arnaud (dernier niveau)
+
+`niveau11.html` (même dossier) : 16h30, « Imposer le Respect », niveau commun. Marc : appel d'Arnaud à son bureau,
+RDC libre (toucher Chrystelle ou s'en approcher à 1,5 m avant de sortir par la porte d'entrée). Chantier de
+Saint-Aaron : bagarre de 100 s, relais Arnaud / Marc toutes les 20 s ; 👊 ou Espace : frapper ; bouton du dessus
+ou C : super pouvoir (une fois par relais). Puis le boss (40 coups, relais toutes les 10 s). Sprites :
+`sprites/ouvriers.py` (`donnees/ouvriers.js`), `sprites/boss_crd.py` (`donnees/boss_crd.js`), `sprites/affiche_niveau11.py` ;
+carte `maps/saint_aaron_map.py` (`donnees/saint_aaron.js`). Textes : `textes_niveau11.js`.
+Tests : `?depuis=libre|chrystelle|chantier|affiche|jeu|boss|fin`, `?vite=4`, `?debug=1`, `?tactile=1`, `?ca=N&amb=N`.
+
 ## Scène d'introduction
 
 `intro.html` (même dossier) : scène non jouable de 8h00 (horloge, écran d'Arnaud, réunion à

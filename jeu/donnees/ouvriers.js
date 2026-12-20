@@ -1,0 +1,2 @@
+// Généré par sprites/ouvriers.py : ne pas modifier à la main.
+window.OUVRIERS = {"cadre":[48,64],"pied":[24,61],"poses":["neutre","pas_a","pas_b","coup","travail"],"lignes":["bas","gauche","droite","haut"],"types":3,"bloc":[240,256],"ko":{"cadre":[64,48],"ancre":[32,26]},"poings":[{"bas":[32,32],"gauche":[12,32],"droite":[37,32],"haut":[35,25]},{"bas":[32,32],"gauche":[13,32],"droite":[36,32],"haut":[35,25]},{"bas":[32,32],"gauche":[13,32],"droite":[36,32],"haut":[35,25]}]};

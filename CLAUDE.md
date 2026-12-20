@@ -91,6 +91,14 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
     script, pile sur la tête ; ancrage de la pile dans `colosse03.json`). `colosse03_portraits.py` : colere seul.
   - `archives.py` (niveau 10) : brassée d'archives et tas en 5 stades (0,8 à 2 m) -> `archives_sprites.png` +
     `jeu/donnees/archives.js` (rectangles, ancres et demi-axes de l'empreinte du tas, données du colosse, main de Camille).
+  - `ouvriers.py` (niveau 11) : 3 ouvriers du chantier de Saint-Aaron (casques orange, jaune, blanc) extraits de la planche
+    de Camille par `outils/extraire_ouvriers.py` (4 vues par ligne, BOX à 60 px, k-means par ouvrier) ; poses neutre, pas A,
+    pas B, coup (poing redessiné), travail (marteau levé) + assommé (couché) -> `ouvriers.png`, `ouvriers_ko.png`,
+    `jeu/donnees/ouvriers.js` (poses, lignes, blocs par type, position du poing).
+  - `boss_crd.py` (niveau 11) : intérimaire CRD (même outil, rendu en 64x64 puis x2 comme le colosse, « CRD » dans le dos) ;
+    poses marche, coup, garde (bras croisés) + assommé -> `boss_crd.png`, `boss_crd_ko.png`, `jeu/donnees/boss_crd.js`.
+  - `affiche_niveau11.py` (niveau 11) : affiche « Mortal Chantier : St Aaron » pixellisée (192 x 256) par
+    `outils/pixeliser_affiche11.py` (logos remplacés par la parodie « ECB ») ; image d'origine jamais versionnée.
   - `dezoom.py` (scène finale) : dézoom de la fin -> `dezoom.png` (7 couches côte à côte) + `jeu/donnees/dezoom.js`
     (position de chaque couche en mètres autour de la 2CV, mètres par pixel, couches Google à créditer). Couches 1 à 6 :
     captures satellite pixellisées (`satellite_donnees.py`, produit par `outils/pixeliser_satellite.py` : 180 px de large,
@@ -135,6 +143,10 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
     Lampadaires et poubelles (`poubelle()`) sur les trottoirs, hors zones `SANS_OBSTACLE` (carrefour, passages piétons,
     travaux, raccord). Points : `travaux`, `voies`, `obstacles` ; `arret`, `porte`, `trottinette` (zigzag ; points 1 et 2
     = chutes), `chutes`.
+  - `saint_aaron_map.py` (niveau 11, Marc et Arnaud) : plateau béton du chantier de Saint-Aaron (640 x 1088) : 2 files de
+    poteaux, noyau d'escalier en haut à droite, trémie du sous-sol en bas à gauche (lueur et néon rose « SOUS-SOL »), banches,
+    bétonnière, ferraillage, graffiti « GRÈVE » ; points : `postes` (26 postes de travail avec direction), `arrivees`
+    (noyau, trémie), `noyau`, `neon`, `marc`, `arnaud`.
 - `jeu/` : prototype jouable (HTML + Canvas + JS sans dépendance), voir `jeu/LISEZMOI.md`.
   - `jeu.js` : boucle, déplacement, collisions, escalier, commandes clavier et tactiles.
   - `donnees/` : **généré** par les scripts de cartes (collisions, calques de profondeur des objets).
@@ -184,6 +196,11 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
     (6 m/s, empreinte 10 x 9 px, vue élargie) et tas d'archives qui bloque l'étage (`murerTas`), rayonnages du garage qui se
     vident (points `rayonnages` et `machine_cafe` de `maps/rdc_map.py`)) ; textes dans `textes_niveau10.js` ;
     `?depuis=libre|calcul|logiciel|guillaume|pause|cafe|reveil|archives|depot4|depot5|retour|fin`, `?vite=4`, `?ca=N&amb=N`.
+  - `niveau11.html` + `niveau11.js` (+ `niveau11.css`, qui complète `niveau8.css`) : niveau 11 commun et dernier, Marc et
+    Arnaud (appel d'Arnaud, RDC libre, scène rose avec Chrystelle, écran noir et onomatopées, affiche, bagarre de 100 s en
+    relais toutes les 20 s sur `saint_aaron` : salves de 8 ouvriers, IA du personnage non joué, coup de gueule et menaces
+    (passage de Christina, néon), ouvriers au travail sur les `postes` ; boss CRD (40 coups, relais 10 s), fin de journée,
+    bilan) ; textes dans `textes_niveau11.js` ; `?depuis=libre|chrystelle|chantier|affiche|jeu|boss|fin`, `?vite=4`, `?ca=N&amb=N`.
   - `fin.html` + `fin.js` (+ `fin.css`, qui complète `niveau2.css`) : scène finale « Le Bilan » (17h30, non jouable, une seule
     fin) : arrivée d'Arnaud, réunion aux places de l'intro et revue de chacun, écran des chiffres dessiné au canevas,
     salle de pause, garage et 2CV cabossée, dézoom (monde en mètres, x vers l'est, origine sur la 2CV ; carte du jeu
