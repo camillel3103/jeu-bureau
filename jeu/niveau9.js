@@ -61,7 +61,8 @@
   const ACCEL = 1.2, V_ERRE = ACCEL * V_CALME;
   const V_FUITE = { [ALEXANDRE]: ACCEL * 1.4 * M, [CAMILLE]: ACCEL * 1.3 * M, [JM]: ACCEL * 1.2 * M, [GUILLAUME]: ACCEL * 1.15 * M };
   const COURSE_SOUFFLE = [3, 5], DUREE_SOUFFLE = 0.8;
-  const BULLE_CHRISTINA = [5, 7], BULLE_FUITE = [4, 8];
+  const BULLE_CHRISTINA = [9, 13], BULLE_FUITE = [8, 14];   // s entre deux bulles (espacées le 2026-12-20)
+  const CRI_PEUR = [4, 7];                                   // s entre deux cris de peur des fuyards
   const RAYON_ASSIS = 2 * M;
 
   // lieux (px de carte ; cases « ligne.colonne » de maps/rdc_grille.png et etage_grille.png)
@@ -820,6 +821,7 @@
     if (!k) return;
     if (!k.claque && temps >= k.t0 + CLAQUE) {
       k.claque = true;
+      SONS.jouer("fouet");
       if (!k.sansEffet && mj.actif) {
         const c = cibleFouet();
         if (c) toucher(c);
@@ -870,6 +872,15 @@
     ui.pouvoir.style.setProperty("--charge", `${Math.round((1 - mj.recharge / RECHARGE) * 360)}deg`);
     majFuyards(dt);
     verifierAssis();
+    // cris de peur de temps en temps (un fuyard pas encore touché, de préférence paniqué)
+    if (temps >= (mj.prochainePeur || 0)) {
+      if (mj.prochainePeur) {
+        const l = fuyards().filter((c) => c.etat === "fuite");
+        const c = l.find((q) => q.panique) || l[Math.floor(Math.random() * l.length)];
+        if (c) SONS.hasard(["peur1", "peur2", "peur3"], { volume: 0.85, x: c.x, y: c.y, portee: 10 });
+      }
+      mj.prochainePeur = temps + entre(CRI_PEUR);
+    }
     if (temps >= mj.prochaineBulle) {
       mj.prochaineBulle = temps + entre(BULLE_CHRISTINA);
       let i;
@@ -995,6 +1006,7 @@
       return;
     }
     if (etat.plan !== "carte") return;
+    SONS.ecoute(chris.x, chris.y);
     for (const c of collegues) if (c.etat !== "fuite" && c.chemin.length) suivre(c, dt, c.vitesse || VITESSE);
     if (!(etat.phase === "libre" || etat.phase === "jeu")) {
       if (chris.chemin.length) suivre(chris, dt, chris.vitesse || VITESSE);
@@ -1237,6 +1249,7 @@
     const geste = c === chris && chris.geste;
     const dir = geste ? chris.gesteDir : c.dir;
     const col = geste ? (temps - chris.geste < 0.08 ? 0 : 1) : c.bouge ? CYCLE[Math.floor(c.anim) % 4] : 0;
+    if (!geste && (c.niveau || "rdc") === niv.cle) SONS.pas(c, col, c.x, c.y, { joueur: c === joueur });
     let objet = null, main = null;
     if (c === chris && etat.fouet) {
       objet = geste ? "manche" : "enroule";
@@ -1439,7 +1452,8 @@
       Object.assign(c, { etat: "fuite", chemin: [], replan: 0, panique: false, sueur: temps + 1,
         prochaineBulle: temps + 0.6 + Math.random() * 2.5 });
     }
-    Object.assign(mj, { actif: true, t0: temps, recharge: 0, prochaineBulle: temps + 0.5, premiere: false });
+    Object.assign(mj, { actif: true, t0: temps, recharge: 0, prochaineBulle: temps + 0.5, premiere: false, prochainePeur: temps + 1.5 });
+    SONS.musique("theme_minijeu");
     phase("jeu");
     majCompteur();
     ui.chrono.textContent = "1:00";
@@ -1451,6 +1465,7 @@
   async function finMinijeu(raison) {
     if (!mj.actif) return;
     mj.actif = false;
+    SONS.musique("theme_jeu", { fondu: 2 });
     etat.etape = "fin_jeu";
     ui.chrono.classList.remove("visible", "urgent");
     ui.pouvoir.classList.remove("recharge");
@@ -1560,6 +1575,8 @@
     window.__niveau = { etat, chris, collegues, jauges, cam, mj, tableur, get niveau() { return niv && niv.cle; },
       get dlg() { return dlg; }, entrer, parlerA, modifier, chemin, cartes, actions, agirProche, fouetter, cibleFouet,
       toucher, finMinijeu, fuyards, perso, get POINTS() { return POINTS; }, set pilote(f) { pilote = f; } };   // tests
+    SONS.precharger(["fouet", "peur1", "peur2", "peur3"]);
+    if (DEPUIS !== "jeu") SONS.musique("theme_jeu");
     requestAnimationFrame(boucle);
 
     if (DEPUIS === "debut") { await sceneTitre(); await sceneEcran(); return; }

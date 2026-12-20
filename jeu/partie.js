@@ -64,18 +64,30 @@
       <button data-a="reprendre" class="principal">Reprendre ▶</button>
       <button data-a="recommencer">${NIVEAU === 0 ? "Revoir l'introduction ↺" : NIVEAU === 12 ? "Revoir la scène ↺" : "Recommencer ↺"}</button>
       <button data-a="accueil">Écran d'accueil</button>
+      <div class="reglages-son">
+        <button data-a="musique" class="petit"></button>
+        <button data-a="bruitages" class="petit"></button>
+      </div>
       ${NIVEAU >= 1 ? `<div class="code-pause"><span>Code de ce niveau</span><b class="code"></b><button data-a="copier" class="petit">Copier</button></div>` : ""}
     </div></div>`);
   jeu.appendChild(bouton);
   jeu.appendChild(menu);
   const codePause = menu.querySelector(".code");
   if (codePause) codePause.textContent = codeDepart();
+  // réglages du son (sons.js) : musique et bruitages, gardés dans le navigateur
+  function majSon() {
+    const r = window.SONS ? window.SONS.reglages : { musique: true, bruitages: true };
+    menu.querySelector('[data-a="musique"]').textContent = `Musique : ${r.musique ? "oui" : "non"}`;
+    menu.querySelector('[data-a="bruitages"]').textContent = `Bruitages : ${r.bruitages ? "oui" : "non"}`;
+  }
+  majSon();
 
   function pause(oui) {
     if (termine && oui) return;
     enPause = oui;
     menu.hidden = !oui;
     document.body.classList.toggle("en-pause", oui);
+    if (window.SONS) window.SONS.pause(oui);
     if (oui) menu.querySelector(".principal").focus({ preventScroll: true });
   }
   bouton.addEventListener("pointerdown", (e) => e.stopPropagation());
@@ -91,6 +103,7 @@
     else if (a === "recommencer") recommencer();
     else if (a === "accueil") accueil();
     else if (a === "copier") copier(codePause.textContent, b);
+    else if ((a === "musique" || a === "bruitages") && window.SONS) { window.SONS.regler(a, !window.SONS.reglages[a]); majSon(); }
   });
   // en pause, le jeu ne reçoit ni touches ni touchers (les relâchements passent)
   addEventListener("keydown", (e) => {
@@ -159,7 +172,30 @@
     if (e.target && e.target.closest && e.target.closest("#rejouer")) { e.stopImmediatePropagation(); recommencer(); }
   }, true);
 
+  // ---------------- carte d'explication d'un mini-jeu (titre, texte, « Compris ▶ ») ----------------
+  // le jeu attend la promesse ; touchers arrêtés, Entrée ou Espace ferment la carte
+  function explication(titre, texte) {
+    return new Promise((ok) => {
+      const c = el(`<div id="explication"><div class="cadre"><p class="titre"></p><p class="texte"></p>
+          <button class="principal">Compris ▶</button></div></div>`);
+      c.querySelector(".titre").textContent = titre;
+      c.querySelector(".texte").innerHTML = texte;
+      for (const t of ["pointerdown", "pointerup", "mousedown", "touchstart"]) c.addEventListener(t, (e) => e.stopPropagation());
+      jeu.appendChild(c);
+      const b = c.querySelector("button");
+      setTimeout(() => b.focus({ preventScroll: true }), 50);
+      const fermer = () => { c.remove(); removeEventListener("keydown", clavier, true); ok(); };
+      const clavier = (e) => {
+        if (enPause) return;
+        if (e.code === "Enter" || e.code === "Space") { e.preventDefault(); e.stopImmediatePropagation(); if (window.SONS) SONS.clic(); fermer(); }
+      };
+      b.addEventListener("click", (e) => { e.stopPropagation(); fermer(); });
+      addEventListener("keydown", clavier, true);
+    });
+  }
+
   window.PARTIE = {
+    explication,
     NIVEAU, depart, fin, aller, recommencer, accueil, copier, garder, lireGarde,
     pas: () => (enPause ? 0 : 1),
     get enPause() { return enPause; },

@@ -55,6 +55,26 @@
 </div>
 <button id="pouvoir" class="tactile" aria-label="Super pouvoir : péter"><span>💨</span></button>
 
+<!-- écran explicatif des commandes, avant le début du niveau 1 -->
+<div id="tuto" hidden>
+  <div class="cadre">
+    <p class="titre">Comment jouer</p>
+    <div class="ligne"><span class="ic ic-joy"><i></i></span>
+      <p><b>Se déplacer</b> : joystick en bas à gauche.<br><em>Clavier : flèches ou ZQSD</em></p></div>
+    <div class="ligne"><span class="ic ic-pouvoir">★</span>
+      <p><b>Super pouvoir</b> : bouton en bas à droite. Chaque collègue a le sien ; il se recharge après usage.<br><em>Clavier : Espace</em></p></div>
+    <div class="ligne"><span class="ic ic-disque"><i></i></span>
+      <p><b>Agir</b> : touche les ronds transparents qui clignotent sur les objets.<br><em>Clavier : E à côté du rond</em></p></div>
+    <div class="ligne"><span class="ic ic-perso"></span>
+      <p><b>Parler</b> : touche un collègue.<br><em>Souris : clic sur le collègue</em></p></div>
+    <div class="ligne"><span class="ic ic-score">€<br>☺</span>
+      <p><b>Chiffre d'affaires et Ambiance</b> : tes actions les font monter… ou baisser. Ils te suivent d'un niveau à l'autre.</p></div>
+    <div class="ligne"><span class="ic ic-pause"><i></i><i></i></span>
+      <p><b>Pause</b> en haut à gauche : code de sauvegarde, son.<br><em>Clavier : Échap</em></p></div>
+    <button id="tuto-ok">C'est parti ▶</button>
+  </div>
+</div>
+
 <div id="fin-niveau" hidden>
   <p class="titre"></p>
   <p class="score"></p>
@@ -67,6 +87,8 @@
 <script src="donnees/rdc.js"></script>
 <script src="donnees/etage.js"></script>
 <script src="sauvegarde.js"></script>
+<script src="donnees/sons.js"></script>
+<script src="sons.js"></script>
 <script src="partie.js"></script>
 <script src="niveau1.js"></script>
 </body>

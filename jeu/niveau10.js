@@ -223,13 +223,12 @@
     for (const c of [...corps]) if (c.startsWith("phase-")) corps.remove(c);
     corps.add("phase-" + nom);
     corps.toggle("controle", nom === "libre" || nom === "jeu");
-    corps.toggle("cinema", nom === "cine" && etat.plan === "carte");     // bandes noires
+    // pas de bandes noires pendant les cinématiques de ce niveau (retouche du 2026-12-20)
   }
   function plan(nom) {
     etat.plan = nom;
     for (const c of [...corps]) if (c.startsWith("plan-")) corps.remove(c);
     corps.add("plan-" + nom);
-    corps.toggle("cinema", etat.phase === "cine" && nom === "carte");
   }
   let finConsigne = 0;
   function consigne(texte, duree) {
@@ -751,6 +750,7 @@
     etat.prochainTremblement = temps + TREMBLE_PERIODE;
   }
   function declencherTremblement() {
+    SONS.jouer("tremblement", { volume: 0.9 });
     etat.finTremblement = temps + TREMBLE_DUREE;
     etat.prochainTremblement = temps + TREMBLE_PERIODE;
     if (coupe.visible) coupe.flexion = Math.min(1, coupe.flexion + FLEXION_PAS);
@@ -1030,6 +1030,7 @@
     if (etat.phase !== "jeu" || joueur !== ad || dlg || temps < etat.pouvoirPret) return;
     etat.pouvoirPret = temps + POUVOIR_RECHARGE;
     etat.secoue = temps + 0.5;
+    SONS.jouer("adelson_grogne");
     dire(ad, T.pouvoir, 1.2, "cri");
     for (const c of [...collegues, ca]) {
       if (c.niveau !== ad.niveau || c.etat === "absent") continue;
@@ -1077,6 +1078,7 @@
     }
     if (etat.plan === "logiciel") { majLogiciel(dt); return; }
     if (etat.plan !== "carte") return;
+    SONS.ecoute(joueur.x, joueur.y);
     for (const c of collegues) {
       if (c.bouscule && temps - c.bouscule > 1.1) c.bouscule = 0;
       if (c.chemin.length && !c.bouscule && temps >= c.fige) suivre(c, dt, c.vitesse || VITESSE);
@@ -1303,6 +1305,7 @@
     }
     if (c === ad && ad.morph > 0) { const r = dessinerColosse(dx); ctx.globalAlpha = 1; return r; }
     let dir = c.dir, col = c.bouge ? CYCLE[Math.floor(c.anim) % 4] : 0;
+    if (!c.bouscule && c.niveau === niv.cle) SONS.pas(c, col, c.x, c.y, { joueur: c === joueur });
     if (c.bouscule) {
       const t = temps - c.bouscule;
       if (t < 0.5) { dir = ["bas", "gauche", "haut", "droite"][Math.floor(t / 0.07) % 4]; col = 0; }
@@ -1329,6 +1332,7 @@
   function dessinerColosse(dx) {
     const s = 1 + ad.morph;
     const col = ad.geste ? (temps - ad.geste < GESTE_ARCHIVES / 2 ? 1 : 2) : ad.bouge ? CYCLE[Math.floor(ad.anim) % 4] : 0;
+    if (!ad.geste && ad.morph >= 1) SONS.pas(ad, col, ad.x, ad.y, { gros: true, joueur: ad === joueur });
     const ligne = LIGNES[ad.dir];
     const fx = Math.round(ad.x) + dx, fy = Math.round(ad.y);
     if (ad.morph < 1 && Math.floor(temps / 0.08) % 2) {
@@ -1573,12 +1577,13 @@
     const [x, y] = posLogiciel(e);
     e.preventDefault();
     if (lg.mode === "erreur" || lg.mode === "resultat") {
-      if (lg.bouton && dans(lg.bouton, x, y)) fermerFenetreLogiciel();
+      if (lg.bouton && dans(lg.bouton, x, y)) { SONS.clic(); fermerFenetreLogiciel(); }
       return;
     }
     if (lg.mode !== "modele") return;
     const b = lg.geo.btn.find((r) => dans(r, x, y));
     if (!b) return;
+    SONS.clic();
     if (b.o === "calculer") { calculer(); return; }
     lg.drag = { o: b.o, x, y, id: e.pointerId };
     ecran.style.cursor = "grabbing";
@@ -1602,6 +1607,7 @@
     if (annule) return;
     const c = cibleLogiciel(d.o, ...posLogiciel(e));
     if (!c) return;                                                   // lâchée ailleurs : l'icône revient dans la barre
+    SONS.clic();
     if (c.type === "appui") lg.appuis[c.cle] = true;
     else if (c.type === "section") lg.section = true;
     else lg.charges[c.type][c.cle] = true;
@@ -1618,6 +1624,7 @@
       const L = T.logiciel;
       lg.message = nbAppuis() < 2 ? L.instable : nbCharges() === 0 ? L.sans_charge : nbCharges() < 6 ? L.charges_incompletes : L.sans_section;
       lg.mode = "erreur";
+      SONS.jouer("erreur_windows");
       lg.erreurs++;
       etat.erreurs++;
       modifier({ ca: -1 });
@@ -1631,7 +1638,7 @@
     if (lg.mode === "resultat" && lg.fin) { const f = lg.fin; lg.fin = null; lg.bouton = null; lg.mode = "fini"; f(); }
   }
   function majLogiciel() {
-    if (lg.mode === "calcul" && temps - lg.t0 >= 2) lg.mode = "resultat";
+    if (lg.mode === "calcul" && temps - lg.t0 >= 2) { lg.mode = "resultat"; SONS.jouer("erreur_windows"); }   // 637 % : mauvais
   }
   function dessinerLogiciel() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -1995,11 +2002,13 @@
     await crier(T.glou, "glou", 1.8);
     ad.secousse = temps + 1.8;
     ad.colosse = true;
+    SONS.jouer("adelson_transforme");
     etat.eclair = temps + 2;
     await animer(ad, "morph", 1, 1.8);
     ad.secousse = 0;
     etat.secoue = temps + 1.4;
     ca.dir = versDir(ad.x - ca.x, ad.y - ca.y);
+    SONS.jouer("adelson_grogne");
     await crier(T.graaah, "graaah", 1.6);
     await ouvrirDialogue(T.reveil1, COLOSSE);
     declencherTremblement();
@@ -2021,6 +2030,7 @@
     prendre(ad);
     plan("carte");
     etat.etape = "archives";
+    SONS.musique("theme_adelson", { reprise: false });
     etat.trajet = 0;
     majCompteur(); majChrono();
     ui.compteur.classList.add("visible");
@@ -2068,7 +2078,9 @@
     await animer(coupe, "grand", 0, 0.5);
     ad.dir = versDir(ca.x - ad.x, ca.y - ad.y);
     ca.dir = versDir(ad.x - ca.x, ad.y - ca.y);
+    SONS.musique("theme_jeu", { fondu: 2 });
     await ouvrirDialogue(T.sauvee1, COLOSSE);
+    SONS.jouer("adelson_retrecit");
     await animer(ad, "morph", 0, 1.4);
     ad.colosse = false;
     await ouvrirDialogue(T.sauvee2, ADELSON);
@@ -2159,6 +2171,8 @@
     window.__niveau = { etat, ca, ad, collegues, jauges, cam, lg, coupe, cartes, actions, agirProche, entrer, chemin, cheminSouple,
       prendreArchives, deposer, graaah, modifier, RAYONNAGES, TAS, COL, tasAction, rayonnageAction, perso, get joueur() { return joueur; },
       get niveau() { return niv && niv.cle; }, get dlg() { return dlg; }, set pilote(f) { pilote = f; } };   // tests
+    SONS.precharger(["tremblement", "adelson_grogne", "adelson_transforme", "adelson_retrecit", "gros_pas", "erreur_windows"]);
+    SONS.musique("theme_jeu");
     requestAnimationFrame(boucle);
 
     if (DEPUIS === "debut") { await sceneTitre(); await sceneOuverture(); return; }
@@ -2215,6 +2229,7 @@
     redimensionner();
     prendre(ad);
     etat.etape = "archives";
+    SONS.musique("theme_adelson", { reprise: false });
     majCompteur(); majChrono();
     ui.compteur.classList.add("visible");
     ui.chrono.classList.add("visible");

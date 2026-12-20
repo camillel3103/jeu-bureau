@@ -48,6 +48,7 @@ window.TEXTES_NIVEAU4 = {
   // dossier de Jean-Michel glissé sous la pile (bureau d'Héléna)
   consigne_pile: "Glisse le dossier de Jean-Michel sous la pile",
   pile: "Et hop, en dessous.",
+  jambe_rechargee: "C'est bon, ma jambe bionique est rechargée à 100%",
   consigne_porte: "Rejoins la porte d'entrée des bureaux",
 
   // porte d'entrée (la flaque de Lyra du niveau 3 est toujours sur le seuil)

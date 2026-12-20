@@ -663,6 +663,27 @@
     if (++mj.jambes === 1) mj.phraseJambe = temps + PHRASE_JAMBE;
     ui.pouvoir.classList.add("actif");
     dire(joueur, T.pouvoir, 1.8, "cri");
+    // musique de l'étoile en boucle, servomoteurs de la jambe (jambe 2, jambe 1, 0,5 s de pause) en boucle
+    if (sonJambe.etoile) sonJambe.etoile.arreter();
+    sonJambe.etoile = SONS.jouer("etoile", { boucle: true, volume: 0.8 });
+    sonJambe.prochain = temps; sonJambe.second = 0;
+    SONS.musique("theme_minijeu", { volume: 0.2, fondu: 0.3 });
+  }
+  const sonJambe = { etoile: null, prochain: 0, second: 0 };
+  function majSonJambe() {
+    if (mj.jambe > 0) {
+      if (temps >= sonJambe.prochain) {
+        SONS.jouer("jambe2", { volume: 0.9 });
+        sonJambe.second = temps + SONS.duree("jambe2");
+        sonJambe.prochain = sonJambe.second + SONS.duree("jambe1") + 0.5;
+      }
+      if (sonJambe.second && temps >= sonJambe.second) { sonJambe.second = 0; SONS.jouer("jambe1", { volume: 0.9 }); }
+    } else if (sonJambe.etoile) {
+      sonJambe.etoile.arreter(0.4);
+      sonJambe.etoile = null;
+      sonJambe.second = 0;
+      if (mj.actif) SONS.musique("theme_minijeu", { volume: 1, fondu: 0.8 });
+    }
   }
   function photographier(r) {
     r.fait = true;
@@ -671,6 +692,7 @@
     joueur.photo = temps + POSE_PHOTO;
     joueur.photoDir = versDir(r.gx - joueur.x, r.gy - joueur.y);
     joueur.flash = temps + 0.16;
+    SONS.jouer("photo");
     flashEcran.v = 0.75;
     animer(flashEcran, "v", 0, 0.14);
     ui.compteur.querySelector("b").textContent = mj.n;
@@ -700,6 +722,7 @@
       mj.jambe = Math.max(0, mj.jambe - dt);
       if (!mj.jambe) ui.pouvoir.classList.remove("actif");
     }
+    majSonJambe();
     if (!mj.jambe && !mj.finJambeDite) { mj.finJambeDite = true; if (mj.actif) dire(joueur, T.pouvoir_fin, 1.8); }
     ui.pouvoir.classList.toggle("recharge", mj.recharge > 0);
     ui.pouvoir.style.setProperty("--charge", `${Math.round((1 - mj.recharge / JAMBE_RECHARGE) * 360)}deg`);
@@ -849,6 +872,7 @@
       return;
     }
     if (etat.plan !== "carte") return;
+    SONS.ecoute(joueur.x, joueur.y);
     if (joueur.tremble > 0) joueur.tremble = Math.max(0, joueur.tremble - dt);
     // bureau de Guillaume : froid, flocons et masque blanc (comme aux niveaux 1, 2 et 5)
     if (froid.maj(dt, niv.cle === "etage" && froid.dans(joueur.x, joueur.y)) && etat.phase === "libre") {
@@ -1036,6 +1060,7 @@
     const pose = temps < joueur.photo;
     const dir = pose ? joueur.photoDir : joueur.dir;
     const col = pose ? 1 : joueur.bouge ? CYCLE[Math.floor(joueur.anim) % 4] : 0;
+    SONS.pas(joueur, col, joueur.x, joueur.y, { joueur: true, volume: mj.jambe > 0 ? 0.3 : undefined });
     const im = pose ? actionsIm[HELENA] : planches[HELENA];
     let src = im, sx = col * SPR_W, sy = LIGNES[dir] * SPR_H;
     if (mj.jambe > 0 && Math.floor(temps * 16) % 2 === 0) {       // clignote en jaune (~8 fois/s)
@@ -1069,6 +1094,7 @@
     const x = Math.round(c.x) - PIED_X, y = Math.round(c.y) - PIED_Y;
     ctx.globalAlpha = c.alpha;
     const col = c.bouge ? CYCLE[Math.floor(c.anim) % 4] : 0;
+    if (c.niveau === niv.cle) SONS.pas(c, col, c.x, c.y);
     ctx.drawImage(planches[c.num], col * SPR_W, LIGNES[c.dir] * SPR_H, SPR_W, SPR_H, x, y, SPR_W, SPR_H);
     ctx.globalAlpha = 1;
     return [x, y, SPR_W, SPR_H];
@@ -1163,6 +1189,8 @@
     pileJM = true;
     modifier({ amb: -PERTE_PILE });
     await dire(joueur, T.pile, 1.8);
+    await attendre(0.3);
+    await dire(joueur, T.jambe_rechargee, 2.6);
     etat.etape = "porte";
     consigne(T.consigne_porte, 4);
     phase("libre");
@@ -1185,6 +1213,7 @@
 
   async function demarrerJeu() {
     etat.etape = "jeu";
+    SONS.musique("theme_minijeu");
     etat.plan = "carte";
     joueur.appareil = true;
     entrer("rosais", NIV.rosais.depart.x, NIV.rosais.depart.y, "haut");
@@ -1203,6 +1232,7 @@
 
   async function sceneApresJeu() {
     phase("cine");
+    SONS.musique("theme_jeu", { fondu: 2 });
     relacherManette();
     consigne(T.temps_ecoule);
     await attendre(1.6);
@@ -1303,6 +1333,8 @@
     window.__niveau = { etat, joueur, collegues, jauges, cam, mj, reserves, get niveau() { return niv && niv.cle; },
       get dlg() { return dlg; }, entrer, parlerA, modifier, jambe, chemin, cartes, sceneRapport, scenePorte,
       glisserDossier, set pilote(f) { pilote = f; } };   // tests
+    SONS.precharger(["photo", "etoile", "jambe1", "jambe2"]);
+    if (DEPUIS !== "jeu") SONS.musique("theme_jeu");
     requestAnimationFrame(boucle);
 
     if (DEPUIS === "debut") { await sceneTitre(); await sceneMarc(); return; }

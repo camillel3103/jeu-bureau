@@ -55,3 +55,8 @@ body.fin #dlg-commandes { justify-content: flex-end; }
   min-width: 170px; padding: 8px 14px; border: 2px solid var(--bord); background: #343e5a; color: #fff;
   font: 700 16px "Pixelify Sans", system-ui, sans-serif; text-align: center; text-decoration: none; cursor: pointer;
 }
+
+/* titre du générique : logo ECB intact (canevas 96 px, agrandi net) */
+#gen-titre b.logo { letter-spacing: 0; }
+#gen-titre .logo-ecb { display: block; margin: 0 auto; width: 144px; height: 144px; image-rendering: pixelated;
+  box-shadow: 3px 3px 0 #10131f; }

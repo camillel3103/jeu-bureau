@@ -51,6 +51,7 @@ window.TEXTES_NIVEAU1 = {
 
   // jardin
   enfants: ["M'sieur, m'sieur, notre ballon !", "Hé svp m'sieur !"],
+  enfants_calmes: "OK, on ne fera plus de bruit…",
   aide_tir: "Lance quand la flèche vise un gamin !",
   headshot: "HEADSHOT !",
   fin_tirs: "Et voilà, une bonne chose de faite, je vais pouvoir travailler.",

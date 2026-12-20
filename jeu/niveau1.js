@@ -601,6 +601,7 @@
   function peter() {
     if (etat.phase !== "libre" || joueur.recharge > 0 || dlg) return;
     joueur.recharge = RECHARGE_PET;
+    SONS.hasard(["pet1", "pet2", "pet3", "pet4"]);
     // nuage derrière Jérémie (côté opposé à son regard), à hauteur des hanches
     const arr = { bas: [0, -6], haut: [0, 6], gauche: [12, 0], droite: [-12, 0] }[joueur.dir];
     for (let i = 0; i < 8; i++)
@@ -769,6 +770,7 @@
         if (e.elBulle) e.elBulle.style.display = "none";
         parleurs.delete(e);
         textes.push({ x: e.x - 10, y: e.y - 50, t: 0 });
+        SONS.jouer("headshot");
         modifier({ ca: 3, amb: 1 });
         b.vol = null; b.visible = false;
         finTir();
@@ -785,6 +787,9 @@
     if (etat.tirs < BALLONS.length) { phase("libre"); return; }
     phase("fin");
     await attendre(1.2);
+    // gamins encore debout : ils promettent de se taire
+    const restants = enfants.filter((e) => !e.touche);
+    if (restants.length) { await dire(restants[Math.floor(restants.length / 2)], T.enfants_calmes, 2.4); await attendre(0.3); }
     await dire(joueur, T.fin_tirs);
     await fondre(1, 1.2);
     // retour au bureau
@@ -1096,6 +1101,7 @@
       ctx.drawImage(imAction, (joueur.geste >= 0 ? 1 : 0) * SPR_W, LIGNES[joueur.dir] * SPR_H, SPR_W, SPR_H, x, y, SPR_W, SPR_H);
     else {
       const col = joueur.bouge ? CYCLE[Math.floor(joueur.anim) % 4] : 0;
+      SONS.pas(joueur, col, joueur.x, joueur.y, { joueur: true });
       ctx.drawImage(pl, col * SPR_W, LIGNES[joueur.dir] * SPR_H, SPR_W, SPR_H, x, y, SPR_W, SPR_H);
     }
     return [x, y, SPR_W, SPR_H];
@@ -1191,6 +1197,21 @@
   }
 
   // ---------------- déroulé ----------------
+  // écran explicatif des commandes (avant le tout début du niveau 1)
+  function tutoriel() {
+    const t = document.getElementById("tuto"), ok = document.getElementById("tuto-ok");
+    t.hidden = false;
+    PARTIE.cacherPause(true);
+    setTimeout(() => ok.focus({ preventScroll: true }), 50);
+    for (const ev of ["pointerdown", "touchstart", "mousedown"]) t.addEventListener(ev, (e) => e.stopPropagation());
+    return new Promise((fin) => {
+      const fermer = () => { t.hidden = true; PARTIE.cacherPause(false); removeEventListener("keydown", clavier, true); fin(); };
+      const clavier = (e) => { if (e.code === "Enter" || e.code === "Space") { e.preventDefault(); e.stopImmediatePropagation(); SONS.clic(); fermer(); } };
+      ok.addEventListener("click", fermer, { once: true });
+      addEventListener("keydown", clavier, true);
+    });
+  }
+
   async function sceneTitre() {
     etat.plan = "horloge";
     ecranNoir.v = 1;
@@ -1225,6 +1246,7 @@
     joueur.tremble = 0;
     await attendre(0.4);
     joueur.assis = false;
+    SONS.jouer("chasse_eau");
     [joueur.x, joueur.y] = WC_DEBOUT;
     joueur.chemin = [WC_SORTIE];
     await quand(() => !joueur.chemin.length);
@@ -1252,8 +1274,11 @@
     initFlocons();
     window.__niveau = { etat, joueur, collegues, enfants, ballons, jauges, cam, get niveau() { return niv.cle; }, get dlg() { return dlg; },
       entrer, pousser, peter, lancer, agir, actions, personnes, parlerA, modifier };   // tests
+    SONS.precharger(["pet1", "pet2", "pet3", "pet4", "headshot", "chasse_eau"]);
     requestAnimationFrame(boucle);
 
+    if (DEPUIS === "debut") await tutoriel();
+    SONS.musique("theme_jeu");
     if (DEPUIS === "debut") { await sceneTitre(); await sceneToilettes(); return; }
     if (DEPUIS === "wc") { await sceneToilettes(); return; }
     // départs de test, plus loin dans le niveau

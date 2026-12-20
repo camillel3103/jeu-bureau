@@ -45,3 +45,23 @@
 #fin-niveau #suivant { background: #b50008; }
 #fin-niveau #suivant:hover, #fin-niveau #suivant:focus-visible { background: #d0101a; outline: none; }
 #fin-niveau .code-sauvegarde button.petit { min-width: 0; }
+#menu-pause .reglages-son { display: flex; gap: 8px; }
+#menu-pause .reglages-son button { flex: 1; }
+
+/* carte d'explication d'un mini-jeu (PARTIE.explication) */
+#explication {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(8, 10, 20, .6); z-index: 19;
+}
+#explication .cadre {
+  width: min(320px, 88%); padding: 16px 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px;
+  background: #2b3047; border: 3px solid var(--bord, #ece6d6); box-shadow: 3px 3px 0 #0c0e16; text-align: center; color: #f4ecd6;
+}
+#explication .titre { margin: 0; font: 700 22px "Pixelify Sans", system-ui, sans-serif; color: var(--or, #ffd34d); }
+#explication .texte { margin: 0; font: 500 15px/1.4 "Inter Jeu", system-ui, sans-serif; font-feature-settings: "cv01", "cv05", "cv08"; }
+#explication .texte b { color: #fff; }
+#explication button {
+  align-self: center; padding: 9px 20px; border: 2px solid var(--bord, #ece6d6); background: #b50008; color: #fff; cursor: pointer;
+  font: 700 18px "Pixelify Sans", system-ui, sans-serif; box-shadow: 2px 2px 0 #0c0e16;
+}
+#explication button:hover, #explication button:focus-visible { background: #d0101a; outline: none; }

@@ -746,6 +746,7 @@
     if (etat.phase !== "jeu" || dlg || mj.recharge > 0 || !mj.actif) return;
     mj.recharge = RECHARGE_POUVOIR;
     lyra.crocs = DUREE_CROCS;
+    SONS.jouer("chien_aboie");
     dire(joueur, T.pouvoir, 1.6, "cri");
     dire(lyra, T.crocs, 1.4, "cri");
     ui.vignette.classList.add("visible");
@@ -788,7 +789,9 @@
           peurBulle(c);
           if (temps >= mj.prochainWouf && Math.random() < 0.5) {
             mj.prochainWouf = temps + 2.5;
-            dire(lyra, Math.random() < 0.5 ? "Wouf !" : "Grrr !", 1);
+            const wouf = Math.random() < 0.5;
+            dire(lyra, wouf ? "Wouf !" : "Grrr !", 1);
+            SONS.jouer(wouf ? "chien_ouaf" : "chien_grogne", { volume: 0.8 });
           }
           continue;
         }
@@ -964,6 +967,7 @@
       return;
     }
     if (etat.plan !== "carte") return;
+    SONS.ecoute(controle.x, controle.y);
     if (joueur.tremble > 0) joueur.tremble = Math.max(0, joueur.tremble - dt);
     if (etat.etape === "garde" || etat.etape === "retour") majGarde(dt);
     if (lyra.chemin.length) suivre(lyra, dt, lyra.vitesse);
@@ -1101,6 +1105,7 @@
     const dx = joueur.tremble > 0 ? (Math.floor(temps * 30) % 2 ? 1 : -1) : 0;
     const x = Math.round(joueur.x) - PIED_X + dx, y = Math.round(joueur.y) - PIED_Y;
     const col = joueur.bouge ? CYCLE[Math.floor(joueur.anim) % 4] : 0;
+    SONS.pas(joueur, col, joueur.x, joueur.y, { joueur: true });
     ctx.drawImage(pl, col * SPR_W, LIGNES[joueur.dir] * SPR_H, SPR_W, SPR_H, x, y, SPR_W, SPR_H);
     return [x, y, SPR_W, SPR_H];
   }
@@ -1114,6 +1119,7 @@
       ctx.drawImage(imLyraCrocs, col * LY_W, LIGNES[lyra.dir] * LY_H, LY_W, LY_H, x, y, LY_W, LY_H);
     } else {
       const col = lyra.bouge ? CYCLE[Math.floor(lyra.anim) % 4] : 0;
+      SONS.pas(lyra, col, lyra.x, lyra.y, { volume: 0.08 });     // petites pattes
       ctx.drawImage(imLyra, col * LY_W, LIGNES[lyra.dir] * LY_H, LY_W, LY_H, x, y, LY_W, LY_H);
     }
     ctx.globalAlpha = 1;
@@ -1128,6 +1134,7 @@
       ctx.drawImage(actionsIm[c.num], SPR_W, LIGNES[c.dir] * SPR_H, SPR_W, SPR_H, x, y, SPR_W, SPR_H);
     else {
       const col = c.bouge ? CYCLE[Math.floor(c.anim) % 4] : 0;
+      if (c.niveau === niv.cle) SONS.pas(c, col, c.x, c.y, { volume: 0.16 });
       ctx.drawImage(planches[c.num], col * SPR_W, LIGNES[c.dir] * SPR_H, SPR_W, SPR_H, x, y, SPR_W, SPR_H);
     }
     ctx.globalAlpha = 1;
@@ -1228,7 +1235,9 @@
       ui.appel.classList.remove("decroche");
       ui.appel.hidden = false;
       joueur.tremble = 0.4;
+      const sonnerie = SONS.jouer("sonnerie", { volume: 0.8 });
       await attendre(1.8);
+      sonnerie.arreter(0.15);
       ui.appel.classList.add("decroche");
       ui.appel.querySelector("em").textContent = "";
       await ouvrirDialogue(a.repliques, a.qui);
@@ -1252,6 +1261,7 @@
     lyra.dir = "droite";
     cam.cible = null;
     joueur.dir = "gauche";
+    SONS.jouer("chien_ouaf");
     await dire(lyra, T.arrivee, 1.4);
     await ouvrirDialogue(T.gaga, LYRA);
     joueur.dir = "haut";
@@ -1260,6 +1270,7 @@
 
   async function demarrerGarde() {
     etat.etape = "garde";
+    SONS.musique("theme_minijeu");
     lyra.visible = true;
     controle = lyra;
     await fondre(1, 0.35);
@@ -1276,6 +1287,7 @@
 
   async function sceneApresGarde() {
     phase("cine");
+    SONS.musique("theme_jeu", { fondu: 2 });
     etat.etape = "retour";
     relacherManette();
     consigne(T.temps_ecoule);
@@ -1310,6 +1322,7 @@
     lyra.dir = versDir(joueur.x - lyra.x, joueur.y - lyra.y);
     lyra.bouge = false;
     emettreCoeurs = true;
+    SONS.musique("theme_coeur", { fondu: 0.9, reprise: false });
     animer(rose, "v", 1, 0.9);
     await ouvrirDialogue(T.marc, MARC);
     modifier({ amb: 2 });
@@ -1317,11 +1330,13 @@
     await attendre(0.4);
     // Lyra, jalouse et triste
     lyra.pleure = true;
+    SONS.musique("theme_coeur", { volume: 0.35, fondu: 1 });   // la musique baisse : Lyra est jalouse
     lyra.dir = versDir(joueur.x - lyra.x, joueur.y - lyra.y);
     for (const t of T.jalouse) { await dire(lyra, t); await attendre(0.2); }
     lyra.pleure = false;
     cam.cible = lyra;
     lyra.vitesse = VITESSE_DEPART_LYRA;
+    SONS.jouer("chien_pleure");
     aller(lyra, SEUIL);
     await quand(() => !lyra.chemin.length);
     lyra.dir = "haut";                    // se retourne une seconde sur le seuil…
@@ -1338,6 +1353,7 @@
     await fondre(1, 0.6);
     cam.cible = { cx: (joueur.x + m.x) / 2, cy: (joueur.y + m.y) / 2 - 30 };
     cam.colle = true;
+    SONS.musique("theme_coeur", { volume: 1, fondu: 1 });
     await fondre(0, 0.6);
     await attendre(2.2);
     await fondre(1, 2.6);
@@ -1381,6 +1397,8 @@
     window.__niveau = { etat, joueur, lyra, collegues, jauges, cam, mj, rose, flaque, get niveau() { return niv.cle; },
       get dlg() { return dlg; }, entrer, parlerA, modifier, attaque, chemin, cartes, sceneMarc, rayon,
       set pilote(f) { pilote = f; }, R, DEPOTS, GARDE, SOURCES };   // tests
+    SONS.precharger(["sonnerie", "chien_ouaf", "chien_grogne", "chien_aboie", "chien_pleure"]);
+    SONS.musique("theme_jeu");
     requestAnimationFrame(boucle);
 
     if (DEPUIS === "debut") { await sceneTitre(); await sceneAppels(); return; }

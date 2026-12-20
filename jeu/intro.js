@@ -262,7 +262,7 @@
       dlg = { r, n: 0, vitesse: r.texte.length / (lignes * DUREE_LIGNE), lu: -1, lecture, ok };
       attentes.push({ cond: () => false, ok: () => {}, ko });    // pour le saut
       majTexte();
-      if (r.cri) secousse = 0.6;
+      if (r.cri) { secousse = 0.6; SONS.jouer("tremblement"); }
     });
   }
   let exprArnaud = "neutre", dlgDroite = 0, secousse = 0;
@@ -687,6 +687,7 @@
         ctx.drawImage(imDodo, (Math.floor(temps / 0.96) % 2) * SPR_W, 0, SPR_W, SPR_H, px, py, SPR_W, SPR_H);
       } else {
         const col = a.chemin.length ? CYCLE[Math.floor(a.anim) % 4] : 0;
+        SONS.pas(a, col, a.x, a.y);
         ctx.drawImage(planches[a.num - 1], col * SPR_W, LIGNES[a.dir] * SPR_H, SPR_W, SPR_H, px, py, SPR_W, SPR_H);
       }
       ctx.globalAlpha = 1;
@@ -717,7 +718,11 @@
     if (secousse > 0) secousse = Math.max(0, secousse - dt);
     if (parole && temps >= parole.fin) parole = null;
     avancerDialogue(dt);
-    if (plan === "carte") { majActeurs(dt); majGouttes(dt); majCamera(dt); }
+    if (plan === "carte") {
+      majActeurs(dt); majGouttes(dt); majCamera(dt);
+      const k = echelleCarte / dpr;
+      SONS.ecoute(cam.x + largeur / k / 2, cam.y + hauteur / k / 2);   // pas entendus autour du centre de la vue
+    }
     verifierAttentes();
     dessiner();
     requestAnimationFrame(boucle);
@@ -817,6 +822,7 @@
     await fondre(0, 0.8);
     await attendre(0.4);
     bulle("RÉUNION GÉNÉRALE !!", arnaud, 1.6);
+    SONS.jouer("tremblement", { volume: 0.8 });
     // tout le monde arrive, par vagues ; Arnaud part de son bureau
     const ordre = { 10: 0.6, 9: 0.9, 6: 1.2, 8: 1.8, 7: 2.1, 12: 2.0, 14: 2.6, 3: 3.2, 4: 3.8, 11: 4.4, 5: 5.0, 2: 5.6, 1: 0.2, 13: 0.5 };
     const venues = Object.entries(ordre).map(([n, r]) => venir(acteur(+n), r));
@@ -933,6 +939,8 @@
     imDodo = dodo; imZz = zz;
     if (dodoJson && dodoJson.zz) dodoZz = dodoJson.zz;
     window.__intro = { get temps() { return temps; }, acteurs, cam, get plan() { return plan; }, get dlg() { return dlg; }, chemin, bloque, libre, passer };   // tests
+    SONS.precharger(["tremblement"]);
+    SONS.musique("theme_jeu");
     requestAnimationFrame(boucle);
     deroule();
   }

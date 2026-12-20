@@ -46,7 +46,7 @@ window.TEXTES_NIVEAU5 = {
     "T'aurais deux minutes ? Mon ordi veut plus.",
     "Tu peux venir voir mon écran ? Il est tout bleu.",
     "Au secours, mon PC fait n'importe quoi !",
-    "C'est grave, docteur ? Mon ordi a un problème.",
+    "Je ne comprends pas. Mon ordi a un problème.",
   ],
   // numéro du collègue -> refus
   refus: {
@@ -69,7 +69,7 @@ window.TEXTES_NIVEAU5 = {
   consigne_camille: ["Demande à nouveau à Camille", "Demande une troisième fois à Camille"],
   froid: "Brrr… Il fait toujours aussi froid ici !",
   compteur: ["Collègues : ", " · Restants : "],
-  personne: ["Personne veut m'aider…", "Bon. J'appelle Seb."],
+  personne: ["Personne veut m'aider…", "Bon, j'appelle un pote."],
   consigne_poste: "Retourne à ton poste",
 
   // appel de Sébastien

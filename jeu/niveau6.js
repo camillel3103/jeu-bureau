@@ -75,8 +75,9 @@
   const PIGEON_FUITE = M, PIGEON_RETOUR = [9, 14];
 
   // mini-jeu 2 : Ferroscan
-  const ECART_NUL = 0.3;               // écart moyen (en cases) qui donne 0 à une passe
-  const COUVERTURE_MIN = 0.5;          // passe recommencée si moins de la moitié de la grille est parcourue
+  const ECART_NUL = 0.16;              // écart moyen (en cases) qui donne 0 à une passe
+  const COUVERTURE_MIN = 31 / 32;      // passe recommencée si la grille n'est pas parcourue d'un bord à l'autre
+  const DUREE_MIN_PASSE = 3;           // s : traversée plus rapide = passe ratée (le Ferroscan n'a rien lu)
 
   // lieux (px de carte ; cases « ligne.colonne » de maps/rdc_grille.png et etage_grille.png)
   const centreCase = (c) => { const [l, k] = c.split(".").map(Number); return [(k - 0.5) * M, (l - 0.5) * M]; };
@@ -887,6 +888,7 @@
     const [hx, hy] = window.PERSOS[ALEXANDRE - 1].mains[m.dir][1];
     const x0 = Math.round(joueur.x) - PIED_X + hx, y0 = Math.round(joueur.y) - PIED_Y + hy;
     const vertical = m.dir === "haut" || m.dir === "bas";
+    SONS.jouer("laser");
     mj.tir = { fin: temps + DUREE_LASER, x0, y0, x1: vertical ? x0 : m.x1, y1: vertical ? m.vy : y0, m: m.m };
     const a = adelson();
     if (mj.eveille) {
@@ -984,7 +986,7 @@
     fs.id = e.pointerId;
     const [x, y] = ptEcran(e);
     fs.px = x; fs.py = y;
-    fs.trace = [[x, y]];
+    fs.trace = [[x, y, temps]];
   }
   function ferroMouvement(e) {
     if (e.pointerId !== fs.id || !fs.trace) {
@@ -992,8 +994,16 @@
       return;
     }
     const [x, y] = ptEcran(e);
+    // bip quand le scanner passe sur une armature (lignes rouges du gabarit, perpendiculaires à la passe)
+    const L = cible(fs.ligne), [px, py] = fs.trace[fs.trace.length - 1];
+    const avant = L.h ? px : py, apres = L.h ? x : y, trav = L.h ? y : x;
+    if (Math.abs(trav - L.pos) < L.g.c * 0.6)
+      for (let i = 0; i <= 4; i++) {
+        const b = L.a + i * L.g.c;
+        if ((avant - b) * (apres - b) < 0) { SONS.jouer("ferro_bip", { volume: 0.7 }); break; }
+      }
     fs.px = x; fs.py = y;
-    fs.trace.push([x, y]);
+    fs.trace.push([x, y, temps]);
   }
   function ferroFin(e, annule) {
     if (e.pointerId !== fs.id) return;
@@ -1006,11 +1016,12 @@
   // passe : écart moyen e (en cases) à la ligne cible et part f de la grille parcourue
   function evaluerPasse(tr) {
     const L = cible(fs.ligne), NB = 32, cases = new Array(NB).fill(false);
-    let somme = 0, n = 0, prec = null;
+    let somme = 0, n = 0, prec = null, t0 = null, t1 = null;
     const caseDe = (le) => Math.min(NB - 1, Math.max(0, Math.floor((le - L.a) / (L.b - L.a) * NB)));
-    for (const [x, y] of tr) {
+    for (const [x, y, t] of tr) {
       const le = L.h ? x : y, tr_ = L.h ? y : x;
       const dedans = le >= L.a && le <= L.b;
+      if (dedans) { if (t0 === null) t0 = t; t1 = t; }
       // cases parcourues entre deux points (un geste rapide saute des cases)
       if (prec !== null && (dedans || (prec >= L.a && prec <= L.b))) {
         const [i, j] = [caseDe(prec), caseDe(le)].sort((u, v) => u - v);
@@ -1022,12 +1033,14 @@
       somme += Math.abs(tr_ - L.pos); n++;
     }
     const f = cases.filter(Boolean).length / NB;
-    if (f < COUVERTURE_MIN || !n) { verdict(T.incomplete); return; }
+    if (f < COUVERTURE_MIN || !n) { verdict(T.incomplete); SONS.jouer("ferro_rate"); return; }
     const e = somme / n / L.g.c;
-    const p = f * Math.max(0, 1 - e / ECART_NUL);
+    const vite = t1 - t0 < DUREE_MIN_PASSE;     // temps du jeu (s)
+    const p = vite ? 0 : f * Math.max(0, 1 - e / ECART_NUL);
     fs.scores.push(p);
     fs.traces.push({ pts: tr, h: L.h });
-    verdict(T.verdicts.find(([s]) => p >= s)[1]);
+    verdict(vite ? T.trop_vite : T.verdicts.find(([s]) => p >= s)[1]);
+    SONS.jouer(p >= 0.6 ? "ferro_ok" : p < 0.3 ? "ferro_rate" : "ferro_bip");
     fs.ligne++;
     ui.compteur.querySelector("b").textContent = `${Math.min(8, fs.ligne + 1)} / 8`;
     if (fs.ligne >= 8) finFerroscan();
@@ -1130,11 +1143,9 @@
     if (dlg) return l;
     const disque = (cle, libelle, o, effet) => l.push([cle, libelle, o.x, o.y, o.sol, effet, false, null, o.portee]);
     if (etat.phase === "jeu" && niv.cle === "chantier" && mj.actif) {
-      // point de mesure le plus proche, montré seulement à portée
-      let mieux = null;
+      // tous les points de mesure restants restent visibles ; seul celui à portée se déclenche
       for (const m of mesures)
-        if (!m.fait && distance(m.x, m.y) <= PORTEE_MESURE && (!mieux || distance(m.x, m.y) < distance(mieux.x, mieux.y))) mieux = m;
-      if (mieux) disque("mesure", "Mesurer", { x: mieux.x, y: mieux.y - 30, sol: mieux.y, portee: PORTEE_MESURE + 4 }, () => mesurer(mieux));
+        if (!m.fait) disque("mesure" + m.i, "Mesurer", { x: m.x, y: m.y - 30, sol: m.y, portee: PORTEE_MESURE + 4 }, () => mesurer(m));
       return l;
     }
     if (etat.phase !== "libre") return l;
@@ -1296,6 +1307,7 @@
       return;
     }
     if (etat.plan !== "carte") return;
+    SONS.ecoute(joueur.x, joueur.y);
     // bureau de Guillaume : froid, flocons et masque blanc (comme aux niveaux 1, 2 et 5)
     if (froid.maj(dt, niv.cle === "etage" && froid.dans(joueur.x, joueur.y)) && etat.phase === "libre") dire(joueur, T.froid);
     if (etat.etape === "jeu") majJeu(dt);
@@ -1524,6 +1536,7 @@
     const pose = temps < joueur.pose;
     const dir = pose ? joueur.poseDir : joueur.dir;
     const col = pose ? 1 : joueur.bouge ? CYCLE[Math.floor(joueur.anim) % 4] : 0;
+    SONS.pas(joueur, col, joueur.x, joueur.y, { joueur: true });
     const im = pose ? actionsIm[ALEXANDRE] : planches[ALEXANDRE];
     const mal = joueur.mallette && niv.cle !== "chantier";
     if (mal && dir === "haut") dessinerMalletteMain(x, y, dir);          // derrière lui
@@ -1554,6 +1567,7 @@
       ctx.drawImage(imZz, (Math.floor(temps / 0.32) % 3) * 16, 0, 16, 16, x + 40, y - 4, 16, 16);
     } else {
       const col = c.bouge ? CYCLE[Math.floor(c.anim) % 4] : 0;
+      if (c.niveau === niv.cle) SONS.pas(c, col, c.x, c.y);
       ctx.drawImage(planches[c.num], col * SPR_W, LIGNES[c.dir] * SPR_H, SPR_W, SPR_H, x, y, SPR_W, SPR_H);
       if (c.num === ADELSON && niv.cle === "chantier" && c.dir !== "haut") {     // papier et crayon
         const [hx, hy] = window.PERSOS[ADELSON - 1].mains[c.dir][0];
@@ -1677,12 +1691,14 @@
     ui.compteur.querySelector("span").textContent = "📏";
     ui.compteur.querySelector("b").textContent = mj.n;
     ui.compteur.classList.add("visible");
+    SONS.musique("theme_minijeu");
     Object.assign(mj, { actif: true, t: 0, eveille: true, baille: false, prochainDodo: temps + entre(EVEIL) });
     phase("jeu");
   }
 
   async function sceneApresMesures() {
     phase("cine");
+    SONS.musique("theme_jeu", { fondu: 2 });
     relacherManette();
     const a = adelson();
     a.dodo = false;
@@ -1716,6 +1732,7 @@
     ui.compteur.classList.add("visible");
     await fondre(0, 0.4);
     consigne(T.consigne_ferroscan);
+    SONS.musique("theme_minijeu", { volume: 0.6 });
     phase("ferroscan");
     corps.add("ferroscan");
   }
@@ -1726,6 +1743,7 @@
     consigne("");
     ui.compteur.classList.remove("visible");
     const n = scoreFerro();
+    SONS.musique("theme_jeu", { fondu: 2 });
     modifier({ ca: n });
     await attendre(0.8);
     await ouvrirDialogue(T.fin_scan, ADELSON);
@@ -1817,6 +1835,8 @@
     window.__niveau = { etat, joueur, collegues, jauges, cam, mj, mesures, pigeons, fs, get niveau() { return niv && niv.cle; },
       get dlg() { return dlg; }, entrer, parlerA, modifier, chanter, secouer, mesurer, evaluerPasse, cible, chemin, cartes,
       actions, agirProche, sceneFerroscan, sAsseoir, set pilote(f) { pilote = f; } };   // tests
+    SONS.precharger(["laser", "ferro_bip", "ferro_ok", "ferro_rate"]);
+    if (DEPUIS !== "jeu") SONS.musique("theme_jeu");
     requestAnimationFrame(boucle);
 
     if (DEPUIS === "debut") { await sceneTitre(); await sceneOuverture(); return; }

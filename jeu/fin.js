@@ -41,7 +41,7 @@
   const EXPR = ["neutre", "peur", "surprise", "colere", "pleurs", "joie", "dormir"];
   const DUREE_LIGNE = 1.2;           // s pour écrire une ligne du bandeau (comme jeu.js)
   const M = 64;                      // 1 m en px de carte
-  const ADELSON = 3, ARNAUD = 15, CHRYSTELLE = 9;
+  const ADELSON = 3, GUILLAUME = 12, ARNAUD = 15, CHRYSTELLE = 9;
   const LYRA = 16;                   // Lyra, la chienne de Chrystelle (niveau 3), acteur à part
   const LY_W = 40, LY_H = 36, LY_PX = 20, LY_PY = 33;   // cadre de Lyra (sprites/lyra.py)
 
@@ -488,6 +488,7 @@
   const planches = [];
   let imDodo = null, imZz = null, imAction3 = null, dodoZz = [40, -4];
   let imGarage = null, imAG = null, imDezoom = null, imLyra = null, imLyraCrocs = null;
+  const imActions = {};                                              // bras tendu (Guillaume : coup de baguette)
   const invites = [];
 
   function placer(num, x, y, dir, visible = true) {
@@ -768,6 +769,8 @@
 
   // ---------------- carte ----------------
   let montrerBieres = false;
+  // la 2CV remise à neuf par Guillaume (scène après le générique) ; étincelles du coup de baguette
+  const deuxCv = { neuve: false, etincelles: [], flash: 0 };
   const rectAG = (nom) => AG.rects[nom];
   function dessinerAG(nom, x, y) {
     const [sx, sy, w, h] = rectAG(nom);
@@ -783,6 +786,25 @@
     ctx.fillStyle = "rgba(130,120,170,.3)";
     ctx.beginPath(); ctx.ellipse(cx - 24 * r, cy - 4 * r, 4 + 6 * r, 2 + 3 * r, -0.3, 0, 7); ctx.fill();
     ctx.beginPath(); ctx.ellipse(cx - 24 * r, cy + 22 + 138 * r, 2 + 4 * r, 1 + 2 * r, 0, 0, 7); ctx.fill();
+  }
+  function dessinerMagie() {
+    for (let i = deuxCv.etincelles.length - 1; i >= 0; i--) {
+      const e = deuxCv.etincelles[i], k = (temps - e.t0) / e.vie;
+      if (k >= 1) { deuxCv.etincelles.splice(i, 1); continue; }
+      if (k < 0) continue;
+      const x = Math.round(e.x + e.vx * k), y = Math.round(e.y + e.vy * k - 14 * k * k);
+      ctx.globalAlpha = 1 - k * k;
+      ctx.fillStyle = e.c;
+      const r = k < 0.5 ? 2 : 1;
+      ctx.fillRect(x - r, y, 2 * r + 1, 1); ctx.fillRect(x, y - r, 1, 2 * r + 1);
+    }
+    ctx.globalAlpha = 1;
+    if (deuxCv.flash > temps) {
+      ctx.globalAlpha = Math.min(1, (deuxCv.flash - temps) / 0.3) * 0.8;
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath(); ctx.ellipse(CV_RDC[0] + 48, CV_RDC[1] + 110, 70, 130, 0, 0, 7); ctx.fill();
+      ctx.globalAlpha = 1;
+    }
   }
   // rayonnages vidés par le colosse du niveau 10 (comme sa fin : 85 % des cases vides)
   function dessinerRayonnage(r, i) {
@@ -812,11 +834,13 @@
     const px = Math.round(a.x) - PIED_X + tr, py = Math.round(a.y) - PIED_Y;
     ctx.globalAlpha = a.alpha;
     if (a.dodo) ctx.drawImage(imDodo, (Math.floor(temps / 0.96) % 2) * SPR_W, 0, SPR_W, SPR_H, px, py, SPR_W, SPR_H);
+    else if (a.geste && imActions[a.num]) ctx.drawImage(imActions[a.num], SPR_W, LIGNES[a.dir] * SPR_H, SPR_W, SPR_H, px, py, SPR_W, SPR_H);
     else if (a.somnambule) {
       const bob = a.chemin.length ? Math.round(Math.sin(a.anim * 1.6)) : 0;
       ctx.drawImage(imAction3, SPR_W, LIGNES[a.dir] * SPR_H, SPR_W, SPR_H, px, py + bob, SPR_W, SPR_H);
     } else {
       const col = a.chemin.length ? CYCLE[Math.floor(a.anim) % 4] : 0;
+      if (a.visible) SONS.pas(a, col, a.x, a.y);
       ctx.drawImage(planches[a.num - 1], col * SPR_W, LIGNES[a.dir] * SPR_H, SPR_W, SPR_H, px, py, SPR_W, SPR_H);
     }
     ctx.globalAlpha = 1;
@@ -827,8 +851,7 @@
   function dessinerMonde(sansBulles) {
     const d = carte.d;
     ctx.drawImage(carte.imCarte, 0, 0);
-    ctx.drawImage(imGarage, ...GARAGE_VIDE);
-    dessinerFlaque();
+    if (!deuxCv.neuve) { ctx.drawImage(imGarage, ...GARAGE_VIDE); dessinerFlaque(); }
     {                                            // flaque de Lyra (niveau 3), toujours sur le seuil
       ctx.fillStyle = "rgba(236, 214, 84, .78)";
       ctx.beginPath(); ctx.ellipse(198, 1932, 11, 4.5, 0, 0, 7); ctx.fill();
@@ -839,7 +862,7 @@
       for (const [x, y] of BIERES) dessinerAG("bouteille", x, y);
       dessinerAG("pack", ...PACK_TABLE);
     }
-    const ents = [{ y: CV_RDC[1] + 240, dessin: () => dessinerAG("deux_cv_cabossee", CV_RDC[0], CV_RDC[1]) }];
+    const ents = deuxCv.neuve ? [] : [{ y: CV_RDC[1] + 240, dessin: () => dessinerAG("deux_cv_cabossee", CV_RDC[0], CV_RDC[1]) }];
     RAYONNAGES.forEach((r, i) => ents.push({ y: r[3], dessin: () => dessinerRayonnage(r, i) }));
     for (const a of acteurs) if (a.visible) ents.push({ y: a.y, dessin: () => dessinerActeur(a) });
     ents.sort((a, b) => a.y - b.y);
@@ -849,12 +872,13 @@
       const [px, py, w, h] = r;
       for (const [cle, x, y, ow, oh, ax, ay] of d.objets) {
         if (cle <= e.y) continue;
-        if (x === 388 && y === 1652) continue;                       // la 2CV de la carte : remplacée
+        if (x === 388 && y === 1652 && !deuxCv.neuve) continue;      // la 2CV de la carte : remplacée (sauf remise à neuf)
         if (x > px + w || x + ow < px || y > py + h || y + oh < py) continue;
         ctx.drawImage(carte.imObjets, ax, ay, ow, oh, x, y, ow, oh);
       }
     }
     for (const g of gouttes) ctx.drawImage(GOUTTE, Math.round(g.x) - 2, Math.round(g.y) - 3);
+    dessinerMagie();
     for (const c of coeurs) {
       ctx.globalAlpha = Math.min(1, (c.vie - c.t) * 2);
       ctx.drawImage(COEUR, Math.round(c.x) - 3, Math.round(c.y) - 3);
@@ -1022,7 +1046,11 @@
     if (secousse > 0) secousse = Math.max(0, secousse - dt);
     avancerDialogue(dt);
     if (plan === "carte" || plan === "dezoom") { majActeurs(dt); majGouttes(dt); majCoeurs(dt); }
-    if (plan === "carte") majCamera(dt);
+    if (plan === "carte") {
+      majCamera(dt);
+      const [vw, vh] = vue();
+      SONS.ecoute(cam.x + vw / 2, cam.y + vh / 2);     // pas entendus autour du centre de la vue
+    }
     if (plan === "dezoom") majDezoom(dt);
     verifierAttentes();
     dessiner();
@@ -1116,6 +1144,7 @@
     await marcher(ar, libre(...ARNAUD_REUNION), { dirFin: "haut" });
     cam.droiteMax = Infinity;
     secousse = 0.6;
+    SONS.jouer("tremblement");
     dire(ar, T.cri_reunion, 1.8, "cri");
     await attendre(0.4);
     cam.suit = null; cam.cible = CAM_REUNION;
@@ -1174,6 +1203,7 @@
     await animer(pc, "curseurPx", [pc.posFichier[0] + 2, pc.posFichier[1] + 4], 1.2);
     for (let k = 0; k < 2; k++) {
       pc.clic = 1; pc.choisi = true;
+      SONS.clic();
       await animer(pc, "clic", 0, 0.18, false);
       await attendre(0.06);
     }
@@ -1188,7 +1218,8 @@
     await animer(pc, "courbe", 1, 1.6, false);
     await animer(pc, "remontee", 1, 0.7);
     await attendre(0.6);
-    await repliques(T.ecran_apres);
+    // « Mais quelle bande de… GÉNIES ! » : le thème final, jusqu'au bout
+    await repliques(T.ecran_apres, (r) => { if (r === T.ecran_apres[T.ecran_apres.length - 1]) SONS.musique("theme_final", { fondu: 0.8, reprise: false }); });
     fermerDialogue();
     await fondre(1, 0.8);
   }
@@ -1206,6 +1237,7 @@
     await marcher(ar, libre(...ARNAUD_REUNION), { dirFin: "haut" });
     cam.suit = null; cam.cible = CAM_REUNION;
     secousse = 0.6;
+    SONS.jouer("tremblement");
     await dire(ar, T.cri_pause, 2.2, "cri");
     // ruée vers la salle de pause ; Adelson suit en somnambule
     montrerBieres = true;
@@ -1265,6 +1297,7 @@
     ar.tremble = 1.2;
     portraitStyle(ui.vignette, portraits[ARNAUD - 1], colExpr("surprise"), Math.max(1, kPortrait() - 1));
     ui.vignette.hidden = false;
+    SONS.jouer("alerte");
     await dire(ar, T.ma_2cv, 2.2, "cri");
     await attendre(0.4);
     ui.vignette.hidden = true;
@@ -1283,6 +1316,7 @@
     plan = "dezoom";
     noir = 0;
     secousse = 1.2;
+    SONS.jouer("cri_arnaud");
     await quand(() => dz.u >= 1);
     dz.actif = false;
     ui.attribution.classList.remove("visible");
@@ -1304,7 +1338,9 @@
     }
     await animer(dz, "sombre", 0.6, 1.4);
     const [titre, sous] = T.titre;
-    ui.gen.titre.querySelector("b").textContent = titre;
+    const b = ui.gen.titre.querySelector("b");
+    if (logoECB) { b.replaceChildren(logoECB); b.classList.add("logo"); b.setAttribute("aria-label", titre); }
+    else b.textContent = titre;
     ui.gen.titre.querySelector("span").textContent = sous;
     montrer(ui.gen.titre, true);
     await attendre(2.4);
@@ -1323,13 +1359,13 @@
       await attendre(0.5);
     };
     for (const [n, expr] of T.casting) await carteSuivante(portraits[n - 1], colExpr(expr), PERSOS[n - 1]);
+    await carteSuivante(portraits[ARNAUD - 1], colExpr("neutre"), T.patron, 2.8);     // le patron, à la fin des collègues
     ui.gen.ligne.textContent = T.participation;
     montrer(ui.gen.ligne, true);
     await attendre(2);
     montrer(ui.gen.ligne, false);
     await attendre(0.6);
     for (const [i, inv] of T.invites.entries()) await carteSuivante(invites[i], inv.expr, inv.nom);
-    await carteSuivante(portraits[ARNAUD - 1], colExpr("neutre"), T.patron, 2.8);
     montrer(ui.gen.titre, false);
     ui.gen.fin.querySelector("b").textContent = T.fin;
     document.getElementById("gen-scores").textContent = T.scores.replace("{ca}", SCORES.ca).replace("{amb}", SCORES.amb);
@@ -1340,7 +1376,7 @@
     montrer(ui.gen.fin, false);
   }
 
-  // dernière scène : retour au garage, Alexandre K passe la tête
+  // dernière scène : retour au garage ; Guillaume vient, un coup de baguette et la 2CV est comme neuve
   async function sceneApres() {
     if (!acteurs.length) dezoomDirect();
     plan = "carte";
@@ -1348,14 +1384,42 @@
     const ar = acteur(ARNAUD), [x, y] = libre(...DEVANT_2CV);
     Object.assign(ar, { x, y, dir: "droite", visible: true, tremble: 0 });
     for (const a of acteurs) if (a.num !== ARNAUD) { a.visible = false; a.chemin = []; }
-    const ak = acteur(8);
-    const [kx, ky] = libre(ENTREE_GARAGE[0] - 70, ENTREE_GARAGE[1] + 10);
-    Object.assign(ak, { x: kx, y: ky, dir: "droite", visible: true, alpha: 1, vitesse: 0.7 });
+    const [gx, gy] = libre(ENTREE_GARAGE[0] - 70, ENTREE_GARAGE[1] + 10);
+    const g = placer(GUILLAUME, gx, gy, "droite");
+    Object.assign(g, { vitesse: 0.8, geste: false, dodo: false, somnambule: false });
     cam.suit = null; cam.cible = [DEVANT_2CV[0] - 20, DEVANT_2CV[1] - 10]; cam.saut = true; majCamera(0);
     await fondre(0, 0.6);
-    await marcher(ak, libre(...ENTREE_GARAGE), { dirFin: "droite" });
-    ar.dir = "gauche";
-    await dire(ak, T.expliquer, 2.6);
+    // il se place sous Arnaud, face à la 2CV (pas devant lui)
+    await marcher(g, libre(DEVANT_2CV[0] + 4, DEVANT_2CV[1] + 78), { dirFin: "droite" });
+    ar.dir = "bas";
+    await attendre(0.5);
+    g.dir = "droite";
+    // le coup de baguette : bras tendu, étincelles, éclair, la 2CV redevient neuve
+    g.geste = true;
+    SONS.jouer("magie");
+    const cx = CV_RDC[0] + 48, cy = CV_RDC[1] + 110;
+    const couleurs = ["#ffffff", "#bfe8ff", "#ffe680", "#d8c8ff"];
+    for (let i = 0; i < 70; i++) {
+      const a = Math.random() * Math.PI * 2, r = 10 + Math.random() * 70;
+      deuxCv.etincelles.push({ x: cx + Math.cos(a) * r * 0.6, y: cy + Math.sin(a) * r * 1.2, vx: (Math.random() - 0.5) * 30,
+        vy: -10 - Math.random() * 30, t0: temps + Math.random() * 1.1, vie: 0.6 + Math.random() * 0.5, c: couleurs[i % 4] });
+    }
+    await attendre(0.5);
+    for (let i = 0; i < 6; i++) { deuxCv.neuve = !deuxCv.neuve; await attendre(0.09); }   // clignote entre les deux
+    deuxCv.neuve = true;
+    deuxCv.flash = temps + 0.5;
+    await attendre(0.6);
+    g.geste = false;
+    await attendre(0.4);
+    // il repart, content de lui ; Arnaud reste sans voix
+    const depart = marcher(g, libre(ENTREE_GARAGE[0] - 90, ENTREE_GARAGE[1] + 10), { dirFin: "gauche" });
+    await dire(g, T.comme_neuve, 2.6);
+    await depart;
+    g.visible = false;
+    ar.dir = "droite";
+    await attendre(0.3);
+    await dire(ar, T.sans_voix, 2.2);
+    await attendre(0.4);
     noir = 1;
     await attendre(1);
   }
@@ -1396,6 +1460,22 @@
     afficherFin();
   }
 
+  // logo ECB intact (sprites/accueil.py : logo entier + B à sa place), x2, pour le titre du générique
+  let logoECB = null;
+  function composerLogo(im) {
+    const L = window.ACCUEIL && window.ACCUEIL.logo;
+    if (!L) return;
+    const c = document.createElement("canvas");
+    c.width = L.taille; c.height = L.taille;
+    const g = c.getContext("2d");
+    g.imageSmoothingEnabled = false;
+    const [sx, sy, w, h] = L.entier, [bx, by, bw, bh] = L.bNet;
+    g.drawImage(im, sx, sy, w, h, 0, 0, w, h);
+    g.drawImage(im, bx, by, bw, bh, L.bPos[0], L.bPos[1], bw, bh);
+    c.className = "logo-ecb";
+    logoECB = c;
+  }
+
   // ---------------- démarrage ----------------
   async function demarrer() {
     redimensionner();
@@ -1412,6 +1492,8 @@
       charger(`${SPRITES}collegue03_action.png`), charger("donnees/rdc_garage_vide.png"),
       charger(`${SPRITES}agents_sprites.png`), charger(`${SPRITES}dezoom.png`),
       charger(`${SPRITES}lyra_sheet.png`), charger(`${SPRITES}lyra_attaque.png`),
+      charger(`${SPRITES}collegue12_action.png`).then((im) => { imActions[GUILLAUME] = im; }),
+      charger(`${SPRITES}accueil_logo.png`).then(composerLogo).catch(() => null),
       document.fonts ? Promise.all([document.fonts.load('500 12px "Inter Jeu"'), document.fonts.load('700 12px "Pixelify Sans"')]).catch(() => null) : null,
     ]);
     planches.push(...marches);
@@ -1422,6 +1504,10 @@
     if (dodoJson && dodoJson.zz) dodoZz = dodoJson.zz;
     window.__fin = { get temps() { return temps; }, acteurs, cam, dz, get plan() { return plan; }, get dlg() { return dlg; },
       chemin, bloque, libre, versMonde };
+    SONS.precharger(["tremblement", "alerte", "cri_arnaud", "magie"]);
+    // thème du jeu jusqu'aux chiffres, thème final ensuite (départs de test après les chiffres)
+    const apres = ["pause", "garage", "dezoom", "generique", "apres"].includes(DEPUIS);
+    SONS.musique(apres ? "theme_final" : "theme_jeu", { reprise: !apres });
     requestAnimationFrame(boucle);
     deroule();
   }

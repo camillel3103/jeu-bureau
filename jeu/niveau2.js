@@ -668,6 +668,9 @@
     c.vitesse = VITESSE * 1.5;                   // elle court
     await quand(() => !c.chemin.length);
     c.dir = "bas"; c.fouille = true; c.prochaineBulle = temps;
+    // son portable sonne quelque part dans ses tiroirs : 4 sonneries Nokia
+    const d = (SONS.duree("nokia") || 3) + 0.35;
+    for (let i = 0; i < 4; i++) attendre(i * d).then(() => { if (c.fouille) SONS.jouer("nokia", { volume: 0.75, x: c.x, y: c.y, portee: 14 }); });
     await attendre(6.6);
     await penser(T.pensee_scotch);
   }
@@ -904,22 +907,26 @@
     mj.etat = "resultat";
     mj.flash = 1;
     mj.texte = { pts, r, t: 0 };
+    if (pts >= 1) SONS.jouer("ding"); else if (pts <= -1) SONS.jouer("faux");
     modifier({ ca: pts });
     if (finLot) { const f = finLot; finLot = null; f(); }
   }
   function arreter() {
     if (etat.phase !== "jeu" || dlg || mj.etat !== "jauge") return;
+    SONS.clic();
     noterLot(mj.r, points(mj.r), false);
   }
   async function demanderChatGPT() {
     if (etat.phase !== "jeu" || dlg || !mj.pouvoir || !(mj.etat === "jauge" || mj.etat === "annonce")) return;
     mj.pouvoir = false;
+    SONS.clic();
     mj.etat = "chat";
     await ouvrirDialogue(T.chatgpt, VINCENT);
     noterLot(2, 3, true);
   }
 
   async function miniJeu() {
+    await PARTIE.explication(T.explication_titre, T.explication_carte);
     phase("jeu");
     for (let i = 0; i < T.lots.length; i++) {
       const [, , phrase] = T.lots[i];
@@ -957,6 +964,7 @@
       return;
     }
     if (etat.plan !== "carte") return;
+    SONS.ecoute(joueur.x, joueur.y);
     majFroid(dt);
     majChristina(dt);
     majCopieur();
@@ -1083,6 +1091,7 @@
       return [x, y, SPR_W, SPR_H];
     }
     const col = joueur.bouge ? CYCLE[Math.floor(joueur.anim) % 4] : 0;
+    SONS.pas(joueur, col, joueur.x, joueur.y, { joueur: true });
     ctx.drawImage(pl, col * SPR_W, LIGNES[joueur.dir] * SPR_H, SPR_W, SPR_H, x, y, SPR_W, SPR_H);
     return [x, y, SPR_W, SPR_H];
   }
@@ -1100,6 +1109,7 @@
       ctx.drawImage(imActionChristina, col * SPR_W, LIGNES[c.dir] * SPR_H, SPR_W, SPR_H, x, y, SPR_W, SPR_H);
     } else {
       const col = c.bouge ? CYCLE[Math.floor(c.anim) % 4] : 0;
+      if (c.niveau === niv.cle) SONS.pas(c, col, c.x, c.y);
       ctx.drawImage(planches[c.num], col * SPR_W, LIGNES[c.dir] * SPR_H, SPR_W, SPR_H, x, y, SPR_W, SPR_H);
     }
     return [x, y, SPR_W, SPR_H];
@@ -1404,6 +1414,7 @@
 
   async function sceneVisio() {
     if (etat.phase !== "libre") return;
+    SONS.clic();                         // clic sur l'ordinateur d'Eric
     phase("cine");
     joueur.dir = "bas";
     cacherBulles();
@@ -1453,6 +1464,8 @@
     [POSTE_ERIC[0], POSTE_ERIC[1]] = libre(cartes.rdc, ...POSTE_ERIC);
     window.__niveau = { etat, joueur, collegues, jauges, cam, mj, pc, get niveau() { return niv.cle; }, get dlg() { return dlg; },
       entrer, agir, actions, personnes, parlerA, modifier, arreter, demanderChatGPT, sceneVisio, points, chemin, cartes };   // tests
+    SONS.precharger(["ding", "faux", "nokia"]);
+    SONS.musique("theme_jeu");
     requestAnimationFrame(boucle);
 
     if (DEPUIS === "debut") { await sceneTitre(); await sceneBureau(); return; }

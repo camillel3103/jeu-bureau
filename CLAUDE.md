@@ -150,6 +150,12 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
     poteaux, noyau d'escalier en haut à droite, trémie du sous-sol en bas à gauche (lueur et néon rose « SOUS-SOL »), banches,
     bétonnière, ferraillage, graffiti « GRÈVE » ; points : `postes` (26 postes de travail avec direction), `arrivees`
     (noyau, trémie), `noyau`, `neon`, `marc`, `arnaud`.
+- `sons/` : préparation des sons (les originaux fournis par Camille ne sont **jamais versionnés**).
+  - `preparer_sons.py <dossiers des originaux>` : tables `BRUITAGES` (original -> nom, début, fin, gain) et `MUSIQUES`
+    -> `jeu/sons/*.mp3` (bruitages mono 96 kb/s ramenés à -18 dB RMS, musiques stéréo 128 kb/s à -18 LUFS) ; planche `aie`
+    (33 cris découpés dans « fight hurts ») ; écrit `jeu/donnees/sons.js` (durées, planches [début, durée]).
+  - `generer_sons.py` : sons synthétisés (numpy) : bips du Ferroscan (`ferro_bip`, `ferro_ok`, `ferro_rate`), baguette de
+    Guillaume (`magie`), planches de pas `pas` (6) et `gros_pas` (3, colosse). Lancer après `preparer_sons.py`.
 - `jeu/` : le jeu (HTML + Canvas + JS sans dépendance), voir `jeu/LISEZMOI.md`.
   - `index.html` + `accueil.js` (+ `accueil.css`) : écran d'accueil (façade d'ECB à l'aurore, logo qui se casse,
     « Jouer », « Code de sauvegarde », « Continuer ») ; `?fin=1`, `?t=9.5`, `?vite=4`. L'ancien prototype est `prototype.html`.
@@ -158,6 +164,14 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
     Chargés par l'intro, les 11 niveaux et la scène finale (`<body data-niveau="N">`, 0 = intro, 12 = fin) ; chaque
     boucle multiplie son pas par `PARTIE.pas()`, les scores de départ viennent de `PARTIE.depart`, et l'écran de fin
     appelle `PARTIE.fin(ca, amb)`. Tout nouveau niveau ou nouvelle scène doit faire de même.
+  - `sons.js` (+ `donnees/sons.js`, `sons/*.mp3`) : sons et musiques, chargé avant `partie.js` par toutes les pages.
+    `SONS.jouer(nom, {volume, boucle, x, y})` (bruitage, atténué avec la distance à `SONS.ecoute(x, y)`),
+    `SONS.morceau("aie")` (morceau au hasard d'une planche), `SONS.musique(nom | null, {fondu, reprise})` (la position est
+    reprise d'une page à l'autre), `SONS.pas(obj, col, x, y)` (pas quand la colonne de marche passe à 1 ou 2), `SONS.clic()`
+    (automatique sur les `button` et `.bouton-menu`, sauf `#pouvoir`, `.tactile`, `.action`, `[data-sans-clic]`).
+    Réglages Musique / Bruitages dans la pause (`localStorage`), 🔊 sur l'accueil. Tout nouveau niveau charge
+    `donnees/sons.js` et `sons.js`, appelle `SONS.musique(...)` et `SONS.pas(...)` pour ses personnages.
+    `PARTIE.explication(titre, html)` : carte d'explication avec « Compris ▶ » (mini-jeux).
   - `jeu.js` : boucle, déplacement, collisions, escalier, commandes clavier et tactiles.
   - `donnees/` : **généré** par les scripts de cartes (collisions, calques de profondeur des objets).
     Tout nouvel objet dessiné doit déclarer son empreinte au sol (`bloque()`, automatique pour
