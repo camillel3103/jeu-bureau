@@ -373,8 +373,10 @@
     const [bx, by, bw, bh] = LG.b;
     const px = lx + LG.bPos[0], py = ly + LG.bPos[1];
     if (!B.tendu) {
+      // accroché : sans ombre, comme E et C ; l'ombre apparaît dès qu'il tombe
       const chute = B.libre ? Math.round(FIL * borne((T - T_B) / B_CHUTE) ** 2) : 0;
-      ctx.drawImage(imLogo, bx, by, bw, bh, px, py + chute, bw, bh);
+      const [sx, sy, sw, sh] = B.libre ? [bx, by, bw, bh] : LG.bNet;
+      ctx.drawImage(imLogo, sx, sy, sw, sh, px, py + chute, sw, sh);
     } else {
       // images tournées toutes faites (rotation propre en pixel art, fil compris), la plus proche de l'angle
       const vent = fini ? Math.sin(T * 1.6) * 0.07 : 0;

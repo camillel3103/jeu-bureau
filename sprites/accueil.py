@@ -500,6 +500,10 @@ def b_tourne():
 
     droit = {(i, j) for j, l in enumerate(GRAND["B"]) for i, v in enumerate(l) if v == "#"}
     seul = avec_ombre(droit, set(), bw + 1, bh + 1)
+    # B accroché : sans ombre, comme les autres lettres (l'ombre n'apparaît qu'une fois décroché)
+    net = Toile(bw + 1, bh + 1)
+    for (x, y) in droit:
+        net.pt(x, y, (*BLANC, 255))
     Z = 8
     cl, ch_, piv = 28, 27, (14, 1)            # cellule et clou (bord haut gauche du pixel du clou)
     a0, pas, n = -0.70, 0.04, 41               # de -0,70 à 0,90 rad
@@ -527,7 +531,7 @@ def b_tourne():
                     fil.add((cx, cy))
         fil.add(piv)
         images.append(avec_ombre(masque, fil, cl, ch_).im)
-    return seul, {"images": images, "l": cl, "h": ch_, "pivot": list(piv), "a0": a0, "pas": pas,
+    return seul, net, {"images": images, "l": cl, "h": ch_, "pivot": list(piv), "a0": a0, "pas": pas,
                   "clou": [ACCROCHE, -FIL]}
 
 
@@ -575,17 +579,19 @@ def logo():
     # cadre du coin dans l'atlas
     xs = [p[0] for p in coin]; ys = [p[1] for p in coin]
     cx0, cy0, cx1, cy1 = min(xs), min(ys), max(xs) + 1, max(ys) + 1
-    bo, b_rot = b_tourne()
+    bo, bnet, b_rot = b_tourne()
 
     entier_avec_b, _ = logo_entier(True)
     # atlas : logo entier (avec trace du B) | logo sans coin | coin | B
-    larg = LOGO * 2 + (cx1 - cx0) + 2 + 11 + 4
+    larg = LOGO * 2 + (cx1 - cx0) + 2 + 11 + 2 + 11 + 4
     atlas = Image.new("RGBA", (max(larg, len(b_rot["images"]) * b_rot["l"]), LOGO + 2 + b_rot["h"]), (0, 0, 0, 0))
     atlas.paste(entier.im, (0, 0))
     atlas.paste(sans_coin.im, (LOGO + 2, 0))
     atlas.paste(piece.im.crop((cx0, cy0, cx1, cy1)), (2 * LOGO + 4, 0))
     xb = 2 * LOGO + 4 + (cx1 - cx0) + 2
     atlas.paste(bo.im, (xb, 0))
+    xbn = xb + bo.w + 2
+    atlas.paste(bnet.im, (xbn, 0))
     for i, im in enumerate(b_rot["images"]):
         atlas.paste(im, (i * b_rot["l"], LOGO + 2))
     donnees = {
@@ -595,6 +601,7 @@ def logo():
         "coin": [2 * LOGO + 4, 0, cx1 - cx0, cy1 - cy0],
         "coinPos": [cx0, cy0],
         "b": [xb, 0, bo.w, bo.h],
+        "bNet": [xbn, 0, bnet.w, bnet.h],
         "bPos": list(b_pos),
         "bTourne": {"y": LOGO + 2, "l": b_rot["l"], "h": b_rot["h"], "pivot": b_rot["pivot"],
                     "a0": b_rot["a0"], "pas": b_rot["pas"], "n": len(b_rot["images"]),
