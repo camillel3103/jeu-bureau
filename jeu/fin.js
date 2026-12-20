@@ -1107,6 +1107,9 @@
     await attendre(0.2);
     await dire(ar, T.chien, 2.2, "pensee");
     await attendre(0.2);
+    ar.dir = "bas";                                   // il se retourne vers la flaque de Lyra, sur le seuil
+    await dire(ar, T.flaque, 2.2, "pensee");
+    await attendre(0.2);
     ar.dir = "droite";
     await dire(ar, T.odeur[0], 2.4, "pensee");
     ar.dir = "haut";

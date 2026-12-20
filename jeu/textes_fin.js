@@ -17,6 +17,7 @@ window.TEXTES_FIN = {
   // Lyra attendait dehors : elle double Arnaud dans l'entrée et rejoint Chrystelle
   lyra_entre: "Wouf !",
   chien: "Un chien ? Qui a laissé entrer un chien ?",
+  flaque: "Et qu'est-ce que c'est que ça, par terre ?!",   // la flaque de Lyra (niveau 3), sur le seuil
   // Arnaud entre par la porte d'entrée et renifle (bulles de pensée)
   odeur: ["Tiens… ça sent l'essence, ici.", "Bah. Ça doit venir du boulevard."],
   cri_reunion: "RÉUNION GÉNÉRALE !!",

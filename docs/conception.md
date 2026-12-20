@@ -453,7 +453,7 @@ CA ↑ ; s'il se fait voir : ambiance ↓).
 Trame validée par Camille dans le document de la scène ; page `jeu/fin.html`, textes `jeu/textes_fin.js`.
 
 1. Horloge 17h30. Marc est déjà à son poste ; Arnaud entre par la porte d'entrée ; Lyra, qui attendait dehors, le double
-   dans l'entrée (« Wouf ! ») et rejoint Chrystelle (pensée « Un chien ? Qui a laissé entrer un chien ? ») ; pensée « odeur d'essence ».
+   dans l'entrée (« Wouf ! ») et rejoint Chrystelle (pensée « Un chien ? Qui a laissé entrer un chien ? »), puis il voit la flaque de Lyra (« Et qu'est-ce que c'est que ça, par terre ?! ») ; pensée « odeur d'essence ».
 2. « RÉUNION GÉNÉRALE !! » : tout le monde aux places de l'intro (2CV cabossée, flaque et tas d'archives restés).
 3. Revue : Arnaud interroge chacun dans l'ordre des niveaux ; chacun se justifie par la mission de son niveau
    (sueur, bulles, frissons après Christina, cœurs après Marc). Lyra est là, devant Chrystelle : elle grogne

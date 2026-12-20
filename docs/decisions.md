@@ -111,3 +111,4 @@
 - 2026-12-20 : pas de carton intermédiaire : ni 14h30 au niveau 8, ni 16h00 au niveau 10 (supprimé).
 - 2026-12-20 : flaque de Lyra sur le seuil remise dans les niveaux 6 à 11 et dans la scène finale ; bureau glacé de Guillaume (flocons, « Brrr… », grelottement, masque blanc) dans tous les niveaux où l'on y entre (module `jeu/froid_guillaume.js` pour les niveaux 4, 6, 7 et 9).
 - 2026-12-20 : titre du jeu « ECB - Une journée ordinaire » ; conception.md remis à jour pour 11 niveaux (horloge, rôles, codes de sauvegarde, questions ouvertes).
+- 2026-12-20 : scène finale : en entrant, Arnaud remarque la flaque de Lyra (pensée « Et qu'est-ce que c'est que ça, par terre ?! »).
