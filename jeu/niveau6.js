@@ -1536,7 +1536,7 @@
     const pose = temps < joueur.pose;
     const dir = pose ? joueur.poseDir : joueur.dir;
     const col = pose ? 1 : joueur.bouge ? CYCLE[Math.floor(joueur.anim) % 4] : 0;
-    SONS.pas(joueur, col, joueur.x, joueur.y);
+    SONS.pas(joueur, col, joueur.x, joueur.y, { joueur: true });
     const im = pose ? actionsIm[ALEXANDRE] : planches[ALEXANDRE];
     const mal = joueur.mallette && niv.cle !== "chantier";
     if (mal && dir === "haut") dessinerMalletteMain(x, y, dir);          // derrière lui

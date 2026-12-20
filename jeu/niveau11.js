@@ -1643,7 +1643,7 @@
     const x = Math.round(c.x) - PIED_X, y = Math.round(c.y) - PIED_Y;
     const geste = c.geste && temps - c.geste < 0.22;
     const col = geste ? (temps - c.geste < 0.06 ? 0 : 1) : c.bouge ? CYCLE[Math.floor(c.anim) % 4] : 0;
-    if (!geste) SONS.pas(c, col, c.x, c.y);
+    if (!geste) SONS.pas(c, col, c.x, c.y, { joueur: c === joueur });
     const reprise = temps < (c.reprise || 0) && Math.floor((c.reprise - temps) * 8) % 2 === 1;
     const blanc = temps < (c.flash || 0) || reprise;
     const clignote = temps < (c.invuln || 0) && Math.floor(temps * 12) % 2 === 0;

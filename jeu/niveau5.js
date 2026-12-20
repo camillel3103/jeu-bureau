@@ -1386,7 +1386,7 @@
     const dx = joueur.tremble > 0 || joueur.grelotte ? (Math.floor(temps * 30) % 2 ? 1 : -1) : 0;
     const x = Math.round(joueur.x) - PIED_X + dx, y = Math.round(joueur.y) - PIED_Y;
     const col = joueur.bouge ? CYCLE[Math.floor(joueur.anim) % 4] : 0;
-    SONS.pas(joueur, col, joueur.x, joueur.y);
+    SONS.pas(joueur, col, joueur.x, joueur.y, { joueur: true });
     ctx.drawImage(planches[FLORENT], col * SPR_W, LIGNES[joueur.dir] * SPR_H, SPR_W, SPR_H, x, y, SPR_W, SPR_H);
     return [x, y, SPR_W, SPR_H];
   }

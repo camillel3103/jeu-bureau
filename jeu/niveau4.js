@@ -1060,7 +1060,7 @@
     const pose = temps < joueur.photo;
     const dir = pose ? joueur.photoDir : joueur.dir;
     const col = pose ? 1 : joueur.bouge ? CYCLE[Math.floor(joueur.anim) % 4] : 0;
-    SONS.pas(joueur, col, joueur.x, joueur.y, mj.jambe > 0 ? { volume: 0.3 } : undefined);
+    SONS.pas(joueur, col, joueur.x, joueur.y, { joueur: true, volume: mj.jambe > 0 ? 0.3 : undefined });
     const im = pose ? actionsIm[HELENA] : planches[HELENA];
     let src = im, sx = col * SPR_W, sy = LIGNES[dir] * SPR_H;
     if (mj.jambe > 0 && Math.floor(temps * 16) % 2 === 0) {       // clignote en jaune (~8 fois/s)
@@ -1292,7 +1292,6 @@
     m.etat = "marche";
     m.vitesse = VITESSE;
     emetteurCoeurs = m;
-    SONS.musique("theme_coeur", { fondu: 1, reprise: false });
     aller(m, libre(cartes.rdc, ...PRES_CHRYSTELLE));
     await attendre(0.6);
     dire(m, T.marc_coeurs, 3);

@@ -1305,7 +1305,7 @@
     }
     if (c === ad && ad.morph > 0) { const r = dessinerColosse(dx); ctx.globalAlpha = 1; return r; }
     let dir = c.dir, col = c.bouge ? CYCLE[Math.floor(c.anim) % 4] : 0;
-    if (!c.bouscule && c.niveau === niv.cle) SONS.pas(c, col, c.x, c.y);
+    if (!c.bouscule && c.niveau === niv.cle) SONS.pas(c, col, c.x, c.y, { joueur: c === joueur });
     if (c.bouscule) {
       const t = temps - c.bouscule;
       if (t < 0.5) { dir = ["bas", "gauche", "haut", "droite"][Math.floor(t / 0.07) % 4]; col = 0; }
@@ -1332,7 +1332,7 @@
   function dessinerColosse(dx) {
     const s = 1 + ad.morph;
     const col = ad.geste ? (temps - ad.geste < GESTE_ARCHIVES / 2 ? 1 : 2) : ad.bouge ? CYCLE[Math.floor(ad.anim) % 4] : 0;
-    if (!ad.geste && ad.morph >= 1) SONS.pas(ad, col, ad.x, ad.y, { gros: true });
+    if (!ad.geste && ad.morph >= 1) SONS.pas(ad, col, ad.x, ad.y, { gros: true, joueur: ad === joueur });
     const ligne = LIGNES[ad.dir];
     const fx = Math.round(ad.x) + dx, fy = Math.round(ad.y);
     if (ad.morph < 1 && Math.floor(temps / 0.08) % 2) {

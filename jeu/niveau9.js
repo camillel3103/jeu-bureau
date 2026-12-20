@@ -1249,7 +1249,7 @@
     const geste = c === chris && chris.geste;
     const dir = geste ? chris.gesteDir : c.dir;
     const col = geste ? (temps - chris.geste < 0.08 ? 0 : 1) : c.bouge ? CYCLE[Math.floor(c.anim) % 4] : 0;
-    if (!geste && (c.niveau || "rdc") === niv.cle) SONS.pas(c, col, c.x, c.y);
+    if (!geste && (c.niveau || "rdc") === niv.cle) SONS.pas(c, col, c.x, c.y, { joueur: c === joueur });
     let objet = null, main = null;
     if (c === chris && etat.fouet) {
       objet = geste ? "manche" : "enroule";

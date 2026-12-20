@@ -1345,7 +1345,7 @@
     const geste = c === jm && jm.geste;
     const dir = geste ? jm.gesteDir : c.dir;
     const col = geste ? (temps - jm.geste < 0.25 ? 0 : 1) : c.bouge ? CYCLE[Math.floor(c.anim) % 4] : 0;
-    if (!geste && (c.niveau || "rdc") === niv.cle) SONS.pas(c, col, c.x, c.y);
+    if (!geste && (c.niveau || "rdc") === niv.cle) SONS.pas(c, col, c.x, c.y, { joueur: c === joueur });
     const objet = c.tient;
     let main = null;
     if (objet) main = geste ? window.PERSOS[c.num - 1].mains[dir][col] : (AG.mains[c.num] || {})[dir]?.[col];

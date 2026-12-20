@@ -1101,7 +1101,7 @@
       ctx.drawImage(imAction, (joueur.geste >= 0 ? 1 : 0) * SPR_W, LIGNES[joueur.dir] * SPR_H, SPR_W, SPR_H, x, y, SPR_W, SPR_H);
     else {
       const col = joueur.bouge ? CYCLE[Math.floor(joueur.anim) % 4] : 0;
-      SONS.pas(joueur, col, joueur.x, joueur.y);
+      SONS.pas(joueur, col, joueur.x, joueur.y, { joueur: true });
       ctx.drawImage(pl, col * SPR_W, LIGNES[joueur.dir] * SPR_H, SPR_W, SPR_H, x, y, SPR_W, SPR_H);
     }
     return [x, y, SPR_W, SPR_H];

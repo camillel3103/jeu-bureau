@@ -5,7 +5,8 @@
  *   SONS.hasard(["pet1", "pet2"], options)      un des sons au hasard
  *   SONS.morceau("aie", options)                un morceau au hasard d'une planche (fichier qui regroupe plusieurs sons)
  *   SONS.musique("theme_jeu", { fondu, volume, reprise })   change de musique en fondu ; SONS.musique(null) l'arrête
- *   SONS.pas(objet, colonne, x, y, { gros, volume })   bruit de pas quand la colonne de marche passe au pas A ou B
+ *   SONS.pas(objet, colonne, x, y, { gros, volume, joueur })   bruit de pas quand la colonne de marche passe au pas A ou B
+ *                                     (joueur : personnage joué ; les autres marchent moitié moins fort)
  *   SONS.ecoute(x, y)                            position de l'auditeur (px de carte) pour les sons placés (x, y)
  *   SONS.precharger([...])                       décode d'avance les bruitages de la page
  *
@@ -163,7 +164,8 @@
     obj._colPas = col;
     if (col === avant || (col !== 1 && col !== 2)) return;
     if (pause.active) return;
-    const v = (o.volume ?? (o.gros ? 0.9 : 0.22));
+    // personnage joué plus fort que les autres (qui baissent en plus avec la distance)
+    const v = (o.volume ?? (o.gros ? 0.9 : 0.22)) * (o.joueur ? 1 : 0.5);
     morceau(o.gros ? "gros_pas" : "pas", { volume: v, vitesse: (o.gros ? 0.9 : 0.92) + Math.random() * 0.16, x, y, proche: 1.5, portee: 7 });
   }
   function ecoute(x, y) { auditeur.x = x; auditeur.y = y; }

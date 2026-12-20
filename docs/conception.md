@@ -505,13 +505,14 @@ Flaque de Lyra toujours sur le seuil (ajoutée le 2026-12-20). Non retenues : no
   Ferroscan, pas, gros pas du colosse et baguette de Guillaume synthétisés par `sons/generer_sons.py`.
 - **Musiques** : thème du jeu par défaut ; thème de l'accueil ; thème des mini-jeux (Chrystelle, Héléna, Alexandre,
   Alexandre K, Christina) ; Adelson en colosse ; bagarre de Marc et Arnaud ; Marc et Chrystelle quand un cœur les entoure
-  (niveaux 3, 4, 11) ; souvenirs de Florent et Sébastien ; Mich et Jean-Mich (2 min 25 du début) au niveau 8, de la
+  (niveaux 3 et 11) ; souvenirs de Florent et Sébastien ; Mich et Jean-Mich (2 min 25 du début) au niveau 8, de la
   1re jaquette à la fin ; thème final dans la scène finale à partir de « bande de… GÉNIES ».
 - **Bruitages** : pets, ballon, chasse d'eau, ding / faux de la jauge x2, Lyra (aboie, grogne, attaque, pleure), étoile et
   jambe bionique d'Héléna, photo, erreurs Windows, écran bleu, démarrage Windows 95, alerte, laser, Nokia, vieux téléphone,
   klaxons, départ et arrivée de course, banane, dérapages, cabosse, fouet, cris de peur, Adelson (grogne, grossit,
   rétrécit), tremblements, coups de poing (hadouken 1 sur 10), « Finish him », cris des héros touchés, boss vaincu, cri
-  d'Arnaud, clics des boutons et des ordinateurs ; pas de tous les personnages (atténués avec la distance).
+  d'Arnaud, clics des boutons et des ordinateurs ; pas de tous les personnages (atténués avec la distance ; ceux des
+  personnages non joués moitié moins forts).
 - Réglages : Musique et Bruitages oui/non dans la pause ; 🔊 sur l'accueil. La musique continue d'une page à l'autre.
 
 ### Technique
