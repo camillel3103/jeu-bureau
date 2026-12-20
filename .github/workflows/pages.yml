@@ -1,0 +1,59 @@
+# Publication du jeu sur GitHub Pages à chaque fusion sur main.
+# Seuls jeu/ et les images produites (maps/, sprites/) sont publiés :
+# les scripts Python et les documents de conception restent hors du site.
+name: Publication GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  construire:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assembler le site
+        run: |
+          set -eu
+          mkdir -p _site/maps _site/sprites
+          cp -r jeu _site/jeu
+          rm -f _site/jeu/export_persos.py
+          # images et données produites, appelées par le jeu en ../maps et ../sprites
+          # (sans les versions agrandies _xN ni les grilles, qui ne servent qu'à la relecture)
+          find maps sprites -maxdepth 1 -type f \( -name '*.png' -o -name '*.json' -o -name '*.gif' \) \
+            ! -name '*_x[0-9]*' ! -name '*grille*' -exec cp --parents {} _site/ \;
+          # pas d'indexation par les moteurs de recherche (vrais prénoms)
+          sed -i 's#<head>#<head>\n<meta name="robots" content="noindex">#' _site/jeu/*.html
+          # la racine renvoie vers l'écran d'accueil
+          cat > _site/index.html <<'HTML'
+          <!DOCTYPE html>
+          <html lang="fr"><head><meta charset="utf-8">
+          <title>Une journée ordinaire</title>
+          <meta http-equiv="refresh" content="0; url=jeu/">
+          <meta name="robots" content="noindex">
+          </head><body><a href="jeu/">Jouer</a></body></html>
+          HTML
+          du -sh _site
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  publier:
+    needs: construire
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - id: deploiement
+        uses: actions/deploy-pages@v4
