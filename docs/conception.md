@@ -21,7 +21,7 @@ quêtes. Durée visée : 30 à 45 min.
 - **Guillaume** n'a pas de niveau : **rôle transverse**, il guide les autres à travers leurs missions.
 - **Horloge** : un niveau par demi-heure, de 8h30 à 17h00 (pause déjeuner entre 11h30 et 14h00) ;
   l'heure est affichée au début de chaque niveau.
-- **Fin** : débriefing à 17h30 (voir plus bas).
+- **Fin** : scène finale « Le Bilan » à 17h30, non jouable, **une seule fin** (voir plus bas).
 - Pistes non tranchées : appels d'Arnaud depuis le chantier entre deux niveaux (« Allô ? Ça capte
   mal… ») ; intermède pour la pause déjeuner ; carte du bureau servant de liant entre les niveaux
   (on marche jusqu'au collègue suivant).
@@ -73,8 +73,8 @@ Scène écrite (`jeu/intro.html`, textes dans `jeu/textes_intro.js`, scénario d
 | 10 | 15h30 | Adelson et Camille | étage, logiciel de calcul, salle de pause, garage | « Les Bricoleurs du Dimanche » : la charpente de l'étage s'effondre (calcul d'Alexandre à 637 %) ; Camille réveille Adelson avec un café, Adelson devenu colosse étaie avec les archives du garage | écrit (voir ci-dessous) : modèle à compléter au logiciel (9 dépôts, erreur CA -1), puis 5 allers-retours du colosse (CA +10 et ambiance +10 à la fin, bonus de temps, collègue bousculé ambiance -1) | « GRAAAH ! » (💪) : les collègues à moins de 3 m s'écartent et se figent 2 s, recharge 8 s |
 | 11 | 16h30 | Marc et Arnaud | RDC (bureau de Marc, accueil), chantier de Saint-Aaron (plateau béton) | « Imposer le Respect » (dernier niveau) : les équipes du chantier d'Arnaud se rebellent ; Marc, flatté, vient l'aider à « les mater » | écrit (voir ci-dessous) : bagarre de 100 s en relais Arnaud / Marc toutes les 20 s, salves de 8 ouvriers, 2 coups par ouvrier (+2 CA, +2 ambiance ; coup reçu -1 / -1), puis boss intérimaire CRD (40 coups, relais 10 s, CA +10 et ambiance +10) | Marc : coup de gueule (📢, 3 ouvriers au travail) ; Arnaud : menaces (☝️, un coup à 4 ouvriers) ; une fois par relais |
 
-**Débriefing (17h30)** : Arnaud revient au bureau ; débriefing de chaque personnage selon son score,
-score total, scène de fin selon le score.
+**Scène finale « Le Bilan » (17h30)** : non jouable, une seule fin (décision du 2026-12-19), détaillée
+plus bas (§ Fin).
 
 Fils qui relient les niveaux : le chantier du Rosais (niveaux 4 et 7) ; Adelson endormi (niveaux 6
 et 8, pose « endormi debout » déjà dessinée) ; Florent et ses questions (niveaux 5 et 10) ;
@@ -442,18 +442,30 @@ Elles évoluent **en direct** : une action peut faire monter ou baisser l'une, l
 (ex. : le pouvoir de Jérémie fait monter l'ambiance et baisser le CA ; Jean-Michel pose un dossier :
 CA ↑ ; s'il se fait voir : ambiance ↓).
 
-### Fins (3, à affiner)
+### Fin : « Le Bilan » (17h30, scène non jouable)
 
-Selon le croisement des deux jauges, par exemple :
+**Une seule fin** (décision de Camille du 2026-12-19) : Arnaud est content quel que soit le score.
+Trame validée par Camille dans le document de la scène ; page `jeu/fin.html`, textes `jeu/textes_fin.js`.
 
-1. CA haut, ambiance basse : Arnaud ravi… et tout le monde démissionne.
-2. CA bas, ambiance haute : super pot… de liquidation.
-3. Les deux hautes : prime et pot de fin d'année.
+1. Horloge 17h30. Marc est déjà à son poste ; Arnaud entre par la porte d'entrée, pensée « odeur d'essence ».
+2. « RÉUNION GÉNÉRALE !! » : tout le monde aux places de l'intro (2CV cabossée, flaque et tas d'archives restés).
+3. Revue : Arnaud interroge chacun dans l'ordre des niveaux ; chacun se justifie par la mission de son niveau
+   (sueur, bulles, frissons après Christina, cœurs après Marc). Lyra est là, devant Chrystelle : elle grogne
+   après la réponse de Chrystelle et Arnaud prend peur (« … Gentil, le chien. Gentil. ») ; elle suit en salle de pause. Alexandre K : « En covoiturage. Avec Guillaume. »
+   Guillaume avant Adelson ; Adelson endormi (« … Pardon ? ») ; Marc « beau, fort et charismatique » (« Ça, c'est vrai »).
+4. Arnaud va voir les chiffres à son bureau : fichier « Bilan_17h30.xls », compteurs CA et ambiance (scores
+   cumulés), « Quoi ?? », « Mais quelle bande de… de… GÉNIES ! ».
+5. « Réunion générale… en salle de pause ! » : tournée, Adelson somnambule, pack vide (Michel),
+   Arnaud va chercher des bières au garage : « Ma 2CV ?!?! » puis « AAAAAAAAHHHH !!!! ».
+6. Dézoom pendant le cri (échos et ondes partis d'Arnaud, rotation jusqu'au nord en haut, marqueur sur le bureau) : carte du jeu ->
+   6 captures satellite pixellisées -> Bretagne redessinée d'après Natural Earth (domaine public).
+   Mention « Images satellite © Google » affichée tant qu'une capture est visible (règles Google).
+7. Générique sur la carte : « ECB - Une journée ordinaire », « Une création originale de Studio Lemoine », « Avec : »,
+   chaque collègue (nom + portrait neutre, Adelson endormi), « avec la participation de » Vincent, Sébastien,
+   Lyra (enragée), puis « Arnaud, alias « Le Boss » » ; FIN, scores, « Merci d'avoir joué ».
+8. Après le générique : Alexandre K au garage devant la 2CV, « Je peux expliquer… ».
 
-(Cas « les deux basses » à rattacher à l'une des trois ou à traiter à part.)
-
-Débriefing : Arnaud dit un mot à chaque collègue selon son niveau. Idée de notation façon bureau de
-contrôle : *Favorable*, *Favorable avec réserves*, *Suspendu*, *Défavorable* (non tranché).
+Non retenues : flaque de Lyra, notation façon bureau de contrôle, 3 fins selon les jauges.
 
 ### Contrôles et interface
 
