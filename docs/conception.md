@@ -82,7 +82,7 @@ et 8, pose « endormi debout » déjà dessinée) ; Florent et ses questions (ni
 Chrystelle (niveaux 3 et 11) ; Christina et son fouet (niveaux 9 et 11) ; les jours MM (introduction, niveau 8 et fin) ; la 2CV cabossée (niveaux 8 et 10) ;
 le tas d'archives du niveau 10, gardé jusqu'au débriefing de 17h30 ; la Mégane et la punaise du plan (niveaux 6, 7, 8 et 9) ;
 les 837 factures de Christina (niveaux 2 à 9, le compte ne bouge jamais) ; la jambe bionique d'Héléna (introduction,
-niveaux 4, 6, 8, 10 et fin) ; la flaque de Lyra sur le seuil (de la fin du niveau 3 au niveau 11) ; le bureau glacé
+niveaux 4, 6, 8, 10 et fin) ; la flaque de Lyra sur le seuil (de la fin du niveau 3 à la scène finale) ; le bureau glacé
 de Guillaume (flocons en permanence ; en y entrant : « Brrr… », le joueur grelotte, le reste de la carte blanchit),
 dans tous les niveaux où l'on peut y entrer (module `jeu/froid_guillaume.js` pour les niveaux 4, 6, 7 et 9 ; au niveau 8
 on n'y entre pas) ; la trottinette de Jérémie (niveau 7 et fin).
@@ -472,7 +472,7 @@ Trame validée par Camille dans le document de la scène ; page `jeu/fin.html`, 
    Lyra (enragée), puis « Arnaud, alias « Le Boss » » ; FIN, scores, « Merci d'avoir joué ».
 8. Après le générique : Alexandre K au garage devant la 2CV, « Je peux expliquer… ».
 
-Non retenues : flaque de Lyra, notation façon bureau de contrôle, 3 fins selon les jauges.
+Flaque de Lyra toujours sur le seuil (ajoutée le 2026-12-20). Non retenues : notation façon bureau de contrôle, 3 fins selon les jauges.
 
 ### Contrôles et interface
 

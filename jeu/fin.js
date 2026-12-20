@@ -831,6 +831,12 @@
     ctx.drawImage(carte.imCarte, 0, 0);
     ctx.drawImage(imGarage, ...GARAGE_VIDE);
     dessinerFlaque();
+    {                                            // flaque de Lyra (niveau 3), toujours sur le seuil
+      ctx.fillStyle = "rgba(236, 214, 84, .78)";
+      ctx.beginPath(); ctx.ellipse(198, 1932, 11, 4.5, 0, 0, 7); ctx.fill();
+      ctx.fillStyle = "rgba(255, 246, 190, .7)";
+      ctx.fillRect(193, 1930, 3, 1);
+    }
     if (montrerBieres) {
       for (const [x, y] of BIERES) dessinerAG("bouteille", x, y);
       dessinerAG("pack", ...PACK_TABLE);

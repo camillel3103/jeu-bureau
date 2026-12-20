@@ -109,5 +109,5 @@
 - 2026-12-20 : Jean-Michel et Michel sont d'une autre agence : à la fin de l'intro, ils repartent par la porte d'entrée (plus par l'escalier droit du sas).
 - 2026-12-20 : scène finale : Lyra double Arnaud dans l'entrée et rejoint Chrystelle ; Arnaud rend les jours MM pendant la tournée (pensée de Michel « Déjà fait. ») ; Jérémie cherche sa trottinette ; le dossier « Futur licenciement Florent » reste sur l'écran du bilan.
 - 2026-12-20 : pas de carton intermédiaire : ni 14h30 au niveau 8, ni 16h00 au niveau 10 (supprimé).
-- 2026-12-20 : flaque de Lyra sur le seuil remise dans les niveaux 6 à 11 ; bureau glacé de Guillaume (flocons, « Brrr… », grelottement, masque blanc) dans tous les niveaux où l'on y entre (module `jeu/froid_guillaume.js` pour les niveaux 4, 6, 7 et 9).
+- 2026-12-20 : flaque de Lyra sur le seuil remise dans les niveaux 6 à 11 et dans la scène finale ; bureau glacé de Guillaume (flocons, « Brrr… », grelottement, masque blanc) dans tous les niveaux où l'on y entre (module `jeu/froid_guillaume.js` pour les niveaux 4, 6, 7 et 9).
 - 2026-12-20 : titre du jeu « ECB - Une journée ordinaire » ; conception.md remis à jour pour 11 niveaux (horloge, rôles, codes de sauvegarde, questions ouvertes).
