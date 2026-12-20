@@ -12,10 +12,11 @@
  * 4. Chrystelle (accueil) : dialogue, la carte vire au rose sauf un cœur qui bat autour d'eux, petits cœurs
  *    (comme au niveau 3), ambiance +2. Marc part par la porte d'entrée, Chrystelle le suit du regard.
  * 5. Carton « Chantier de Saint-Aaron, 16h50 » ; écran noir, onomatopées de bagarre, dialogue Marc et Arnaud.
+ * 6. Affiche « Mortal Chantier : St Aaron » qui tourne en grossissant (comme au niveau 7), avant de voir le chantier.
  *    Arnaud remet le courant : la lumière revient sur 8 ouvriers qui les attendent.
- * 6. Affiche « Mortal Chantier : St Aaron » qui tourne en grossissant (comme au niveau 7).
  * 7. Bagarre, 100 s, plateau de Saint-Aaron (maps/saint_aaron_map.py), vue élargie : relais toutes les 20 s
- *    (Arnaud, Marc, Arnaud, Marc, Arnaud) ; frapper (Espace, bouton 👊), super pouvoir une fois par relais
+ *    (Arnaud, Marc, Arnaud, Marc, Arnaud ; celui qu'on reprend clignote 1 s) ;
+ *    frapper (Espace, bouton 👊), super pouvoir une fois par relais
  *    (C, bouton au-dessus) ; salves de 8 ouvriers ; 2 coups par ouvrier, un mis au tapis sur 3 reste couché ;
  *    +2 CA et +2 ambiance par ouvrier maté par le personnage joué, -1 et -1 par coup reçu. L'autre personnage
  *    se bat seul, sans marquer ni perdre de points. Marc : coup de gueule (3 ouvriers au travail) ; Arnaud :
@@ -1243,6 +1244,7 @@
   // ---------------- relais ----------------
   function changerHeros(h, annonce = true) {
     joueur = h;
+    h.reprise = temps + 1;   // il clignote 1 s pour qu'on le repère
     cam.cible = null;
     bag.pouvoirDispo = true;
     majBoutonPouvoir();
@@ -1603,7 +1605,8 @@
     const x = Math.round(c.x) - PIED_X, y = Math.round(c.y) - PIED_Y;
     const geste = c.geste && temps - c.geste < 0.22;
     const col = geste ? (temps - c.geste < 0.06 ? 0 : 1) : c.bouge ? CYCLE[Math.floor(c.anim) % 4] : 0;
-    const blanc = temps < (c.flash || 0);
+    const reprise = temps < (c.reprise || 0) && Math.floor((c.reprise - temps) * 8) % 2 === 1;
+    const blanc = temps < (c.flash || 0) || reprise;
     const clignote = temps < (c.invuln || 0) && Math.floor(temps * 12) % 2 === 0;
     ctx.globalAlpha = (c.alpha ?? 1) * (clignote ? 0.45 : 1);
     const im = geste ? (blanc ? blancs["a" + c.num] : actions[c.num]) : (blanc ? blancs["p" + c.num] : planches[c.num]);
@@ -1823,7 +1826,7 @@
     await attendre(1.2);
     await ouvrirDialogue(T.arrivee, ARNAUD);
     ono.actif = false;
-    await sceneLumiere();
+    await sceneAffiche();   // l'affiche d'abord : le chantier n'apparaît qu'au retour de la lumière
   }
   function placerChantier() {
     niv = cartes.aaron;
@@ -1841,7 +1844,7 @@
     plan("carte");
     noirceur.v = 1;
     ecranNoir.v = 0;
-    await attendre(0.5);
+    await attendre(0.7);
     // Arnaud remet le tableau : la lumière grésille puis revient d'un coup
     for (const v of [0.5, 1, 0.3, 1, 0]) { noirceur.v = v; await attendre(0.12); }
     for (const o of ouvriers) o.dir = versDir(arnaud.x - o.x, arnaud.y - o.y);
@@ -1849,8 +1852,7 @@
     for (const o of ouvriers.slice(0, 3)) direPeut(o, hasard(T.ouvrier_arrive), 2);
     await attendre(2.2);
     cacherBulles();
-    await fondre(1, 0.5);
-    await sceneAffiche();
+    await debutBagarre();
   }
   async function sceneAffiche() {
     plan("affiche");
@@ -1858,8 +1860,7 @@
     ecranNoir.v = 0;
     await attendre(1.8 + 4.5);
     await fondre(1, 0.6);
-    plan("carte");
-    await debutBagarre();
+    await sceneLumiere();
   }
 
   // ---------------- la bagarre ----------------
@@ -2010,8 +2011,8 @@
       return;
     }
     if (DEPUIS === "chantier") { await sceneChantier(); return; }
+    if (DEPUIS === "affiche") { await sceneAffiche(); return; }
     placerChantier();
-    if (DEPUIS === "affiche") { placerAccueil(); await sceneAffiche(); return; }
     if (DEPUIS === "jeu") { placerAccueil(); plan("carte"); await debutBagarre(); return; }
     if (DEPUIS === "boss" || DEPUIS === "fin") {
       plan("carte");

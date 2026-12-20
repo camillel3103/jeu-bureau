@@ -406,10 +406,12 @@ Scénario de Camille, trame et suggestions validées le 2026-12-19 (document de 
    Chrystelle… ». Chrystelle (à 1,5 m ou en la touchant) : scène rose et cœurs comme au niveau 3, Marc
    mélodramatique, « sois prudent » ; ambiance +2. Marc part par la porte d'entrée.
 3. Carton « Chantier de Saint-Aaron, 16h50 » ; écran noir, onomatopées de bagarre ; dialogue Marc / Arnaud (« Les
-   mater. »). Arnaud remet le courant : la lumière revient en clignotant sur 8 ouvriers. Affiche « Mortal Chantier :
-   St Aaron » (fournie par Camille, pixellisée, parodie « ECB ») qui tourne en grossissant, comme au niveau 7.
+   mater. »). Affiche « Mortal Chantier : St Aaron » (fournie par Camille, pixellisée, parodie « ECB ») qui tourne en
+   grossissant, comme au niveau 7 : le chantier n'est pas montré avant. Puis Arnaud remet le courant : la lumière revient
+   en clignotant sur 8 ouvriers.
 4. Bagarre de 100 s sur le plateau béton de Saint-Aaron (`maps/saint_aaron_map.py` : 2 files de poteaux, noyau
-   d'escalier, trémie du sous-sol avec néon rose « SOUS-SOL ») : **Arnaud commence**, relais toutes les 20 s ; joystick,
+   d'escalier, trémie du sous-sol avec néon rose « SOUS-SOL ») : **Arnaud commence**, relais toutes les 20 s (le
+   personnage dont on reprend le contrôle clignote 1 s) ; joystick,
    bouton 👊 (Espace) et super pouvoir au-dessus (C), une fois par relais. Salves de 8 ouvriers (escalier du noyau et
    trémie du sous-sol) ; 2 coups par ouvrier ; un ouvrier maté sur 3 reste assommé au sol, les autres vont travailler
    (2 au plus par poste, sinon ils partent travailler ailleurs) ; +2 CA et +2 ambiance par ouvrier maté par le
