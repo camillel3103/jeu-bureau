@@ -281,7 +281,10 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
 - Scénario, jauges, codes de sauvegarde : voir `docs/conception.md` § 2.
 - Gyroscope (DeviceOrientationEvent) envisagé pour quelques mini-jeux seulement, avec repli clavier ;
   iOS exige `requestPermission()` sur un geste utilisateur, et HTTPS.
-- Hébergement à décider (GitHub Pages exige un dépôt public sur un compte gratuit).
+- Hébergement : GitHub Pages, publié par `.github/workflows/pages.yml` à chaque fusion sur `main` (site =
+  `jeu/` + images de `maps/` et `sprites/` sans les `_xN` ni les grilles ; la racine renvoie vers `jeu/` ; pages en
+  `noindex`). Tout nouveau fichier appelé par le jeu hors de `jeu/` doit être un PNG, JSON ou GIF de `maps/` ou `sprites/`
+  (sinon compléter l'étape « Assembler le site »). Pages exige un dépôt public sur un compte gratuit.
 
 ## Organisation du travail
 

@@ -639,4 +639,4 @@ l'écran (face) ou plus haut (dos) : la main suit. Position de la main par frame
 1. Durée : 11 niveaux et 2 scènes en 30 à 45 min, à mesurer en partie complète.
 2. Codes de sauvegarde et enchaînement des niveaux : faits le 2026-12-20 (écran d'accueil, `?code=`, « Niveau suivant »).
 3. Validation par chaque collègue de son personnage et des blagues qui le concernent (colonne du § 6).
-4. Hébergement et mode de partage.
+4. Hébergement : GitHub Pages, publié à chaque fusion sur `main` (2026-12-20) ; mode de partage aux collègues à décider.
