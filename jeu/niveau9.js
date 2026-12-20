@@ -70,7 +70,6 @@
   const GARAGE_VIDE = [384, 1648];
   const MEUBLE = { x: 58, y: 1546, sol: 1546, portee: 60 };           // meuble de l'entrée, au-dessus du copieur (25.1)
   const BUREAU = { x: 490, y: 1112, sol: 1140, portee: 56 };          // bureau de Christina (accueil)
-  const CADRE_GUILLAUME = { x0: 42, y0: 411, x1: 246, y1: 636 };      // flocons en suspension
   const POSTES = {
     [ALEX_K]: ["rdc", [120, 520], "bas"], [ERIC]: ["rdc", [320, 520], "haut"], [MARC]: ["rdc", [124, 842], "haut"],
     [CHRYSTELLE]: ["rdc", [487, 1302], "haut"], [CHRISTINA]: ["rdc", [490, 1140], "bas"],
@@ -140,11 +139,6 @@
     }));
     return c;
   }
-  const FLOCONS = [
-    sprite([".w.", "wWw", ".w."], { w: "rgba(255,255,255,.75)", W: "#ffffff" }),
-    sprite(["W"], { W: "#ffffff" }),
-    sprite(["w.w", ".W.", "w.w"], { w: "rgba(230,244,255,.8)", W: "#ffffff" }),
-  ];
   // « ! » au-dessus des collègues qui entendent le cri
   const EXCLAM = sprite([
     ".kkk.", "kRRRk", "kRwRk", "kRRRk", "kRRRk", ".kRk.", ".kRk.", "..k..", ".kkk.", ".kRk.", ".kkk.",
@@ -342,7 +336,7 @@
   let collegues = [];
   const planches = {}, portraits = {};
   let imAction = null, imDodo = null, imZz = null, imAG = null, imGarage = null, imFouet = null;
-  const flocons = [];
+  const froid = FroidGuillaume.creer();                              // bureau de Guillaume (froid_guillaume.js)
 
   const versDir = (dx, dy) => (Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? "gauche" : "droite") : (dy < 0 ? "haut" : "bas"));
   const distance = (x, sol) => Math.hypot(joueur.x - x, joueur.y - sol);
@@ -888,25 +882,6 @@
     if (etat.reste <= 0) finMinijeu("temps");
   }
 
-  // ---------------- bureau de Guillaume : flocons en suspension (comme au niveau 8) ----------------
-  function majFlocons(dt) {
-    for (const f of flocons) {
-      f.t += dt;
-      f.x += (f.vx + Math.sin(f.t * f.w) * 6) * dt;
-      f.y += f.vy * dt;
-      const z = CADRE_GUILLAUME;
-      if (f.y > z.y1) { f.y = z.y0 + 40; f.x = z.x0 + Math.random() * (z.x1 - z.x0); }
-      if (f.x < z.x0 + 14) f.x = z.x1 - 6; else if (f.x > z.x1 - 6) f.x = z.x0 + 14;
-    }
-  }
-  function initFlocons() {
-    const z = CADRE_GUILLAUME;
-    for (let i = 0; i < 46; i++)
-      flocons.push({ x: z.x0 + 14 + Math.random() * (z.x1 - z.x0 - 20), y: z.y0 + 40 + Math.random() * (z.y1 - z.y0 - 40),
-        vx: (Math.random() - 0.5) * 6, vy: 4 + Math.random() * 7, w: 0.6 + Math.random() * 1.2, t: Math.random() * 9,
-        s: Math.random() < 0.55 ? 1 : Math.random() < 0.5 ? 0 : 2 });
-  }
-
   // ---------------- actions (disques sur les objets) et personnages ----------------
   function actions() {
     const l = [];
@@ -1010,7 +985,9 @@
     for (let i = anims.length - 1; i >= 0; i--) if (!anims[i]()) anims.splice(i, 1);
     verifierAttentes();
     majJauges();
-    majFlocons(dt);
+    // bureau de Guillaume : flocons, et en y entrant froid et masque blanc (comme aux niveaux 1, 2 et 5)
+    const chezGuillaume = etat.plan === "carte" && niv.cle === "etage" && chris.niveau === "etage" && froid.dans(chris.x, chris.y);
+    if (froid.maj(dt, chezGuillaume) && (etat.phase === "libre" || etat.phase === "jeu")) dire(chris, T.froid, 2);
     if (finConsigne && temps >= finConsigne) consigne("");
     if (dlg) {
       const r = dlg.repliques[dlg.i];
@@ -1180,7 +1157,7 @@
     ctx.beginPath(); ctx.ellipse(cx - 24, cy + 160, 6, 3, 0, 0, 7); ctx.fill();
   }
   function dessinerFroid() {
-    for (const f of flocons) ctx.drawImage(FLOCONS[f.s], Math.round(f.x), Math.round(f.y));
+    froid.dessiner(ctx, cam.x, cam.y, vueW, vueH);
   }
   // marque de visée : petite croix au sol à 1,50 m dans la direction du coup, verte quand un collègue est dans la zone
   function dessinerVisee() {
@@ -1203,6 +1180,12 @@
     const rdc = niv.cle === "rdc";
     if (rdc) {
       ctx.drawImage(imGarage, ...GARAGE_VIDE);                    // garage sans la 2CV d'origine
+      {                                            // flaque de Lyra (niveau 3), toujours sur le seuil
+        ctx.fillStyle = "rgba(236, 214, 84, .78)";
+        ctx.beginPath(); ctx.ellipse(198, 1932, 11, 4.5, 0, 0, 7); ctx.fill();
+        ctx.fillStyle = "rgba(255, 246, 190, .7)";
+        ctx.fillRect(193, 1930, 3, 1);
+      }
       dessinerFlaque();
     }
     dessinerVisee();
@@ -1243,7 +1226,8 @@
   // personnage (marche, geste du fouet, endormi debout) et fouet tenu
   function dessinerPerso(c) {
     const souffle = c.souffle > 0 ? (Math.floor(temps * 8) % 2) : 0;          // il souffle : petit balancement
-    const tremble = temps < (c.secousse || 0) ? (Math.floor(temps * 30) % 2 ? 1 : -1) : 0;   // Christina qui crie
+    const tremble = temps < (c.secousse || 0) || (c === chris && froid.grelotte)
+      ? (Math.floor(temps * 30) % 2 ? 1 : -1) : 0;                              // Christina qui crie ou qui grelotte
     const x = Math.round(c.x) - PIED_X + tremble, y = Math.round(c.y) - PIED_Y - Math.round(sautY(c)) + souffle;
     if (c.dodo) {
       ctx.drawImage(imDodo, (Math.floor(temps / 0.9) % 2) * SPR_W, 0, SPR_W, SPR_H, x, y, SPR_W, SPR_H);
@@ -1570,7 +1554,6 @@
     portraits[CHRISTINA] = port;
     Object.values(cartes).forEach((c, i) => { c.im = ims[2 * i]; c.imObjets = ims[2 * i + 1]; c.grille = decoderCollisions(c.d); });
     imAction = action; imDodo = dodo; imZz = zz; imAG = ag; imGarage = garage; imFouet = fouet;
-    initFlocons();
     afficherJauge(jauges.ca); afficherJauge(jauges.amb);
     initCollegues();
     window.__niveau = { etat, chris, collegues, jauges, cam, mj, tableur, get niveau() { return niv && niv.cle; },

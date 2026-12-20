@@ -13,7 +13,7 @@
  * 5. Guillaume (bureau 02 glacé : flocons, masque blanc autour quand Camille y entre) : la « nouvelle ressource » et le breuvage approprié.
  * 6. Salle de pause (RDC) : post-it sur la machine à café, Camille prend un café (il déteste ça) ; Adelson !
  * 7. Bureau d'Adelson (9.7) : il dort ; Camille pose le café ; GLOU GLOU GLOU, éclair vert, colosse 2 fois plus
- *    grand ; GRAAAAH ! ; dialogue. Carton « 16h00 ».
+ *    grand ; GRAAAAH ! ; dialogue. Fondu, on prend le colosse.
  * 8. On prend le colosse (6 m/s, empreinte 1,5 fois, vue élargie) : 5 allers-retours entre les rayonnages du garage
  *    (qui se vident) et le tas au milieu de l'étage (5 stades, collision). Chargé, il ralentit pendant les
  *    tremblements. Il bouscule les collègues sur son chemin (ambiance -1, une fois par collègue et par trajet) ;
@@ -1114,7 +1114,6 @@
     ctx.fillStyle = "#000";
     ctx.fillRect(0, 0, ecran.width, ecran.height);
     if (etat.plan === "horloge") dessinerHorloge();
-    else if (etat.plan === "carton") dessinerCarton();
     else if (etat.plan === "carte") { dessinerCarte(); dessinerEclair(); dessinerVignette(); }
     else if (etat.plan === "convergence") dessinerConvergence();
     else if (etat.plan === "logiciel") dessinerLogiciel();
@@ -1156,27 +1155,6 @@
     ctx.textBaseline = "top";
     ctx.fillText(`${T.heure[0]}h${num2(T.heure[1])}`, W / 2, y + 48 * k + 22 * dpr);
   }
-  // carton « 16h00 » (on prend Adelson)
-  function dessinerCarton() {
-    const W = ecran.width, H = ecran.height;
-    fondDecor();
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    const ligne = (texte, taille, couleur, y) => {
-      let t = Math.round(taille * dpr);
-      ctx.font = `700 ${t}px "Pixelify Sans", system-ui, sans-serif`;
-      while (t > 12 * dpr && ctx.measureText(texte).width > W * 0.9) {
-        t -= dpr; ctx.font = `700 ${t}px "Pixelify Sans", system-ui, sans-serif`;
-      }
-      ctx.fillStyle = couleur;
-      ctx.fillText(texte, W / 2, y);
-    };
-    const k = Math.max(2, Math.floor(Math.min(W * 0.4, H * 0.28) / 48));
-    ctx.drawImage(horloge(16, 0, Math.floor(temps) % 60), Math.round((W - 48 * k) / 2), Math.round(H * 0.4 - 48 * k), 48 * k, 48 * k);
-    ligne(T.carton[0], 30, "#ffd34d", H * 0.4 + 36 * dpr);
-    ligne(T.carton[1], 18, "#f4ecd6", H * 0.4 + 76 * dpr);
-  }
-
   // caméra centrée sur sa cible (glissement doux), bornée à la carte
   function cadrer(dt) {
     const d = niv.d, e = cam.cible || joueur;
@@ -1256,6 +1234,12 @@
     const ents = [];
     if (rdc) {
       ctx.drawImage(imGarage, ...GARAGE_VIDE);                    // garage sans la 2CV : la cabossée est dessinée par le jeu
+      {                                            // flaque de Lyra (niveau 3), toujours sur le seuil
+        ctx.fillStyle = "rgba(236, 214, 84, .78)";
+        ctx.beginPath(); ctx.ellipse(198, 1932, 11, 4.5, 0, 0, 7); ctx.fill();
+        ctx.fillStyle = "rgba(255, 246, 190, .7)";
+        ctx.fillRect(193, 1930, 3, 1);
+      }
       dessinerFlaque();
       ctx.drawImage(POSTIT, ...POSTIT_MACHINE);
       ents.push({ y: CV_RDC[1] + 240, dessin: () => dessinerAG("deux_cv_cabossee", CV_RDC[0], CV_RDC[1]) });
@@ -2024,17 +2008,14 @@
     await debutArchives();
   }
 
-  // carton « 16h00 », puis on prend le colosse
+  // fondu au noir, puis on prend le colosse (sans carton intermédiaire)
   async function debutArchives() {
     await fondre(1, 0.5);
-    plan("carton");
     phase("cine");
-    await fondre(0, 0.4);
     Object.assign(ad, { niveau: "etage", x: DEPART_COLOSSE[0], y: DEPART_COLOSSE[1], dir: "bas", morph: 1, colosse: true, dodo: false });
     Object.assign(ca, { niveau: "etage", x: CAMILLE_TAS[0], y: CAMILLE_TAS[1], dir: "droite", chemin: [], tient: null });
     perso(FLORENT).fige = 0;
-    await attendre(2.4);
-    await fondre(1, 0.4);
+    await attendre(0.3);
     etat.large = true;
     redimensionner();
     prendre(ad);

@@ -422,6 +422,7 @@
   };
   const joueur = { num: ALEXANDRE, x: 0, y: 0, dir: "bas", anim: 0, bouge: false, haut: PIED_Y,
     niveau: "etage", pose: 0, poseDir: "bas" };
+  const froid = FroidGuillaume.creer();                              // bureau de Guillaume (froid_guillaume.js)
   let collegues = [];
   const planches = {}, actionsIm = {}, portraits = {};
   let imDodo = null, imZz = null;
@@ -1295,6 +1296,8 @@
       return;
     }
     if (etat.plan !== "carte") return;
+    // bureau de Guillaume : froid, flocons et masque blanc (comme aux niveaux 1, 2 et 5)
+    if (froid.maj(dt, niv.cle === "etage" && froid.dans(joueur.x, joueur.y)) && etat.phase === "libre") dire(joueur, T.froid);
     if (etat.etape === "jeu") majJeu(dt);
     majPigeons(dt);
     const a = adelson();
@@ -1458,6 +1461,12 @@
     ctx.drawImage(niv.im, 0, 0);
     if (DEBUG) dessinerDebug();
     if (niv.cle === "rdc") { dessinerPorteLocal(); ctx.drawImage(IM_PLAN, PLAN.x - 4, PLAN.y - 4); }
+    if (niv.cle === "rdc") {                                            // flaque de Lyra (niveau 3), toujours sur le seuil
+      ctx.fillStyle = "rgba(236, 214, 84, .78)";
+      ctx.beginPath(); ctx.ellipse(198, 1932, 11, 4.5, 0, 0, 7); ctx.fill();
+      ctx.fillStyle = "rgba(255, 246, 190, .7)";
+      ctx.fillRect(193, 1930, 3, 1);
+    }
 
     // entités triées par profondeur (pieds) ; après chacune, les calques d'objets devant elle
     const ents = [{ y: joueur.y, dessin: dessinerJoueur }];
@@ -1503,13 +1512,15 @@
       }
       ctx.globalAlpha = 1;
     }
+    if (niv.cle === "etage") froid.dessiner(ctx, cam.x, cam.y, vueW, vueH);   // bureau de Guillaume
     majBulles();
     majBoutons();
   }
 
   // Alexandre : marche, ou bras tendu (tir au mètre laser) ; mallette dans la main
   function dessinerJoueur() {
-    const x = Math.round(joueur.x) - PIED_X, y = Math.round(joueur.y) - PIED_Y;
+    const dx = froid.grelotte ? (Math.floor(temps * 30) % 2 ? 1 : -1) : 0;     // grelotte chez Guillaume
+    const x = Math.round(joueur.x) - PIED_X + dx, y = Math.round(joueur.y) - PIED_Y;
     const pose = temps < joueur.pose;
     const dir = pose ? joueur.poseDir : joueur.dir;
     const col = pose ? 1 : joueur.bouge ? CYCLE[Math.floor(joueur.anim) % 4] : 0;

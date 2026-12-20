@@ -4,7 +4,7 @@
 
 ## 1. Pitch
 
-**Titre provisoire : « ECB – La débandade ».**
+**Titre : « ECB - Une journée ordinaire »** (titre du générique de fin).
 
 Jeu d'aventure 2D rétro (vue de dessus, action-aventure 16 bits) dans les bureaux d'un BE structure
 et suivi de chantier. Les collègues sont les personnages (vrais prénoms). Humour, private jokes,
@@ -19,8 +19,9 @@ quêtes. Durée visée : 30 à 45 min.
   2026-12-18, 10 Adelson et Camille, 11 Marc et Arnaud depuis le 2026-12-19), un par collègue, **ordre imposé** ; le joueur incarne
   le collègue du niveau, avec une mission principale et un super pouvoir.
 - **Guillaume** n'a pas de niveau : **rôle transverse**, il guide les autres à travers leurs missions.
-- **Horloge** : un niveau par demi-heure, de 8h30 à 17h00 (pause déjeuner entre 11h30 et 14h00) ;
-  l'heure est affichée au début de chaque niveau.
+- **Horloge** : un niveau par demi-heure de 8h30 à 11h30, puis 14h00 (niveau 8, qui couvre aussi 14h30),
+  15h00, 15h30 (niveau 10, qui couvre aussi 16h00) et 16h30 ; pause déjeuner entre 11h30 et 14h00 ;
+  l'heure est affichée au début de chaque niveau, sans carton intermédiaire (décision du 2026-12-20).
 - **Fin** : scène finale « Le Bilan » à 17h30, non jouable, **une seule fin** (voir plus bas).
 - Pistes non tranchées : appels d'Arnaud depuis le chantier entre deux niveaux (« Allô ? Ça capte
   mal… ») ; intermède pour la pause déjeuner ; carte du bureau servant de liant entre les niveaux
@@ -49,7 +50,7 @@ Scène écrite (`jeu/intro.html`, textes dans `jeu/textes_intro.js`, scénario d
    des jours MM, retour à 17h30.
 5. Arnaud part par la porte d'entrée ; chacun retourne à son bureau ; Adelson reste endormi debout ;
    Jérémie file aux toilettes de droite (bulle « Bon moi je vais faire caca ») ; Jean-Michel et
-   Michel prennent l'escalier droit du sas. La caméra reste sur l'accueil. Fondu au noir.
+   Michel, venus d'une autre agence, repartent par la porte d'entrée. La caméra reste sur l'accueil. Fondu au noir.
 
 **Bureaux des collègues** (cases « ligne.colonne » de `maps/rdc_grille.png` / `etage_grille.png`) :
 
@@ -57,7 +58,7 @@ Scène écrite (`jeu/intro.html`, textes dans `jeu/textes_intro.js`, scénario d
 |---|---|
 | RDC | Alexandre K 9.2 ; Eric 9.6 ; Marc 13.2 ; Arnaud 16.2 ; Christina 18.8 ; Chrystelle 21.8 |
 | Étage | Guillaume 9.2 ; Adelson 9.7 ; Florent 9.9 ; Jérémie 11.9 ; Camille 12.2 ; Héléna 13.9 ; Alexandre 15.9 |
-| Ailleurs | Jean-Michel et Michel ne sont pas dans ces bureaux (ils arrivent par la porte d'entrée) ; à partir du niveau 9, Jean-Michel occupe provisoirement le poste étage 11.7 (en face d'Adelson) |
+| Ailleurs | Jean-Michel et Michel sont d'une autre agence (ils arrivent et repartent par la porte d'entrée ; Christina les accueille en visiteurs au niveau 8) ; à partir du niveau 9, Jean-Michel occupe provisoirement le poste étage 11.7 (en face d'Adelson) |
 
 | N° | Heure | Collègue | Lieu | Mission | Mécanique (si définie) | Super pouvoir |
 |---|---|---|---|---|---|---|
@@ -78,8 +79,13 @@ plus bas (§ Fin).
 
 Fils qui relient les niveaux : le chantier du Rosais (niveaux 4 et 7) ; Adelson endormi (niveaux 6
 et 8, pose « endormi debout » déjà dessinée) ; Florent et ses questions (niveaux 5 et 10) ;
-Chrystelle (niveaux 3 et 11) ; Christina et son fouet (niveaux 9 et 11) ; les jours MM (introduction et niveau 8) ; la 2CV cabossée (niveaux 8 et 10) ;
-le tas d'archives du niveau 10, gardé jusqu'au débriefing de 17h30.
+Chrystelle (niveaux 3 et 11) ; Christina et son fouet (niveaux 9 et 11) ; les jours MM (introduction, niveau 8 et fin) ; la 2CV cabossée (niveaux 8 et 10) ;
+le tas d'archives du niveau 10, gardé jusqu'au débriefing de 17h30 ; la Mégane et la punaise du plan (niveaux 6, 7, 8 et 9) ;
+les 837 factures de Christina (niveaux 2 à 9, le compte ne bouge jamais) ; la jambe bionique d'Héléna (introduction,
+niveaux 4, 6, 8, 10 et fin) ; la flaque de Lyra sur le seuil (de la fin du niveau 3 au niveau 11) ; le bureau glacé
+de Guillaume (flocons en permanence ; en y entrant : « Brrr… », le joueur grelotte, le reste de la carte blanchit),
+dans tous les niveaux où l'on peut y entrer (module `jeu/froid_guillaume.js` pour les niveaux 4, 6, 7 et 9 ; au niveau 8
+on n'y entre pas) ; la trottinette de Jérémie (niveau 7 et fin).
 
 Propositions de Claude pour les cases « à définir » (non retenues) :
 
@@ -354,8 +360,7 @@ règles et suggestions validés par Camille le 2026-12-19 dans un document de co
    Sprites : `sprites/fouet.py` (fouet enroulé, manche, icône ; la mèche du coup est tracée par le jeu).
 
 **Niveau 10, Adelson et Camille (15h30, « Les Bricoleurs du Dimanche »)** : `jeu/niveau10.html`, textes dans
-`jeu/textes_niveau10.js`. Niveau commun : il absorbe l'ancien niveau 11 de Camille (le jeu passe à 12 niveaux,
-Marc 16h30 et Arnaud 17h00 inchangés) ; l'ancienne mission d'Adelson (fuir Florent) devient un clin d'œil.
+`jeu/textes_niveau10.js`. Niveau commun : il absorbe l'ancien niveau 11 de Camille ; l'ancienne mission d'Adelson (fuir Florent) devient un clin d'œil.
 Scénario de Camille, trame et suggestions validées le 2026-12-19 (document de conception du niveau).
 
 1. Horloge à 15h30 et titre. Gros plan de l'écran de Camille : le calcul compliqué ne converge pas
@@ -376,7 +381,7 @@ Scénario de Camille, trame et suggestions validées le 2026-12-19 (document de 
 5. Salle de pause : post-it d'Arnaud sur la machine (« NE PAS DONNER DE CAFÉ À ADELSON ») ; Camille (qui déteste
    le café) prend une tasse et comprend : Adelson.
 6. Bureau d'Adelson (9.7) : il dort ; Camille pose le café ; GLOU GLOU GLOU, éclair vert, il grandit jusqu'à
-   2 fois sa taille (sans devenir vert), « GRAAAAH ! », dialogue en homme des cavernes. Carton « 16h00 ».
+   2 fois sa taille (sans devenir vert), « GRAAAAH ! », dialogue en homme des cavernes. Fondu, on prend le colosse (plus de carton « 16h00 », 2026-12-20).
 7. On prend le colosse (6 m/s, empreinte 1,5 fois, vue élargie à ~9 m) : 5 allers-retours entre les rayonnages du
    garage (ils se vident) et le tas au milieu de l'étage (5 stades de 0,8 à 2 m, qui bloquent le passage) ; prise
    et dépôt : disque, geste de 0,6 s ; brassée sur la tête. Chargé, il avance 2 fois moins vite pendant les
@@ -447,15 +452,17 @@ CA ↑ ; s'il se fait voir : ambiance ↓).
 **Une seule fin** (décision de Camille du 2026-12-19) : Arnaud est content quel que soit le score.
 Trame validée par Camille dans le document de la scène ; page `jeu/fin.html`, textes `jeu/textes_fin.js`.
 
-1. Horloge 17h30. Marc est déjà à son poste ; Arnaud entre par la porte d'entrée, pensée « odeur d'essence ».
+1. Horloge 17h30. Marc est déjà à son poste ; Arnaud entre par la porte d'entrée ; Lyra, qui attendait dehors, le double
+   dans l'entrée (« Wouf ! ») et rejoint Chrystelle (pensée « Un chien ? Qui a laissé entrer un chien ? ») ; pensée « odeur d'essence ».
 2. « RÉUNION GÉNÉRALE !! » : tout le monde aux places de l'intro (2CV cabossée, flaque et tas d'archives restés).
 3. Revue : Arnaud interroge chacun dans l'ordre des niveaux ; chacun se justifie par la mission de son niveau
    (sueur, bulles, frissons après Christina, cœurs après Marc). Lyra est là, devant Chrystelle : elle grogne
    après la réponse de Chrystelle et Arnaud prend peur (« … Gentil, le chien. Gentil. ») ; elle suit en salle de pause. Alexandre K : « En covoiturage. Avec Guillaume. »
    Guillaume avant Adelson ; Adelson endormi (« … Pardon ? ») ; Marc « beau, fort et charismatique » (« Ça, c'est vrai »).
 4. Arnaud va voir les chiffres à son bureau : fichier « Bilan_17h30.xls », compteurs CA et ambiance (scores
-   cumulés), « Quoi ?? », « Mais quelle bande de… de… GÉNIES ! ».
-5. « Réunion générale… en salle de pause ! » : tournée, Adelson somnambule, pack vide (Michel),
+   cumulés), « Quoi ?? », « Mais quelle bande de… de… GÉNIES ! ». Le dossier « Futur licenciement Florent » reste sur l'écran.
+5. « Réunion générale… en salle de pause ! » : tournée et jours MM rendus (pensée de Michel : « Déjà fait. »),
+   Adelson somnambule, Jérémie cherche sa trottinette (Guillaume : « Hmm. »), pack vide (Michel),
    Arnaud va chercher des bières au garage : « Ma 2CV ?!?! » puis « AAAAAAAAHHHH !!!! ».
 6. Dézoom pendant le cri (échos et ondes partis d'Arnaud, rotation jusqu'au nord en haut, marqueur sur le bureau) : carte du jeu ->
    6 captures satellite pixellisées -> Bretagne redessinée d'après Natural Earth (domaine public).
@@ -482,18 +489,18 @@ Non retenues : flaque de Lyra, notation façon bureau de contrôle, 3 fins selon
   alphabet base 32 sans caractères ambigus (pas de 0/O, 1/I), avec caractère de contrôle.
 - Saisi au démarrage, il ramène **au niveau suivant** avec **les jauges** et **le score de chaque
   niveau déjà joué** (nécessaire au débriefing final).
-- **Longueur pour 14 niveaux** (calcul fait pour des jauges sur 100, à refaire pour des scores en points sans borne ; niveau courant 4 bits,
-  5 bits par caractère, + 1 caractère de contrôle) :
+- **Longueur pour 11 niveaux** (calcul fait pour des jauges sur 100 (7 bits chacune), à refaire pour des scores en points
+  sans borne ; niveau courant 4 bits, 5 bits par caractère, + 1 caractère de contrôle) :
 
   | Contenu stocké | Bits | Caractères |
   |---|---|---|
-  | A. Valeur exacte des 2 jauges à la fin de chaque niveau | 200 | 41 |
-  | B. Idem, arrondie à 5 près | 127 | 27 |
-  | C. Jauges exactes actuelles + note de 1 à 4 par niveau et par jauge | 74 | 16 |
-  | D. Jauges exactes actuelles + une note de 1 à 4 par niveau | 46 | 11 |
+  | A. Valeur exacte des 2 jauges à la fin de chaque niveau | 158 | 33 |
+  | B. Idem, arrondie à 5 près | 101 | 22 |
+  | C. Jauges exactes actuelles + note de 1 à 4 par niveau et par jauge | 62 | 14 |
+  | D. Jauges exactes actuelles + une note de 1 à 4 par niveau | 40 | 9 |
 
   **Retenu (2026-12-15) : C, en code qui s'allonge avec la progression** (seuls les niveaux
-  joués sont stockés) : 6 caractères après le niveau 1, 11 après le niveau 7, 16 après le niveau 14,
+  joués sont stockés) : 6 caractères après le niveau 1, 11 après le niveau 7, 14 après le niveau 11,
   affichés par groupes de 5 (`K7P2Q-M4XRT-…`). La note par niveau suffit au débriefing ; les
   valeurs exactes des jauges servent à la scène de fin.
 - Sauvegarde automatique dans le navigateur (localStorage) en complément : piste non tranchée.
@@ -501,8 +508,9 @@ Non retenues : flaque de Lyra, notation façon bureau de contrôle, 3 fins selon
 
 ### Technique
 
-Un moteur commun en vue de dessus sur les cartes RDC/étage pour les niveaux au bureau (3, 8, 9, 10,
-13…), et des mini-jeux spéciaux pour les autres (shoot'em up, 2CV, ferroscan, chantiers…).
+Un moteur commun en vue de dessus sur les cartes RDC/étage pour les niveaux au bureau (1 à 3, 5, 8 à 10,
+et les parties au bureau des autres), et des mini-jeux spéciaux pour le reste (visio, réserves, route en 2CV, Ferroscan,
+logiciel de calcul, bagarre sur chantier…).
 
 ### Éléments graphiques à prévoir (hors 15 collègues, déjà dessinés)
 
@@ -554,21 +562,21 @@ l'ordre, stabiliser un treillis. Gyroscope (mobile) : niveau à bulle / aplomb d
 
 | Id | Prénom | Rôle | Signes distinctifs | Objet fétiche | Validé par l'intéressé |
 |---|---|---|---|---|---|
-| collegue01 | Jean-Michel | ingénieur structure (niveau : distribution des dossiers) | cheveux bruns courts à frange, lunettes rondes fines, moustache grisonnante, pull marron col V, pantalon marine | à définir | non |
+| collegue01 | Jean-Michel | ingénieur structure (niveau 8 avec Michel : dossiers à déléguer) | cheveux bruns courts à frange, lunettes rondes fines, moustache grisonnante, pull marron col V, pantalon marine | à définir | non |
 | collegue02 | Alexandre | ingénieur structure | cheveux bruns ondulés en volume, sourcils épais, barbe de quelques jours, pull ocre, pantalon marine, chaussures marron | à définir | non |
 | collegue03 | Adelson | projeteur structure | cheveux châtains mi-longs ondulés, moustache et bouc, tee-shirt noir, jean bleu, chaussures marron ; s'endort debout (scénario) | à définir | non |
 | collegue04 | Florent | projeteur structure | cheveux blonds courts en épis, lunettes rondes noires, yeux bleus, tee-shirt noir à imprimé jaune et vert, montre, jean brut, baskets gris foncé | à définir | non |
 | collegue05 | Héléna | projeteur structure et suivi de chantier | cheveux châtain clair en queue de cheval, boucles d'oreilles, pull noir à manches longues, pantalon bleu nuit, chaussures marron ; un peu plus petite que les autres (~55 px) | à définir | non |
-| collegue06 | Marc | suivi de chantier (niveau : shoot'em up des mails) | cheveux gris ras, barbe grise courte, lunettes rondes écaille, veste zippée rouge, tee-shirt et pantalon bleu nuit, chaussures marron | à définir | non |
+| collegue06 | Marc | suivi de chantier (niveau 11 avec Arnaud) | cheveux gris ras, barbe grise courte, lunettes rondes écaille, veste zippée rouge, tee-shirt et pantalon bleu nuit, chaussures marron | à définir | non |
 | collegue07 | Eric | suivi de chantier | cheveux poivre et sel courts, moustache foncée et barbe grise, chemise noire à col, pantalon anthracite, chaussures marron ; carrure large | à définir | non |
 | collegue08 | Alexandre K | suivi de chantier | cheveux bruns courts en épis, barbe courte, lunettes rectangulaires gris foncé, pull camionneur bleu marine sur chemise grise, pantalon gris-bleu, chaussures marron foncé ; silhouette élancée | à définir | non |
-| collegue09 | Chrystelle | assistante (renfort de Marc) | cheveux châtains mi-longs ondulés, lunettes rondes (monture brune à reflets bleu-vert), boucles d'oreilles, pull de Noël jacquard (vert, rouge, crème), pantalon noir, bottines marron | à définir | non |
+| collegue09 | Chrystelle | assistante (niveau 3) | cheveux châtains mi-longs ondulés, lunettes rondes (monture brune à reflets bleu-vert), boucles d'oreilles, pull de Noël jacquard (vert, rouge, crème), pantalon noir, bottines marron | à définir | non |
 | collegue10 | Christina | assistante | cheveux longs ondulés brun foncé à mèches grises, lunettes rondes (monture brun-rouge), boucles d'oreilles, pull bleu marine, pantalon gris-vert foncé, chaussures sombres ; carrure large | à définir | non |
 | collegue11 | Jérémie | projeteur structure | cheveux gris en pointes, lunettes rectangulaires noires, moustache et bouc gris, chemise en jean bleue (poches, boutons clairs), jean foncé, chaussures marron | à définir | non |
 | collegue12 | Guillaume | ingénieur structure (pas de niveau : guide transverse) | « le mage glacé » (il fait froid dans son bureau) : chapeau pointu et longue robe bleu glacier à flocons, liserés blancs, cheveux et barbe blancs, lunettes rondes ; colère = souffle glacé | bâton en attente de fer à béton (crosse + retour en pied) ; grimoire « BAEL » (portrait neutre) | non |
 | collegue13 | Michel | projeteur structure | cheveux courts gris-brun, barbe grise fournie, t-shirt noir à manches courtes, jean foncé, chaussures marron | à définir | non |
 | collegue14 | Camille | ingénieur structure | cheveux châtain clair en bataille, barbe châtain, yeux bleus, chemise blanche à petits pois bleu marine et manches courtes, jean foncé, chaussures marron | à définir | non |
-| collegue15 | Arnaud | dirigeant (passe le savon, part sur chantier, niveau 14, débriefing) | cheveux courts brun foncé (front dégarni), barbe de quelques jours grisonnante, chemise bleu ciel manches retroussées, jean foncé, chaussures marron | à définir | non |
+| collegue15 | Arnaud | dirigeant (passe le savon, part sur chantier, niveau 11 avec Marc, débriefing) | cheveux courts brun foncé (front dégarni), barbe de quelques jours grisonnante, chemise bleu ciel manches retroussées, jean foncé, chaussures marron | à définir | non |
 
 Avancement graphique : collegue01 à collegue15 complets (marche, tendre le bras, portraits) ;
 collegue03 a en plus la pose « endormi debout » (respiration + zZ) et le portrait `dormir`.
@@ -635,8 +643,7 @@ l'écran (face) ou plus haut (dos) : la main suit. Position de la main par frame
 
 ## 10. Questions ouvertes
 
-1. Cases « à définir » du déroulé : mécaniques (niveaux 5, 10, 13, 14), super pouvoirs
-   (Florent, Adelson, Michel, Arnaud), niveau de Camille.
-2. Durée : 14 niveaux en 30 à 45 min = 2 à 3 min par niveau, ou durée visée à revoir.
-3. Fins : seuils des jauges, cas « les deux basses », textes du débriefing.
+1. Durée : 11 niveaux et 2 scènes en 30 à 45 min, à mesurer en partie complète.
+2. Codes de sauvegarde et enchaînement des niveaux (aujourd'hui les scores passent par `?ca=N&amb=N`).
+3. Validation par chaque collègue de son personnage et des blagues qui le concernent (colonne du § 6).
 4. Hébergement et mode de partage.

@@ -110,6 +110,7 @@ window.TEXTES_NIVEAU7 = {
   hall: "QUI a peint les appartements en ROSE ?!",
 
   adelson: "Zzz…",
+  froid: "Brrr… Il fait toujours aussi froid ici !",   // bureau de Guillaume
   collegues: ["Je travaille, là.", "Pas maintenant, je suis sur un truc.", "Hmm ? Plus tard."],
   trop_loin: "Trop loin",
   fin: "Fin du niveau 7",

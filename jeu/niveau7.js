@@ -353,6 +353,7 @@
   };
   const joueur = { num: ALEX_K, x: 0, y: 0, dir: "bas", anim: 0, bouge: false, haut: PIED_Y,
     niveau: "rdc", alpha: 1, saut: -1 };
+  const froid = FroidGuillaume.creer();                              // bureau de Guillaume (froid_guillaume.js)
   let collegues = [];
   const planches = {}, portraits = {};
   let imDodo = null, imZz = null, imRS = null, imAffiche = null, imGarage = null;
@@ -1132,6 +1133,8 @@
     }
     if (etat.plan === "route") { majRoute(dt); majArrivee(dt); return; }
     if (etat.plan !== "carte") return;
+    // bureau de Guillaume : froid, flocons et masque blanc (comme aux niveaux 1, 2 et 5)
+    if (froid.maj(dt, niv.cle === "etage" && froid.dans(joueur.x, joueur.y)) && etat.phase === "libre") dire(joueur, T.froid);
     for (const c of collegues) if (c.chemin.length) suivre(c, dt, c.vitesse || VITESSE);
     if (guil.chemin.length) suivre(guil, dt, guil.vitesse || VITESSE);
     if (etat.phase === "libre" && !transition) {
@@ -1301,6 +1304,12 @@
     const rdc = niv.cle === "rdc";
     if (rdc) {
       ctx.drawImage(imGarage, ...GARAGE_VIDE);                    // garage sans la 2CV : elle est dessinée par le jeu
+      {                                            // flaque de Lyra (niveau 3), toujours sur le seuil
+        ctx.fillStyle = "rgba(236, 214, 84, .78)";
+        ctx.beginPath(); ctx.ellipse(198, 1932, 11, 4.5, 0, 0, 7); ctx.fill();
+        ctx.fillStyle = "rgba(255, 246, 190, .7)";
+        ctx.fillRect(193, 1930, 3, 1);
+      }
       dessinerPorteGarage();
       dessinerPorteLocal();
       ctx.drawImage(IM_PLAN, PLAN.x - 4, PLAN.y - 4);
@@ -1337,13 +1346,14 @@
       for (const g of gouttes) { ctx.globalAlpha = Math.max(0, 1 - g.t / 0.7); ctx.fillRect(Math.round(g.x), Math.round(g.y), 2, 3); }
       ctx.globalAlpha = 1;
     }
+    if (niv.cle === "etage") froid.dessiner(ctx, cam.x, cam.y, vueW, vueH);   // bureau de Guillaume
     majBulles();
     majBoutons();
   }
 
   function dessinerJoueur() {
     const saut = joueur.saut >= 0 && temps - joueur.saut < 0.3 ? Math.round(Math.sin((temps - joueur.saut) / 0.3 * Math.PI) * 6) : 0;
-    const dx = temps < (joueur.secousse || 0) ? (Math.floor(temps * 34) % 2 ? 1 : -1) : 0;
+    const dx = temps < (joueur.secousse || 0) || froid.grelotte ? (Math.floor(temps * 34) % 2 ? 1 : -1) : 0;
     const x = Math.round(joueur.x) - PIED_X + dx, y = Math.round(joueur.y) - PIED_Y - saut;
     const col = joueur.bouge ? CYCLE[Math.floor(joueur.anim) % 4] : 0;
     ctx.globalAlpha = joueur.alpha;

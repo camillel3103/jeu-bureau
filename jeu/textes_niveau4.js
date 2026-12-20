@@ -108,6 +108,7 @@ window.TEXTES_NIVEAU4 = {
     "J'ai pas le temps, Arnaud revient à 17h30 !",
     "Tu veux pas plutôt aller bosser ?",
   ],
+  froid: "Brrr… Il fait toujours aussi froid ici !",   // bureau de Guillaume
   christina: "Me regarde pas, j'ai encore 837 factures.",
   trop_loin: "Trop loin : approche-toi",
   fin: "Niveau 4 terminé",

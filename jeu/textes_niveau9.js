@@ -67,17 +67,18 @@ window.TEXTES_NIVEAU9 = {
     "Le chiffre d'affaires ne se fera pas tout seul !",
   ],
   trop_pres: "Trop près !",
+  froid: "Brrr… Il fait toujours aussi froid ici !",   // bureau de Guillaume
 
   // fuyards (12 Guillaume, 14 Camille, 2 Alexandre, 1 Jean-Michel)
   fuite: {
-    12: ["!sap sruojuoT", "Le froid me protège !", "Mon bâton n'est pas homologué pour ça !"],
+    12: ["!sap sruojuoT", "Protégé par le froid, je suis !", "Homologué pour ça, mon bâton n'est pas !"],
     14: ["J'ai un concours ce soir !", "C'est à Alexandre de facturer !", "Ma pile date de 2019 !"],
     2: ["C'est Camille qui a les montants !", "Je cours plus vite qu'une Mégane !", "Le diag d'abord !"],
     1: ["Pas le temps, voilà voilà !", "J'ai délégué ! Voilà voilà !"],
   },
   aie: "Aïe !",
   touche: {
-    12: "D'accord… je vais faire la facturation. Brrr.",
+    12: "D'accord… la facturation, faire je vais. Brrr.",
     14: "D'accord, je vais faire la facturation…",
     2: "D'accord, je vais faire la facturation. Mais je garde la Mégane.",
     1: "D'accord, je vais faire la facturation. Voilà voilà…",
