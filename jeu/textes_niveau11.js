@@ -60,7 +60,7 @@ window.TEXTES_NIVEAU11 = {
     { qui: 6, expr: "joie", texte: "Il lui fallait quelqu'un de fort, de charismatique… et de beau. Alors forcément, il m'a appelé." },
     { qui: 9, expr: "peur", texte: "Oh Marc… C'est dangereux ?" },
     { qui: 6, expr: "pleurs", texte: "Peut-être que je ne reviendrai pas, Chrystelle." },
-    { qui: 6, expr: "pleurs", texte: "Si je ne suis pas rentré à 17h30… diffuse mon compte-rendu du Rosais." },
+    { qui: 6, expr: "pleurs", texte: "Si je ne suis pas rentré à 17h30… diffuse le rapport des OPR. Les 12437 réserves." },
     { qui: 6, expr: "pleurs", texte: "Et dis à Lyra que je ne lui en veux pas pour la flaque." },
     { qui: 9, expr: "pleurs", texte: "Sois prudent, Marc." },
     { qui: 6, expr: "joie", texte: "Prudent ? Je fais du suivi de chantier, Chrystelle. Le danger, c'est mon quotidien." },

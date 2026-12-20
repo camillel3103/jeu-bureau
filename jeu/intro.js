@@ -8,7 +8,7 @@
  *    monde le rejoint et s'agglutine entre 19.4 et 21.6 (ceux de l'étage descendent l'escalier
  *    hélicoïdal, Jean-Michel et Michel entrent par la porte d'entrée). Savon collectif, sueur.
  * 4. Dispersion : Arnaud part sur chantier, chacun retourne à son bureau, Adelson reste endormi
- *    debout, Jérémie file aux toilettes de droite, Jean-Michel et Michel prennent l'escalier du sas.
+ *    debout, Jérémie file aux toilettes de droite, Jean-Michel et Michel (autre agence) repartent par la porte d'entrée.
  *    La caméra reste sur l'accueil. Fondu au noir.
  *
  * Textes : textes_intro.js. Bureaux de chacun : BUREAUX ci-dessous (cases « ligne.colonne » de
@@ -35,8 +35,8 @@
   const M = 64;                      // 1 m en px de carte
 
   // ---------------- bureaux (case « ligne.colonne », niveau) ----------------
-  // Collègue n° -> [niveau, case]. Jean-Michel et Michel ne sont pas dans ces bureaux : ils
-  // arrivent par la porte d'entrée et repartent par l'escalier droit du sas.
+  // Collègue n° -> [niveau, case]. Jean-Michel et Michel ne sont pas dans ces bureaux : venus d'une
+  // autre agence pour la réunion, ils arrivent et repartent par la porte d'entrée.
   const BUREAUX = {
     8: ["rdc", "9.2"],     // Alexandre K
     7: ["rdc", "9.6"],     // Eric
@@ -65,7 +65,6 @@
   ];
   const ARNAUD_REUNION = [244, 1390];  // case 22.4
   const ENTREE = [166, 2010];          // trottoir devant la porte d'entrée
-  const PIED_ESCALIER_SAS = [126, 1872]; // ouverture du garde-corps de l'escalier droit
   const WC_DROITE = [561, 1016];       // toilettes de droite (17.9), entrée par le haut (dégagement)
 
   // ---------------- canevas ----------------
@@ -862,11 +861,10 @@
           bulle(T.bulle_jeremie, a, 3);
           await attendre(1.2);
           await marcher(a, libre(...WC_DROITE), { dirFin: "bas" });
-        } else if (a.niveau === "dehors") {               // escalier droit du sas
-          await marcher(a, libre(...PIED_ESCALIER_SAS));
-          await marcher(a, [78, a.y], { libre: true });
-          animer(a, "alpha", 0, 1.2);
-          await marcher(a, [78, 1660], { libre: true });
+        } else if (a.niveau === "dehors") {               // autre agence : ressortent par la porte d'entrée
+          await attendre(a.num === 13 ? 0.9 : 0.4);
+          await marcher(a, ENTREE);
+          await animer(a, "alpha", 0, 0.4);
           a.visible = false;
         } else if (a.niveau === "etage") {                // remonte par l'escalier hélicoïdal
           await marcher(a, carte.esc);

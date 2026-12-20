@@ -97,9 +97,9 @@ window.TEXTES_NIVEAU3 = {
   depot: {
     11: "Tu peux appeler l'école d'à côté ? Ils me réclament encore leurs ballons.",
     7: "Mon estimatif, à relier en douze exemplaires. Et commande-moi 100 g de nougat.",
-    5: "Les réserves du Rosais à taper. Il n'y en a que 412.",
+    5: "Mes plans du Rosais à imprimer. En A0. Douze exemplaires.",
     4: "Tu peux appeler Anthony ? Mon PC refait des siennes.",
-    2: "Mes cotes de chantier à remettre au propre. Adelson les a notées, mais il s'est endormi au milieu.",
+    2: "Mon diag à mettre en page. Il est encore vide, mais le titre est prêt.",
     8: "Tu peux appeler le garage pour ma voiture ? Je suis encore à pied.",
     14: "Les annexes du concours, en quatre exemplaires reliés. Et le mail, je te le transfère tout de suite.",
     12: "Ce grimoire, relier tu dois. Le BAEL, en trois exemplaires.",

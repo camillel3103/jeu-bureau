@@ -621,7 +621,7 @@
 
   // ---------------- écran d'Arnaud : le bilan ----------------
   const pc = { curseurPx: null, clic: 0, choisi: false, fenetre: 0, lignes: 0, ca: 0, amb: 0, courbe: 0, remontee: 0 };
-  const ICONES = [["Affaires en cours", DOSSIER], ["Urgent", DOSSIER], ["Facturation", DOSSIER],
+  const ICONES = [["Affaires en cours", DOSSIER], ["Futur licenciement Florent", DOSSIER], ["Urgent", DOSSIER], ["Facturation", DOSSIER],
     ["Sinistres 2026", DOSSIER], [T.fichier, TABLEUR]];
   function couper(texte, max) {
     const mots = texte.split(" "), l = [];
@@ -831,6 +831,12 @@
     ctx.drawImage(carte.imCarte, 0, 0);
     ctx.drawImage(imGarage, ...GARAGE_VIDE);
     dessinerFlaque();
+    {                                            // flaque de Lyra (niveau 3), toujours sur le seuil
+      ctx.fillStyle = "rgba(236, 214, 84, .78)";
+      ctx.beginPath(); ctx.ellipse(198, 1932, 11, 4.5, 0, 0, 7); ctx.fill();
+      ctx.fillStyle = "rgba(255, 246, 190, .7)";
+      ctx.fillRect(193, 1930, 3, 1);
+    }
     if (montrerBieres) {
       for (const [x, y] of BIERES) dessinerAG("bouteille", x, y);
       dessinerAG("pack", ...PACK_TABLE);
@@ -1087,15 +1093,25 @@
 
   async function sceneArrivee() {
     initCarte();
-    const ar = acteur(ARNAUD);
+    const ar = acteur(ARNAUD), ly = acteur(LYRA);
+    // Lyra attendait dehors : elle entre sur les talons d'Arnaud, le double et file rejoindre Chrystelle
+    Object.assign(ly, { x: DEHORS[0] + 10, y: DEHORS[1] + 16, dir: "haut" });
     cam.suit = ar; cam.droiteMax = DROITE_MAX_ARRIVEE; cam.saut = true; majCamera(0);
     await fondre(0, 0.8);
+    const lyra = attendre(0.35).then(() => {
+      ly.vitesse = 2.2;
+      dire(ly, T.lyra_entre, 1.2);
+      return marcher(ly, libre(...LYRA_BUREAU), { dirFin: "droite" });
+    }).then(() => { ly.vitesse = 1; });
     await marcher(ar, libre(...DANS_ENTREE), { dirFin: "haut" });
-    await attendre(0.3);
+    await attendre(0.2);
+    await dire(ar, T.chien, 2.2, "pensee");
+    await attendre(0.2);
     ar.dir = "droite";
     await dire(ar, T.odeur[0], 2.4, "pensee");
     ar.dir = "haut";
     await dire(ar, T.odeur[1], 2.2, "pensee");
+    await lyra;
     await marcher(ar, libre(...ARNAUD_REUNION), { dirFin: "haut" });
     cam.droiteMax = Infinity;
     secousse = 0.6;
@@ -1213,8 +1229,10 @@
     await attendre(0.6);
     await repliques(T.tournee);
     fermerDialogue();
+    await dire(acteur(T.mm_michel[0]), T.mm_michel[1], 1.8, "pensee");     // il les a déjà rétablis (niveau 8)
     for (const [n, texte] of T.bulles_pause) { dire(acteur(n), texte, 1.6, "petite"); await attendre(0.35); }
     await attendre(1.2);
+    for (const [n, texte] of T.trottinette) await dire(acteur(n), texte, n === 11 ? 2.2 : 1.4);   // niveau 7
     await dire(acteur(T.pack_fini[0]), T.pack_fini[1], 2.6);
     ar.dir = "haut";
     await dire(ar, T.reserve, 2.4);

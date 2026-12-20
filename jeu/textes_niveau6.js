@@ -121,8 +121,9 @@ window.TEXTES_NIVEAU6 = {
   cafe: [{ qui: "joueur", expr: "neutre", texte: "… Bon. Un café d'abord." }],
 
   // collègues (bulle au hasard) ; trop loin
+  froid: "Brrr… Il fait toujours aussi froid ici !",   // bureau de Guillaume
   collegues: ["Je travaille, là.", "Pas maintenant, je suis sur un truc.", "Hmm ? Plus tard."],
-  christina: "Il me reste 836 factures à imprimer…",
+  christina: "Il me reste 837 factures à imprimer…",
   trop_loin: "Trop loin",
   fin: "Fin du niveau 6",
 };

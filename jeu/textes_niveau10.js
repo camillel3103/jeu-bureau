@@ -13,7 +13,6 @@ window.TEXTES_NIVEAU10 = {
   titre: "Niveau 10 : Les Bricoleurs du Dimanche",
   aide: "ZQSD / flèches : bouger · E : agir",
   aide_jeu: "ZQSD / flèches : bouger · E : agir · C / Espace : GRAAAH !",
-  carton: ["16h00", "Adelson prend le relais"],
 
   // ---------------- ouverture : gros plan de l'écran, puis Camille seul à son bureau ----------------
   convergence: "Itération 4 237… Non convergence.",
@@ -69,7 +68,7 @@ window.TEXTES_NIVEAU10 = {
   // ---------------- bureau de Guillaume ----------------
   guillaume: [
     { qui: 14, expr: "peur", texte: "Guillaume ! La charpente s'effondre et le calcul d'Alexandre est à 637 % !" },
-    { qui: 12, expr: "neutre", texte: "Au courant je suis. Depuis une heure, trembler mon café fait." },
+    { qui: 12, expr: "neutre", texte: "Au courant je suis. Prévu, je l'avais." },
     { qui: 14, expr: "peur", texte: "Il faut étayer, et vite. Mais tout le monde est débordé !" },
     { qui: 12, expr: "neutre", texte: "Une nouvelle ressource nous avons. Au bureau depuis peu, elle est." },
     { qui: 12, expr: "neutre", texte: "Immense est sa force. Mais endormie, elle demeure." },

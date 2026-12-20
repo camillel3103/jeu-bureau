@@ -154,6 +154,8 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
     `box3d` et les primitives de `rendu3d.py`) et passer par la file `add()` ou `capture()` pour
     avoir son calque de profondeur. Un objet amovible n'est pas dessiné dans la carte : il est exporté
     comme point d'intérêt (`C.points`, ex. `clutter(..., tasse="tasse")`) et dessiné par le jeu.
+  - `froid_guillaume.js` : bureau glacé de Guillaume (flocons, « Brrr… », grelottement, masque blanc autour du bureau),
+    module partagé par les niveaux 4, 6, 7 et 9 (les niveaux 1, 2, 5 et 10 ont leur propre copie ; au niveau 8 on n'y entre pas).
   - `dialogues.js` : textes des bulles courtes et des dialogues longs (réplique = qui, expression, texte).
   - `niveau1.html` + `niveau1.js` (+ `niveau1.css`) : niveau 1, Jérémie (page à part, moteur repris de
     `jeu.js` et `intro.js`) ; textes dans `textes_niveau1.js` ; `?depuis=wc|libre|guillaume|jardin`, `?vite=4`.

@@ -1266,6 +1266,12 @@
     const rdc = niv.cle === "rdc";
     if (rdc) {
       ctx.drawImage(imGarage, ...GARAGE_VIDE);                    // garage sans la 2CV : elle est dessinée par le jeu
+      {                                            // flaque de Lyra (niveau 3), toujours sur le seuil
+        ctx.fillStyle = "rgba(236, 214, 84, .78)";
+        ctx.beginPath(); ctx.ellipse(198, 1932, 11, 4.5, 0, 0, 7); ctx.fill();
+        ctx.fillStyle = "rgba(255, 246, 190, .7)";
+        ctx.fillRect(193, 1930, 3, 1);
+      }
       dessinerFlaque();
       dessinerPorteGarage();
       if (etat.ruee || etat.etape === "pause" || etat.etape === "fin") {   // les bières de Michel sur la table

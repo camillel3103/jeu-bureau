@@ -337,6 +337,7 @@
   };
   const joueur = { num: HELENA, x: 0, y: 0, dir: "bas", anim: 0, bouge: false, tremble: 0, haut: PIED_Y,
     niveau: "etage", photo: 0, photoDir: "bas" };
+  const froid = FroidGuillaume.creer();                              // bureau de Guillaume (froid_guillaume.js)
   let collegues = [];
   const planches = {}, actionsIm = {}, portraits = {};
   let imAppareil = null;
@@ -849,6 +850,11 @@
     }
     if (etat.plan !== "carte") return;
     if (joueur.tremble > 0) joueur.tremble = Math.max(0, joueur.tremble - dt);
+    // bureau de Guillaume : froid, flocons et masque blanc (comme aux niveaux 1, 2 et 5)
+    if (froid.maj(dt, niv.cle === "etage" && froid.dans(joueur.x, joueur.y)) && etat.phase === "libre") {
+      dire(joueur, T.froid);
+      joueur.tremble = Math.max(joueur.tremble, 1.5);
+    }
     if (etat.etape === "jeu") majJeu(dt);
     for (const c of collegues) if (c.chemin.length) suivre(c, dt, c.vitesse || VITESSE);
 
@@ -1014,6 +1020,7 @@
       }
     }
     ctx.globalAlpha = 1;
+    if (niv.cle === "etage") froid.dessiner(ctx, cam.x, cam.y, vueW, vueH);   // bureau de Guillaume
     majBulles();
     majBoutons();
   }
@@ -1024,7 +1031,7 @@
   teinte.width = SPR_W; teinte.height = SPR_H;
   const gT = teinte.getContext("2d");
   function dessinerJoueur() {
-    const dx = joueur.tremble > 0 ? (Math.floor(temps * 30) % 2 ? 1 : -1) : 0;
+    const dx = joueur.tremble > 0 || froid.grelotte ? (Math.floor(temps * 30) % 2 ? 1 : -1) : 0;
     const x = Math.round(joueur.x) - PIED_X + dx, y = Math.round(joueur.y) - PIED_Y;
     const pose = temps < joueur.photo;
     const dir = pose ? joueur.photoDir : joueur.dir;

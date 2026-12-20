@@ -14,6 +14,9 @@ window.TEXTES_FIN = {
   horloge: "17h30",
   sous_titre: "Le Bilan",
 
+  // Lyra attendait dehors : elle double Arnaud dans l'entrée et rejoint Chrystelle
+  lyra_entre: "Wouf !",
+  chien: "Un chien ? Qui a laissé entrer un chien ?",
   // Arnaud entre par la porte d'entrée et renifle (bulles de pensée)
   odeur: ["Tiens… ça sent l'essence, ici.", "Bah. Ça doit venir du boulevard."],
   cri_reunion: "RÉUNION GÉNÉRALE !!",
@@ -81,9 +84,11 @@ window.TEXTES_FIN = {
 
   cri_pause: "RÉUNION GÉNÉRALE… EN SALLE DE PAUSE !!",
   tournee: [
-    { qui: 15, expr: "joie", tous: true, texte: "Pour fêter cette journée, c'est moi qui paye ma tournée !" },
+    { qui: 15, expr: "joie", tous: true, texte: "Pour fêter cette journée, c'est moi qui paye ma tournée ! Et je vous rends vos jours MM !" },
   ],
+  mm_michel: [13, "Déjà fait."],                     // pensée de Michel (niveau 8)
   bulles_pause: [[7, "Ouaiiis !"], [5, "Santé !"], [11, "Ouaiiis !"], [4, "Santé !"], [10, "Ouaiiis !"]],
+  trottinette: [[11, "Quelqu'un a vu ma trottinette ?"], [12, "Hmm."]],   // niveau 7
   pack_fini: [13, "Euh… le pack de ce midi, il est fini."],
   reserve: "Pas de souci, j'ai une réserve au garage !",
 
