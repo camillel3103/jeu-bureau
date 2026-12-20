@@ -1,0 +1,81 @@
+/* Niveau 11 (Marc et Arnaud) : complète jeu.css, niveau1.css, niveau2.css, niveau4.css et niveau8.css. */
+
+/* ---------- appel entrant (comme au niveau 3) ---------- */
+#appel {
+  position: absolute; top: calc(48px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 12px; padding: 10px 18px 10px 14px; z-index: 3;
+  background: rgba(20, 24, 38, .92); border: 2px solid var(--bord); box-shadow: 2px 2px 0 #0c0e16;
+  color: #f4ecd6; font: 700 15px "Pixelify Sans", system-ui, sans-serif; pointer-events: none;
+}
+#appel[hidden] { display: none; }
+#appel .tel { font-size: 30px; display: inline-block; animation: vibre .09s linear infinite alternate; }
+#appel small { display: block; font-size: 12px; color: #9fb0d0; }
+#appel b { display: block; font-size: 20px; color: var(--or); }
+#appel em { display: block; font-style: normal; font-size: 14px; color: #7dff9a; }
+#appel.decroche .tel { animation: none; }
+@keyframes vibre { from { transform: rotate(-14deg) translateX(-1px); } to { transform: rotate(14deg) translateX(1px); } }
+
+/* ---------- bagarre : bulles encore plus petites que d'habitude ---------- */
+body.bagarre .bulle-perso.petite { font-size: 10px; padding: 2px 5px; max-width: 120px; }
+body.bagarre .bulle-perso.petite.heros { background: #fff2d0; font-weight: 700; }
+
+/* personnage joué et temps avant le relais, sous le compte à rebours */
+#tour {
+  position: absolute; left: 50%; transform: translateX(-50%); top: calc(126px + env(safe-area-inset-top));
+  display: none; padding: 2px 10px 4px; background: rgba(20, 24, 38, .85); border: 2px solid var(--bord);
+  color: #f4ecd6; font: 700 15px "Pixelify Sans", system-ui, sans-serif; text-align: center; pointer-events: none;
+  white-space: nowrap;
+}
+#tour.visible { display: block; }
+#tour .jauge-tour { display: block; height: 4px; margin-top: 3px; background: rgba(255, 255, 255, .2); }
+#tour .jauge-tour b { display: block; height: 100%; width: var(--reste, 100%); background: #7dd8ff; }
+#tour.marc .nom { color: #ff8a6a; }
+#tour.arnaud .nom { color: #8ac8ff; }
+
+/* barre de vie du boss, en haut */
+#vie {
+  position: absolute; left: 6%; right: 6%; top: calc(14px + env(safe-area-inset-top)); display: none;
+  color: #ffd34d; font: 700 14px "Pixelify Sans", system-ui, sans-serif; text-align: center; pointer-events: none;
+  text-shadow: 2px 2px 0 #3a0a0a;
+}
+#vie.visible { display: block; }
+#vie i { display: block; height: 14px; margin-top: 3px; border: 2px solid #1a0a0a; background: #3a1414; box-shadow: 2px 2px 0 #0c0e16; }
+#vie i b { display: block; height: 100%; width: var(--pv, 100%); background: linear-gradient(#ff7a5e, #c8322c); transition: width .15s; }
+#vie.touche i b { background: #fff; }
+body.boss #jauges { top: calc(56px + env(safe-area-inset-top)); }
+
+/* combo façon jeu de baston */
+#combo {
+  position: absolute; left: 50%; bottom: 30%; transform: translateX(-50%); display: none; pointer-events: none;
+  color: #ffd34d; font: 700 24px "Pixelify Sans", system-ui, sans-serif;
+  text-shadow: 3px 3px 0 #5a1f0a, -2px -2px 0 #5a1f0a, 2px -2px 0 #5a1f0a, -2px 2px 0 #5a1f0a;
+}
+#combo.visible { display: block; animation: grossir .25s ease-out; }
+
+/* relais (« À toi, Marc ! ») et cartons : comme le cri, en bleu */
+#relais {
+  position: absolute; left: 4%; right: 4%; top: 30%; text-align: center; display: none; pointer-events: none;
+  color: #9fe6ff; font: 700 30px/1.15 "Pixelify Sans", system-ui, sans-serif; letter-spacing: 1px;
+  text-shadow: 3px 3px 0 #0a2a4a, -2px -2px 0 #0a2a4a, 2px -2px 0 #0a2a4a, -2px 2px 0 #0a2a4a; z-index: 3;
+}
+#relais.visible { display: block; animation: grossir .35s ease-out; }
+#relais.boss { color: #ff9a5e; text-shadow: 3px 3px 0 #4a0a0a, -2px -2px 0 #4a0a0a, 2px -2px 0 #4a0a0a, -2px 2px 0 #4a0a0a; }
+#relais.marc { color: #ffb09a; }
+#cri { font-size: 30px; }
+
+/* bouton frapper en bas à droite, super pouvoir juste au-dessus */
+#frapper {
+  position: absolute; right: calc(32px + env(safe-area-inset-right)); bottom: calc(40px + env(safe-area-inset-bottom));
+  width: 84px; height: 84px; border-radius: 50%; padding: 0; border: 2px solid rgba(255, 255, 255, .6);
+  background: rgba(255, 120, 90, .35); color: #fff; font-size: 34px; line-height: 80px; text-align: center;
+  touch-action: none; outline: none;
+}
+#frapper:active { background: rgba(255, 160, 120, .6); }
+#pouvoir { bottom: calc(140px + env(safe-area-inset-bottom)); right: calc(40px + env(safe-area-inset-right));
+  width: 68px; height: 68px; line-height: 64px; font-size: 28px; }
+#pouvoir.recharge { filter: grayscale(1); opacity: .55; }
+body:not(.phase-jeu) #frapper, body:not(.phase-jeu) #pouvoir { display: none !important; }
+
+/* pendant la bagarre, la consigne passe sous le personnage joué */
+body.phase-jeu #consigne { top: calc(176px + env(safe-area-inset-top)); }
+body.niveau.phase-jeu:not(.tactile-actif) #frapper, body.niveau.phase-jeu:not(.tactile-actif) #pouvoir { display: block !important; }
