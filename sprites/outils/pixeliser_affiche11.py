@@ -34,6 +34,8 @@ def main():
 
     # logo en bas à gauche : pastille rouge cerclée de blanc, « ECB » en blanc (à la place du logo d'origine)
     l, t_, r, b = 3, 232, 21, 250
+    # effacer d'abord le logo d'origine (cadre « ARCADE CLASSIC » de la 2e version, plus large que la pastille)
+    q[241:254, 3:30] = q[248, 31]
     q[t_ - 1:b + 2, l - 1:r + 2] = NOIR
     q[t_:b + 1, l:r + 1] = BLANC
     q[t_ + 1:b, l + 1:r] = ROUGE_LOGO
