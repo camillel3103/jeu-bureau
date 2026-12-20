@@ -4,7 +4,7 @@ Tout est dessiné par script (aucune image d'origine) d'après l'élévation de 
 et la photo de la rue avant rénovation fournies par Camille (jamais versionnées) :
   - ECB : pignon de 9,10 m (égout 5,00 m, faîtage 7,90 m), crépi vert kaki, menuiseries kaki ; à gauche grande
     porte vitrée avec imposte, en haut à droite fenêtre en bande, en bas à droite porte de garage enroulable
-    avec « ECB » en blanc dans son tiers inférieur droit ; tableaux en retrait (côté droit et linteau) ;
+    avec « ECB » en blanc dans son tiers inférieur gauche ; tableaux en retrait (côté droit et linteau) ;
   - à gauche : immeuble récent (rez-de-chaussée greige et porte de garage blanche, travée de fenêtres bleues
     dans un cadre terre cuite, attique gris clair) ;
   - à droite : immeuble des années 60 (pilastres ocre, allèges en gravillons lavés, fenêtres blanches),
@@ -330,7 +330,7 @@ def ecb(t):
     t.rect(fx0 - 1, Y(fh0), fx1 + 1, Y(fh0 - 1), MENUI_C)             # appui
     t.rect(fx0 - 1, Y(fh0 - 1), fx1 + 1, Y(fh0 - 2), MENUI_S)
 
-    # --- porte de garage enroulable kaki : x bx+60..bx+89, 29 px ; « ECB » blanc dans le tiers inférieur droit
+    # --- porte de garage enroulable kaki : x bx+60..bx+89, 29 px ; « ECB » blanc dans le tiers inférieur gauche
     gx0, gx1, gh = bx + 60, bx + 90, 29
     t.rect(gx0, Y(gh + 3), gx1 + 4, Y(gh), TABLEAU)
     t.rect(gx1, Y(gh + 3), gx1 + 4, SOL, TABLEAU)
@@ -344,7 +344,7 @@ def ecb(t):
     t.rect(gx0, Y(1), gx1, Y(0), MENUI_S)                              # lame finale
     t.rect(gx0, Y(gh - 2), gx0 + 1, SOL, MENUI_S)                      # coulisses
     t.rect(gx1 - 1, Y(gh - 2), gx1, SOL, MENUI_S)
-    ecrire(t, gx1 - 13, Y(8), "ECB", P3x5, BLANC)                     # x gx1-13..gx1-3, lignes h 8..4
+    ecrire(t, gx0 + 3, Y(8), "ECB", P3x5, BLANC)                      # tiers inférieur gauche (retouche de Camille)
 
     # --- descente d'eau à droite (kaki), petit coffret électrique (comme sur la photo, repeint)
     t.rect(bx + bw - 3, Y(58), bx + bw - 1, SOL, MENUI)

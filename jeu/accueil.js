@@ -4,7 +4,8 @@
  * se lève derrière le pignon d'ECB, façades qui s'éclairent, lumière du bureau qui s'éteint) ; le logo tombe en
  * haut de l'écran ; il se fissure, le coin bas gauche tombe sur le trottoir, le B se décroche et pendouille ;
  * le sous-titre s'écrit ; les boutons « Jouer » et « Code de sauvegarde » apparaissent.
- * Toucher l'écran (ou une touche) pendant l'animation la termine d'un coup.
+ * L'animation se voit toujours en entière (décision de Camille du 2026-12-20). « Continuer » apparaît en premier quand
+ * une partie est gardée dans le navigateur (code du dernier niveau fini, par partie.js).
  *
  * Rendu en pixel art à 192 px de large (canevas basse définition agrandi par le CSS, sans lissage).
  * Façade, logo, fissures : sprites/accueil.py -> sprites/accueil_facade.png, accueil_logo.png, donnees/accueil.js.
@@ -43,8 +44,15 @@
     champ: document.getElementById("champ"),
     erreur: document.getElementById("erreur"),
     annuler: document.getElementById("annuler"),
+    continuer: document.getElementById("continuer"),
     fondu: document.getElementById("fondu"),
   };
+
+  // partie en cours gardée dans le navigateur (dernier code de fin de niveau)
+  let codeGarde = null;
+  try { codeGarde = localStorage.getItem("ecb-une-journee-ordinaire.code"); } catch (e) { codeGarde = null; }
+  if (!S.lire(codeGarde)) codeGarde = null;
+  if (codeGarde) document.getElementById("continuer").hidden = false;
 
   let Hc = 341, k = 2, img = null;          // hauteur du canevas (px d'art), échelle CSS
   let yFac = 0;                              // ordonnée du haut de l'image de façade
@@ -61,7 +69,7 @@
     const st = document.documentElement.style;
     st.setProperty("--st-haut", `${(LOGO_Y + LG.taille + 6) * k}px`);
     st.setProperty("--st-taille", `${Math.round(10.5 * k)}px`);
-    st.setProperty("--menu-bas", `${Math.round(8 * k)}px`);
+    st.setProperty("--menu-bas", `${Math.round(6 * k)}px`);
     ctx.imageSmoothingEnabled = false;
     if (etoiles.length === 0) creerEtoiles();
   }
@@ -318,6 +326,25 @@
       facCtx.fillRect(v.x, v.y, v.l, v.h);
     }
     ctx.drawImage(facTeinte, 0, yFac);
+    // zZ qui montent de la fenêtre allumée : Adelson a dormi au bureau
+    if (T < LUMIERE_OFF + 0.6) {
+      const f = A.vitres.find((v) => v.nom === "ecb_fenetre");
+      const x0 = f.x + 10, y0 = yFac + f.y;
+      for (let i = 0; i < 3; i++) {
+        const u = ((T * 0.45 + i / 3) % 1);
+        const alpha = Math.sin(Math.PI * u) * (T < LUMIERE_OFF ? 1 : 1 - (T - LUMIERE_OFF) / 0.6);
+        if (alpha <= 0) continue;
+        const gx = Math.round(x0 + u * 14 + Math.sin(T * 2 + i * 2) * 1.5), gy = Math.round(y0 - 3 - u * 26);
+        dessinerZ(gx, gy, u < 0.45 ? 5 : 6, alpha);
+      }
+    }
+  }
+  // petit « z » en pixels (5 ou 6 px de côté)
+  function dessinerZ(x, y, t, alpha) {
+    ctx.fillStyle = `rgba(250,246,236,${alpha.toFixed(3)})`;
+    ctx.fillRect(x, y, t, 1);
+    ctx.fillRect(x, y + t - 1, t, 1);
+    for (let i = 1; i < t - 1; i++) ctx.fillRect(x + t - 1 - i, y + i, 1, 1);
   }
 
   function dessinerLogo() {
@@ -405,11 +432,11 @@
     }, 60 / VITE);
   }
   function montrerBoutons() {
-    ui.jouer.classList.add("visible");
-    setTimeout(() => ui.code.classList.add("visible"), 180);
+    const bs = [codeGarde ? ui.continuer : null, ui.jouer, ui.code].filter(Boolean);
+    bs.forEach((b, i) => setTimeout(() => b.classList.add("visible"), i * 180));
   }
 
-  // toucher pendant l'animation : on passe directement à l'état final
+  // état final d'un coup (seulement pour les tests : ?fin=1)
   function accelerer() {
     if (fini) return;
     while (!fini) maj(1 / 60);
@@ -451,11 +478,14 @@
   ui.annuler.addEventListener("click", fermerSaisie);
   ui.jouer.addEventListener("click", (e) => { e.stopPropagation(); partir("intro.html"); });
   ui.code.addEventListener("click", (e) => { e.stopPropagation(); ouvrirSaisie(); });
-  ecran.addEventListener("pointerdown", accelerer);
+  ui.continuer.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const s = S.lire(codeGarde);
+    if (s) partir(`${S.page(s.niveau)}?code=${S.nettoyer(codeGarde)}`);
+  });
   addEventListener("keydown", (e) => {
     if (!ui.saisie.hidden) { if (e.code === "Escape") fermerSaisie(); return; }
-    if (!fini) { accelerer(); return; }
-    if (e.code === "Enter" && document.activeElement === document.body) partir("intro.html");
+    if (fini && e.code === "Enter" && document.activeElement === document.body) (codeGarde ? ui.continuer : ui.jouer).click();
   });
   addEventListener("resize", redimensionner);
 

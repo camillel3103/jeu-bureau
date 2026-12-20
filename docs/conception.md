@@ -483,27 +483,20 @@ Flaque de Lyra toujours sur le seuil (ajoutée le 2026-12-20). Non retenues : no
 - Certains niveaux utilisent le toucher direct (ferroscan d'Alexandre : tracer au doigt) : prévoir
   un repli souris sur PC.
 
-### Codes de sauvegarde
+### Écran d'accueil, pause et codes de sauvegarde (2026-12-20)
 
-- Code affiché **à la fin de chaque niveau**, **sans préfixe** (ex. `K7P2Q`),
-  alphabet base 32 sans caractères ambigus (pas de 0/O, 1/I), avec caractère de contrôle.
-- Saisi au démarrage, il ramène **au niveau suivant** avec **les jauges** et **le score de chaque
-  niveau déjà joué** (nécessaire au débriefing final).
-- **Longueur pour 11 niveaux** (calcul fait pour des jauges sur 100 (7 bits chacune), à refaire pour des scores en points
-  sans borne ; niveau courant 4 bits, 5 bits par caractère, + 1 caractère de contrôle) :
-
-  | Contenu stocké | Bits | Caractères |
-  |---|---|---|
-  | A. Valeur exacte des 2 jauges à la fin de chaque niveau | 158 | 33 |
-  | B. Idem, arrondie à 5 près | 101 | 22 |
-  | C. Jauges exactes actuelles + note de 1 à 4 par niveau et par jauge | 62 | 14 |
-  | D. Jauges exactes actuelles + une note de 1 à 4 par niveau | 40 | 9 |
-
-  **Retenu (2026-12-15) : C, en code qui s'allonge avec la progression** (seuls les niveaux
-  joués sont stockés) : 6 caractères après le niveau 1, 11 après le niveau 7, 14 après le niveau 11,
-  affichés par groupes de 5 (`K7P2Q-M4XRT-…`). La note par niveau suffit au débriefing ; les
-  valeurs exactes des jauges servent à la scène de fin.
-- Sauvegarde automatique dans le navigateur (localStorage) en complément : piste non tranchée.
+- **Écran d'accueil** (`jeu/index.html`, dessins `sprites/accueil.py`) : la façade rénovée d'ECB entre ses deux voisins,
+  à l'aurore (le soleil se lève derrière le pignon) ; le logo ECB tombe en haut de l'écran, se fissure, son coin bas gauche
+  tombe sur le trottoir et le B pend à un fil ; « Une journée ordinaire » ; boutons « Jouer » (intro puis niveau 1),
+  « Code de sauvegarde », et « Continuer » quand une partie est gardée dans le navigateur. Animation toujours vue en entier.
+- **Pause** dans l'intro, les 11 niveaux et la scène finale : ❚❚ en haut à gauche, Échap ou P ; Reprendre, Recommencer,
+  Écran d'accueil, code de départ du niveau.
+- **Code de sauvegarde** (`jeu/sauvegarde.js`) : il ne garde que **le niveau de départ et les scores** (chiffre
+  d'affaires et ambiance) ; 8 caractères `XXXX-XXXX`, base 32 sans 0/O/1/I : niveau 4 bits, scores 11 bits chacun
+  (± 1023), contrôle 14 bits, données brouillées par le contrôle. Affiché en police lisible sur l'écran de fin de chaque
+  niveau avec un bouton « Copier » et « Niveau suivant » ; saisi sur l'écran d'accueil. Remplace la formule C du
+  2026-12-15 (notes par niveau), inutile depuis la fin unique.
+- Sauvegarde automatique dans le navigateur (localStorage) : le dernier code de fin de niveau (bouton « Continuer »).
 - Codes secrets en clin d'œil : piste non tranchée.
 
 ### Technique
@@ -644,6 +637,6 @@ l'écran (face) ou plus haut (dos) : la main suit. Position de la main par frame
 ## 10. Questions ouvertes
 
 1. Durée : 11 niveaux et 2 scènes en 30 à 45 min, à mesurer en partie complète.
-2. Codes de sauvegarde et enchaînement des niveaux (aujourd'hui les scores passent par `?ca=N&amb=N`).
+2. Codes de sauvegarde et enchaînement des niveaux : faits le 2026-12-20 (écran d'accueil, `?code=`, « Niveau suivant »).
 3. Validation par chaque collègue de son personnage et des blagues qui le concernent (colonne du § 6).
 4. Hébergement et mode de partage.

@@ -12,4 +12,4 @@ python3 maps/etage_map.py   # après rdc_map.py (fond estompé)
 
 Les scripts de cartes régénèrent aussi les données du jeu (`jeu/donnees/`).
 
-Jouer au prototype : ouvrir `jeu/index.html` (voir `jeu/LISEZMOI.md`).
+Jouer : ouvrir `jeu/index.html` (écran d'accueil ; voir `jeu/LISEZMOI.md`).

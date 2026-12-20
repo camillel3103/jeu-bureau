@@ -13,7 +13,8 @@
  *
  * Textes : textes_intro.js. Bureaux de chacun : BUREAUX ci-dessous (cases « ligne.colonne » de
  * maps/rdc_grille.png et maps/etage_grille.png, 1 m de côté).
- * Commandes : toucher / clic / Entrée / Espace = réplique suivante ; « Passer » = fin directe.
+ * Commandes : toucher / clic / Entrée / Espace = réplique suivante ; « Passer » = fin directe ;
+ * pause : bouton ❚❚ en haut à gauche, Échap ou P (partie.js). À la fin, la page enchaîne sur le niveau 1.
  * Paramètres d'URL (tests) : ?vite=4 accélère tout ; ?depuis=ecran|carte|reunion|depart|fin.
  */
 (() => {
@@ -297,7 +298,6 @@
   });
   addEventListener("keydown", (e) => {
     if (["Enter", "Space", "ArrowRight", "KeyE"].includes(e.code) && !e.repeat) { suivante(); e.preventDefault(); }
-    if (e.code === "Escape") passer();
   });
 
   // bulle courte au-dessus d'un personnage (jeu.css : #parole)
@@ -710,7 +710,7 @@
   // ---------------- boucle ----------------
   let avant = 0;
   function boucle(t) {
-    const dt = Math.min(0.05, (t - avant) / 1000 || 0) * VITE;
+    const dt = Math.min(0.05, (t - avant) / 1000 || 0) * VITE * PARTIE.pas();   // 0 en pause
     avant = t;
     temps += dt;
     for (let i = anims.length - 1; i >= 0; i--) if (!anims[i](temps)) anims.splice(i, 1);
@@ -882,7 +882,10 @@
     fermerDialogue();
     parole = null; ui.parole.classList.remove("visible");
     ui.passer.hidden = true;
+    // enchaînement : le niveau 1 commence (le panneau « Revoir » ne sert que si la page ne peut pas changer)
+    PARTIE.cacherPause(true);
     ui.fin.hidden = false;
+    PARTIE.aller("niveau1.html");
   }
 
   function passer() {

@@ -11,8 +11,9 @@
 <link rel="stylesheet" href="niveau1.css">
 <link rel="stylesheet" href="niveau2.css">
 <link rel="stylesheet" href="fin.css">
+<link rel="stylesheet" href="partie.css">
 </head>
-<body class="fin">
+<body class="fin" data-niveau="12">
 <div id="jeu">
 <canvas id="ecran"></canvas>
 <div id="bulles"></div>
@@ -40,11 +41,10 @@
 </div>
 <div id="attribution"></div>
 
-<button id="passer" title="Passer la scène (Échap)">Passer ⏭</button>
 <div id="fin-scene" hidden>
   <p>Fin du jeu</p>
   <button id="revoir">Revoir ↺</button>
-  <a href="intro.html">Introduction ▶</a>
+  <a href="index.html">Écran d'accueil ▶</a>
 </div>
 </div>
 
@@ -53,6 +53,8 @@
 <script src="donnees/rdc.js"></script>
 <script src="donnees/agents.js"></script>
 <script src="donnees/dezoom.js"></script>
+<script src="sauvegarde.js"></script>
+<script src="partie.js"></script>
 <script src="fin.js"></script>
 </body>
 </html>

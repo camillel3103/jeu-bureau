@@ -51,7 +51,7 @@
     CHRISTINA = 10, JEREMIE = 11, GUILLAUME = 12, CAMILLE = 14;
 
   const entier = (v, d) => (Number.isFinite(parseInt(v, 10)) ? parseInt(v, 10) : d);
-  const DEPART_CA = entier(params.get("ca"), 10), DEPART_AMB = entier(params.get("amb"), 10);
+  const DEPART_CA = PARTIE.depart.ca, DEPART_AMB = PARTIE.depart.amb;   // ?code=, sinon ?ca=&amb=, sinon 10
   const DUREE_JAUGES = 3;
 
   // bureau
@@ -1546,7 +1546,7 @@
 
   let avant = 0;
   function boucle(t) {
-    const dt = Math.min(0.05, (t - avant) / 1000 || 0) * VITE;
+    const dt = Math.min(0.05, (t - avant) / 1000 || 0) * VITE * PARTIE.pas();   // 0 en pause
     avant = t;
     dessinerCarte.dt = dt;
     maj(dt);
@@ -1809,6 +1809,7 @@
       `Voitures dépassées : ${route.depasses}<br>Bananes lancées : ${route.bananes}<br>Chocs : ${route.chocs}<br>` +
       `Chiffre d'affaires : ${jauges.ca.v}<br>Ambiance : ${jauges.amb.v}`;
     ui.fin.hidden = false;
+    PARTIE.fin(jauges.ca.v, jauges.amb.v);   // code du niveau suivant, Copier, Niveau suivant
   }
 
   async function demarrer() {

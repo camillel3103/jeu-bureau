@@ -9,8 +9,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&display=swap">
 <link rel="stylesheet" href="jeu.css">
 <link rel="stylesheet" href="intro.css">
+<link rel="stylesheet" href="partie.css">
 </head>
-<body class="intro">
+<body class="intro" data-niveau="0">
 <div id="jeu">
 <canvas id="ecran"></canvas>
 <div id="parole"></div>
@@ -28,18 +29,20 @@
   </div>
 </div>
 
-<button id="passer" title="Passer l'introduction (Échap)">Passer ⏭</button>
+<button id="passer" title="Passer l'introduction">Passer ⏭</button>
 <div id="fin-intro" hidden>
   <p>Fin de l'introduction</p>
   <button id="revoir">Revoir ↺</button>
   <a href="niveau1.html">Niveau 1 ▶</a>
-  <a href="index.html">Prototype ▶</a>
+  <a href="index.html">Écran d'accueil</a>
 </div>
 </div>
 
 <script src="donnees/persos.js"></script>
 <script src="textes_intro.js"></script>
 <script src="donnees/rdc.js"></script>
+<script src="sauvegarde.js"></script>
+<script src="partie.js"></script>
 <script src="intro.js"></script>
 </body>
 </html>

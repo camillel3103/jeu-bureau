@@ -16,7 +16,8 @@
  *    échos du cri, marqueur clignotant sur le bureau, mention « Images satellite © Google ».
  * 7. Générique sur la Bretagne (titre, crédits, portraits un par un), FIN, puis une dernière scène au garage.
  *
- * Textes : textes_fin.js. Commandes : toucher / clic / Entrée / Espace = réplique suivante ; « Passer » = fin.
+ * Textes : textes_fin.js. Commandes : toucher / clic / Entrée / Espace = réplique suivante ; pas de « Passer » (décision du 2026-12-20) ;
+ * pause : bouton ❚❚ en haut à gauche, Échap ou P (partie.js).
  * Paramètres d'URL (tests) : ?vite=4 accélère tout ; ?ca=N&amb=N (scores) ;
  * ?depuis=arrivee|reunion|chiffres|pause|garage|dezoom|generique|apres.
  */
@@ -29,8 +30,7 @@
   const params = new URLSearchParams(location.search);
   const VITE = Math.max(0.1, parseFloat(params.get("vite")) || 1);
   const DEPUIS = params.get("depuis") || "debut";
-  const nombre = (v, d) => (v !== null && v !== "" && isFinite(+v) ? Math.round(+v) : d);
-  const SCORES = { ca: nombre(params.get("ca"), 10), amb: nombre(params.get("amb"), 10) };
+  const SCORES = { ca: PARTIE.depart.ca, amb: PARTIE.depart.amb };     // ?code= du niveau 11, sinon ?ca=&amb=, sinon 10
 
   const SPRITES = "../sprites/";
   const SPR_W = 48, SPR_H = 64, PIED_X = 24, PIED_Y = 61;
@@ -268,7 +268,6 @@
     suiv: document.getElementById("dlg-suiv"),
     bulles: document.getElementById("bulles"),
     vignette: document.getElementById("vignette"),
-    passer: document.getElementById("passer"),
     fin: document.getElementById("fin-scene"),
     revoir: document.getElementById("revoir"),
     attribution: document.getElementById("attribution"),
@@ -370,7 +369,6 @@
   });
   addEventListener("keydown", (e) => {
     if (["Enter", "Space", "ArrowRight", "KeyE"].includes(e.code) && !e.repeat) { suivante(); e.preventDefault(); }
-    if (e.code === "Escape") passer();
   });
 
   // ---------------- bulles (plusieurs à la fois, au-dessus des têtes) ----------------
@@ -1017,7 +1015,7 @@
   // ---------------- boucle ----------------
   let avant = 0;
   function boucle(t) {
-    const dt = Math.min(0.05, (t - avant) / 1000 || 0) * VITE;
+    const dt = Math.min(0.05, (t - avant) / 1000 || 0) * VITE * PARTIE.pas();   // 0 en pause
     avant = t;
     temps += dt;
     for (let i = anims.length - 1; i >= 0; i--) if (!anims[i](temps)) anims.splice(i, 1);
@@ -1369,23 +1367,10 @@
     ui.vignette.hidden = true;
     ui.attribution.classList.remove("visible");
     for (const el of Object.values(ui.gen)) el.classList && el.classList.remove("visible");
-    ui.passer.hidden = true;
+    PARTIE.cacherPause(true);
     ui.fin.hidden = false;
   }
-  function passer() {
-    if (saute) return;
-    saute = true;
-    dlg = null;
-    attentes.splice(0).forEach((a) => a.ko(new Saut()));
-  }
-  ui.passer.addEventListener("click", (e) => { e.stopPropagation(); passer(); });
-  ui.revoir.addEventListener("click", () => {
-    const p = new URLSearchParams();
-    if (VITE !== 1) p.set("vite", VITE);
-    if (params.has("ca")) p.set("ca", SCORES.ca);
-    if (params.has("amb")) p.set("amb", SCORES.amb);
-    location.search = p.toString();
-  });
+  ui.revoir.addEventListener("click", () => PARTIE.recommencer());
 
   async function deroule() {
     const etapes = ["debut", "arrivee", "reunion", "chiffres", "pause", "garage", "dezoom", "generique", "apres"];
@@ -1436,7 +1421,7 @@
     imDodo = dodo; imZz = zz; imAction3 = action3; imGarage = garage; imAG = ag; imDezoom = dezoom; imLyra = lySheet; imLyraCrocs = lyCrocs;
     if (dodoJson && dodoJson.zz) dodoZz = dodoJson.zz;
     window.__fin = { get temps() { return temps; }, acteurs, cam, dz, get plan() { return plan; }, get dlg() { return dlg; },
-      chemin, bloque, libre, passer, versMonde };
+      chemin, bloque, libre, versMonde };
     requestAnimationFrame(boucle);
     deroule();
   }

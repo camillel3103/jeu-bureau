@@ -1,13 +1,31 @@
-# Prototype de jouabilité
+# ECB - Une journée ordinaire
 
-Un collègue (Jean-Michel par défaut ; les 15 sont sélectionnables) se déplace sur la carte du RDC
+## Écran d'accueil et partie
+
+`index.html` : écran d'accueil (façade d'ECB à l'aurore, logo qui se casse, « Une journée ordinaire »), puis
+« Jouer » (introduction, qui enchaîne sur le niveau 1), « Code de sauvegarde » (saisie d'un code) et, quand une
+partie est gardée dans le navigateur, « Continuer ». Dessins : `sprites/accueil.py` (`accueil_facade.png`,
+`accueil_logo.png`, `donnees/accueil.js`). Tests : `?fin=1` (état final), `?t=9.5` (image figée), `?vite=4`.
+
+- **Pause** (`partie.js`, `partie.css`, dans l'intro, les 11 niveaux et la scène finale) : bouton ❚❚ en haut à
+  gauche, Échap ou P. Menu : Reprendre, Recommencer (ou Revoir), Écran d'accueil, et code de départ du niveau.
+  Pendant la pause, la boucle du jeu tourne à pas nul (`PARTIE.pas()`), touches et touchers n'atteignent pas le jeu.
+- **Codes de sauvegarde** (`sauvegarde.js`) : 8 caractères `XXXX-XXXX` (base 32 sans 0/O/1/I) qui ne gardent que
+  le niveau de départ (2 à 11, 12 = scène finale), le chiffre d'affaires et l'ambiance (± 1023), avec un contrôle.
+  Écran de fin de chaque niveau : le code en gros, « Copier », « Niveau N ▶ » (page suivante avec `?code=`),
+  « Rejouer » (même niveau, mêmes scores de départ). Le dernier code est gardé dans le navigateur (localStorage).
+  Chaque page lit ses scores de départ dans `?code=`, sinon `?ca=N&amb=N`, sinon 10 et 10.
+
+## Prototype de jouabilité
+
+`prototype.html` : un collègue (Jean-Michel par défaut ; les 15 sont sélectionnables) se déplace sur la carte du RDC
 et passe à l'étage par l'escalier hélicoïdal (et inversement). Format portrait : plein écran sur
 téléphone, colonne centrée sur PC. Aucun moteur externe : HTML + Canvas 2D + JS, sans dépendance.
 Les personnages viennent directement de `sprites/collegueNN_sheet.png` et `_action.png` (48x64).
 
 ## Lancer
 
-- Ouvrir `jeu/index.html` dans un navigateur (double-clic, fonctionne aussi en `file://`), en
+- Ouvrir `jeu/index.html` (écran d'accueil) ou `jeu/prototype.html` dans un navigateur (double-clic, fonctionne aussi en `file://`), en
   gardant le dépôt entier (le jeu lit `maps/` et `sprites/`).
 - Ou, pour tester sur téléphone sur le réseau local : à la racine du dépôt,
   `python3 -m http.server 8000`, puis ouvrir `http://<ip-du-pc>:8000/jeu/`.
@@ -137,7 +155,7 @@ Tests : `?depuis=libre|chrystelle|chantier|affiche|jeu|boss|fin`, `?vite=4`, `?d
 
 `intro.html` (même dossier) : scène non jouable de 8h00 (horloge, écran d'Arnaud, réunion à
 l'accueil, dispersion), environ 3 min 20 en laissant défiler. Les répliques défilent seules ;
-toucher l'écran, Entrée ou Espace passe à la suivante ; « Passer » (ou Échap) va à la fin.
+toucher l'écran, Entrée ou Espace passe à la suivante ; « Passer » va à la fin ; la page enchaîne sur le niveau 1.
 Textes : `textes_intro.js`. Tests : `?depuis=ecran|carte|reunion|depart` démarre à une étape,
 `?vite=4` accélère tout.
 
@@ -145,9 +163,10 @@ Textes : `textes_intro.js`. Tests : `?depuis=ecran|carte|reunion|depart` démarr
 
 `fin.html` (même dossier) : scène non jouable de 17h30 (arrivée d'Arnaud, réunion générale et revue de chacun,
 chiffres, salle de pause, garage, dézoom jusqu'à la Bretagne, générique, scène après le générique).
-Une seule fin. Textes : `textes_fin.js`. Carte du dézoom : `donnees/dezoom.js` + `../sprites/dezoom.png`
+Une seule fin, sans bouton « Passer » (décision du 2026-12-20) ; à la fin, retour possible à l'écran d'accueil.
+Textes : `textes_fin.js`. Carte du dézoom : `donnees/dezoom.js` + `../sprites/dezoom.png`
 (produits par `sprites/dezoom.py`). Tests : `?depuis=arrivee|reunion|chiffres|pause|garage|dezoom|generique|apres`,
-`?vite=4`, `?ca=N&amb=N` (scores affichés, 10 par défaut).
+`?vite=4`, `?code=` (code de fin du niveau 11) ou `?ca=N&amb=N` (scores affichés, 10 par défaut).
 
 ## Commandes
 
