@@ -57,7 +57,7 @@
   const MARC = 6, ERIC = 7, ALEX_K = 8, CHRYSTELLE = 9, CHRISTINA = 10, ARNAUD = 15;
 
   const entier = (v, d) => (Number.isFinite(parseInt(v, 10)) ? parseInt(v, 10) : d);
-  const DEPART_CA = entier(params.get("ca"), 10), DEPART_AMB = entier(params.get("amb"), 10);
+  const DEPART_CA = PARTIE.depart.ca, DEPART_AMB = PARTIE.depart.amb;   // ?code=, sinon ?ca=&amb=, sinon 10
   const DUREE_JAUGES = 3;
 
   // bagarre : règles de Camille (100 s, relais 20 s puis 10 s au boss, salves de 8, 2 coups, 1 sur 3 couché,
@@ -1720,7 +1720,7 @@
 
   let avant = 0;
   function boucle(t) {
-    const dt = Math.min(0.05, (t - avant) / 1000 || 0) * VITE;
+    const dt = Math.min(0.05, (t - avant) / 1000 || 0) * VITE * PARTIE.pas();   // 0 en pause
     avant = t;
     dessinerCarte.dt = dt;
     maj(dt);
@@ -1965,6 +1965,7 @@
       `<br>Coups reçus : ${bag.coupsRecus}<br>Meilleur combo : x${bag.meilleurCombo}<br>Boss assommé en ${t}<br>` +
       `Chiffre d'affaires : ${jauges.ca.v}<br>Ambiance : ${jauges.amb.v}`;
     ui.fin.hidden = false;
+    PARTIE.fin(jauges.ca.v, jauges.amb.v);   // code du niveau suivant, Copier, Niveau suivant
   }
 
   // ---------------- démarrage ----------------

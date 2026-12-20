@@ -106,6 +106,9 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
     couche 7 : Bretagne redessinée (`bretagne_donnees.py`, masque terre/mer produit par `outils/carte_bretagne.py` depuis
     Natural Earth 1:10m, domaine public, recalé sur la dernière capture). Captures et GeoJSON jamais versionnés.
     Afficher « Images satellite © Google » tant qu'une capture est visible.
+  - `accueil.py` (écran d'accueil) : façade d'ECB et voisins dessinés par script (192 x 232, 12 px/m, ciel transparent),
+    logo ECB 96 px (fissures en pixels ordonnés, coin détachable, B tourné par pas de 0,04 rad au bout de son fil)
+    -> `accueil_facade.png`, `accueil_logo.png`, `jeu/donnees/accueil.js`.
   - `effets.py` : effets partagés (zZ animé 16x16, glyphe zZ des portraits).
   - `enfants.py` : gamins de la cour de récré (niveau 1) : profil regard à gauche, 2 poses (accoudé,
     bras levé), 3 palettes ; `enfants.png` = 3 lignes x 2 colonnes de cadres 48x64.
@@ -147,7 +150,14 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
     poteaux, noyau d'escalier en haut à droite, trémie du sous-sol en bas à gauche (lueur et néon rose « SOUS-SOL »), banches,
     bétonnière, ferraillage, graffiti « GRÈVE » ; points : `postes` (26 postes de travail avec direction), `arrivees`
     (noyau, trémie), `noyau`, `neon`, `marc`, `arnaud`.
-- `jeu/` : prototype jouable (HTML + Canvas + JS sans dépendance), voir `jeu/LISEZMOI.md`.
+- `jeu/` : le jeu (HTML + Canvas + JS sans dépendance), voir `jeu/LISEZMOI.md`.
+  - `index.html` + `accueil.js` (+ `accueil.css`) : écran d'accueil (façade d'ECB à l'aurore, logo qui se casse,
+    « Jouer », « Code de sauvegarde », « Continuer ») ; `?fin=1`, `?t=9.5`, `?vite=4`. L'ancien prototype est `prototype.html`.
+  - `sauvegarde.js` : codes de sauvegarde (niveau de départ + CA + ambiance, 8 caractères `XXXX-XXXX`) ;
+    `partie.js` (+ `partie.css`) : bouton pause, écran de fin (code, Copier, Niveau suivant), enchaînement des pages.
+    Chargés par l'intro, les 11 niveaux et la scène finale (`<body data-niveau="N">`, 0 = intro, 12 = fin) ; chaque
+    boucle multiplie son pas par `PARTIE.pas()`, les scores de départ viennent de `PARTIE.depart`, et l'écran de fin
+    appelle `PARTIE.fin(ca, amb)`. Tout nouveau niveau ou nouvelle scène doit faire de même.
   - `jeu.js` : boucle, déplacement, collisions, escalier, commandes clavier et tactiles.
   - `donnees/` : **généré** par les scripts de cartes (collisions, calques de profondeur des objets).
     Tout nouvel objet dessiné doit déclarer son empreinte au sol (`bloque()`, automatique pour

@@ -42,7 +42,7 @@
   const JEREMIE = 11, GUILLAUME = 12, ADELSON = 3;
 
   // scores : nombres de points à faire monter le plus haut possible (décision du 2026-12-15)
-  const DEPART_CA = 10, DEPART_AMB = 10;
+  const DEPART_CA = PARTIE.depart.ca, DEPART_AMB = PARTIE.depart.amb;   // ?code=, sinon ?ca=&amb=, sinon 10
   const DUREE_JAUGES = 3;              // s d'affichage après un changement
   // toilettes
   const WC_APPUI = 0.06;               // remplissage par appui (environ 6 appuis par seconde pour sortir)
@@ -796,6 +796,7 @@
     ui.fin.querySelector(".score").innerHTML =
       `Chiffre d'affaires : ${jauges.ca.v}<br>Ambiance : ${jauges.amb.v}`;
     ui.fin.hidden = false;
+    PARTIE.fin(jauges.ca.v, jauges.amb.v);   // code du niveau suivant, Copier, Niveau suivant
   }
 
   // ---------------- actions (disques sur les objets) et personnages ----------------
@@ -1182,7 +1183,7 @@
 
   let avant = 0;
   function boucle(t) {
-    const dt = Math.min(0.05, (t - avant) / 1000 || 0) * VITE;
+    const dt = Math.min(0.05, (t - avant) / 1000 || 0) * VITE * PARTIE.pas();   // 0 en pause
     avant = t;
     maj(dt);
     dessiner();
