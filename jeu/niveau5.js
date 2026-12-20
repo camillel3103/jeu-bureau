@@ -938,6 +938,7 @@
       return;
     }
     if (etat.plan !== "carte") return;
+    SONS.ecoute(joueur.x, joueur.y);
     if (joueur.tremble > 0) joueur.tremble = Math.max(0, joueur.tremble - dt);
     if (etat.etape === "jeu") majJeu(dt);
     majFroid(dt);
@@ -1287,7 +1288,7 @@
   async function curseurVers(px, py, duree = 0.6, clic = true) {
     const { ex, ey, ew, eh } = pc.zone;
     await animer(pc, "curseur", [(px - ex) / ew, (py - ey) / eh], duree);
-    if (clic) { await attendre(0.12); pc.clic = 1; await attendre(0.15); }
+    if (clic) { await attendre(0.12); pc.clic = 1; SONS.clic(); await attendre(0.15); }
   }
 
   // ---------------- carte ----------------
@@ -1385,6 +1386,7 @@
     const dx = joueur.tremble > 0 || joueur.grelotte ? (Math.floor(temps * 30) % 2 ? 1 : -1) : 0;
     const x = Math.round(joueur.x) - PIED_X + dx, y = Math.round(joueur.y) - PIED_Y;
     const col = joueur.bouge ? CYCLE[Math.floor(joueur.anim) % 4] : 0;
+    SONS.pas(joueur, col, joueur.x, joueur.y);
     ctx.drawImage(planches[FLORENT], col * SPR_W, LIGNES[joueur.dir] * SPR_H, SPR_W, SPR_H, x, y, SPR_W, SPR_H);
     return [x, y, SPR_W, SPR_H];
   }
@@ -1393,6 +1395,7 @@
     const a = ctx.globalAlpha;
     ctx.globalAlpha = a * c.alpha;
     const col = c.bouge ? CYCLE[Math.floor(c.anim) % 4] : 0;
+    if (c.niveau === niv.cle) SONS.pas(c, col, c.x, c.y);
     ctx.drawImage(planches[c.num], col * SPR_W, LIGNES[c.dir] * SPR_H, SPR_W, SPR_H, x, y, SPR_W, SPR_H);
     ctx.globalAlpha = a;
     return [x, y, SPR_W, SPR_H];
@@ -1460,15 +1463,15 @@
     await curseurVers(...pc.cible, 0.9);
     pc.choix = true;
     await attendre(0.4);
-    for (let k = 1; k <= T.erreurs_revit.length; k++) { pc.revit = k; await attendre(0.35); }
+    for (let k = 1; k <= T.erreurs_revit.length; k++) { pc.revit = k; SONS.jouer("erreur_windows", { vitesse: 1 + 0.04 * k }); await attendre(0.35); }
     await attendre(0.6);
     await ouvrirDialogue(T.logiciel, null);
     // chaque erreur fermée laisse place à une erreur Windows ; la dernière, à l'écran bleu
     for (let k = T.erreurs_revit.length - 1; k >= 0; k--) {
       await curseurVers(...boiteRevit(k).ok, 0.35);
       pc.revit = k;
-      if (k > 0) pc.win = T.erreurs_revit.length - k;
-      else pc.bleu = 1;
+      if (k > 0) { pc.win = T.erreurs_revit.length - k; SONS.jouer("erreur_windows"); }
+      else { pc.bleu = 1; SONS.jouer("bsod"); }
       await attendre(k > 0 ? 0.4 : 1.4);
     }
     await ouvrirDialogue(T.plantage, null);
@@ -1505,7 +1508,9 @@
     em.textContent = T.tonalite;
     ui.appel.classList.remove("decroche");
     ui.appel.hidden = false;
+    const sonnerie = SONS.jouer("sonnerie", { volume: 0.7 });
     await attendre(2.4);
+    sonnerie.arreter(0.15);
     ui.appel.classList.add("decroche");
     em.textContent = "0:01";
     await attendre(0.8);
@@ -1567,6 +1572,7 @@
     await curseurVers(...croixBleu(), 1.1);
     await animer(pc, "ferme", 1, 0.35);
     pc.bleu = 0;
+    SONS.jouer("windows95");
     await attendre(0.5);
     await ouvrirDialogue(T.camille, CAMILLE);
     await fondre(1, 0.4);
@@ -1592,6 +1598,7 @@
   // pensée nostalgique : défilé des souvenirs en fondu, « FLOB + SEB 4 LIFE » en dernier
   async function sceneSouvenirs() {
     plan("souvenirs");
+    SONS.musique("theme_souvenirs", { fondu: 1.5, reprise: false });
     Object.assign(sv, { cur: 0, prec: -1, a: 1 });
     await fondre(0, 1.2);
     await attendre(2.4);
@@ -1639,6 +1646,8 @@
     window.__niveau = { etat, joueur, collegues, jauges, cam, mj, pc, sollicites, get niveau() { return niv && niv.cle; },
       get dlg() { return dlg; }, entrer, parlerA, modifier, voix, chemin, cartes, sceneAppel, perso,
       set pilote(f) { pilote = f; } };   // tests
+    SONS.precharger(["erreur_windows", "bsod", "windows95", "sonnerie"]);
+    if (DEPUIS !== "souvenirs") SONS.musique("theme_jeu");
     requestAnimationFrame(boucle);
 
     if (DEPUIS === "debut") { await sceneTitre(); await sceneEcran(); return; }

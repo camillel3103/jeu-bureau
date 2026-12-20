@@ -59,7 +59,11 @@ window.TEXTES_NIVEAU2 = {
   // mini-jeu : doubler les estimations de Vincent
   partage: "Vous partagez votre écran",
   fichier: "Estimatif_R+15_Intra-muros_v12_DEF.xlsx",
-  explication: "Double chaque estimation de Vincent : arrête la jauge pile sur x2 (zone verte) !",
+  explication: "Vincent sous-estime toujours les prix : facteur 2 ! Arrête la jauge pile sur x2 (zone verte).",
+  // carte d'explication avant le mini-jeu
+  explication_titre: "Facteur 2",
+  explication_carte: "Vincent <b>sous-estime toujours les prix</b> : applique un <b>facteur 2</b> à ses estimations !<br><br>" +
+    "Arrête la jauge pile sur <b>x2</b> (zone verte) avec STOP ou Espace.<br>🤖 : demander à ChatGPT, une seule fois.",
   // lot, estimation de Vincent (k€), phrase de Vincent
   lots: [
     ["Gros-œuvre", 4800, "Boah, j'ai fait un ratio à la grosse."],

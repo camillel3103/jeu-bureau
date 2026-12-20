@@ -966,6 +966,7 @@
     route.bananes++;
     route.poseLance = temps + 0.4;
     route.banane = { cible: c, t0: temps, x0: cv.x + MCV.lance[0], y0: cv.y + MCV.lance[1] };
+    SONS.jouer("lancer");
     dire(guilToit, hasard(T.banane), 1.8, "petite");
   }
   function majBanane() {
@@ -983,6 +984,7 @@
     Object.assign(c, { etat: "toupie", t0: temps, a0: c.angle, x0: c.x, sens: gauche ? -1 : 1,
       xf: gauche ? XG + 6 : XD - 6, vers: null, cligno: null });
     route.peaux.push({ x: c.x + (Math.random() - 0.5) * 30, y: c.y + c.h / 2 - 20, a: Math.random() * 6, prise: false });
+    SONS.jouer("derapage", { volume: 0.8 });
     modifier({ amb: BANANE_AMB });
     dire(c, hasard(T.toupie), 1.6, "petite");
   }
@@ -999,6 +1001,7 @@
     cv.cligne = temps + CHOC_CLIGNE;
     cv.frein = temps + CHOC_FREIN;
     route.chocs++;
+    SONS.jouer("cabosse", { volume: 0.9 });
     modifier({ ca: -CHOC_CA });
     dire(joueur, hasard(T.choc), 1.8, "petite");
     if (route.chocs % 2 === 1) attendre(0.9).then(() => dire(guilToit, hasard(T.choc_guillaume), 1.8, "petite"));
@@ -1030,6 +1033,11 @@
         nouvelleVoiture();
       }
       if (route.t >= DUREE_JEU) finRoute();
+      // klaxons de temps en temps
+      if (temps >= (route.klaxon || 0)) {
+        if (route.klaxon) SONS.hasard(["klaxon", "dixie"], { volume: 0.55 + Math.random() * 0.3 });
+        route.klaxon = temps + 4 + Math.random() * 5;
+      }
     }
     if (route.recharge > 0) route.recharge = Math.max(0, route.recharge - dt);
     // défilement : la caméra monte à vitesse croissante ; à l'arrivée, elle s'arrête sur la carte du chantier
@@ -1081,6 +1089,7 @@
           p.prise = true;
           cv.glisse = temps + GLISSE;
           cv.glisseV = (cv.x < 320 ? 1 : -1) * 180;
+          SONS.jouer("glissade");
           route.glissades++;
           if (route.glissades === 1 || Math.random() < 0.5) dire(guilToit, T.peau, 2.4, "petite");
         }
@@ -1131,8 +1140,9 @@
       if (dlg.n < r.texte.length) { dlg.n = Math.min(r.texte.length, dlg.n + dt * dlg.vitesse); majTexte(); }
       return;
     }
-    if (etat.plan === "route") { majRoute(dt); majArrivee(dt); return; }
+    if (etat.plan === "route") { SONS.ecoute(cv.x, cv.y); majRoute(dt); majArrivee(dt); return; }
     if (etat.plan !== "carte") return;
+    SONS.ecoute(joueur.x, joueur.y);
     // bureau de Guillaume : froid, flocons et masque blanc (comme aux niveaux 1, 2 et 5)
     if (froid.maj(dt, niv.cle === "etage" && froid.dans(joueur.x, joueur.y)) && etat.phase === "libre") dire(joueur, T.froid);
     for (const c of collegues) if (c.chemin.length) suivre(c, dt, c.vitesse || VITESSE);
@@ -1356,6 +1366,7 @@
     const dx = temps < (joueur.secousse || 0) || froid.grelotte ? (Math.floor(temps * 34) % 2 ? 1 : -1) : 0;
     const x = Math.round(joueur.x) - PIED_X + dx, y = Math.round(joueur.y) - PIED_Y - saut;
     const col = joueur.bouge ? CYCLE[Math.floor(joueur.anim) % 4] : 0;
+    SONS.pas(joueur, col, joueur.x, joueur.y);
     ctx.globalAlpha = joueur.alpha;
     ctx.drawImage(planches[ALEX_K], col * SPR_W, LIGNES[joueur.dir] * SPR_H, SPR_W, SPR_H, x, y, SPR_W, SPR_H);
     ctx.globalAlpha = 1;
@@ -1371,6 +1382,7 @@
       ctx.drawImage(imZz, (Math.floor(temps / 0.32) % 3) * 16, 0, 16, 16, x + 40, y - 4, 16, 16);
     } else {
       const col = c.bouge ? CYCLE[Math.floor(c.anim) % 4] : 0;
+      SONS.pas(c, col, c.x, c.y);
       ctx.drawImage(planches[c.num], col * SPR_W, LIGNES[c.dir] * SPR_H, SPR_W, SPR_H, x, y, SPR_W, SPR_H);
     }
     ctx.globalAlpha = 1;
@@ -1580,7 +1592,11 @@
   async function sceneAppel() {
     phase("cine");
     joueur.secousse = temps + 1.2;
-    await dire(joueur, T.sonnerie, 1.4, "cri");
+    // sonnerie Nokia, une fois, puis il décroche
+    SONS.jouer("nokia");
+    dire(joueur, T.sonnerie, 3, "cri");
+    await attendre(Math.max(1.4, SONS.duree("nokia") || 3));
+    joueur.finBulle = 0;
     phase("appel");
     for (const [i, texte] of T.appel.entries()) {
       appel.passer = false;
@@ -1718,7 +1734,10 @@
     route.defile = 0;
     await fondre(0, 0.6);
     consigne(T.consigne_jeu);
-    await attendre(3);
+    SONS.musique(null, { fondu: 0.5 });
+    SONS.jouer("depart_course");                                // départ façon course de karts
+    await attendre(Math.max(3, SONS.duree("depart_course") - 0.3));
+    SONS.musique("theme_minijeu", { reprise: false, fondu: 0.3 });
     consigne("");
     ui.chrono.textContent = chrono(DUREE_JEU);
     ui.chrono.classList.add("visible");
@@ -1730,6 +1749,9 @@
   async function sceneArrivee() {
     phase("cine");
     relacherManette();
+    SONS.musique(null, { fondu: 0.4 });
+    SONS.jouer("fin_course");
+    attendre(SONS.duree("fin_course") || 6).then(() => SONS.musique("theme_jeu", { fondu: 2 }));
     ui.chrono.classList.remove("visible");
     ui.pouvoir.classList.remove("eteint", "recharge");
     await quand(() => cv.gare);
@@ -1763,10 +1785,12 @@
     const P = PTS.trottinette.map((p) => [p.x, OY + p.y]);
     await parcourir(g, [P[1]], 1.6 * M);
     g.pose = "chute";
+    SONS.jouer("chute");
     await dire(g, T.chute1, 2.2);
     g.pose = "trot";
     await parcourir(g, [P[2]], 1.6 * M);
     g.pose = "chute_nu";
+    SONS.jouer("chute");
     const ch = RS.meta.chapeau, sens = g.cote ? -1 : 1;                 // le chapeau part vers l'avant
     arr.chapeau = { x0: g.x + sens * 30, y0: g.y - 30, x1: g.x + sens * 90, y1: g.y - 120, haut: 30, a0: sens * 1.6,
       a1: sens * 2.6, t0: temps, duree: 0.8, x: g.x, y: g.y, a: 0, nom: "chapeau" + (g.cote || "") };
@@ -1837,6 +1861,8 @@
       get dlg() { return dlg; }, get vueH() { return vueH; }, entrer, parlerA, modifier, lancerBanane, cibleBanane, chemin,
       cartes, actions, agirProche, lirePlan, toucherDeuxCV, cvDansDecor, versTravaux, nouvelleVoiture, finRoute,
       set pilote(f) { pilote = f; } };   // tests
+    SONS.precharger(["nokia", "depart_course", "fin_course", "klaxon", "dixie", "lancer", "derapage", "cabosse", "glissade", "chute"]);
+    if (DEPUIS !== "jeu") SONS.musique("theme_jeu");
     requestAnimationFrame(boucle);
 
     if (DEPUIS === "debut") { await sceneTitre(); await sceneOuverture(); return; }

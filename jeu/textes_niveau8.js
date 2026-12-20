@@ -56,7 +56,7 @@ window.TEXTES_NIVEAU8 = {
   ],
   christina_apres: "Bonne visite !",
   consigne_monter: "Monte à l'étage par l'escalier en colimaçon.",
-  consigne: "Pose un dossier sur 6 bureaux de l'étage sans te faire voir.",
+  consigne: "Personne ne veut des dossiers de Jean-Michel : dépose-les sans te faire voir !",
   compteur: "Dossiers : ",
 
   // touchés en passant (rez-de-chaussée), ou à l'étage après leur essai
@@ -119,9 +119,9 @@ window.TEXTES_NIVEAU8 = {
 
   // le tas de post-it : le dernier de la liste est l'indice, placé vers le bas du tas
   postits: ["Acheter des post-it.", "Ranger le bureau.", "Jours MM : SUPPRIMER (fait).", "2CV : vidange samedi. La bichonner.",
-    "Ne JAMAIS prêter la 2CV.", "Radiateur pour Guillaume ?", "Qui met des bananes dans le frigo ?", "Réunion de 8h : crier un peu.",
-    "Code alarme : 1234 (changer un jour).", "Marc et Chrystelle ??", "Adelson : vérifier qu'il respire.",
-    "Florent : NE PAS toucher à son PC.", "Le Rosais : ne plus prononcer ce nom.", "Eurocode 2 : lire un jour.",
+    "Ne JAMAIS prêter la 2CV.", "Réparer la clim - bureau de Guillaume", "Qui met des bananes dans le frigo ?", "Réunion de 8h : crier un peu.",
+    "Code alarme : 1234 (changer un jour).", "Augmenter de 20% tous les salariés (sauf Eric)", "Adelson : vérifier qu'il respire.",
+    "Florent : NE PAS toucher à son PC.", "Le Rosais : ne plus prononcer ce nom.", "Être au bureau plus souvent.",
     "Pourquoi Jean-Michel a tant de dossiers ?", "Facture bières : 144 812 € ??", "Rappeler le bureau de contrôle… ou pas.",
     "Mégane : qui enlève la punaise ?", "Idée déco : moquette léopard.", "Mot de passe : miam miam"],
 

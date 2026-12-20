@@ -16,6 +16,14 @@ partie est gardée dans le navigateur, « Continuer ». Dessins : `sprites/accue
   « Rejouer » (même niveau, mêmes scores de départ). Le dernier code est gardé dans le navigateur (localStorage).
   Chaque page lit ses scores de départ dans `?code=`, sinon `?ca=N&amb=N`, sinon 10 et 10.
 
+- **Sons** (`sons.js`, `donnees/sons.js`, `sons/*.mp3`, produits par `../sons/preparer_sons.py` et
+  `../sons/generer_sons.py`) : thème du jeu partout, thème de l'accueil, thème des mini-jeux (Chrystelle, Héléna,
+  Alexandre, Alexandre K, Christina), thèmes d'Adelson en colosse, de la bagarre, de Marc et Chrystelle (scènes au
+  cœur), des souvenirs de Florent, de Mich et Jean-Mich (niveau 8, dès la 1re jaquette), thème final à partir de
+  « bande de… GÉNIES ». Bruitages par niveau, pas de tous les personnages (plus discrets au loin). Pause :
+  « Musique » et « Bruitages » oui/non ; sur l'accueil, 🔊 coupe ou remet les deux. Le son démarre au premier
+  geste (règle des navigateurs).
+
 ## Prototype de jouabilité
 
 `prototype.html` : un collègue (Jean-Michel par défaut ; les 15 sont sélectionnables) se déplace sur la carte du RDC
@@ -32,7 +40,8 @@ Les personnages viennent directement de `sprites/collegueNN_sheet.png` et `_acti
 
 ## Niveau 1 : Jérémie
 
-`niveau1.html` (même dossier) : 8h30, « Le prix du silence ». Sortir des toilettes en martelant le
+`niveau1.html` (même dossier) : 8h30, « Le prix du silence ». Au début (`?depuis=debut`, par défaut), un écran
+explique les commandes (joystick, bouton du pouvoir, disques clignotants, clic sur les collègues, scores, pause). Sortir des toilettes en martelant le
 bouton rouge (ou Espace / E), puis bureau libre : pouvoir = péter (Espace, bouton 💨), clic sur
 les collègues, disque sur le bureau de Jérémie (étage), dialogue avec Guillaume dans son bureau
 glacé, puis 3 ballons à lancer sur les gamins du jardin (clic sur le ballon, « Lancer » ou Espace
@@ -90,7 +99,8 @@ mallette rouge (à gauche du bureau), le sac (meuble de l'entrée), les clés (C
 plan sur la porte du local derrière Chrystelle, puis porte d'entrée. Chantier (`donnees/chantier.js`,
 `maps/chantier_map.py`), 60 s : E ou le disque près d'un point de mesure tire au mètre laser ;
 toucher Adelson le réveille ; 🎤 ou C : chanson Disney (10 s, toutes les 25 s). Puis grille du
-Ferroscan : 8 passes tracées au doigt ou à la souris. Retour : tout ranger avant de s'asseoir.
+Ferroscan : 8 passes tracées au doigt ou à la souris ; une passe compte si elle traverse toute la grille (31/32 au
+moins), en 3 s au moins (sinon « Trop vite ! »), et reste à moins de 0,16 case de la ligne. Retour : tout ranger avant de s'asseoir.
 Textes : `textes_niveau6.js`. Tests : `?depuis=libre|prep|porte|jeu|grille|ferroscan|retour`,
 `?vite=4`, `?debug=1`, `?tactile=1`, `?ca=N&amb=N`.
 

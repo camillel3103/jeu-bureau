@@ -449,6 +449,7 @@
 
   function partir(url) {
     ui.fondu.classList.add("noir");
+    if (window.SONS) SONS.musique(null, { fondu: 0.8 });
     setTimeout(() => { location.href = url; }, 850);
   }
 
@@ -490,6 +491,24 @@
     if (fini && e.code === "Enter" && document.activeElement === document.body) (codeGarde ? ui.continuer : ui.jouer).click();
   });
   addEventListener("resize", redimensionner);
+
+  // ---------------- son : thème de l'accueil, bouton 🔊 (musique et bruitages ensemble) ----------------
+  const boutonSon = document.getElementById("son");
+  function majBoutonSon() {
+    const r = SONS.reglages, oui = r.musique || r.bruitages;
+    boutonSon.textContent = oui ? "🔊" : "🔇";
+    boutonSon.setAttribute("aria-label", oui ? "Couper le son" : "Remettre le son");
+  }
+  if (window.SONS && boutonSon) {
+    majBoutonSon();
+    boutonSon.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const r = SONS.reglages, oui = !(r.musique || r.bruitages);
+      SONS.regler("musique", oui); SONS.regler("bruitages", oui);
+      majBoutonSon();
+    });
+    SONS.musique("theme_accueil", { reprise: false, fondu: 2 });
+  }
 
   // ---------------- boucle ----------------
   let avant = 0;

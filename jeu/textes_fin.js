@@ -102,7 +102,7 @@ window.TEXTES_FIN = {
   // générique sur la carte de la Bretagne
   titre: ["ECB", "Une journée ordinaire"],
   credits: ["Une création originale de Studio Lemoine", "Avec :"],
-  // collègues dans l'ordre des niveaux ; Adelson endormi ; Arnaud en dernier (après la participation)
+  // collègues dans l'ordre des niveaux ; Adelson endormi ; Arnaud juste après eux (avant la participation)
   casting: [
     [11, "neutre"], [7, "neutre"], [9, "neutre"], [5, "neutre"], [4, "neutre"], [2, "neutre"], [8, "neutre"],
     [1, "neutre"], [13, "neutre"], [10, "neutre"], [3, "dormir"], [14, "neutre"], [6, "neutre"], [12, "neutre"],
@@ -118,6 +118,7 @@ window.TEXTES_FIN = {
   scores: "Chiffre d'affaires : {ca} · Ambiance : {amb}",
   merci: "Merci d'avoir joué",
 
-  // scène après le générique
-  expliquer: "Je peux expliquer…",
+  // scène après le générique : Guillaume remet la 2CV à neuf
+  comme_neuve: "Et voilà, comme neuve elle est.",
+  sans_voix: "…",
 };

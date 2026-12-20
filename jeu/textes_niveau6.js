@@ -91,9 +91,10 @@ window.TEXTES_NIVEAU6 = {
     { qui: "pnj", expr: "dormir", texte: "Je tiens la grille. Enfin… le mur tient la grille. Moi je tiens le mur." },
   ],
   consigne_grille: "Va à la grille du Ferroscan",
-  consigne_ferroscan: "Passe le Ferroscan sur les 8 lignes, le plus droit possible.",
+  consigne_ferroscan: "Passe le Ferroscan sur les 8 lignes, d'un bord à l'autre, lentement (3 s au moins) et le plus droit possible.",
   ligne: (k) => `Ligne ${k} / 8`,
   incomplete: "D'un bord à l'autre de la grille !",
+  trop_vite: "Trop vite ! Le Ferroscan n'a rien lu.",
   verdicts: [[0.85, "Pile au centre !"], [0.6, "Propre."], [0.3, "Bof."], [-1, "On dirait un électrocardiogramme…"]],
   fin_scan: [
     { qui: "joueur", expr: "neutre", texte: "Des HA 10 tous les 15… je crois." },
@@ -114,7 +115,7 @@ window.TEXTES_NIVEAU6 = {
     cles: "Les clés ! Christina va me tuer.",
     sac: "J'ai encore le sac sur le dos.",
     plan: "J'ai pas noté où est garée la Mégane.",
-    mallette: "Le Ferroscan traîne encore au rez-de-chaussée.",
+    mallette: "J'ai encore le Ferroscan dans les mains.",
   },
   // chute finale : gros plan sur l'écran d'Alexandre
   document: "DIAG_v1_FINAL_def.docx",

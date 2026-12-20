@@ -58,7 +58,7 @@
   const CONE = 75 * Math.PI / 180;     // ouverture du champ de vision (60° au départ, élargi le 2026-12-19)
   const BALAYAGE = Math.PI / 2;        // ± 90° autour de la direction de l'écran
   const PORTEE_VUE = 2.5 * M;
-  const VITESSE_BALAYAGE = [30, 90];   // °/s
+  const VITESSE_BALAYAGE = [33, 99];   // °/s (+10 % le 2026-12-20)
   const PAUSE_BALAYAGE = [0.3, 1.5];   // s
   const SORTIR_DOSSIER = 1.5 * M;      // à moins de 1,5 m du bureau visé, le dossier est en main
   const GRACE_VU = 0.2;                // s dans le cône avant d'être vu
@@ -855,6 +855,7 @@
     c.essai = "vu";
     etat.vus++;
     c.exclam = temps + 1.8;
+    SONS.jouer("alerte");
     c.dir = versDir(jm.x - c.x, jm.y - c.y);
     jm.geste = 0;
     jm.tient = null;
@@ -1090,6 +1091,7 @@
     }
     if (etat.plan === "postits") { majPostits(dt); return; }
     if (etat.plan !== "carte") return;
+    SONS.ecoute(joueur.x, joueur.y);
     for (const c of collegues) if (c.chemin.length) suivre(c, dt, c.vitesse || VITESSE);
     for (const p of [jm, mi, alexK]) if (p !== joueur || !(etat.phase === "libre" || etat.phase === "jeu")) {
       if (p.chemin.length) suivre(p, dt, p.vitesse || VITESSE);
@@ -1343,6 +1345,7 @@
     const geste = c === jm && jm.geste;
     const dir = geste ? jm.gesteDir : c.dir;
     const col = geste ? (temps - jm.geste < 0.25 ? 0 : 1) : c.bouge ? CYCLE[Math.floor(c.anim) % 4] : 0;
+    if (!geste && (c.niveau || "rdc") === niv.cle) SONS.pas(c, col, c.x, c.y);
     const objet = c.tient;
     let main = null;
     if (objet) main = geste ? window.PERSOS[c.num - 1].mains[dir][col] : (AG.mains[c.num] || {})[dir]?.[col];
@@ -1525,12 +1528,13 @@
   function touche(txt, f, cls) {
     const b = document.createElement("button");
     b.className = "touche" + (cls ? " " + cls : "");
+    b.dataset.sansClic = "";               // le clic est joué par l'action (clavier physique aussi)
     b.textContent = txt;
     b.addEventListener("pointerdown", (e) => { e.preventDefault(); e.stopPropagation(); f(); });
     return b;
   }
-  function taper(c) { if (pc.actif && pc.saisie.length < LETTRES_MDP.length) pc.saisie += c; }
-  function effacer() { if (pc.actif) pc.saisie = pc.saisie.slice(0, -1); }
+  function taper(c) { if (pc.actif && pc.saisie.length < LETTRES_MDP.length) { pc.saisie += c; SONS.clic(); } }
+  function effacer() { if (pc.actif) { pc.saisie = pc.saisie.slice(0, -1); SONS.clic(); } }
   function clavierPC(e) {
     if (e.repeat && e.key !== "Backspace") return;
     if (pc.mode === "verrou" && pc.actif) {
@@ -1546,6 +1550,7 @@
   }
   function validerMdp() {
     if (!pc.actif || !pc.saisie) return;
+    SONS.clic();
     if (pc.saisie === LETTRES_MDP) { pc.actif = false; pc.ok = true; return; }
     pc.erreurs++;
     pc.secoue = temps + 0.45;
@@ -1559,6 +1564,7 @@
     const z = ecran.getBoundingClientRect(), x = e.clientX - z.left, y = e.clientY - z.top;
     const ic = pc.icones.find((i) => x >= i.x0 && x <= i.x1 && y >= i.y0 && y <= i.y1);
     if (!ic) return;
+    SONS.clic();
     if (ic.nom === T.conges) { pc.mode = "conges"; afficherConges(); }
     else direEcran(ic.nom === "Facturation" ? "Pas le temps de regarder ça." : "Pas ce dossier-là.", "", 1.6);
   }
@@ -1571,15 +1577,18 @@
   }
   function changerJours(d) {
     if (pc.mode !== "conges" || pc.valide) return;
+    SONS.clic();
     pc.n = Math.max(0, Math.min(MM_MAX, pc.n + d));
     ui.congesVal.textContent = String(pc.n);
     if (pc.n === MM_MAX && !pc.b30) { pc.b30 = true; direEcran(T.conges_30, "", 2); }
   }
   function validerConges() {
     if (pc.mode !== "conges" || pc.valide) return;
+    SONS.clic();
     pc.valide = true;
     etat.mm = pc.n;
   }
+  for (const b of [ui.congesPlus, ui.congesMoins, ui.congesOk]) b.dataset.sansClic = "";
   ui.congesPlus.addEventListener("pointerdown", (e) => { e.preventDefault(); e.stopPropagation(); changerJours(1); });
   ui.congesMoins.addEventListener("pointerdown", (e) => { e.preventDefault(); e.stopPropagation(); changerJours(-1); });
   ui.congesOk.addEventListener("pointerdown", (e) => { e.preventDefault(); e.stopPropagation(); validerConges(); });
@@ -1691,6 +1700,7 @@
   async function montrerJaquette(im, tenue) {
     jaquette.im = im;
     jaquette.passer = false;
+    SONS.musique("theme_agents", { fondu: 0.6, reprise: false });   // thème de Mich et Jean-Mich dès la 1re jaquette
     plan("jaquette");
     jaquette.t0 = temps;
     await fondre(0, 0.3);
@@ -2088,6 +2098,9 @@
     window.__niveau = { etat, jm, mi, collegues, jauges, cam, pc, pi, cvRdc, get joueur() { return joueur; },
       get niveau() { return niv && niv.cle; }, get dlg() { return dlg; }, entrer, parlerA, modifier, chemin, cartes, actions,
       agirProche, cibles, poser, voilaVoila, prendreBiere, dansCone, CIBLES, set pilote(f) { pilote = f; } };   // tests
+    SONS.precharger(["alerte"]);
+    // thème normal jusqu'à la première jaquette, puis celui de Mich et Jean-Mich jusqu'à la fin
+    SONS.musique(DEPUIS === "debut" ? "theme_jeu" : "theme_agents");
     requestAnimationFrame(boucle);
 
     if (DEPUIS === "debut") { await sceneTitre(); await sceneGarage(); return; }

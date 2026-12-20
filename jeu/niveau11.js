@@ -994,6 +994,7 @@
   function toucherHeros(h, par, fort) {
     if (temps < h.invuln) return;
     h.invuln = temps + R.invuln;
+    SONS.morceau("aie", { volume: h === joueur ? 1 : 0.7 });
     h.flash = temps + 0.12;
     const dx = h.x - par.x, dy = h.y - par.y, d = Math.hypot(dx, dy) || 1;
     h.pousse = [dx / d * (fort ? 260 : 150), dy / d * (fort ? 260 : 150)];
@@ -1007,6 +1008,11 @@
     if (h === joueur) { bag.combo = 0; cam.secousse = temps + 0.15; }
   }
 
+  // bruit d'un coup de poing qui porte ; « Hadouken ! » une fois sur dix
+  function sonCoup() {
+    SONS.jouer("coup", { vitesse: 0.92 + Math.random() * 0.16 });
+    if (Math.random() < 0.1) SONS.jouer("hadouken");
+  }
   // ---------------- coups de poing ----------------
   const ANGLE_DIR = { droite: 0, bas: Math.PI / 2, gauche: Math.PI, haut: -Math.PI / 2 };
   function frapper() {
@@ -1023,6 +1029,7 @@
       const dx = boss.x - h.x, dy = (boss.y - 10) - h.y, d = Math.hypot(dx, dy);
       if (d < 1.25 * M && (d < 0.5 * M || Math.abs(angleEcart(Math.atan2(dy, dx), a)) <= R.angle + 0.2)) {
         h.dir = versDir(dx, dy);
+        sonCoup();
         toucherBoss(h, 1);
         return;
       }
@@ -1038,6 +1045,7 @@
     }
     if (!cible) return;
     etincelles.push({ x: (h.x + cible.x) / 2, y: (h.y + cible.y) / 2 - 32, t: temps });
+    sonCoup();
     frapperOuvrier(cible, h, 1);
     if (h === joueur) {
       bag.combo = temps < bag.finCombo ? bag.combo + 1 : 1;
@@ -1095,6 +1103,7 @@
     christina.bouge = false;
     await attendre(0.25);
     christina.claque = temps;
+    attendre(0.12).then(() => SONS.jouer("fouet"));
     cam.secousse = temps + 0.2;
     await attendre(0.9);
     christina.dir = "gauche"; christina.bouge = true;
@@ -1164,6 +1173,7 @@
     if (pouvoir_) { boss.etat = "etourdi"; boss.t = R.etourdi; boss.dy = 0; }
     else if (++boss.serie >= R.serie && boss.etat !== "etourdi") { boss.serie = 0; boss.etat = "garde"; boss.t = R.garde; boss.dir = "bas"; }
     if (!boss.miVie && boss.pv <= R.pvBoss / 2) { boss.miVie = true; dire(boss, T.boss_mi_vie, 2); }
+    if (!boss.finish && boss.pv > 0 && boss.pv <= 3) { boss.finish = true; SONS.jouer("finish_him"); }
     if (boss.pv <= 0) bossKo();
   }
   function majVie() {
@@ -1304,6 +1314,7 @@
       return;
     }
     if (etat.plan !== "carte") return;
+    SONS.ecoute(joueur.x, joueur.y);
     for (const c of collegues) if (c.chemin.length) suivre(c, dt, c.vitesse || VITESSE);
     for (const h of [marc, arnaud]) if (h !== joueur || !(etat.phase === "libre" || etat.phase === "jeu")) {
       if (h.chemin.length) suivre(h, dt, h.vitesse || VITESSE);
@@ -1579,6 +1590,7 @@
       if (boss && boss.etat === "prepare") ctx.drawImage(EXCLAM, Math.round(boss.x) - 2, Math.round(boss.y - 124 - boss.dy));
       if (boss && boss.etat === "etourdi") etoiles(boss.x, boss.y - 120, 16);
       dessinerSoir();
+      dessinerReperes();
     }
     if (rose.v > 0) dessinerRose();
     for (const c of coeurs) {
@@ -1592,6 +1604,26 @@
     }
     majBulles();
     if (enBagarre()) dessinerFleches();
+  }
+  // relais : cercles qui se resserrent sur le personnage repris pendant 1 s, pour le trouver d'un coup d'œil
+  function dessinerReperes() {
+    const h = joueur;
+    if (!h || temps >= (h.reprise || 0)) return;
+    const k = 1 - (h.reprise - temps);                               // 0 -> 1 pendant la seconde
+    const cx = Math.round(h.x), cy = Math.round(h.y - 28);
+    ctx.save();
+    for (let i = 0; i < 3; i++) {
+      const u = k - i * 0.22;                                        // trois cercles décalés
+      if (u < 0 || u > 1) continue;
+      const r = 14 + (1 - u) * (1 - u) * 110;
+      const a = Math.min(1, u * 4) * (u > 0.85 ? (1 - u) / 0.15 : 1);
+      ctx.globalAlpha = a;
+      ctx.lineWidth = 4; ctx.strokeStyle = "rgba(20,24,38,.7)";
+      ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.stroke();
+      ctx.lineWidth = 2; ctx.strokeStyle = h === marc ? "#7fd3ff" : "#ffd34d";
+      ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.stroke();
+    }
+    ctx.restore();
   }
   function dessinerOnde(o) {
     const k = (temps - o.t) / 0.6, r = (o.r || 2.2 * M) * Math.min(1, k * 1.2);
@@ -1611,6 +1643,7 @@
     const x = Math.round(c.x) - PIED_X, y = Math.round(c.y) - PIED_Y;
     const geste = c.geste && temps - c.geste < 0.22;
     const col = geste ? (temps - c.geste < 0.06 ? 0 : 1) : c.bouge ? CYCLE[Math.floor(c.anim) % 4] : 0;
+    if (!geste) SONS.pas(c, col, c.x, c.y);
     const reprise = temps < (c.reprise || 0) && Math.floor((c.reprise - temps) * 8) % 2 === 1;
     const blanc = temps < (c.flash || 0) || reprise;
     const clignote = temps < (c.invuln || 0) && Math.floor(temps * 12) % 2 === 0;
@@ -1765,7 +1798,9 @@
     ui.appel.querySelector("em").textContent = T.sonnerie;
     ui.appel.classList.remove("decroche");
     ui.appel.hidden = false;
+    const sonnerie = SONS.jouer("sonnerie", { volume: 0.8 });
     await attendre(1.8);
+    sonnerie.arreter(0.15);
     ui.appel.classList.add("decroche");
     ui.appel.querySelector("em").textContent = "";
     await ouvrirDialogue(T.appel_arnaud, ARNAUD);
@@ -1792,10 +1827,12 @@
     marc.dir = versDir(c.x - marc.x, c.y - marc.y);
     c.dir = versDir(marc.x - c.x, marc.y - c.y);
     emettreCoeurs = true;
+    SONS.musique("theme_coeur", { fondu: 0.9, reprise: false });
     animer(rose, "v", 1, 0.9);
     await ouvrirDialogue(T.chrystelle, CHRYSTELLE);
     modifier({ amb: 2 });
     emettreCoeurs = false;
+    SONS.musique("theme_jeu", { fondu: 1.5 });
     await animer(rose, "v", 0, 1);
     c.dir = versDir(PORTE[0] - c.x, PORTE[1] - c.y);         // elle le suit du regard
     etat.etape = "partir";
@@ -1877,6 +1914,7 @@
     await fondre(0, 0.5);
     for (const o of ouvriers) if (o.etat === "attend") o.etat = "approche";
     Object.assign(bag, { actif: true, t0: temps, relais: -1, derniereSalve: temps });
+    SONS.musique("theme_combat", { reprise: false });
     phase("jeu");
     ui.chrono.textContent = "1:40";
     ui.chrono.classList.add("visible");
@@ -1915,6 +1953,8 @@
   }
   async function bossKo() {
     boss.etat = "ko";
+    SONS.jouer("boss_mort");
+    SONS.musique("theme_jeu", { fondu: 2.5 });
     boss.dy = 0;
     phase("cine");
     relacherManette();
@@ -2004,6 +2044,8 @@
       get ouvriers() { return ouvriers; }, get boss() { return boss; }, get niveau() { return niv && niv.cle; },
       get dlg() { return dlg; }, frapper, pouvoir, coupDe, debutBoss, toucherBoss, mater, changerHeros,
       set pilote(f) { pilote = f; } };   // tests
+    SONS.precharger(["sonnerie", "coup", "hadouken", "aie", "finish_him", "boss_mort"]);
+    SONS.musique(DEPUIS === "boss" ? "theme_combat" : "theme_jeu");
     requestAnimationFrame(boucle);
 
     if (DEPUIS === "debut") { await sceneTitre(); await sceneAppel(); return; }
