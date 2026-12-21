@@ -8,7 +8,8 @@ pente (pignon d'ECB, pignon du voisin de droite) et « ECB » sur la porte de ga
 La 2CV (Charleston bordeaux et noire, d'après les dessins de face et de profil fournis par Camille, non versionnés)
 est dessinée par script, un peu plus grande que l'échelle du décor (40 px/m) pour qu'on voie Arnaud au volant.
 
-Vue du teaser : 640 x 360 (16:9), affichée x3 (1920 x 1080). Le décor a 8 px de marge autour (secousse).
+Vue du teaser : 360 x 640 (portrait 9:16 comme le jeu), affichée x3 (1080 x 1920). Le décor a 8 px de marge autour
+(secousse). Grand ciel au-dessus du pignon : les bulles des collègues restés à l'intérieur s'y posent.
 Relancer ce fichier pour régénérer :
   - teaser_decor.png (656 x 376, ciel transparent) ;
   - teaser_sprites.png : atlas (2CV de face sans et avec Arnaud, 2CV de profil 2 frames de roues, intérieur du
@@ -28,11 +29,11 @@ ICI = Path(__file__).parent
 JEU = ICI.parent / "jeu" / "donnees"
 
 K = 3                       # agrandissement du décor de l'accueil
-OX = 14                     # colonnes ajoutées à gauche (px de l'accueil), pour remplir le 16:9
+OX = 14                     # colonnes ajoutées à gauche (px de l'accueil) ; hors champ en portrait
 L_SRC = 206                 # largeur dessinée à droite (px de l'accueil, avant décalage)
-VUE_L, VUE_H = 640, 360
+VUE_L, VUE_H = 360, 640
 MARGE = 8
-CROP_X, CROP_Y = 2, 160     # coin haut gauche du décor dans la toile fine
+CROP_X, CROP_Y = 142, -16   # coin haut gauche du décor dans la toile fine (ECB au milieu, sol à 470)
 SOL_SRC = A.SOL
 
 
@@ -45,7 +46,7 @@ def vy(y):
     return y * K - CROP_Y - MARGE
 
 
-SOL = vy(SOL_SRC)           # 294
+SOL = vy(SOL_SRC)           # 470
 
 
 # ---------------------------------------------------------------- toile fine
@@ -626,6 +627,8 @@ def main():
         "profil": {"sol": PROF_H - 3, "l": PROF_L, "pot": list(POT_PROFIL)},
         "porte": porte, "garage": garage,
         # fenêtres d'où partent les bulles (px de la vue) : fenêtre en bande de l'étage, imposte, vantaux du bas
+        # rive du pignon d'ECB (bord gauche, faîtage, bord droit), pour poser les bulles au-dessus du bâtiment
+        "toit": [[vx(41), vy(A.SOL - 59)], [vx(41 + 56), vy(A.SOL - 94)], [vx(41 + 109), vy(A.SOL - 59)]],
         "fenetres": {
             "etage": [vx(bx + 60), vy(A.SOL - 56), 3 * 29, 3 * 22],
             "imposte": [vx(bx + 3), vy(A.SOL - 35), 3 * 42, 3 * 11],

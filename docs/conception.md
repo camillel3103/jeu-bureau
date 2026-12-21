@@ -522,17 +522,18 @@ Flaque de Lyra toujours sur le seuil (ajoutée le 2026-12-20). Non retenues : no
 ### Teaser (bande-annonce, 2026-12-21)
 
 - Demande de Camille : un teaser en HTML (`jeu/teaser.html`), puis en vidéo une fois validé. Thème du jeu (pas celui de
-  l'accueil). Vue fixe 16:9 (640 x 360 px affichés x3, 1920 x 1080) : rue d'ECB au soleil, façade de l'accueil redessinée
-  trois fois plus fin (36 px/m) pour les personnages 48x64 (`sprites/teaser.py`).
+  l'accueil). Vue fixe en portrait comme le jeu (360 x 640 px affichés x3, 1080 x 1920) : rue d'ECB au soleil, façade de
+  l'accueil redessinée trois fois plus fin (36 px/m) pour les personnages 48x64 (`sprites/teaser.py`), grand ciel au-dessus.
 - Déroulé (~96 s) : Arnaud sort par la porte vitrée et parle à la caméra (4 bulles) ; le volet du garage remonte, il monte
   dans la 2CV (Charleston bordeaux et noire, dessinée de face et de profil d'après les dessins de Camille), qui démarre dans
   la fumée, sort, tourne dans un nuage et part à droite en fumant (son `moteur_2cv` généré, qui se perd au loin) ; Eric
   sort, regarde à droite 2 s, rentre (« C'est bon, le patron est parti ! Qui veut une bière ? ») ; 5 « Moi ! » aux fenêtres ;
-  Lyra aboie, Chrystelle, Lyra grogne ; Revit ; facturation et fouet ; jambe bionique d'Héléna ; pet et « Dégage, Jérémie !! » ;
+  Lyra fait « ouaf ouaf », Chrystelle, Lyra grogne gentiment ; Revit ; facturation et fouet ; jambe bionique d'Héléna ; pet et « Dégage, Jérémie !! » ;
   la Mégane ; grognement d'Adelson et café ; tremblement et charpente ; « Fort... Beau... Charismatique... » (mots un à un) ;
   logo ECB intact, « Une journée ordinaire », « Bientôt disponible... » ; Lyra sort, laisse une flaque sur le trottoir et
   part à gauche ; fondu au noir.
-- Les bulles de l'intérieur partent des fenêtres (étage, imposte, garage), sans nom : on reconnaît les collègues aux répliques.
+- Bulles au style de celles du jeu ; celles des collègues restés à l'intérieur sont posées au-dessus du bâtiment (sur la rive
+  du pignon), sans nom : on reconnaît les collègues aux répliques. Bruitages à mi-volume sous la musique.
 
 ### Technique
 

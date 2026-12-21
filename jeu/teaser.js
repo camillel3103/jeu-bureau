@@ -6,8 +6,9 @@
  * Lyra sort, laisse une flaque sur le trottoir et s'en va ; fondu au noir.
  *
  * Tout est fonction du temps t (s) : dessiner(t) rend l'image à l'instant t, et les sons sont programmés d'avance
- * (Web Audio) sur la même horloge. La vue fait 640 x 360 px, rendue x3 (1920 x 1080) ; bulles et titres sont écrits
- * à la pleine résolution.
+ * (Web Audio) sur la même horloge. Format portrait comme le jeu : la vue fait 360 x 640 px, rendue x3 (1080 x 1920) ;
+ * bulles (même style que celles du jeu) et titres sont écrits à la pleine résolution. Les collègues restés à l'intérieur
+ * parlent dans des bulles posées au-dessus du bâtiment.
  *   ?t=40        démarre à 40 s
  *   ?capture=1   pas de bouton ni de son : window.TEASER.dessiner(t) pour filmer image par image (export vidéo)
  */
@@ -19,7 +20,7 @@
   const params = new URLSearchParams(location.search);
   const CAPTURE = params.has("capture");
   const DEPART = Math.max(0, parseFloat(params.get("t") || "0") || 0);
-  const DUREE = 96.6;
+  const DUREE = 95.0;
   const CYCLE = [0, 1, 0, 2];
   const LIGNE = { bas: 0, gauche: 1, droite: 2, haut: 3 };
   if (CAPTURE) document.body.classList.add("capture");
@@ -114,23 +115,25 @@
   const DEDANS = SOL - 4;                                 // pieds dans l'embrasure de la porte
   const TROTTOIR = SOL + 16;
 
+  const XA = XP + 40;                                    // Arnaud parle à la caméra entre la porte et le garage
   const ARNAUD = [
-    [1.4, XP, DEDANS, "bas"], [2.1, XP, SOL + 12, "bas"], [2.9, 292, TROTTOIR, "droite"], [3.0, 292, TROTTOIR, "bas"],
-    [15.4, 292, TROTTOIR, "droite"], [16.2, 292, TROTTOIR, "droite"], [18.4, 404, TROTTOIR - 2, "droite"],
-    [18.5, 404, TROTTOIR - 2, "haut"], [19.2, 404, SOL - 6, "haut"],
+    [1.4, XP, DEDANS, "bas"], [2.1, XP, SOL + 12, "bas"], [2.9, XA, TROTTOIR, "droite"], [3.0, XA, TROTTOIR, "bas"],
+    [15.4, XA, TROTTOIR, "droite"], [16.2, XA, TROTTOIR, "droite"], [18.4, XG + 24, TROTTOIR - 2, "droite"],
+    [18.5, XG + 24, TROTTOIR - 2, "haut"], [19.2, XG + 24, SOL - 6, "haut"],
   ];
   const ARNAUD_FIN = [19.2, 19.6];                        // il monte dans la 2CV (disparaît derrière)
   const ERIC = [
-    [31.0, XP, DEDANS, "bas"], [31.7, XP, SOL + 12, "bas"], [32.0, 262, TROTTOIR - 2, "droite"],
-    [34.0, 262, TROTTOIR - 2, "droite"], [34.2, 262, TROTTOIR - 2, "haut"], [34.6, 262, TROTTOIR - 2, "haut"],
+    [31.0, XP, DEDANS, "bas"], [31.7, XP, SOL + 12, "bas"], [32.0, XP + 10, TROTTOIR - 2, "droite"],
+    [34.0, XP + 10, TROTTOIR - 2, "droite"], [34.2, XP + 10, TROTTOIR - 2, "haut"], [34.6, XP + 10, TROTTOIR - 2, "haut"],
     [35.0, XP, SOL + 6, "haut"], [35.4, XP, DEDANS, "haut"],
   ];
   const ERIC_FIN = [35.3, 35.6];
+  const XL = XP - 52;                                    // Lyra s'arrête sur le trottoir, devant la porte
   const LYRA = [
     [86.2, XP, DEDANS, "bas"], [86.9, XP, SOL + 14, "bas"], [87.1, XP - 4, TROTTOIR, "gauche"],
-    [88.5, 172, TROTTOIR, "gauche"], [90.4, 172, TROTTOIR, "gauche"], [93.8, -30, TROTTOIR, "gauche"],
+    [88.0, XL, TROTTOIR, "gauche"], [90.0, XL, TROTTOIR, "gauche"], [91.8, -30, TROTTOIR, "gauche"],
   ];
-  const FLAQUE = { t0: 88.8, t1: 89.9, x: 172 + 9, y: TROTTOIR + 1 };
+  const FLAQUE = { t0: 88.3, t1: 89.4, x: XL + 9, y: TROTTOIR + 1 };
   const PORTE_OUVERTE = [[1.2, 3.0], [30.8, 35.8], [86.0, 87.4]];
 
   // garage : ouverture du volet (0 fermé, 1 ouvert)
@@ -143,16 +146,17 @@
 
   // 2CV : de face dans le garage, sort (22 -> 24 s), tourne dans un nuage de fumée (24,35 s), part à droite
   const T_MOTEUR = 20.0, T_PART = 20.9, T_SORT = [22.0, 24.0], T_TOURNE = 24.35, T_ROULE = 24.6, ACCEL = 0.5 * 2 * D.pxParM;
+  const BAS_FACE = SOL + 60, BAS_PROFIL = SOL + 64;      // roues sur la chaussée
   function voiture(t) {
     if (t < 15.4) return null;
     if (t < T_TOURNE) {
-      const bas = SOL + (352 - SOL) * lisse(prog(t, T_SORT[0], T_SORT[1]));
+      const bas = SOL + (BAS_FACE - SOL) * lisse(prog(t, T_SORT[0], T_SORT[1]));
       const ralenti = t > T_PART && Math.floor(t * 20) % 2 === 0 ? -1 : 0;        // la 2CV tremble au ralenti
       return { vue: t < 19.6 ? "face_vide" : "face", x: XG, bas, y: bas + ralenti, sombre: 0.55 * (1 - prog(bas, SOL, SOL + 34)) };
     }
     const d = t < T_ROULE ? 0 : ACCEL * (t - T_ROULE) ** 2;           // px parcourus (ACCEL = a/2, a = 2 m/s²)
     const rebond = Math.floor(t * 8) % 3 === 0 ? -1 : 0;
-    return { vue: "profil" + (Math.floor(d / 4) % 2), x: XG + d, bas: 354, y: 354 + rebond, sombre: 0 };
+    return { vue: "profil" + (Math.floor(d / 4) % 2), x: XG + d, bas: BAS_PROFIL, y: BAS_PROFIL + rebond, sombre: 0 };
   }
 
   // fumées : bouffées calculées d'avance (naissance, position, dérive, rayons, durée de vie, devant la voiture ?)
@@ -173,7 +177,7 @@
     }
     for (let i = 0; i < 9; i++) {                  // gros nuage qui cache la voiture pendant qu'elle tourne
       const a = (i / 9) * Math.PI * 2;
-      b(T_TOURNE - 0.22 + i * 0.015, XG + Math.cos(a) * 22, 352 - 30 + Math.sin(a) * 18, Math.cos(a) * 8 - 10, -10, 9, 17, 1.2, true, 0.95);
+      b(T_TOURNE - 0.22 + i * 0.015, XG + Math.cos(a) * 22, BAS_FACE - 30 + Math.sin(a) * 18, Math.cos(a) * 8 - 10, -10, 9, 17, 1.2, true, 0.95);
     }
     for (let t = T_ROULE; t < 28.4; t += 0.09) {
       const v = voiture(t);
@@ -193,47 +197,52 @@
     }
   }
 
-  // bulles : [début, fin, texte, ancre] ; ancre = point visé par la queue (px de la vue) ou fonction du temps
-  const FE = D.fenetres.etage, FI = D.fenetres.imposte;
-  const ANCRE = {
-    E1: [FE[0] + 17, FE[1] + 4], E2: [FE[0] + 45, FE[1] + 4], E3: [FE[0] + 73, FE[1] + 4],   // fenêtre en bande de l'étage
-    I1: [FI[0] + 24, FI[1] + 7], I2: [FI[0] + 98, FI[1] + 7],                                 // imposte de la porte vitrée
-    G: [XG, GARAGE[1] + 7],                                                                   // garage
-  };
+  // bulles : [début, fin, texte, ancre] ; ancre = tête du personnage (fonction du temps), ou abscisse d'une bulle posée
+  // au-dessus du bâtiment (collègues restés à l'intérieur : la bulle se pose au-dessus de la rive du pignon)
+  const TOIT = D.toit;                                   // rive : bord gauche, faîtage, bord droit (px de la vue)
+  function toit(x) {
+    const [[x0, y0], [x1, y1], [x2, y2]] = TOIT;
+    if (x <= x0 || x >= x2) return Infinity;            // hors du pignon : rien en dessous (voisins plus bas que les bulles)
+    return x <= x1 ? y0 + (y1 - y0) * (x - x0) / (x1 - x0) : y1 + (y2 - y1) * (x - x1) / (x2 - x1);
+  }
+  const XT = TOIT[1][0];
+  const SUR_TOIT = { A: XT - 120, B: XT - 66, C: XT, D: XT + 66, E: XT + 124 };
   const teteArnaud = (t) => { const p = piste(ARNAUD, t); return [p.x, p.y - 62]; };
   const teteEric = (t) => { const p = piste(ERIC, Math.min(t, 34.6)); return [p.x, p.y - 62]; };
+  const { A, B, C, D: Dd, E } = SUR_TOIT;
   const BULLES = [
     [3.0, 5.0, T.arnaud[0], teteArnaud],
     [5.3, 7.6, T.arnaud[1], teteArnaud],
     [7.9, 12.6, T.arnaud[2], teteArnaud],
     [12.9, 15.3, T.arnaud[3], teteArnaud],
     [34.2, 37.4, T.eric, teteEric],
-    [37.8, 40.6, T.moi, ANCRE.E1], [38.05, 40.6, T.moi, ANCRE.I2], [38.3, 40.6, T.moi, ANCRE.E3],
-    [38.5, 40.6, T.moi, ANCRE.I1], [38.75, 40.6, T.moi, ANCRE.G],
-    [42.8, 45.6, T.lyra, ANCRE.I1],
-    [48.8, 51.4, T.revit, ANCRE.E2],
-    [51.9, 54.6, T.facturation, ANCRE.E3],
-    [56.0, 59.0, T.helena, ANCRE.I2],
-    [61.0, 63.2, T.jeremie, ANCRE.E1],
-    [63.6, 66.2, T.megane, ANCRE.I1],
-    [68.0, 70.8, T.cafe, ANCRE.E2],
-    [73.8, 76.6, T.charpente, ANCRE.I2],
-    [77.0, 80.6, (t) => T.charisme.slice(0, 1 + Math.floor(borne((t - 77.0) / 0.9, 0, 2))).join(" "), ANCRE.E3],
+    [37.8, 40.6, T.moi, B], [38.05, 40.6, T.moi, E], [38.3, 40.6, T.moi, C],
+    [38.5, 40.6, T.moi, A], [38.75, 40.6, T.moi, Dd],
+    [42.8, 45.6, T.lyra, B],
+    [48.8, 51.4, T.revit, Dd],
+    [51.9, 54.6, T.facturation, C],
+    [56.0, 59.0, T.helena, B],
+    [61.0, 63.2, T.jeremie, Dd],
+    [63.6, 66.2, T.megane, C],
+    [68.0, 70.8, T.cafe, B],
+    [73.8, 76.6, T.charpente, Dd],
+    [77.0, 80.6, (t) => T.charisme.slice(0, 1 + Math.floor(borne((t - 77.0) / 0.9, 0, 2))).join(" "), C],
   ];
-  const T_LOGO = 81.2, T_TITRE = [82.0, 83.4], T_BIENTOT = 84.4, T_NOIR = [94.2, 96.2];
+  const T_LOGO = 81.2, T_TITRE = [82.0, 83.4], T_BIENTOT = 84.4, T_NOIR = [92.6, 94.6];
 
   // sons : [t, nom, volume, options]
+  const BRUIT = 0.5;                                     // bruitages moins forts que la musique (retouche de Camille)
   const SONS = [
     { t: 0, nom: "theme_jeu", volume: 0.5, entree: 1.0, fin: T_NOIR[1], sortie: 2.7 },
-    { t: T_MOTEUR, nom: "moteur_2cv", volume: 0.9 },
-    { t: 40.9, nom: "chien_aboie", volume: 0.9, duree: 2.0, sortie: 0.2 },
-    { t: 45.8, nom: "chien_grogne", volume: 0.9 },
-    { t: 51.8, nom: "fouet", volume: 1 },
-    { t: 55.0, nom: "jambe2", volume: 1 },
-    { t: 55.7, nom: "jambe1", volume: 1 },
-    { t: 59.4, nom: "pet3", volume: 1 },
-    { t: 66.6, nom: "adelson_grogne", volume: 1 },
-    { t: 71.2, nom: "tremblement", volume: 1 },
+    { t: T_MOTEUR, nom: "moteur_2cv", volume: 0.55 },
+    { t: 41.2, nom: "chien_ouaf", volume: BRUIT },                                   // petit « ouaf ouaf »
+    { t: 45.8, nom: "chien_grogne", volume: 0.35, vitesse: 1.35, duree: 1.6, sortie: 0.5 },   // grognement de petit chien
+    { t: 51.8, nom: "fouet", volume: BRUIT },
+    { t: 55.0, nom: "jambe2", volume: BRUIT },
+    { t: 55.7, nom: "jambe1", volume: BRUIT },
+    { t: 59.4, nom: "pet3", volume: BRUIT },
+    { t: 66.6, nom: "adelson_grogne", volume: BRUIT },
+    { t: 71.2, nom: "tremblement", volume: BRUIT },
   ];
   const secousse = (t) => {
     if (!dans(t, 71.2, 74.6)) return [0, 0];
@@ -265,15 +274,15 @@
 
   // ---------------------------------------------------------------- rendu
   function ciel(t) {
-    const g = sc.createLinearGradient(0, 0, 0, 240);
+    const g = sc.createLinearGradient(0, 0, 0, SOL - 120);
     g.addColorStop(0, "#3f8fe0");
     g.addColorStop(1, "#a8d8f6");
     sc.fillStyle = g;
     sc.fillRect(0, 0, W, H);
-    atlas("soleil", 414, 4);
+    atlas("soleil", W - 58, 10);
     const n1 = S.nuage1, n2 = S.nuage2;
-    atlas("nuage1", ((120 + t * 3) % (W + n1[2] + 40)) - n1[2] - 20, 14);
-    atlas("nuage2", ((420 + t * 2) % (W + n2[2] + 40)) - n2[2] - 20, 52);
+    atlas("nuage1", ((60 + t * 3) % (W + n1[2] + 40)) - n1[2] - 20, 40);
+    atlas("nuage2", ((250 + t * 2) % (W + n2[2] + 40)) - n2[2] - 20, 104);
   }
 
   function dessinerScene(t) {
@@ -338,32 +347,43 @@
     if (l) lignes.push(l);
     return lignes;
   }
-  function bulle(texte, ax, ay, age, reste) {
-    const s = Z, taille = 13 * s, lh = Math.round(taille * 1.3), padX = 10 * s, padY = 6 * s;
+  /** Bulle du jeu (.bulle-perso de niveau1.css : Inter 14 px, 230 px de large au plus, bord de 2 px, coins de 3 px, ombre de
+   * 2 px, queue de 7 x 9 px), en px de la vue x Z. Au-dessus d'une tête (ancre = [x, y]) : bas de la bulle 12 px au-dessus ;
+   * sur le toit (ancre = x seul) : bulle posée au-dessus de la rive, queue vers le bâtiment. */
+  function bulle(texte, ancre, age, reste, dx, dy) {
+    const s = Z, taille = 14 * s, lh = Math.round(taille * 1.3), padX = 10 * s, padY = 6 * s, bord = 2 * s;
     ctx.font = `500 ${taille}px "Inter Jeu", system-ui, sans-serif`;
-    const lignes = couper(texte, 200 * s);
+    const lignes = couper(texte, (230 - 24) * s);
     const lw = Math.max(...lignes.map((x) => ctx.measureText(x).width));
-    const w = Math.ceil(lw + 2 * padX), h = lignes.length * lh + 2 * padY;
-    const X = ax * s, Y = ay * s;
-    const bx = borne(X - w / 2, 8 * s, W * s - 8 * s - w), by = Y - 10 * s - h;
+    const w = Math.ceil(lw + 2 * padX + 2 * bord), h = lignes.length * lh + 2 * padY + 2 * bord;
+    const surToit = typeof ancre === "number";
+    const ax = (surToit ? ancre : ancre[0]) + dx;
+    const bx = borne(ax * s - w / 2, 6 * s, W * s - 6 * s - w);
+    let bas;
+    if (surToit) {
+      let y = Infinity;
+      for (let x = bx / s; x <= (bx + w) / s; x += 2) y = Math.min(y, toit(x));
+      bas = (Math.min(y, toit(ax) + 4) - 13 + dy) * s;
+    } else bas = (ancre[1] - 12 + dy) * s;
+    const by = bas - h, X = ax * s;
     const k = age < 0.12 ? 0.55 + 0.45 * (age / 0.12) : 1;
     ctx.save();
     ctx.globalAlpha = reste < 0.15 ? reste / 0.15 : 1;
-    ctx.translate(X, Y); ctx.scale(k, k); ctx.translate(-X, -Y);
+    ctx.translate(X, bas + 9 * s); ctx.scale(k, k); ctx.translate(-X, -(bas + 9 * s));
+    const r = 3 * s;
     ctx.fillStyle = "rgba(0, 0, 0, .35)";
-    ctx.fillRect(bx + 2 * s, by + 2 * s, w, h);
+    ctx.beginPath(); ctx.roundRect(bx + 2 * s, by + 2 * s, w, h, r); ctx.fill();
     ctx.fillStyle = ENCRE;
-    ctx.fillRect(bx, by, w, h);
+    ctx.beginPath(); ctx.roundRect(bx, by, w, h, r); ctx.fill();
     ctx.fillStyle = CREME;
-    ctx.fillRect(bx + 2 * s, by + 2 * s, w - 4 * s, h - 4 * s);
-    const qx = borne(X, bx + 12 * s, bx + w - 12 * s);
+    ctx.beginPath(); ctx.roundRect(bx + bord, by + bord, w - 2 * bord, h - 2 * bord, Math.max(0, r - bord)); ctx.fill();
+    const qx = borne(X, bx + 10 * s, bx + w - 10 * s);
     ctx.fillStyle = ENCRE;
     ctx.beginPath();
-    ctx.moveTo(qx - 7 * s, by + h); ctx.lineTo(qx + 7 * s, by + h); ctx.lineTo(qx, by + h + 9 * s);
+    ctx.moveTo(qx - 7 * s, bas); ctx.lineTo(qx + 7 * s, bas); ctx.lineTo(qx, bas + 9 * s);
     ctx.closePath(); ctx.fill();
-    ctx.fillStyle = ENCRE;
     ctx.textBaseline = "top";
-    lignes.forEach((x, i) => ctx.fillText(x, bx + padX, by + padY + i * lh + Math.round(taille * 0.12)));
+    lignes.forEach((x, i) => ctx.fillText(x, bx + bord + padX, by + bord + padY + i * lh + Math.round(taille * 0.12)));
     ctx.restore();
   }
 
@@ -371,8 +391,8 @@
     const [ox, oy] = secousse(t);
     for (const [d, f, texte, ancre] of BULLES) {
       if (!dans(t, d, f)) continue;
-      const [ax, ay] = typeof ancre === "function" ? ancre(t) : ancre;
-      bulle(typeof texte === "function" ? texte(t) : texte, ax + ox, ay + oy, t - d, f - t);
+      bulle(typeof texte === "function" ? texte(t) : texte, typeof ancre === "function" ? ancre(t) : ancre,
+            t - d, f - t, ox, oy);
     }
   }
 
@@ -382,17 +402,17 @@
     const s = Z;
     // voile en haut de l'image pour la lisibilité
     const pv = prog(t, T_LOGO, T_LOGO + 0.8);
-    const g = ctx.createLinearGradient(0, 0, 0, 236 * s);
+    const g = ctx.createLinearGradient(0, 0, 0, 230 * s);
     g.addColorStop(0, `rgba(8, 10, 22, ${0.62 * pv})`);
     g.addColorStop(0.7, `rgba(8, 10, 22, ${0.45 * pv})`);
     g.addColorStop(1, "rgba(8, 10, 22, 0)");
     ctx.fillStyle = g;
-    ctx.fillRect(0, 0, W * s, 236 * s);
+    ctx.fillRect(0, 0, W * s, 230 * s);
     // logo ECB intact : tombe et rebondit un peu
     const L = window.ACCUEIL.logo;
     const p = prog(t, T_LOGO, T_LOGO + 0.7);
     const chute = p < 0.7 ? -40 * (1 - p / 0.7) ** 2 : -4 * Math.sin(((p - 0.7) / 0.3) * Math.PI);
-    const lx = W / 2 - 48, ly = 26 + chute;
+    const lx = W / 2 - 48, ly = 22 + chute;
     if (IMG.logo) {
       ctx.save();
       ctx.globalAlpha = prog(t, T_LOGO, T_LOGO + 0.25);
@@ -406,10 +426,10 @@
     // « Une journée ordinaire » qui s'écrit
     if (t >= T_TITRE[0]) {
       const n = Math.round(T.titre.length * prog(t, T_TITRE[0], T_TITRE[1]));
-      texte(T.titre.slice(0, n), W / 2, 150, `700 ${24 * s}px "Pixelify Jeu", system-ui, sans-serif`, "#fff6e0", 1, T.titre);
+      texte(T.titre.slice(0, n), W / 2, 146, `700 ${24 * s}px "Pixelify Jeu", system-ui, sans-serif`, "#fff6e0", 1, T.titre);
     }
     if (t >= T_BIENTOT) {
-      texte(T.bientot, W / 2, 178, `500 ${15 * s}px "Pixelify Jeu", system-ui, sans-serif`, "#ffd34d",
+      texte(T.bientot, W / 2, 172, `500 ${15 * s}px "Pixelify Jeu", system-ui, sans-serif`, "#ffd34d",
             prog(t, T_BIENTOT, T_BIENTOT + 0.7));
     }
   }
@@ -460,12 +480,14 @@
     for (const c of SONS) {
       const b = tampons[c.nom];
       if (!b) continue;
-      const fin = c.t + Math.min(c.duree || b.duration, (c.fin ?? Infinity) - c.t);
+      const v0 = c.vitesse || 1;
+      const fin = c.t + Math.min(c.duree || b.duration / v0, (c.fin ?? Infinity) - c.t);
       if (fin <= depart) continue;
       let debut = t0 + c.t, decalage = 0;
       if (debut < maintenant) { decalage = maintenant - debut; debut = maintenant; }
       const src = ac.createBufferSource();
       src.buffer = b;
+      src.playbackRate.value = v0;
       const g = ac.createGain();
       src.connect(g); g.connect(ac.destination);
       const v = c.volume ?? 1;
@@ -478,7 +500,7 @@
         g.gain.setValueAtTime(v, Math.max(debut, finAbs - c.sortie));
         g.gain.linearRampToValueAtTime(0, finAbs);
       }
-      src.start(debut, decalage, finAbs - debut);
+      src.start(debut, decalage * v0, (finAbs - debut) * v0);
     }
   }
 

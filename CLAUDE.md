@@ -111,7 +111,7 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
     -> `accueil_facade.png`, `accueil_logo.png`, `jeu/donnees/accueil.js`.
   - `teaser.py` (teaser) : rue d'ECB au soleil, façade de l'accueil redessinée x3 (36 px/m : fonctions d'`accueil.py` appelées
     sur une toile qui agrandit les rectangles et tire les textures pixel par pixel, rives en pente et « ECB » refaits fins),
-    vue 640 x 360 + 8 px de marge -> `teaser_decor.png` ; 2CV Charleston de face (avec ou sans Arnaud) et de profil (2 frames de
+    vue portrait 360 x 640 + 8 px de marge (grand ciel au-dessus du pignon pour les bulles) -> `teaser_decor.png` ; 2CV Charleston de face (avec ou sans Arnaud) et de profil (2 frames de
     roues), intérieur du garage, volet, vantail ouvert, fumées, soleil, nuages -> `teaser_sprites.png` + `jeu/donnees/teaser.js`.
   - `effets.py` : effets partagés (zZ animé 16x16, glyphe zZ des portraits).
   - `enfants.py` : gamins de la cour de récré (niveau 1) : profil regard à gauche, 2 poses (accoudé,
@@ -240,8 +240,9 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
     salle de pause, garage et 2CV cabossée, dézoom (monde en mètres, x vers l'est, origine sur la 2CV ; carte du jeu
     tournée de 180°), générique, scène après le générique ; textes dans `textes_fin.js` ;
     `?depuis=arrivee|reunion|chiffres|pause|garage|dezoom|generique|apres`, `?vite=4`, `?ca=N&amb=N`.
-  - `teaser.html` + `teaser.js` (+ `textes_teaser.js`) : teaser de ~96 s (16:9, 1920 x 1080), non jouable et hors partie (pas de
-    `partie.js` ni de `sons.js` : sons programmés d'avance en Web Audio sur la même horloge que l'image) ; `dessiner(t)` pur ;
+  - `teaser.html` + `teaser.js` (+ `textes_teaser.js`) : teaser de ~95 s (portrait comme le jeu, 1080 x 1920), non jouable et hors partie (pas de
+    `partie.js` ni de `sons.js` : sons programmés d'avance en Web Audio sur la même horloge que l'image) ; `dessiner(t)` pur ; bulles au style du jeu,
+    celles des collègues restés à l'intérieur posées au-dessus de la rive du pignon (`D.toit`) ;
     `?t=40` (départ), `?capture=1` (pas de bouton ni de son, `window.TEASER.dessiner(t)` pour filmer image par image).
   - `intro.html` + `intro.js` : scène d'introduction (non jouable, page à part) ; textes dans
     `textes_intro.js` ; bureaux des collègues (`BUREAUX`, cf. `docs/conception.md` § 2) ; chemins
