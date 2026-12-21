@@ -557,6 +557,11 @@
   // ---------------- caméra (carte) ----------------
   const cam = { x: 0, y: 0, suit: null, cible: null, droiteMax: Infinity, saut: false };
   const vue = () => { const k = echelleCarte / dpr; return [largeur / k, hauteur / k]; };
+  // point de la carte hors du champ de la caméra (marge en px de carte : le personnage entier est sorti)
+  const horsVue = (x, y, marge = 24) => {
+    const [vw, vh] = vue();
+    return x < cam.x - marge || x > cam.x + vw + marge || y < cam.y - marge || y > cam.y + vh + 2 * marge;
+  };
   function majCamera(dt) {
     const k = echelleCarte / dpr;
     const [vueW, vueH] = vue();
@@ -840,7 +845,6 @@
       ctx.drawImage(imAction3, SPR_W, LIGNES[a.dir] * SPR_H, SPR_W, SPR_H, px, py + bob, SPR_W, SPR_H);
     } else {
       const col = a.chemin.length ? CYCLE[Math.floor(a.anim) % 4] : 0;
-      if (a.visible) SONS.pas(a, col, a.x, a.y);
       ctx.drawImage(planches[a.num - 1], col * SPR_W, LIGNES[a.dir] * SPR_H, SPR_W, SPR_H, px, py, SPR_W, SPR_H);
     }
     ctx.globalAlpha = 1;
@@ -1046,11 +1050,7 @@
     if (secousse > 0) secousse = Math.max(0, secousse - dt);
     avancerDialogue(dt);
     if (plan === "carte" || plan === "dezoom") { majActeurs(dt); majGouttes(dt); majCoeurs(dt); }
-    if (plan === "carte") {
-      majCamera(dt);
-      const [vw, vh] = vue();
-      SONS.ecoute(cam.x + vw / 2, cam.y + vh / 2);     // pas entendus autour du centre de la vue
-    }
+    if (plan === "carte") majCamera(dt);
     if (plan === "dezoom") majDezoom(dt);
     verifierAttentes();
     dessiner();
@@ -1144,7 +1144,6 @@
     await marcher(ar, libre(...ARNAUD_REUNION), { dirFin: "haut" });
     cam.droiteMax = Infinity;
     secousse = 0.6;
-    SONS.jouer("tremblement");
     dire(ar, T.cri_reunion, 1.8, "cri");
     await attendre(0.4);
     cam.suit = null; cam.cible = CAM_REUNION;
@@ -1165,6 +1164,7 @@
       ly.dir = "bas"; ly.crocs = temps + 2.4;
       exprDroite[LYRA] = "colere";
       dire(ly, e.grogne, 2.4);
+      SONS.jouer("chien_grogne");
       attendre(0.5).then(() => { ar.tremble = 1.6; ar.sueur = temps + 2.4; }).catch(() => {});
     }
   }
@@ -1237,7 +1237,6 @@
     await marcher(ar, libre(...ARNAUD_REUNION), { dirFin: "haut" });
     cam.suit = null; cam.cible = CAM_REUNION;
     secousse = 0.6;
-    SONS.jouer("tremblement");
     await dire(ar, T.cri_pause, 2.2, "cri");
     // ruée vers la salle de pause ; Adelson suit en somnambule
     montrerBieres = true;
@@ -1325,7 +1324,13 @@
   // ---------------- générique ----------------
   const montrer = (el, oui) => el.classList.toggle("visible", oui);
   function carteGenerique(im, col, nom) {
-    const k = Math.max(2, Math.min(3, Math.floor((largeur - 60) / 64 / 1.6)));
+    // la carte se pose sous le titre (logo + « Une journée ordinaire »), et le portrait rapetisse s'il manque de place
+    const cadre = ui.gen.carte.parentElement.getBoundingClientRect();
+    const bas = ui.gen.titre.getBoundingClientRect().bottom - cadre.top;
+    const haut = Math.max(bas + 22, cadre.height * 0.34);
+    ui.gen.carte.style.top = `${Math.round(haut)}px`;
+    const place = Math.floor((cadre.height - haut - 64) / 81);
+    const k = Math.max(1, Math.min(3, Math.floor((largeur - 60) / 64 / 1.6), place));
     portraitStyle(ui.gen.portrait, im, col, k);
     ui.gen.nom.textContent = nom;
   }
@@ -1384,13 +1389,19 @@
     const ar = acteur(ARNAUD), [x, y] = libre(...DEVANT_2CV);
     Object.assign(ar, { x, y, dir: "droite", visible: true, tremble: 0 });
     for (const a of acteurs) if (a.num !== ARNAUD) { a.visible = false; a.chemin = []; }
-    const [gx, gy] = libre(ENTREE_GARAGE[0] - 70, ENTREE_GARAGE[1] + 10);
+    cam.suit = null; cam.cible = [DEVANT_2CV[0] - 20, DEVANT_2CV[1] - 10]; cam.saut = true; majCamera(0);
+    // Guillaume descend de son bureau (étage, par l'escalier hélicoïdal) : il entre dans le champ en suivant le
+    // chemin depuis l'escalier, et se place sous Arnaud, face à la 2CV
+    const poste = libre(DEVANT_2CV[0] + 4, DEVANT_2CV[1] + 78);
+    const aller = chemin(etageEsc(), poste);
+    let k0 = 0;
+    for (let i = 0; i < aller.length; i++) if (horsVue(...aller[i], 28)) k0 = i;
+    const [gx, gy] = aller.length ? aller[k0] : poste;
     const g = placer(GUILLAUME, gx, gy, "droite");
     Object.assign(g, { vitesse: 0.8, geste: false, dodo: false, somnambule: false });
-    cam.suit = null; cam.cible = [DEVANT_2CV[0] - 20, DEVANT_2CV[1] - 10]; cam.saut = true; majCamera(0);
+    g.chemin = aller.slice(k0 + 1); g.dirFin = "droite";
     await fondre(0, 0.6);
-    // il se place sous Arnaud, face à la 2CV (pas devant lui)
-    await marcher(g, libre(DEVANT_2CV[0] + 4, DEVANT_2CV[1] + 78), { dirFin: "droite" });
+    await quand(() => g.chemin.length === 0);
     ar.dir = "bas";
     await attendre(0.5);
     g.dir = "droite";
@@ -1412,10 +1423,11 @@
     g.geste = false;
     await attendre(0.4);
     // il repart, content de lui ; Arnaud reste sans voix
-    const depart = marcher(g, libre(ENTREE_GARAGE[0] - 90, ENTREE_GARAGE[1] + 10), { dirFin: "gauche" });
+    // il remonte vers son bureau : on le suit des yeux jusqu'à ce qu'il sorte du champ
+    marcher(g, etageEsc());
     await dire(g, T.comme_neuve, 2.6);
-    await depart;
-    g.visible = false;
+    await quand(() => !g.chemin.length || horsVue(g.x, g.y, 30));
+    g.visible = false; g.chemin = [];
     ar.dir = "droite";
     await attendre(0.3);
     await dire(ar, T.sans_voix, 2.2);
@@ -1504,7 +1516,7 @@
     if (dodoJson && dodoJson.zz) dodoZz = dodoJson.zz;
     window.__fin = { get temps() { return temps; }, acteurs, cam, dz, get plan() { return plan; }, get dlg() { return dlg; },
       chemin, bloque, libre, versMonde };
-    SONS.precharger(["tremblement", "alerte", "cri_arnaud", "magie"]);
+    SONS.precharger(["chien_grogne", "alerte", "cri_arnaud", "magie"]);
     // thème du jeu jusqu'aux chiffres, thème final ensuite (départs de test après les chiffres)
     const apres = ["pause", "garage", "dezoom", "generique", "apres"].includes(DEPUIS);
     SONS.musique(apres ? "theme_final" : "theme_jeu", { reprise: !apres });

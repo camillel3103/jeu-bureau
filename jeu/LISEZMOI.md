@@ -21,8 +21,9 @@ partie est gardée dans le navigateur, « Continuer ». Dessins : `sprites/accue
   Alexandre, Alexandre K, Christina), thèmes d'Adelson en colosse, de la bagarre, de Marc et Chrystelle (scènes au
   cœur), des souvenirs de Florent, de Mich et Jean-Mich (niveau 8, dès la 1re jaquette), thème final à partir de
   « bande de… GÉNIES ». Bruitages par niveau, pas de tous les personnages (plus discrets au loin). Pause :
-  « Musique » et « Bruitages » oui/non ; sur l'accueil, 🔊 coupe ou remet les deux. Le son démarre au premier
-  geste (règle des navigateurs).
+  « Musique » et « Bruitages » oui/non ; sur l'accueil, 🔊 coupe ou remet les deux. Les navigateurs bloquent le son
+  avant un premier geste : à la toute première ouverture, l'accueil attend un toucher (« Touche l'écran pour
+  commencer ») pour lancer l'animation avec sa musique ; ensuite, d'une page à l'autre, le son part tout seul.
 
 ## Prototype de jouabilité
 
