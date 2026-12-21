@@ -65,14 +65,27 @@
     Hc = Math.max(300, Math.round(innerHeight / k));
     ecran.width = L; ecran.height = Hc;
     img = ctx.createImageData(L, Hc);
-    yFac = Hc - F.h;
     const st = document.documentElement.style;
     st.setProperty("--st-haut", `${(LOGO_Y + LG.taille + 6) * k}px`);
     st.setProperty("--st-taille", `${Math.round(10.5 * k)}px`);
     st.setProperty("--menu-bas", `${Math.round(6 * k)}px`);
+    placerFacade();
     ctx.imageSmoothingEnabled = false;
     if (etoiles.length === 0) creerEtoiles();
   }
+
+  // Le fond est remonté pour que la façade et son trottoir restent au-dessus des boutons (2 ou 3 selon
+  // « Continuer ») ; la chaussée est prolongée vers le bas (dessinerFacade). Jamais plus bas que l'image calée en bas.
+  const MARGE_MENU = 4;                       // px d'art entre le bas du trottoir et le haut du premier bouton
+  const BAS_TROTTOIR = 12;                    // bas du trottoir, bordure comprise, sous F.sol
+  const BANDE_ROUTE = 40;                     // les 40 dernières lignes de la façade : asphalte seul
+  function placerFacade() {
+    const r = ecran.getBoundingClientRect(), m = ui.menu.getBoundingClientRect();
+    const hautMenu = r.height > 0 ? (m.top - r.top) * Hc / r.height : Hc;
+    yFac = Math.min(Hc - F.h, Math.floor(hautMenu - MARGE_MENU - BAS_TROTTOIR - F.sol));
+  }
+  // la police des boutons arrive après le premier calcul : on recale une fois chargée
+  if (document.fonts) document.fonts.ready.then(() => placerFacade());
 
   const charger = (src) => new Promise((ok, ko) => {
     const im = new Image();
@@ -331,6 +344,9 @@
       facCtx.fillRect(v.x, v.y, v.l, v.h);
     }
     ctx.drawImage(facTeinte, 0, yFac);
+    // chaussée prolongée sous l'image quand le fond est remonté (bande d'asphalte sans marquage, répétée)
+    for (let y = yFac + F.h; y < Hc; y += BANDE_ROUTE)
+      ctx.drawImage(facTeinte, 0, F.h - BANDE_ROUTE, F.l, BANDE_ROUTE, 0, y, F.l, BANDE_ROUTE);
     // zZ qui montent de la fenêtre allumée : Adelson a dormi au bureau
     if (T < LUMIERE_OFF + 0.6) {
       const f = A.vitres.find((v) => v.nom === "ecb_fenetre");
