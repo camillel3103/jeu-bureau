@@ -1798,9 +1798,9 @@
     ui.appel.querySelector("em").textContent = T.sonnerie;
     ui.appel.classList.remove("decroche");
     ui.appel.hidden = false;
-    const sonnerie = SONS.jouer("sonnerie", { volume: 0.8 });
-    await attendre(1.8);
-    sonnerie.arreter(0.15);
+    // le portable de Marc : une sonnerie Nokia entière, puis il décroche
+    SONS.jouer("nokia", { volume: 0.8 });
+    await attendre(Math.max(1.8, SONS.duree("nokia") || 3));
     ui.appel.classList.add("decroche");
     ui.appel.querySelector("em").textContent = "";
     await ouvrirDialogue(T.appel_arnaud, ARNAUD);
@@ -1867,6 +1867,8 @@
     ono.actif = true;
     ecranNoir.v = 0;
     await attendre(1.2);
+    // thème du combat dès le dialogue dans le noir, jusqu'à la fin du niveau
+    SONS.musique("theme_combat", { reprise: false, fondu: 1.5 });
     await ouvrirDialogue(T.arrivee, ARNAUD);
     ono.actif = false;
     await sceneAffiche();   // l'affiche d'abord : le chantier n'apparaît qu'au retour de la lumière
@@ -1914,7 +1916,7 @@
     await fondre(0, 0.5);
     for (const o of ouvriers) if (o.etat === "attend") o.etat = "approche";
     Object.assign(bag, { actif: true, t0: temps, relais: -1, derniereSalve: temps });
-    SONS.musique("theme_combat", { reprise: false });
+    SONS.musique("theme_combat", { reprise: false });   // déjà lancé dans le noir (sauf départ direct)
     phase("jeu");
     ui.chrono.textContent = "1:40";
     ui.chrono.classList.add("visible");
@@ -1954,7 +1956,6 @@
   async function bossKo() {
     boss.etat = "ko";
     SONS.jouer("boss_mort");
-    SONS.musique("theme_jeu", { fondu: 2.5 });
     boss.dy = 0;
     phase("cine");
     relacherManette();
@@ -2044,8 +2045,8 @@
       get ouvriers() { return ouvriers; }, get boss() { return boss; }, get niveau() { return niv && niv.cle; },
       get dlg() { return dlg; }, frapper, pouvoir, coupDe, debutBoss, toucherBoss, mater, changerHeros,
       set pilote(f) { pilote = f; } };   // tests
-    SONS.precharger(["sonnerie", "coup", "hadouken", "aie", "finish_him", "boss_mort"]);
-    SONS.musique(DEPUIS === "boss" ? "theme_combat" : "theme_jeu");
+    SONS.precharger(["nokia", "coup", "hadouken", "aie", "finish_him", "boss_mort"]);
+    SONS.musique(["affiche", "jeu", "boss", "fin"].includes(DEPUIS) ? "theme_combat" : "theme_jeu");
     requestAnimationFrame(boucle);
 
     if (DEPUIS === "debut") { await sceneTitre(); await sceneAppel(); return; }

@@ -754,6 +754,7 @@
     const [mx, my] = main(1);
     b.x = mx; b.y = my;
     b.vol = { vx: Math.cos(a) * VITESSE_BALLON, vy: Math.sin(a) * VITESSE_BALLON, d: 0 };
+    SONS.jouer("ballon_frappe");
   }
   function majBallons(dt) {
     if (etat.vise) etat.vise.t += dt;
@@ -770,7 +771,8 @@
         if (e.elBulle) e.elBulle.style.display = "none";
         parleurs.delete(e);
         textes.push({ x: e.x - 10, y: e.y - 50, t: 0 });
-        SONS.jouer("headshot");
+        SONS.jouer("ballon_touche");
+        SONS.jouer("headshot", { volume: 0.9 });
         modifier({ ca: 3, amb: 1 });
         b.vol = null; b.visible = false;
         finTir();
@@ -1274,7 +1276,7 @@
     initFlocons();
     window.__niveau = { etat, joueur, collegues, enfants, ballons, jauges, cam, get niveau() { return niv.cle; }, get dlg() { return dlg; },
       entrer, pousser, peter, lancer, agir, actions, personnes, parlerA, modifier };   // tests
-    SONS.precharger(["pet1", "pet2", "pet3", "pet4", "headshot", "chasse_eau"]);
+    SONS.precharger(["pet1", "pet2", "pet3", "pet4", "headshot", "chasse_eau", "ballon_frappe", "ballon_touche"]);
     requestAnimationFrame(boucle);
 
     if (DEPUIS === "debut") await tutoriel();

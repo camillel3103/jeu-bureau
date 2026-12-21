@@ -155,7 +155,9 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
     -> `jeu/sons/*.mp3` (bruitages mono 96 kb/s ramenés à -18 dB RMS, musiques stéréo 128 kb/s à -18 LUFS) ; planche `aie`
     (33 cris découpés dans « fight hurts ») ; écrit `jeu/donnees/sons.js` (durées, planches [début, durée]).
   - `generer_sons.py` : sons synthétisés (numpy) : bips du Ferroscan (`ferro_bip`, `ferro_ok`, `ferro_rate`), baguette de
-    Guillaume (`magie`), planches de pas `pas` (6) et `gros_pas` (3, colosse). Lancer après `preparer_sons.py`.
+    Guillaume (`magie`), logo de l'accueil (`logo_craque`, `coin_casse`, `coin_sol`), ballon du niveau 1 (`ballon_frappe`,
+    `ballon_touche`), planches de pas `pas` (6) et `gros_pas` (3, colosse). Lancer après `preparer_sons.py` ; un nouveau son
+    s'ajoute après les autres (tirage à graine fixe : les sons déjà faits ne changent pas).
 - `jeu/` : le jeu (HTML + Canvas + JS sans dépendance), voir `jeu/LISEZMOI.md`.
   - `index.html` + `accueil.js` (+ `accueil.css`) : écran d'accueil (façade d'ECB à l'aurore, logo qui se casse,
     « Jouer », « Code de sauvegarde », « Continuer ») ; `?fin=1`, `?t=9.5`, `?vite=4`. L'ancien prototype est `prototype.html`.
@@ -171,6 +173,8 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
     (automatique sur les `button` et `.bouton-menu`, sauf `#pouvoir`, `.tactile`, `.action`, `[data-sans-clic]`).
     Réglages Musique / Bruitages dans la pause (`localStorage`), 🔊 sur l'accueil. Tout nouveau niveau charge
     `donnees/sons.js` et `sons.js`, appelle `SONS.musique(...)` et `SONS.pas(...)` pour ses personnages.
+    `SONS.saturation(v)` : toute la bande son grésille et sature (Florent au téléphone) ; `SONS.autorise()` : l'accueil
+    attend un toucher (« Touche l'écran pour commencer ») quand le navigateur bloque le son. Intro et fin : pas de pas.
     `PARTIE.explication(titre, html)` : carte d'explication avec « Compris ▶ » (mini-jeux).
   - `jeu.js` : boucle, déplacement, collisions, escalier, commandes clavier et tactiles.
   - `donnees/` : **généré** par les scripts de cartes (collisions, calques de profondeur des objets).

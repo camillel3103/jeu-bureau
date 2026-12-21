@@ -143,6 +143,7 @@
   let debris = [], poussieres = [];
   let secousseEcran = 0;
   let titreFait = false, boutonsFaits = false;
+  let sonore = false;                              // bruitages seulement en temps réel (pas pendant ?fin=1, ?t=)
 
   const SOL_ECRAN = () => yFac + F.sol + 4;        // trottoir
 
@@ -171,6 +172,7 @@
     }
     // fissures : tremblement du logo
     const tf = T - T_FISSURE;
+    if (sonore && tf >= 0 && tf - dt < 0) SONS.jouer("logo_craque");
     logo.secousse = tf > 0 && tf < 0.9 ? 1 : 0;
     if (tf > 0 && tf < 0.9 && Math.random() < dt * 30) {
       const p = FISSURES[Math.floor(Math.random() * FISSURES.length)];
@@ -182,6 +184,7 @@
       const [, , w, h] = LG.coin;
       coin.x = LOGO_X + LG.coinPos[0] + w / 2; coin.y = LOGO_Y + LG.coinPos[1] + h / 2;
       coin.vx = -34; coin.vy = -30; coin.w = -2.6; coin.a = 0;
+      if (sonore) SONS.jouer("coin_casse");
       for (let i = 0; i < 10; i++) debris.push(particule(coin.x + 10, coin.y - 6, i % 3 ? "#9a0008" : "#d8d2c6"));
     }
     if (coin.actif) {
@@ -194,9 +197,11 @@
         if (coin.rebonds === 0) {
           coin.vy *= -0.3; coin.vx *= 0.5; coin.w *= 0.45; coin.rebonds = 1;
           secousseEcran = 0.25;
+          if (sonore) SONS.jouer("coin_sol");
           for (let i = 0; i < 14; i++) poussieres.push(nuagePoussiere(coin.x + (Math.random() - 0.5) * 24, sol + LG.coin[3] / 2));
         } else {
           coin.actif = false; coin.pose = true; coin.vx = coin.vy = coin.w = 0;
+          if (sonore) SONS.jouer("coin_sol", { volume: 0.3, vitesse: 1.25 });
           for (let i = 0; i < 5; i++) poussieres.push(nuagePoussiere(coin.x + (Math.random() - 0.5) * 16, sol + LG.coin[3] / 2));
         }
       }
@@ -507,7 +512,6 @@
       SONS.regler("musique", oui); SONS.regler("bruitages", oui);
       majBoutonSon();
     });
-    SONS.musique("theme_accueil", { reprise: false, fondu: 2 });
   }
 
   // ---------------- boucle ----------------
@@ -529,7 +533,31 @@
     ombres.entier = silhouette(LG.entier); ombres.sansCoin = silhouette(LG.sansCoin);
     if (params.get("fin")) { accelerer(); }
     if (FIGE !== null) { while (T < FIGE) maj(1 / 60); if (T >= T_TITRE) ecrireTitre(true); }
+    // le son : le navigateur le refuse tant qu'on n'a pas touché la page (à la toute première ouverture). Dans ce cas,
+    // l'animation attend un toucher pour partir avec sa musique, comme sur une console.
+    if (window.SONS) {
+      SONS.precharger(["logo_craque", "coin_casse", "coin_sol"]);
+      const r = SONS.reglages;
+      if ((r.musique || r.bruitages) && FIGE === null && !params.get("fin") && !(await SONS.autorise())) await attendreToucher();
+      SONS.musique("theme_accueil", { reprise: false, fondu: 2 });
+      sonore = FIGE === null && !params.get("fin");
+    }
     requestAnimationFrame((t) => { avant = t; ui.fondu.classList.remove("noir"); requestAnimationFrame(boucle); });
+  }
+  function attendreToucher() {
+    const invite = document.getElementById("toucher");
+    if (!matchMedia("(pointer: coarse)").matches) invite.firstChild.textContent = "Clique ou appuie sur une touche";
+    invite.hidden = false;
+    return new Promise((ok) => {
+      const go = (e) => {
+        if (e.type === "keydown" && (e.repeat || ["Shift", "Control", "Alt", "Meta"].includes(e.key))) return;
+        for (const t of ["pointerdown", "keydown"]) removeEventListener(t, go, true);
+        e.preventDefault();
+        invite.hidden = true;
+        ok();
+      };
+      for (const t of ["pointerdown", "keydown"]) addEventListener(t, go, true);
+    });
   }
   demarrer();
 })();

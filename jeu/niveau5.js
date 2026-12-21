@@ -774,6 +774,7 @@
     mj.t += dt;
     mj.v = Math.max(0, mj.v - (VOL_FUITE + VOL_FUITE2 * mj.v) * dt);
     const v = mj.v;
+    SONS.saturation(v);                                     // plus Florent crie, plus la bande son sature
     ui.volume.firstElementChild.style.height = `${v * 100}%`;
     // monologue : une phrase toutes les 4 s ; la bulle grossit avec le volume
     const i = Math.min(T.monologue.length - 1, Math.floor(mj.t / DUREE_PHRASE));
@@ -819,6 +820,7 @@
   }
   function finJeu() {
     mj.actif = false;
+    SONS.saturation(0);
     mj.final = mj.v;
     cam.secousse = 0;
     sceneCamille();

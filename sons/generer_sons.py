@@ -6,7 +6,10 @@ Usage : python3 sons/generer_sons.py
 - ferro_ok : double bip montant (passe validée) ; ferro_rate : bourdonnement grave (passe ratée) ;
 - pas : planche de 6 pas (bruit filtré + petit choc grave), tirés au hasard, hauteur variée par le jeu ;
 - gros_pas : planche de 3 pas lourds pour Adelson en colosse (choc grave qui descend + grondement) ;
-- magie : coup de baguette de Guillaume (arpège montant scintillant + souffle), scène finale.
+- magie : coup de baguette de Guillaume (arpège montant scintillant + souffle), scène finale ;
+- logo_craque : le logo de l'écran d'accueil se fissure (craquements de plus en plus serrés + grincement, 0,9 s) ;
+- coin_casse : le coin du logo se détache (claquement sec) ; coin_sol : il tombe sur le trottoir (choc + gravats) ;
+- ballon_frappe : Jérémie lance le ballon (« pok » de caoutchouc) ; ballon_touche : le ballon touche un gamin.
 Nécessite numpy et ffmpeg. Tirage pseudo-aléatoire à graine fixe : le résultat est reproductible.
 """
 import json
@@ -117,6 +120,94 @@ def magie():
     return x / np.max(np.abs(x)) * 0.8
 
 
+def craquement(f, amp, chute=0.012):
+    """Un craquement : claquement de bruit filtré + petite résonance (le panneau qui vibre)."""
+    d = 0.09
+    n = int(d * FE)
+    t = t_(d)
+    clic = passe_haut(rng.standard_normal(n), 900) * enveloppe(n, 0.0005, 0.004)
+    res = np.sin(2 * np.pi * f * t) * enveloppe(n, 0.0008, chute) * 0.6
+    return amp * (clic + res)
+
+
+def logo_craque():
+    d = 0.95
+    n = int(d * FE)
+    x = np.zeros(n)
+    t = t_(d)
+    # instants : de plus en plus serrés, puis un gros craquement final
+    instants = np.sort(0.8 * np.sqrt(rng.uniform(0, 1, 34)))
+    for i, a in enumerate(instants):
+        g = craquement(rng.uniform(1400, 4200), rng.uniform(0.5, 1.0) * (0.5 + 0.5 * a / 0.8))
+        k = int(a * FE)
+        m = min(len(g), n - k)
+        x[k:k + m] += g[:m]
+    g = craquement(1100, 1.2, 0.03)
+    k = int(0.8 * FE)
+    x[k:k + len(g)] += g[:n - k]
+    # grincement de fond : dent de scie grave dont la hauteur tremble
+    f = 95 + 25 * np.sin(2 * np.pi * 7 * t) + 40 * t
+    ph = np.cumsum(f) / FE
+    scie = (ph % 1) * 2 - 1
+    x += passe_bas(scie, 900) * np.sin(np.pi * np.minimum(1, t / d)) * 0.12
+    return x / np.max(np.abs(x)) * 0.85
+
+
+def coin_casse():
+    d = 0.3
+    n = int(d * FE)
+    x = np.zeros(n)
+    x[:len(craquement(900, 1.0, 0.04))] += craquement(900, 1.0, 0.04)
+    for a in (0.018, 0.04, 0.07):                       # petits éclats juste après
+        g = craquement(rng.uniform(2500, 4500), 0.35)
+        k = int(a * FE)
+        x[k:k + len(g)] += g[:n - k]
+    return x / np.max(np.abs(x)) * 0.85
+
+
+def coin_sol():
+    d = 0.7
+    n = int(d * FE)
+    t = t_(d)
+    f = 120 * np.exp(-t / 0.05) + 55
+    choc = np.tanh(2 * np.sin(2 * np.pi * np.cumsum(f) / FE)) * enveloppe(n, 0.002, 0.07)
+    claque = passe_bas(passe_haut(rng.standard_normal(n), 300), 4000) * enveloppe(n, 0.001, 0.02) * 1.4
+    x = choc + claque
+    for _ in range(12):                                 # gravats qui roulent
+        a = rng.uniform(0.04, 0.45)
+        g = craquement(rng.uniform(1800, 5000), rng.uniform(0.1, 0.35) * (1 - a), 0.006)
+        k = int(a * FE)
+        x[k:k + len(g)] += g[:n - k]
+    x *= np.minimum(1, (d - t) / 0.1)
+    return x / np.max(np.abs(x)) * 0.9
+
+
+def pok(f0, f1, d, souffle=0.4, chute=None):
+    """Choc de ballon : sinus qui descend vite (le caoutchouc) + claquement d'air."""
+    n = int(d * FE)
+    t = t_(d)
+    f = f1 + (f0 - f1) * np.exp(-t / 0.02)
+    corps = np.sin(2 * np.pi * np.cumsum(f) / FE) * enveloppe(n, 0.001, chute or d / 4)
+    air = passe_bas(passe_haut(rng.standard_normal(n), 400), 3500) * enveloppe(n, 0.0005, 0.008) * souffle
+    return corps + air
+
+
+def ballon_frappe():
+    x = pok(420, 140, 0.2, 0.9, 0.028)
+    return x / np.max(np.abs(x)) * 0.85
+
+
+def ballon_touche():
+    d = 0.32
+    x = np.zeros(int(d * FE))
+    a = pok(300, 110, 0.18, 0.6, 0.035)
+    x[:len(a)] += a
+    b = pok(520, 260, 0.12, 0.2) * 0.35                  # le rebond
+    k = int(0.15 * FE)
+    x[k:k + len(b)] += b[:len(x) - k]
+    return x / np.max(np.abs(x)) * 0.85
+
+
 def ecrire_wav(x, chemin):
     y = np.clip(x, -1, 1)
     with wave.open(chemin, "wb") as w:
@@ -159,6 +250,12 @@ def main():
         durees["pas"] = mp3(x, "pas", tmp)
         x, planches["gros_pas"] = planche([gros_pas() for _ in range(3)], 0.2)
         durees["gros_pas"] = mp3(x, "gros_pas", tmp)
+        # ajoutés le 2026-12-21 (après les autres : le tirage des précédents ne change pas)
+        durees["logo_craque"] = mp3(logo_craque(), "logo_craque", tmp)
+        durees["coin_casse"] = mp3(coin_casse(), "coin_casse", tmp)
+        durees["coin_sol"] = mp3(coin_sol(), "coin_sol", tmp)
+        durees["ballon_frappe"] = mp3(ballon_frappe(), "ballon_frappe", tmp)
+        durees["ballon_touche"] = mp3(ballon_touche(), "ballon_touche", tmp)
     ancien = {}
     if os.path.exists(DONNEES):
         m = re.search(r"window\.SONS_DONNEES = (\{.*\});", open(DONNEES, encoding="utf-8").read(), re.S)

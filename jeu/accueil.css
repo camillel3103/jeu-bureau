@@ -60,3 +60,13 @@ body.accueil { background: #000; }
   box-shadow: 2px 2px 0 rgba(12, 14, 22, .6); touch-action: manipulation;
 }
 #son:hover, #son:focus-visible { background: rgba(52, 62, 90, .85); outline: none; }
+
+/* invite « Touche l'écran » : seulement quand le navigateur bloque le son avant un premier geste */
+#toucher {
+  position: absolute; inset: 0; z-index: 10; margin: 0; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; text-align: center; color: #f4ecd6; font: 700 22px/1.3 "Pixelify Sans", system-ui, sans-serif;
+  animation: toucher-clignote 1.4s ease-in-out infinite; cursor: pointer;
+}
+#toucher small { display: block; margin-top: 8px; font: 500 14px "Inter Jeu", system-ui, sans-serif; color: #b8c0d8; }
+#toucher[hidden] { display: none; }
+@keyframes toucher-clignote { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }

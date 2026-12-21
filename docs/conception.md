@@ -514,6 +514,10 @@ Flaque de Lyra toujours sur le seuil (ajoutée le 2026-12-20). Non retenues : no
   d'Arnaud, clics des boutons et des ordinateurs ; pas de tous les personnages (atténués avec la distance ; ceux des
   personnages non joués moitié moins forts).
 - Réglages : Musique et Bruitages oui/non dans la pause ; 🔊 sur l'accueil. La musique continue d'une page à l'autre.
+- Pas de bruits de pas dans l'intro et la scène finale (trop de monde). Niveau 5 : plus Florent crie, plus toute la bande son
+  grésille et sature. Niveau 11 : thème du combat dès le dialogue dans le noir, jusqu'à la fin du niveau.
+- Première ouverture du jeu : si le navigateur bloque le son, l'accueil affiche « Touche l'écran pour commencer » (ou
+  « Clique… » sur PC) et l'animation part avec sa musique au premier geste.
 
 ### Technique
 

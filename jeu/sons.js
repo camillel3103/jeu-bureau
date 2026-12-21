@@ -9,6 +9,8 @@
  *                                     (joueur : personnage joué ; les autres marchent moitié moins fort)
  *   SONS.ecoute(x, y)                            position de l'auditeur (px de carte) pour les sons placés (x, y)
  *   SONS.precharger([...])                       décode d'avance les bruitages de la page
+ *   SONS.saturation(v)                           v de 0 à 1 : toute la bande son grésille et sature (niveau 5)
+ *   SONS.autorise()                              -> Promise<booléen> : le son peut-il partir sans geste ?
  *
  * Web Audio quand la page est servie en http(s) ; en file:// (pas de fetch), repli sur des éléments <audio>.
  * Les navigateurs n'autorisent le son qu'après un geste : tout se débloque au premier toucher ou à la première touche.
@@ -156,6 +158,45 @@
   morceau.dernier = {};
   function arreterTout() { for (const p of [...actifs]) p.arreter(0.1); }
 
+  // ---------------- saturation de toute la bande son (Florent qui crie au téléphone, niveau 5) ----------------
+  // s de 0 à 1 : le son direct baisse, une copie poussée dans un écrêteur (tanh) monte, et des craquements
+  // (souffle et petits claquements) s'ajoutent. Chaîne créée au premier appel ; sans Web Audio : rien.
+  let sat = null;
+  function creerSaturation() {
+    const sortie = ctx.createGain();
+    maitre.disconnect();
+    maitre.connect(sortie); sortie.connect(ctx.destination);
+    const pousse = ctx.createGain(), ecreteur = ctx.createWaveShaper(), sale = ctx.createGain();
+    const n = 2048, courbe = new Float32Array(n);
+    for (let i = 0; i < n; i++) { const x = (i / (n - 1)) * 2 - 1; courbe[i] = Math.tanh(4 * x) * 0.8; }
+    ecreteur.curve = courbe; ecreteur.oversample = "2x";
+    sale.gain.value = 0; pousse.gain.value = 1;
+    maitre.connect(pousse); pousse.connect(ecreteur); ecreteur.connect(sale); sale.connect(ctx.destination);
+    // craquements : 2 s de souffle léger et de claquements au hasard, en boucle
+    const duree = 2, sr = ctx.sampleRate, buf = ctx.createBuffer(1, duree * sr, sr), d = buf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * 0.08;
+    for (let k = 0; k < 90; k++) {
+      const i0 = Math.floor(Math.random() * (d.length - 400)), a = 0.4 + Math.random() * 0.6, l = 40 + Math.random() * 300;
+      for (let j = 0; j < l; j++) d[i0 + j] += (Math.random() * 2 - 1) * a * Math.exp(-j / (l / 4));
+    }
+    const grain = ctx.createBufferSource(), craque = ctx.createGain();
+    grain.buffer = buf; grain.loop = true; craque.gain.value = 0;
+    grain.connect(craque); craque.connect(ctx.destination); grain.start();
+    sat = { sortie, pousse, sale, craque, s: 0 };
+  }
+  function saturation(v) {
+    if (!ctx || !maitre) return;
+    const s = Math.max(0, Math.min(1, (v - 0.15) / 0.85));
+    if (!sat) { if (s <= 0) return; creerSaturation(); }
+    if (Math.abs(s - sat.s) < 0.01 && s > 0) return;
+    sat.s = s;
+    const t = ctx.currentTime, audible = reglages.musique || reglages.bruitages ? 1 : 0;
+    sat.sortie.gain.setTargetAtTime(1 - 0.7 * s, t, 0.05);
+    sat.pousse.gain.setTargetAtTime(1 + 10 * s, t, 0.05);
+    sat.sale.gain.setTargetAtTime(0.75 * s, t, 0.05);
+    sat.craque.gain.setTargetAtTime(audible * 0.5 * Math.pow(s, 1.4), t, 0.05);
+  }
+
   // ---------------- bruits de pas ----------------
   // appelé à chaque dessin d'un personnage qui marche : un pas quand la colonne passe au pas A (1) ou B (2)
   function pas(obj, col, x, y, o = {}) {
@@ -280,8 +321,26 @@
 
   precharger(["clic", "pas"]);
 
+  // le navigateur laisse-t-il jouer du son sans geste ? (vrai en arrivant d'une autre page du jeu par un clic,
+  // faux à la toute première ouverture). Répond en 0,3 s au plus.
+  async function autorise() {
+    if (ctx) {
+      if (ctx.state !== "running") await Promise.race([ctx.resume().catch(() => {}), new Promise((ok) => setTimeout(ok, 300))]);
+      if (ctx.state === "running") { debloquer(); return true; }
+      return false;
+    }
+    if (navigator.getAutoplayPolicy) return navigator.getAutoplayPolicy("mediaelement") === "allowed";
+    try {
+      const a = new Audio(DOSSIER + "clic.mp3");
+      a.volume = 0;
+      await Promise.race([a.play(), new Promise((ok, ko) => setTimeout(() => ko(new Error("délai")), 300))]);
+      a.pause();
+      return true;
+    } catch (e) { return false; }
+  }
+
   window.SONS = {
-    jouer, hasard, morceau, musique, musiqueCourante, pas, ecoute, precharger, arreterTout,
+    jouer, hasard, morceau, musique, musiqueCourante, pas, ecoute, precharger, arreterTout, saturation, autorise,
     pause: enPause, regler,
     get reglages() { return { ...reglages }; },
     get debloque() { return debloque; },
