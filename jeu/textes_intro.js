@@ -18,10 +18,10 @@ window.TEXTES_INTRO = {
   fichier: "Facturation_mois_dernier.xls",
   tableau: [
     ["Facturation Jean-Michel", "136 €"],
-    ["Facturation Guillaume", "En arrêt"],
+    ["Facturation Guillaume", "45 €"],
     ["Facturation Camille", "- 847 €"],
     ["Facturation Alexandre", "- 97 654 €"],
-    ["Pains aux raisins, bières et vin rouge", "144 812 €", "rouge"],
+    ["Pains aux raisins, bières et vin rouge", "- 144 812 €", "rouge"],
   ],
   graphique: "Chiffre d'affaires",
 
