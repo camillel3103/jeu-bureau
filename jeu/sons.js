@@ -1,7 +1,7 @@
 /* Sons et musiques : module partagé, chargé après donnees/sons.js et avant partie.js et le script de la page.
  * Fichiers : jeu/sons/*.mp3, produits par sons/preparer_sons.py (sons fournis) et sons/generer_sons.py (Ferroscan, pas).
  *
- *   SONS.jouer(nom, { volume, vitesse, debut, duree, boucle, x, y })   -> poignée { arreter(fondu), volume(v) }
+ *   SONS.jouer(nom, { volume, vitesse, debut, duree, boucle, x, y })   -> poignée { arreter(fondu), volume(v), vitesse(v) }
  *   SONS.hasard(["pet1", "pet2"], options)      un des sons au hasard
  *   SONS.morceau("aie", options)                un morceau au hasard d'une planche (fichier qui regroupe plusieurs sons)
  *   SONS.musique("theme_jeu", { fondu, volume, reprise })   change de musique en fondu ; SONS.musique(null) l'arrête
@@ -80,7 +80,7 @@
   const actifs = new Set();           // poignées en cours (pour la pause et l'arrêt général)
   function jouer(nom, o = {}) {
     const vol = (o.volume ?? 1) * attenuation(o);
-    const p = { nom, fini: false, boucle: !!o.boucle, arreter() {}, volume() {} };
+    const p = { nom, fini: false, boucle: !!o.boucle, arreter() {}, volume() {}, vitesse() {} };
     if (!nom || vol <= 0.001 || !reglages.bruitages) { p.fini = true; return p; }
     const demande = performance.now();
     if (ctx) {
@@ -97,7 +97,11 @@
         g.gain.linearRampToValueAtTime(0, t + fondu);
         try { src.stop(t + fondu + 0.02); } catch (e) { /* déjà arrêté */ }
       };
-      p.volume = (v) => { g.gain.setTargetAtTime(v, ctx.currentTime, 0.03); };
+      p.volume = (v) => {
+        p._vol = v;                                        // gardé pour la reprise après la pause
+        if (!(pause.active && o.boucle)) g.gain.setTargetAtTime(v, ctx.currentTime, 0.03);
+      };
+      p.vitesse = (v) => { if (src) src.playbackRate.setTargetAtTime(v, ctx.currentTime, 0.08); };
       p._g = g; p._vol = vol;
       actifs.add(p);
       const lancer = (buf) => {
@@ -140,6 +144,7 @@
     el.addEventListener("ended", () => { p.fini = true; actifs.delete(p); });
     p.arreter = () => { el.pause(); clearInterval(fin); p.fini = true; actifs.delete(p); };
     p.volume = (v) => { el.volume = Math.max(0, Math.min(1, v)); };
+    p.vitesse = (v) => { el.playbackRate = v; };
     p._el = el; p._vol = vol;
     actifs.add(p);
     el.play().catch(() => { p.fini = true; actifs.delete(p); });

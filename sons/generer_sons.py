@@ -12,6 +12,7 @@ Usage : python3 sons/generer_sons.py
 - ballon_frappe : Jérémie lance le ballon (« pok » de caoutchouc) ; ballon_touche : le ballon touche un gamin ;
 - moteur_2cv : la 2CV d'Arnaud dans le teaser (démarreur, ralenti, sortie du garage, coup d'accélérateur, départ en
   première puis en deuxième, qui s'éloigne et se perd au loin), calé sur l'animation de jeu/teaser.js (12 s).
+- moteur_2cv : moteur de la 2CV, calé sur le teaser ; moteur_ralenti et moteur_route : le même en boucle (niveau 7).
 Nécessite numpy et ffmpeg. Tirage pseudo-aléatoire à graine fixe : le résultat est reproductible.
 """
 import json
@@ -210,6 +211,17 @@ def ballon_touche():
     return x / np.max(np.abs(x)) * 0.85
 
 
+def explosion(r, tt, rpm):
+    """Une explosion du bicylindre : claquement de bruit + résonance grave de l'échappement."""
+    tau = max(0.004, 0.018 - rpm / 300000)
+    amp = 0.8 + 0.4 * r.random()
+    if r.random() < 0.05:
+        amp *= 0.4                                       # raté d'allumage
+    bruit = r.standard_normal(len(tt))
+    return amp * np.exp(-tt / tau) * (0.55 * bruit + np.sin(2 * np.pi * (95 + rpm / 40) * tt)
+                                      + 0.5 * np.sin(2 * np.pi * 47 * tt))
+
+
 def moteur_2cv():
     """Bicylindre à plat refroidi par air : une explosion par tour (f = régime / 60), chacune = claquement de bruit
     + résonance grave de l'échappement, irrégulière (vieux moteur) ; démarreur au début ; s'éloigne à la fin.
@@ -234,13 +246,7 @@ def moteur_2cv():
         if f < 5:                                        # pas encore lancé
             k += 64
             continue
-        tau = max(0.004, 0.018 - rpm[k] / 300000)
-        amp = 0.8 + 0.4 * r.random()
-        if r.random() < 0.05:
-            amp *= 0.4                                   # raté d'allumage
-        bruit = r.standard_normal(lg)
-        coup = amp * np.exp(-tt / tau) * (0.55 * bruit + np.sin(2 * np.pi * (95 + rpm[k] / 40) * tt)
-                                          + 0.5 * np.sin(2 * np.pi * 47 * tt))
+        coup = explosion(r, tt, rpm[k])
         fin = min(n, k + lg)
         x[k:fin] += coup[:fin - k]
         k += int(FE / f * (0.94 + 0.12 * r.random()))
@@ -269,6 +275,34 @@ def moteur_2cv():
         y[i] = acc2
     y *= gain * np.clip((d - t) / 2.5, 0, 1)
     return y / np.max(np.abs(y)) * 0.85
+
+
+MARGE_BOUCLE = 0.3
+
+
+def moteur_boucle(rpm, tours, graine, modele):
+    """Le même moteur que moteur_2cv à régime constant, en boucle sans raccord (niveau 7) : `tours` explosions placées
+    sur une période circulaire. Le fichier déborde de MARGE_BOUCLE de chaque côté (le mp3 ajoute un silence au début) :
+    le jeu ne boucle que l'intérieur. Niveau RMS = celui du morceau `modele` de moteur_2cv."""
+    r = np.random.default_rng(graine)
+    n = int(round(tours * 60 / rpm * FE))
+    t = np.arange(n) / n                                 # 0 -> 1 sur la période
+    ecarts = 0.94 + 0.12 * r.random(tours)
+    debuts = np.concatenate([[0], np.cumsum(ecarts)[:-1]]) / np.sum(ecarts) * n
+    lg = int(0.06 * FE)
+    tt = np.arange(lg) / FE
+    x = np.zeros(n)
+    for k in debuts.astype(int):
+        np.add.at(x, (k + np.arange(lg)) % n, explosion(r, tt, rpm))
+    clic = r.standard_normal(n) * (np.sin(np.pi * tours * 2 * t) ** 40) * 0.05
+
+    def circulaire(filtre, y, fc):                       # filtre établi : milieu de 3 périodes
+        return filtre(np.tile(y, 3), fc)[n:2 * n]
+    x = circulaire(passe_bas, x, 1400) + 0.04 * np.sin(2 * np.pi * 7 * tours * t) + circulaire(passe_haut, clic, 2500)
+    x = circulaire(passe_bas, x, 4000)
+    x *= np.sqrt(np.mean(modele ** 2) / np.mean(x ** 2))
+    m = int(MARGE_BOUCLE * FE)
+    return np.concatenate([x[-m:], x, x[:m]]), [[MARGE_BOUCLE, round(n / FE, 4)]]
 
 
 def ecrire_wav(x, chemin):
@@ -319,7 +353,13 @@ def main():
         durees["coin_sol"] = mp3(coin_sol(), "coin_sol", tmp)
         durees["ballon_frappe"] = mp3(ballon_frappe(), "ballon_frappe", tmp)
         durees["ballon_touche"] = mp3(ballon_touche(), "ballon_touche", tmp)
-        durees["moteur_2cv"] = mp3(moteur_2cv(), "moteur_2cv", tmp)       # teaser (2026-12-21, graine propre)
+        moteur = moteur_2cv()
+        durees["moteur_2cv"] = mp3(moteur, "moteur_2cv", tmp)             # teaser (2026-12-21, graine propre)
+        # niveau 7 (2026-12-22, graines propres) : boucles au ralenti et en route
+        x, planches["moteur_ralenti"] = moteur_boucle(1000, 60, 71, moteur[int(2.0 * FE):int(4.0 * FE)])
+        durees["moteur_ralenti"] = mp3(x, "moteur_ralenti", tmp)
+        x, planches["moteur_route"] = moteur_boucle(3000, 200, 72, moteur[int(4.7 * FE):int(5.7 * FE)])
+        durees["moteur_route"] = mp3(x, "moteur_route", tmp)
     ancien = {}
     if os.path.exists(DONNEES):
         m = re.search(r"window\.SONS_DONNEES = (\{.*\});", open(DONNEES, encoding="utf-8").read(), re.S)

@@ -128,3 +128,4 @@
 - 2026-12-22 : facturation, retouches de Camille : intro, Guillaume 45 € (au lieu de « En arrêt », aussi dans la colonne « Mois dernier » du niveau 9, même fichier) et pains aux raisins, bières et vin rouge - 144 812 € ; niveau 9, montants « Ce mois-ci » : Jean-Michel 24k francs CFA, Guillaume 45k roubles, Camille 27k yen, Alexandre 84k Dong.
 - 2026-12-22 : teaser validé par Camille ; vidéo pour WhatsApp en MP4 720 x 1280, 30 i/s (`video/exporter_teaser.js`), son remonté de 6 dB pour un téléphone.
 - 2026-12-22 : niveau 7 : nouvelle musique fournie par Camille pour la course en 2CV (`theme_route`), de l'affichage de l'affiche jusqu'à l'arrivée sur le chantier ; elle baisse sous le jingle de départ au lieu de s'arrêter.
+- 2026-12-22 : niveau 7 : bruit de moteur et fumée du pot d'échappement de la 2CV, repris du teaser (démarrage au garage, ralenti, route, arrivée) ; invincibilité après un choc rallongée de 1,5 s (2,7 s au lieu de 1,2 s).
