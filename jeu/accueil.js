@@ -196,7 +196,6 @@
         else { logo.vy = 0; logo.pose = true; }
       }
     }
-    if (sonore && T >= VOL.t1 - 0.25 && T - dt < VOL.t1 - 0.25) SONS.jouer("magie", { volume: 0.6 });
     // fissures : tremblement du logo
     const tf = T - T_FISSURE;
     if (sonore && tf >= 0 && tf - dt < 0) SONS.jouer("logo_craque");
@@ -412,16 +411,16 @@
   // Arnaud ouvre le bureau : ~2,5 s de marche depuis le bord droit, le soleil encore derrière le pignon
   const ARNAUD = arrivee(15, 2.0, "droite", (D_DROITE - XP) / 2.5, TROT, { pas: 0.12 });
   const T_LUMIERE = ARNAUD.fin + 0.15;             // il allume la lumière du bureau
-  arrivee(10, 2.9, "droite", 140, TROT + 2);       // Christina
-  arrivee(7, 4.95, "gauche", 130, TROT - 1);       // Eric
-  arrivee(6, 6.0, "gauche", 140, TROT + 1);        // Marc
-  arrivee(8, 6.6, "droite", 165, TROT + 3, { pas: 0.12 });   // Alexandre K
-  arrivee(9, 7.2, "droite", 135, TROT);            // Chrystelle
-  arrivee(5, 8.45, "droite", 145, TROT + 2);       // Héléna
+  arrivee(10, ARNAUD.cles[1][0], "droite", 160, TROT + 2);   // Christina : apparaît quand Arnaud est à la porte
+  arrivee(7, 5.7, "gauche", 130, TROT - 1);        // Eric
+  arrivee(6, 6.6, "gauche", 140, TROT + 1);        // Marc
+  arrivee(8, 7.2, "droite", 165, TROT + 3, { pas: 0.12 });   // Alexandre K
+  arrivee(9, 7.9, "droite", 135, TROT);            // Chrystelle
+  arrivee(5, 8.9, "droite", 145, TROT + 2);        // Héléna
 
   // Jérémie en trottinette, sur la chaussée depuis la gauche ; monte par le bateau, descend devant la porte
   const JEREMIE = (() => {
-    const ch = chemin(10.8, -40, RUE_Y, "droite").vers(150, RUE_Y, 260).vers(XP - 8, TROT, 190).vers(XP, TROT, 50);
+    const ch = chemin(11.1, -40, RUE_Y, "droite").vers(150, RUE_Y, 260).vers(XP - 8, TROT, 190).vers(XP, TROT, 50);
     const tPorte = ch.t;
     const tDescend = tPorte + 0.2;
     ch.attendre(0.2).entrer();
@@ -464,6 +463,7 @@
     return ajouter(collegue(14, ch.entrer(80), { pas: 0.075, course: true, glisse: [ch.cles[1][0], ch.cles[2][0]], oups: [ch.cles[2][0], ch.cles[4][0]] }), tPorte);
   })();
   const T_DERNIER = CAMILLE.fin + FONDU;            // tout le monde est rentré : T_LOGO doit venir juste après
+  window.ACCUEIL_PORTES = ACTEURS.map((a) => [a.num, +a.fin.toFixed(2)]);   // (contrôle : instants d'entrée)
   if (T_DERNIER > T_LOGO) console.warn(`accueil : le logo tombe avant que Camille soit rentrée (${T_DERNIER.toFixed(2)} s)`);
 
   // --- dessin des collègues ---
@@ -845,7 +845,7 @@
     // le son : le navigateur le refuse tant qu'on n'a pas touché la page (à la toute première ouverture). Dans ce cas,
     // l'animation attend un toucher pour partir avec sa musique, comme sur une console.
     if (window.SONS) {
-      SONS.precharger(["logo_craque", "coin_casse", "coin_sol", "magie"]);
+      SONS.precharger(["logo_craque", "coin_casse", "coin_sol"]);
       const r = SONS.reglages;
       if ((r.musique || r.bruitages) && FIGE === null && !params.get("fin") && !(await SONS.autorise())) await attendreToucher();
       SONS.musique("theme_accueil", { reprise: false, fondu: 2 });
