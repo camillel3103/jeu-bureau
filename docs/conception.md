@@ -37,7 +37,7 @@ Scène écrite (`jeu/intro.html`, textes dans `jeu/textes_intro.js`, scénario d
 2. Gros plan sur l'écran d'Arnaud (portrait neutre en bas) : dossiers « Affaires en cours »,
    « Futur licenciement Florent », « Urgent », « Facturation », « Sinistres 2026/2025/2024 » ; la souris
    ouvre « Facturation » (« Hum… Voyons ce que ça donne. ») ; tableau (Jean-Michel 136 €, Guillaume
-   en arrêt, Camille - 847 €, Alexandre - 97 654 €, pains aux raisins, bières et vin rouge 144 812 € en
+   45 €, Camille - 847 €, Alexandre - 97 654 €, pains aux raisins, bières et vin rouge - 144 812 € en
    rouge) et graphique du chiffre d'affaires qui dégringole ; « Quoi ?? » (surprise), « Mais quelle
    bande d'incapables ! » (colère), « RÉUNION GÉNÉRALE !! » (crié, écran qui tremble).
 3. Vue de dessus : Arnaud sort de son bureau et se poste en 22.4 (de dos) ; tout le monde s'agglutine
@@ -354,7 +354,8 @@ règles et suggestions validés par Camille le 2026-12-19 dans un document de co
    ambiance -1, « D'accord, je vais faire la facturation… », retour à son bureau par la grille de collision. Petites bulles
    (« Facturation LB en premier ! »), flèches vers les fuyards hors champ.
 6. À 60 s ou au 4e touché, les autres rentrent (sans malus). Ranger le fouet (meuble), s'asseoir (« Le fouet d'abord »
-   sinon) : gros plan, les montants des collègues touchés arrivent ; bulles de satisfaction ; bilan (convaincus, coups,
+   sinon) : gros plan, les montants des collègues touchés arrivent (Jean-Michel 24k francs CFA, Guillaume 45k roubles,
+   Camille 27k yen, Alexandre 84k Dong) ; bulles de satisfaction ; bilan (convaincus, coups,
    coups dans le vide, temps restant, scores).
 
    Sprites : `sprites/fouet.py` (fouet enroulé, manche, icône ; la mèche du coup est tracée par le jeu).

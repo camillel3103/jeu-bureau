@@ -18,7 +18,7 @@ window.TEXTES_NIVEAU9 = {
   colonnes: ["Collègue", "Mois dernier", "Ce mois-ci"],
   lignes: [
     ["Jean-Michel", "136 €"],
-    ["Guillaume", "En arrêt"],
+    ["Guillaume", "45 €"],
     ["Camille", "- 847 €"],
     ["Alexandre", "- 97 654 €"],
   ],
@@ -27,7 +27,7 @@ window.TEXTES_NIVEAU9 = {
     "Attends. Ce mois-là, je l'ai déjà vu passer, non ?",
   ],
   // montants qui arrivent à la fin, pour chaque collègue touché (dans l'ordre des lignes)
-  montants: ["6 dossiers délégués", "4 200 € (en glaçons)", "3 pains aux raisins", "8 450 € + 1 Mégane"],
+  montants: ["24k francs CFA", "45k roubles", "27k yen", "84k Dong"],
 
   // ouverture (Christina seule, portrait à gauche)
   ouverture: [
