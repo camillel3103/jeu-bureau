@@ -533,6 +533,8 @@ Flaque de Lyra toujours sur le seuil (ajoutée le 2026-12-20). Non retenues : no
   la Mégane ; grognement d'Adelson et café ; tremblement et charpente ; « Fort... Beau... Charismatique... » (mots un à un) ;
   logo ECB intact, « Une journée ordinaire », « Bientôt disponible... » ; Lyra sort, laisse une flaque sur le trottoir et
   part à gauche ; fondu au noir.
+- Vidéo (validée par Camille le 2026-12-22, pour WhatsApp) : MP4 720 x 1280, 30 i/s, H.264 + AAC, ~3,4 Mo, par
+  `video/exporter_teaser.js`.
 - Bulles au style de celles du jeu ; celles des collègues restés à l'intérieur sont posées au-dessus du bâtiment (sur la rive
   du pignon), sans nom : on reconnaît les collègues aux répliques. Bruitages à mi-volume sous la musique.
 

@@ -11,13 +11,15 @@
  * parlent dans des bulles posées au-dessus du bâtiment.
  *   ?t=40        démarre à 40 s
  *   ?capture=1   pas de bouton ni de son : window.TEASER.dessiner(t) pour filmer image par image (export vidéo)
+ *   ?z=2         agrandissement de la vue (3 par défaut : 1080 x 1920 ; 2 : 720 x 1280)
  */
 (() => {
   "use strict";
   const D = window.TEASER_DONNEES, T = window.TEXTES_TEASER;
-  const W = D.vue[0], H = D.vue[1], Z = 3, SOL = D.sol, MARGE = D.marge;
-  const S = D.sprites;
   const params = new URLSearchParams(location.search);
+  const Z = Math.max(1, Math.min(4, parseInt(params.get("z") || "3", 10) || 3));   // ?z=2 : 720 x 1280 (vidéo WhatsApp)
+  const W = D.vue[0], H = D.vue[1], SOL = D.sol, MARGE = D.marge;
+  const S = D.sprites;
   const CAPTURE = params.has("capture");
   const DEPART = Math.max(0, parseFloat(params.get("t") || "0") || 0);
   const DUREE = 95.0;
@@ -27,6 +29,7 @@
 
   // ---------------------------------------------------------------- toiles
   const ecran = document.getElementById("ecran");
+  ecran.width = W * Z; ecran.height = H * Z;
   const ctx = ecran.getContext("2d");
   const scene = document.createElement("canvas");
   scene.width = W; scene.height = H;

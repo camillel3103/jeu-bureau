@@ -126,3 +126,4 @@
 - 2026-12-21 : teaser, retouches de Camille : format portrait comme le jeu (1080 x 1920), mêmes graphismes et mêmes bulles que le jeu, bulles des collègues de l'intérieur au-dessus du bâtiment ; Lyra : « ouaf ouaf » et grognement de petit chien (plus de gros aboiement méchant) ; bruitages moins forts.
 - 2026-12-22 : teaser : plus de bruit de fouet avec « Les gars, votre facturation ! » (demande de Camille).
 - 2026-12-22 : facturation, retouches de Camille : intro, Guillaume 45 € (au lieu de « En arrêt », aussi dans la colonne « Mois dernier » du niveau 9, même fichier) et pains aux raisins, bières et vin rouge - 144 812 € ; niveau 9, montants « Ce mois-ci » : Jean-Michel 24k francs CFA, Guillaume 45k roubles, Camille 27k yen, Alexandre 84k Dong.
+- 2026-12-22 : teaser validé par Camille ; vidéo pour WhatsApp en MP4 720 x 1280, 30 i/s (`video/exporter_teaser.js`), son remonté de 6 dB pour un téléphone.
