@@ -244,14 +244,14 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
     `partie.js` ni de `sons.js` : sons programmés d'avance en Web Audio sur la même horloge que l'image) ; `dessiner(t)` pur ; bulles au style du jeu,
     celles des collègues restés à l'intérieur posées au-dessus de la rive du pignon (`D.toit`) ;
     `?t=40` (départ), `?capture=1` (pas de bouton ni de son, `window.TEASER.dessiner(t)` pour filmer image par image), `?z=2` (720 x 1280).
-- `video/exporter_teaser.js <sortie.mp4> [--z 2] [--ips 30] [--crf 24]` : export MP4 du teaser (Playwright + ffmpeg : images PNG
-  rendues par `dessiner(t)`, bande son mixée d'après `TEASER.sons`, +6 dB) ; 720 x 1280 par défaut (~3,4 Mo, pour WhatsApp). La vidéo n'est pas versionnée.
   - `intro.html` + `intro.js` : scène d'introduction (non jouable, page à part) ; textes dans
     `textes_intro.js` ; bureaux des collègues (`BUREAUX`, cf. `docs/conception.md` § 2) ; chemins
     calculés par A* sur la grille de collision ; `?depuis=ecran|carte|reunion|depart` et `?vite=4` pour tester.
   - `polices/` : Inter (OFL) pour le texte des dialogues, embarquée pour fonctionner hors ligne ; Pixelify Sans (OFL) pour les
     titres du teaser (rendu image par image hors ligne).
   - `export_persos.py` : prénoms + ancrage des mains des collègues -> `donnees/persos.js`.
+- `video/exporter_teaser.js <sortie.mp4> [--z 2] [--ips 30] [--crf 24]` : export MP4 du teaser (Playwright + ffmpeg : images PNG
+  rendues par `dessiner(t)`, bande son mixée d'après `TEASER.sons`, +6 dB) ; 720 x 1280 par défaut (~3,4 Mo, pour WhatsApp). La vidéo n'est pas versionnée.
 
 ## Conventions graphiques (validées)
 
