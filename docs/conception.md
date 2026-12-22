@@ -520,6 +520,24 @@ Flaque de Lyra toujours sur le seuil (ajoutée le 2026-12-20). Non retenues : no
 - Première ouverture du jeu : si le navigateur bloque le son, l'accueil affiche « Touche l'écran pour commencer » (ou
   « Clique… » sur PC) et l'animation part avec sa musique au premier geste.
 
+### Teaser (bande-annonce, 2026-12-21)
+
+- Demande de Camille : un teaser en HTML (`jeu/teaser.html`), puis en vidéo une fois validé. Thème du jeu (pas celui de
+  l'accueil). Vue fixe en portrait comme le jeu (360 x 640 px affichés x3, 1080 x 1920) : rue d'ECB au soleil, façade de
+  l'accueil redessinée trois fois plus fin (36 px/m) pour les personnages 48x64 (`sprites/teaser.py`), grand ciel au-dessus.
+- Déroulé (~96 s) : Arnaud sort par la porte vitrée et parle à la caméra (4 bulles) ; le volet du garage remonte, il monte
+  dans la 2CV (Charleston bordeaux et noire, dessinée de face et de profil d'après les dessins de Camille), qui démarre dans
+  la fumée, sort, tourne dans un nuage et part à droite en fumant (son `moteur_2cv` généré, qui se perd au loin) ; Eric
+  sort, regarde à droite 2 s, rentre (« C'est bon, le patron est parti ! Qui veut une bière ? ») ; 5 « Moi ! » aux fenêtres ;
+  Lyra fait « ouaf ouaf », Chrystelle, Lyra grogne gentiment ; Revit ; facturation (sans bruit de fouet) ; jambe bionique d'Héléna ; pet et « Dégage, Jérémie !! » ;
+  la Mégane ; grognement d'Adelson et café ; tremblement et charpente ; « Fort... Beau... Charismatique... » (mots un à un) ;
+  logo ECB intact, « Une journée ordinaire », « Bientôt disponible... » ; Lyra sort, laisse une flaque sur le trottoir et
+  part à gauche ; fondu au noir.
+- Vidéo (validée par Camille le 2026-12-22, pour WhatsApp) : MP4 720 x 1280, 30 i/s, H.264 + AAC, ~3,4 Mo, par
+  `video/exporter_teaser.js`.
+- Bulles au style de celles du jeu ; celles des collègues restés à l'intérieur sont posées au-dessus du bâtiment (sur la rive
+  du pignon), sans nom : on reconnaît les collègues aux répliques. Bruitages à mi-volume sous la musique.
+
 ### Technique
 
 Un moteur commun en vue de dessus sur les cartes RDC/étage pour les niveaux au bureau (1 à 3, 5, 8 à 10,

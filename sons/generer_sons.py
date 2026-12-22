@@ -9,7 +9,9 @@ Usage : python3 sons/generer_sons.py
 - magie : coup de baguette de Guillaume (arpège montant scintillant + souffle), scène finale ;
 - logo_craque : le logo de l'écran d'accueil se fissure (craquements de plus en plus serrés + grincement, 0,9 s) ;
 - coin_casse : le coin du logo se détache (claquement sec) ; coin_sol : il tombe sur le trottoir (choc + gravats) ;
-- ballon_frappe : Jérémie lance le ballon (« pok » de caoutchouc) ; ballon_touche : le ballon touche un gamin.
+- ballon_frappe : Jérémie lance le ballon (« pok » de caoutchouc) ; ballon_touche : le ballon touche un gamin ;
+- moteur_2cv : la 2CV d'Arnaud dans le teaser (démarreur, ralenti, sortie du garage, coup d'accélérateur, départ en
+  première puis en deuxième, qui s'éloigne et se perd au loin), calé sur l'animation de jeu/teaser.js (12 s).
 Nécessite numpy et ffmpeg. Tirage pseudo-aléatoire à graine fixe : le résultat est reproductible.
 """
 import json
@@ -208,6 +210,67 @@ def ballon_touche():
     return x / np.max(np.abs(x)) * 0.85
 
 
+def moteur_2cv():
+    """Bicylindre à plat refroidi par air : une explosion par tour (f = régime / 60), chacune = claquement de bruit
+    + résonance grave de l'échappement, irrégulière (vieux moteur) ; démarreur au début ; s'éloigne à la fin.
+    Repères (s, depuis le début du son) : 0 démarreur, 0,9 il part, 2 à 4 sortie du garage, 4,2 coup d'accélérateur
+    (la voiture tourne), 4,6 départ en première, 7 passage de la deuxième ; elle quitte l'écran vers 8 s."""
+    r = np.random.default_rng(2026_12_21)
+    d = 12.0
+    n = int(d * FE)
+    t = np.arange(n) / FE
+    # régime (tr/min) par morceaux
+    cles = [(0.0, 0), (0.9, 0), (1.05, 1500), (1.8, 900), (2.0, 1000), (4.0, 1100), (4.2, 2600), (4.45, 1300),
+            (4.6, 1400), (7.0, 3800), (7.15, 2300), (7.35, 2300), (10.0, 3400), (d, 3600)]
+    xs, ys = zip(*cles)
+    rpm = np.interp(t, xs, ys)
+    x = np.zeros(n)
+    # explosions
+    phase, k = 0.0, 0
+    lg = int(0.06 * FE)
+    tt = np.arange(lg) / FE
+    while k < n:
+        f = rpm[k] / 60.0
+        if f < 5:                                        # pas encore lancé
+            k += 64
+            continue
+        tau = max(0.004, 0.018 - rpm[k] / 300000)
+        amp = 0.8 + 0.4 * r.random()
+        if r.random() < 0.05:
+            amp *= 0.4                                   # raté d'allumage
+        bruit = r.standard_normal(lg)
+        coup = amp * np.exp(-tt / tau) * (0.55 * bruit + np.sin(2 * np.pi * (95 + rpm[k] / 40) * tt)
+                                          + 0.5 * np.sin(2 * np.pi * 47 * tt))
+        fin = min(n, k + lg)
+        x[k:fin] += coup[:fin - k]
+        k += int(FE / f * (0.94 + 0.12 * r.random()))
+    x = passe_bas(x, 1400)
+    # ventilateur (sifflement léger qui suit le régime) et cliquetis des culbuteurs
+    ph = 2 * np.pi * np.cumsum(rpm / 60 * 7.0) / FE
+    x += 0.04 * np.sin(ph) * (rpm > 0)
+    clic = r.standard_normal(n) * (np.sin(np.pi * np.cumsum(rpm / 60 * 2) / FE) ** 40) * 0.05
+    x += passe_haut(clic, 2500) * (rpm > 0)
+    # démarreur : moteur électrique + compressions (« rrr-rrr-rrr »)
+    m = t < 0.95
+    dem = (0.25 * np.sign(np.sin(2 * np.pi * 160 * t)) + 0.2 * r.standard_normal(n)) * (0.55 + 0.45 * np.sin(2 * np.pi * 3.6 * t))
+    x += passe_bas(dem * m * np.minimum(1, t / 0.03) * np.clip((0.95 - t) / 0.05, 0, 1), 900) * 1.6
+    # éloignement : la voiture part vers la droite à partir de 4,6 s
+    pos = np.where(t < 4.6, 0.0, 0.5 * 2.0 * (t - 4.6) ** 2)           # m parcourus
+    dist = np.hypot(3.0, pos)
+    gain = 3.0 / dist
+    # passe-bas qui se ferme avec la distance (l'air absorbe les aigus), fondu final
+    fc = np.clip(4000 / (1 + pos / 6), 250, 4000)
+    a = np.exp(-2 * np.pi * fc / FE)
+    y = np.empty(n)
+    acc = acc2 = 0.0
+    for i in range(n):
+        acc = (1 - a[i]) * x[i] + a[i] * acc
+        acc2 = (1 - a[i]) * acc + a[i] * acc2
+        y[i] = acc2
+    y *= gain * np.clip((d - t) / 2.5, 0, 1)
+    return y / np.max(np.abs(y)) * 0.85
+
+
 def ecrire_wav(x, chemin):
     y = np.clip(x, -1, 1)
     with wave.open(chemin, "wb") as w:
@@ -256,6 +319,7 @@ def main():
         durees["coin_sol"] = mp3(coin_sol(), "coin_sol", tmp)
         durees["ballon_frappe"] = mp3(ballon_frappe(), "ballon_frappe", tmp)
         durees["ballon_touche"] = mp3(ballon_touche(), "ballon_touche", tmp)
+        durees["moteur_2cv"] = mp3(moteur_2cv(), "moteur_2cv", tmp)       # teaser (2026-12-21, graine propre)
     ancien = {}
     if os.path.exists(DONNEES):
         m = re.search(r"window\.SONS_DONNEES = (\{.*\});", open(DONNEES, encoding="utf-8").read(), re.S)

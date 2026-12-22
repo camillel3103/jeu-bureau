@@ -109,6 +109,10 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
   - `accueil.py` (écran d'accueil) : façade d'ECB et voisins dessinés par script (192 x 232, 12 px/m, ciel transparent),
     logo ECB 96 px (fissures en pixels ordonnés, coin détachable, B tourné par pas de 0,04 rad au bout de son fil)
     -> `accueil_facade.png`, `accueil_logo.png`, `jeu/donnees/accueil.js`.
+  - `teaser.py` (teaser) : rue d'ECB au soleil, façade de l'accueil redessinée x3 (36 px/m : fonctions d'`accueil.py` appelées
+    sur une toile qui agrandit les rectangles et tire les textures pixel par pixel, rives en pente et « ECB » refaits fins),
+    vue portrait 360 x 640 + 8 px de marge (grand ciel au-dessus du pignon pour les bulles) -> `teaser_decor.png` ; 2CV Charleston de face (avec ou sans Arnaud) et de profil (2 frames de
+    roues), intérieur du garage, volet, vantail ouvert, fumées, soleil, nuages -> `teaser_sprites.png` + `jeu/donnees/teaser.js`.
   - `effets.py` : effets partagés (zZ animé 16x16, glyphe zZ des portraits).
   - `enfants.py` : gamins de la cour de récré (niveau 1) : profil regard à gauche, 2 poses (accoudé,
     bras levé), 3 palettes ; `enfants.png` = 3 lignes x 2 colonnes de cadres 48x64.
@@ -156,7 +160,7 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
     (33 cris découpés dans « fight hurts ») ; écrit `jeu/donnees/sons.js` (durées, planches [début, durée]).
   - `generer_sons.py` : sons synthétisés (numpy) : bips du Ferroscan (`ferro_bip`, `ferro_ok`, `ferro_rate`), baguette de
     Guillaume (`magie`), logo de l'accueil (`logo_craque`, `coin_casse`, `coin_sol`), ballon du niveau 1 (`ballon_frappe`,
-    `ballon_touche`), planches de pas `pas` (6) et `gros_pas` (3, colosse). Lancer après `preparer_sons.py` ; un nouveau son
+    `ballon_touche`), planches de pas `pas` (6) et `gros_pas` (3, colosse), moteur de la 2CV du teaser (`moteur_2cv`, 12 s calées sur l'animation). Lancer après `preparer_sons.py` ; un nouveau son
     s'ajoute après les autres (tirage à graine fixe : les sons déjà faits ne changent pas).
 - `jeu/` : le jeu (HTML + Canvas + JS sans dépendance), voir `jeu/LISEZMOI.md`.
   - `index.html` + `accueil.js` (+ `accueil.css`) : écran d'accueil (façade d'ECB à l'aurore, logo qui se casse,
@@ -236,11 +240,18 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
     salle de pause, garage et 2CV cabossée, dézoom (monde en mètres, x vers l'est, origine sur la 2CV ; carte du jeu
     tournée de 180°), générique, scène après le générique ; textes dans `textes_fin.js` ;
     `?depuis=arrivee|reunion|chiffres|pause|garage|dezoom|generique|apres`, `?vite=4`, `?ca=N&amb=N`.
+  - `teaser.html` + `teaser.js` (+ `textes_teaser.js`) : teaser de ~95 s (portrait comme le jeu, 1080 x 1920), non jouable et hors partie (pas de
+    `partie.js` ni de `sons.js` : sons programmés d'avance en Web Audio sur la même horloge que l'image) ; `dessiner(t)` pur ; bulles au style du jeu,
+    celles des collègues restés à l'intérieur posées au-dessus de la rive du pignon (`D.toit`) ;
+    `?t=40` (départ), `?capture=1` (pas de bouton ni de son, `window.TEASER.dessiner(t)` pour filmer image par image), `?z=2` (720 x 1280).
   - `intro.html` + `intro.js` : scène d'introduction (non jouable, page à part) ; textes dans
     `textes_intro.js` ; bureaux des collègues (`BUREAUX`, cf. `docs/conception.md` § 2) ; chemins
     calculés par A* sur la grille de collision ; `?depuis=ecran|carte|reunion|depart` et `?vite=4` pour tester.
-  - `polices/` : Inter (OFL) pour le texte des dialogues, embarquée pour fonctionner hors ligne.
+  - `polices/` : Inter (OFL) pour le texte des dialogues, embarquée pour fonctionner hors ligne ; Pixelify Sans (OFL) pour les
+    titres du teaser (rendu image par image hors ligne).
   - `export_persos.py` : prénoms + ancrage des mains des collègues -> `donnees/persos.js`.
+- `video/exporter_teaser.js <sortie.mp4> [--z 2] [--ips 30] [--crf 24]` : export MP4 du teaser (Playwright + ffmpeg : images PNG
+  rendues par `dessiner(t)`, bande son mixée d'après `TEASER.sons`, +6 dB) ; 720 x 1280 par défaut (~3,4 Mo, pour WhatsApp). La vidéo n'est pas versionnée.
 
 ## Conventions graphiques (validées)
 
