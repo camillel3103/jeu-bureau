@@ -237,7 +237,6 @@
     { t: T_MOTEUR, nom: "moteur_2cv", volume: 0.55 },
     { t: 41.2, nom: "chien_ouaf", volume: BRUIT },                                   // petit « ouaf ouaf »
     { t: 45.8, nom: "chien_grogne", volume: 0.35, vitesse: 1.35, duree: 1.6, sortie: 0.5 },   // grognement de petit chien
-    { t: 51.8, nom: "fouet", volume: BRUIT },
     { t: 55.0, nom: "jambe2", volume: BRUIT },
     { t: 55.7, nom: "jambe1", volume: BRUIT },
     { t: 59.4, nom: "pet3", volume: BRUIT },
