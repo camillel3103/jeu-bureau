@@ -285,7 +285,7 @@ dialogues, règles et suggestions validés par Camille le 2026-12-17 dans un doc
    joystick gauche-droite (4,7 m/s) et haut-bas sur la moitié basse (accélérer, freiner) ; défilement de 5 à 8 m/s ;
    trafic dans notre sens (1,6 à 3,4 m/s ; tracteur, voiturette, toupie béton), une voiture toutes les 2 s puis
    1,25 s (deux côte à côte : 15 % des cas, 2e moitié seulement), changements de voie avec clignotant 0,6 s avant dans la 2e moitié, rabattement à gauche avant les travaux ;
-   choc (voiture ou décor) CA -2, 1,2 s de clignotement sans nouveau malus ; banane 🍌 (C, Espace) toutes les 10 s
+   choc (voiture ou décor) CA -2, 2,7 s de clignotement sans nouveau malus ; banane 🍌 (C, Espace) toutes les 10 s
    sur la voiture la plus proche devant à moins de 6 m (bouton éteint sans cible), ambiance +2, la peau reste sur la
    route (glissade de 1 s) ; feu du carrefour qui passe au rouge (piéton qui râle, sans pénalité) ; indices :
    Guillaume à son bureau après le refus d'Alexandre, pensée de secours 60 s après le plan ; porte d'entrée sans

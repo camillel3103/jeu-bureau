@@ -16,7 +16,7 @@
  * 6. Affiche « Super Urgence : Le Rosais » (sprites/affiche.png) qui tourne en grossissant, puis la route.
  * 7. Mini-jeu de 60 s sur la route qui boucle (maps/route_map.py), vue sur toute la largeur de la rue :
  *    joystick gauche-droite, haut-bas sur la moitié basse (accélérer, freiner) ; voitures de la ville
- *    (tracteur, voiturette, toupie béton), dépassements (bulles), chocs (CA -2, clignotement 1,2 s),
+ *    (tracteur, voiturette, toupie béton), dépassements (bulles), chocs (CA -2, clignotement 2,7 s),
  *    banane de Guillaume (🍌, C, Espace : recharge 10 s, ambiance +2, peau qui reste sur la route),
  *    feu du carrefour qui passe au rouge, goulet des travaux.
  * 8. Arrivée : la carte du chantier (arrivee_map) se raccorde en haut de la bande ; la 2CV se gare,
@@ -75,7 +75,7 @@
   const APPARITION = [2.0, 1.25];      // s entre deux voitures, au départ et à la fin
   const COTE_A_COTE = 0.15;            // proba. d'accepter deux voitures côte à côte (2e moitié)
   const CLIGNO = 0.6, CHANGE_VOIE = 1.2 * M;
-  const CHOC_CA = 2, CHOC_CLIGNE = 1.2, CHOC_FREIN = 0.8, CHOC_RALENTI = 0.3;
+  const CHOC_CA = 2, CHOC_CLIGNE = 2.7, CHOC_FREIN = 0.8, CHOC_RALENTI = 0.3;
   const BANANE_RECHARGE = 10, BANANE_PORTEE = 6 * M, BANANE_VOL = 0.5, BANANE_AMB = 2;
   const TOUPIE = 1.2, GLISSE = 1;
   const ARRIVEE_CA = 10;
@@ -356,7 +356,7 @@
   const froid = FroidGuillaume.creer();                              // bureau de Guillaume (froid_guillaume.js)
   let collegues = [];
   const planches = {}, portraits = {};
-  let imDodo = null, imZz = null, imRS = null, imAffiche = null, imGarage = null;
+  let imDodo = null, imZz = null, imRS = null, imAffiche = null, imGarage = null, imTeaser = null;
   const gouttes = [];
   // la 2CV d'Arnaud dans le garage (coin haut gauche), puis Guillaume qui court et saute sur le toit
   const cvRdc = { x: CV_RDC[0], y: CV_RDC[1], recul: false };
@@ -824,6 +824,76 @@
       if (f.t > f.vie) fumees.splice(i, 1);
     }
   }
+  // ---------------- 2CV : moteur et fumée du pot d'échappement (ceux du teaser) ----------------
+  // bouffées : sprites « fumee » de sprites/teaser_sprites.png, qui grossissent et s'effacent (cf. teaser.js)
+  const TS = window.TEASER_DONNEES.sprites, TAILLES_FUMEE = [3, 5, 7, 9, 13, 17];
+  const bouffees = [];
+  const VOL_RALENTI = 0.4, VOL_ROUTE = 0.28;            // sous la musique (la boucle dure 1 min)
+  const moteur = { mode: null, son: null, prochaine: 0, t0: 0 };
+  function bouffee(x, y, vx, vy, r0, r1, vie, a = 0.8) { bouffees.push({ x, y, vx, vy, r0, r1, vie, a, t: 0 }); }
+  // état du moteur : démarrage puis ralenti au garage (cvRdc.demarre), ralenti pendant le jingle de départ, route, garé
+  function modeMoteur() {
+    if (etat.plan === "carte") return cvRdc.demarre === undefined ? null : temps < cvRdc.demarre + 1.8 ? "demarre" : "ralenti";
+    if (etat.plan !== "route") return null;
+    if (cv.gare) return temps < cv.gare + 0.4 ? "ralenti" : null;
+    return route.actif || cv.auto ? "route" : "ralenti";
+  }
+  // régime en route (1 = 3000 tr/min) : la première, passage de la deuxième à 2,4 s, puis il monte avec la vitesse ;
+  // un peu plus haut quand on avance, plus bas après un choc
+  function regime() {
+    if (cv.auto) return 0.45 + 0.5 * Math.min(1, cv.v / DEFILE[1]);
+    const t = temps - moteur.t0;
+    if (t < 2.4) return 0.5 + 0.75 * t / 2.4;
+    const [, vy] = etat.phase === "jeu" ? direction() : [0, 0];
+    return 0.8 + 0.22 * Math.min(1, route.t / DUREE_JEU) - 0.12 * vy - (temps < cv.frein ? 0.2 : 0);
+  }
+  function majMoteur(dt) {
+    const mode = modeMoteur();
+    if (mode !== moteur.mode) {
+      if (moteur.son) moteur.son.arreter(0.35);
+      Object.assign(moteur, { mode, son: null, t0: temps, prochaine: temps + (mode === "demarre" ? 0.9 : 0) });
+      if (mode === "demarre") moteur.son = SONS.jouer("moteur_2cv", { volume: VOL_RALENTI, duree: 2.4 });
+    }
+    // boucles : lancées ici, et relancées si les bruitages ont été coupés puis remis
+    if ((mode === "ralenti" || mode === "route") && (!moteur.son || moteur.son.fini) && SONS.reglages.bruitages)
+      moteur.son = SONS.morceau("moteur_" + mode, { volume: mode === "route" ? VOL_ROUTE : VOL_RALENTI, boucle: true });
+    if (moteur.son && mode === "route") moteur.son.vitesse(regime());
+    if (moteur.son && mode === "ralenti") moteur.son.vitesse(cvRdc.recul && etat.plan === "carte" ? 1.25 : 1);
+
+    for (let i = bouffees.length - 1; i >= 0; i--) {
+      const f = bouffees[i];
+      f.t += dt; f.x += f.vx * dt; f.y += f.vy * dt;
+      if (f.t > f.vie) bouffees.splice(i, 1);
+    }
+    if (!mode || dt <= 0 || temps < moteur.prochaine) return;
+    const h = Math.random;
+    if (etat.plan === "carte") {                          // garage, 64 px/m ; pot à l'arrière droit
+      const m = RS.meta.deux_cv, x = cvRdc.x + m.l * 0.74, y = cvRdc.y + m.h;
+      if (mode === "demarre") {                            // il part : grosses bouffées, une seule fois
+        for (let i = 0; i < 7; i++) bouffee(x + (h() - 0.5) * 50, y - 4 + h() * 16, (h() - 0.5) * 28, 8 + h() * 26, 7, 17, 2, 0.55);
+        moteur.prochaine = Infinity;
+        return;
+      }
+      bouffee(x + h() * 6, y + h() * 6, 8 + h() * 10, 26, 5, 14, 1.3);
+      moteur.prochaine = temps + 0.25;
+    } else {                                              // route : la bouffée reste derrière, un peu entraînée
+      const px = CV.l * 0.24, py = CV.h / 2 - 2, c = Math.cos(cv.angle), s = Math.sin(cv.angle);
+      const x = cv.x + px * c - py * s, y = cv.y + px * s + py * c;
+      const v = mode === "route" ? (cv.auto ? cv.v : route.defile) : 0;
+      bouffee(x + (h() - 0.5) * 3, y, (h() - 0.3) * 14, v ? -0.45 * v : 20, 3, v ? 10 : 9, v ? 1.1 : 1.3);
+      moteur.prochaine = temps + (v > 60 ? 0.07 : 0.25);
+    }
+  }
+  function dessinerBouffees() {
+    for (const f of bouffees) {
+      const p = f.t / f.vie, r = f.r0 + (f.r1 - f.r0) * Math.sqrt(p);
+      const k = TAILLES_FUMEE.find((v) => v >= r) || 17, [sx, sy, w, h] = TS["fumee" + k];
+      ctx.globalAlpha = Math.max(0, (1 - p) * f.a);
+      ctx.drawImage(imTeaser, sx, sy, w, h, Math.round(f.x) - k, Math.round(f.y) - k, w, h);
+    }
+    ctx.globalAlpha = 1;
+  }
+
   function suer() {
     const s = Math.random() < 0.5 ? -1 : 1;
     gouttes.push({ x: joueur.x + s * 9, y: joueur.y - 50, vx: s * (20 + Math.random() * 30), vy: -60 - Math.random() * 40, t: 0 });
@@ -1114,7 +1184,7 @@
     cv.v = Math.max(0, Math.min(cv.v, Math.sqrt(Math.max(0, d)) * 18));
     cv.y -= cv.v * dt;
     cv.ecran = cv.y - cam.y;
-    if (d <= 1) { cv.y = cible; cv.v = 0; cv.gare = true; }
+    if (d <= 1) { cv.y = cible; cv.v = 0; cv.gare = cv.gare || temps; }
   }
   function finRoute() {
     route.actif = false;
@@ -1134,6 +1204,7 @@
     verifierAttentes();
     majJauges();
     majParticules(dt);
+    majMoteur(dt);
     if (finConsigne && temps >= finConsigne) consigne("");
     if (dlg) {
       const r = dlg.repliques[dlg.i];
@@ -1350,6 +1421,7 @@
         ctx.drawImage(niv.imObjets, ax, ay, ow, oh, x, y, ow, oh);
       }
     }
+    if (rdc) dessinerBouffees();
     if (rdc && porteGarage.p > 0 && cvRdc.y + 245 > PORTE_GARAGE.y0) linteau();
     if (gouttes.length) {
       ctx.fillStyle = "#7fc4ff";
@@ -1468,6 +1540,7 @@
       for (const oy of copies) calques(cartes.route, oy, r, e.y);
       if (route.B !== null) calques(cartes.arrivee, route.OY, r, e.y);
     }
+    dessinerBouffees();
     // fumée des voitures en toupie
     for (const f of fumees) {
       ctx.globalAlpha = 0.5 * (1 - f.t / f.vie);
@@ -1659,6 +1732,7 @@
     if (g) g.etat = "parti";
     // Alexandre K monte : il disparaît derrière la portière
     await animer(joueur, "alpha", 0, 0.35);
+    cvRdc.demarre = temps;                                // démarreur, puis ralenti (majMoteur)
     cam.cible = { x: cvRdc.x + 47, y: cvRdc.y + 150 };
     await attendre(0.4);
     await animer(porteGarage, "p", 1, 1.4);
@@ -1716,6 +1790,7 @@
 
   function placerRoute() {
     vueRoute = true;
+    bouffees.length = 0;
     redimensionner();
     niv = cartes.route;
     etat.plan = "route";
@@ -1841,7 +1916,7 @@
     redimensionner();
     const nums = [ALEX_K, ...Object.keys(POSTES).map(Number)];
     const PORTRAITS = [ALEX_K, CHRISTINA, ALEXANDRE, GUILLAUME];
-    const [marches, ports, ims, dodo, zz, rs, aff, garage] = await Promise.all([
+    const [marches, ports, ims, dodo, zz, rs, aff, garage, teaser] = await Promise.all([
       Promise.all(nums.map((n) => charger(`${SPRITES}collegue${num2(n)}_sheet.png`))),
       Promise.all(PORTRAITS.map((n) => charger(`${SPRITES}collegue${num2(n)}_portraits.png`))),
       Promise.all(Object.values(cartes).flatMap((c) => [charger(c.src), charger(c.objets)])),
@@ -1850,19 +1925,20 @@
       charger(`${SPRITES}route_sprites.png`),
       charger(`${SPRITES}affiche.png`),
       charger("donnees/rdc_garage_vide.png"),
+      charger(`${SPRITES}teaser_sprites.png`),
     ]);
     nums.forEach((n, i) => { planches[n] = marches[i]; });
     PORTRAITS.forEach((n, i) => { portraits[n] = ports[i]; });
     Object.values(cartes).forEach((c, i) => { c.im = ims[2 * i]; c.imObjets = ims[2 * i + 1]; c.grille = decoderCollisions(c.d); });
-    imDodo = dodo; imZz = zz; imRS = rs; imAffiche = aff; imGarage = garage;
+    imDodo = dodo; imZz = zz; imRS = rs; imAffiche = aff; imGarage = garage; imTeaser = teaser;
     fermerPorteLocal();
     afficherJauge(jauges.ca); afficherJauge(jauges.amb);
     initCollegues();
-    window.__niveau = { etat, joueur, collegues, jauges, cam, route, cv, guil, cvRdc, arr, get niveau() { return niv && niv.cle; },
+    window.__niveau = { etat, joueur, collegues, jauges, cam, route, cv, guil, cvRdc, arr, moteur, bouffees, get niveau() { return niv && niv.cle; },
       get dlg() { return dlg; }, get vueH() { return vueH; }, entrer, parlerA, modifier, lancerBanane, cibleBanane, chemin,
       cartes, actions, agirProche, lirePlan, toucherDeuxCV, cvDansDecor, versTravaux, nouvelleVoiture, finRoute,
       set pilote(f) { pilote = f; } };   // tests
-    SONS.precharger(["nokia", "depart_course", "fin_course", "klaxon", "dixie", "lancer", "derapage", "cabosse", "glissade", "chute"]);
+    SONS.precharger(["nokia", "depart_course", "fin_course", "klaxon", "dixie", "lancer", "derapage", "cabosse", "glissade", "chute", "moteur_2cv", "moteur_ralenti", "moteur_route"]);
     if (!["affiche", "jeu", "arrivee"].includes(DEPUIS)) SONS.musique("theme_jeu");
     else if (DEPUIS === "arrivee") SONS.musique("theme_route", { reprise: false });
     requestAnimationFrame(boucle);

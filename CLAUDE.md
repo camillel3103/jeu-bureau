@@ -160,7 +160,8 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
     (33 cris découpés dans « fight hurts ») ; écrit `jeu/donnees/sons.js` (durées, planches [début, durée]).
   - `generer_sons.py` : sons synthétisés (numpy) : bips du Ferroscan (`ferro_bip`, `ferro_ok`, `ferro_rate`), baguette de
     Guillaume (`magie`), logo de l'accueil (`logo_craque`, `coin_casse`, `coin_sol`), ballon du niveau 1 (`ballon_frappe`,
-    `ballon_touche`), planches de pas `pas` (6) et `gros_pas` (3, colosse), moteur de la 2CV du teaser (`moteur_2cv`, 12 s calées sur l'animation). Lancer après `preparer_sons.py` ; un nouveau son
+    `ballon_touche`), planches de pas `pas` (6) et `gros_pas` (3, colosse), moteur de la 2CV du teaser (`moteur_2cv`, 12 s calées sur l'animation) et ses boucles
+    du niveau 7 (`moteur_ralenti`, `moteur_route` : planches dont seul l'intérieur boucle, sans raccord). Lancer après `preparer_sons.py` ; un nouveau son
     s'ajoute après les autres (tirage à graine fixe : les sons déjà faits ne changent pas).
 - `jeu/` : le jeu (HTML + Canvas + JS sans dépendance), voir `jeu/LISEZMOI.md`.
   - `index.html` + `accueil.js` (+ `accueil.css`) : écran d'accueil (façade d'ECB à l'aurore, logo qui se casse,
@@ -212,7 +213,7 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
   - `niveau7.html` + `niveau7.js` (+ `niveau7.css`, qui complète `niveau4.css`) : niveau 7, Alexandre K (appel en bulles,
     Christina, plan sans punaise, Alexandre, 2CV d'Arnaud qui quitte le garage (sol nu : `donnees/rdc_garage_vide.png`
     exporté par `rdc_map.py`, la 2CV est dessinée par le jeu), Guillaume sur le toit, affiche, route de 60 s qui boucle
-    (vue sur 640 px de large, trafic, bananes, chocs), arrivée et trottinette) ; textes dans `textes_niveau7.js` ;
+    (vue sur 640 px de large, trafic, bananes, chocs), arrivée et trottinette ; moteur et fumée de la 2CV par `majMoteur()`, bouffées de `teaser_sprites.png`) ; textes dans `textes_niveau7.js` ;
     `?depuis=libre|plan|alexandre|voiture|depart|affiche|jeu|arrivee`, `?vite=4`, `?ca=N&amb=N`.
   - `niveau8.html` + `niveau8.js` (+ `niveau8.css`, qui complète `niveau4.css`) : niveau 8 commun, Jean-Michel et Michel
     (cinématique de la 2CV cabossée dessinée sur `donnees/rdc_garage_vide.png`, flaque d'huile, briefing, jaquettes ; infiltration
