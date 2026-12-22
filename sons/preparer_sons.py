@@ -78,6 +78,7 @@ MUSIQUES = {
     "theme_minijeu": "theme mini jeu",
     "theme_souvenirs": "theme florent et sebastien",
     "theme_agents": ("theme michel jean michel", 145),    # 2 min 25 du début seulement (niveau 8)
+    "theme_route": "ammitmusics the path free game music 551202",     # course de 2CV (niveau 7)
 }
 PLANCHE_AIE = "fight hurts"
 

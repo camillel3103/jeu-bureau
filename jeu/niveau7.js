@@ -1708,6 +1708,7 @@
     etat.plan = "affiche";
     affiche.t0 = temps;
     ecranNoir.v = 0;
+    SONS.musique("theme_route", { reprise: false, fondu: 0.4 });  // de l'affiche à l'arrivée sur le chantier
     await attendre(1.8 + 4.5);                                  // affiche laissée 3 s de plus (retouche)
     await fondre(1, 0.6);
     await demarrerRoute();
@@ -1734,10 +1735,10 @@
     route.defile = 0;
     await fondre(0, 0.6);
     consigne(T.consigne_jeu);
-    SONS.musique(null, { fondu: 0.5 });
+    SONS.musique("theme_route", { reprise: false, volume: 0.3, fondu: 0.5 });   // la musique continue, plus bas, sous le jingle
     SONS.jouer("depart_course");                                // départ façon course de karts
     await attendre(Math.max(3, SONS.duree("depart_course") - 0.3));
-    SONS.musique("theme_minijeu", { reprise: false, fondu: 0.3 });
+    SONS.musique("theme_route", { fondu: 0.5 });
     consigne("");
     ui.chrono.textContent = chrono(DUREE_JEU);
     ui.chrono.classList.add("visible");
@@ -1862,7 +1863,8 @@
       cartes, actions, agirProche, lirePlan, toucherDeuxCV, cvDansDecor, versTravaux, nouvelleVoiture, finRoute,
       set pilote(f) { pilote = f; } };   // tests
     SONS.precharger(["nokia", "depart_course", "fin_course", "klaxon", "dixie", "lancer", "derapage", "cabosse", "glissade", "chute"]);
-    if (DEPUIS !== "jeu") SONS.musique("theme_jeu");
+    if (!["affiche", "jeu", "arrivee"].includes(DEPUIS)) SONS.musique("theme_jeu");
+    else if (DEPUIS === "arrivee") SONS.musique("theme_route", { reprise: false });
     requestAnimationFrame(boucle);
 
     if (DEPUIS === "debut") { await sceneTitre(); await sceneOuverture(); return; }

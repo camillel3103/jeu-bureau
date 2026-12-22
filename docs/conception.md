@@ -505,7 +505,7 @@ Flaque de Lyra toujours sur le seuil (ajoutée le 2026-12-20). Non retenues : no
 - Sons et musiques fournis par Camille (originaux jamais versionnés), préparés par `sons/preparer_sons.py` ; bips du
   Ferroscan, pas, gros pas du colosse et baguette de Guillaume synthétisés par `sons/generer_sons.py`.
 - **Musiques** : thème du jeu par défaut ; thème de l'accueil ; thème des mini-jeux (Chrystelle, Héléna, Alexandre,
-  Alexandre K, Christina) ; Adelson en colosse ; bagarre de Marc et Arnaud ; Marc et Chrystelle quand un cœur les entoure
+  Christina) ; course en 2CV (niveau 7, de l'affiche à l'arrivée sur le chantier) ; Adelson en colosse ; bagarre de Marc et Arnaud ; Marc et Chrystelle quand un cœur les entoure
   (niveaux 3 et 11) ; souvenirs de Florent et Sébastien ; Mich et Jean-Mich (2 min 25 du début) au niveau 8, de la
   1re jaquette à la fin ; thème final dans la scène finale à partir de « bande de… GÉNIES ».
 - **Bruitages** : pets, ballon, chasse d'eau, ding / faux de la jauge x2, Lyra (aboie, grogne, attaque, pleure), étoile et

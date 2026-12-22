@@ -18,7 +18,7 @@ partie est gardée dans le navigateur, « Continuer ». Dessins : `sprites/accue
 
 - **Sons** (`sons.js`, `donnees/sons.js`, `sons/*.mp3`, produits par `../sons/preparer_sons.py` et
   `../sons/generer_sons.py`) : thème du jeu partout, thème de l'accueil, thème des mini-jeux (Chrystelle, Héléna,
-  Alexandre, Alexandre K, Christina), thèmes d'Adelson en colosse, de la bagarre, de Marc et Chrystelle (scènes au
+  Alexandre, Christina), thème de la course en 2CV (niveau 7, de l'affiche à l'arrivée), thèmes d'Adelson en colosse, de la bagarre, de Marc et Chrystelle (scènes au
   cœur), des souvenirs de Florent, de Mich et Jean-Mich (niveau 8, dès la 1re jaquette), thème final à partir de
   « bande de… GÉNIES ». Bruitages par niveau, pas de tous les personnages (plus discrets au loin). Pause :
   « Musique » et « Bruitages » oui/non ; sur l'accueil, 🔊 coupe ou remet les deux. Les navigateurs bloquent le son
