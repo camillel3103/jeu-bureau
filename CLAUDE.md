@@ -109,6 +109,9 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
   - `accueil.py` (écran d'accueil) : façade d'ECB et voisins dessinés par script (192 x 232, 12 px/m, ciel transparent),
     logo ECB 96 px (fissures en pixels ordonnés, coin détachable, B tourné par pas de 0,04 rad au bout de son fil)
     -> `accueil_facade.png`, `accueil_logo.png`, `jeu/donnees/accueil.js`.
+  - `accueil_rue.py` (écran d'accueil) : la même rue redessinée x3 par `teaser.toile_fine()` (36 px/m, toute la largeur de
+    l'accueil) -> `accueil_decor.png` (576 x 696, ciel transparent) ; vantail ouvert, Jérémie sur la trottinette de `route.py`
+    et trottinette seule -> `accueil_rue.png` + `jeu/donnees/accueil_rue.js` (porte, trottoir, vitres, rectangles de l'atlas).
   - `teaser.py` (teaser) : rue d'ECB au soleil, façade de l'accueil redessinée x3 (36 px/m : fonctions d'`accueil.py` appelées
     sur une toile qui agrandit les rectangles et tire les textures pixel par pixel, rives en pente et « ECB » refaits fins),
     vue portrait 360 x 640 + 8 px de marge (grand ciel au-dessus du pignon pour les bulles) -> `teaser_decor.png` ; 2CV Charleston de face (avec ou sans Arnaud) et de profil (2 frames de
@@ -164,7 +167,9 @@ Langue du projet : français (code commenté en français, noms de fichiers en f
     du niveau 7 (`moteur_ralenti`, `moteur_route` : planches dont seul l'intérieur boucle, sans raccord). Lancer après `preparer_sons.py` ; un nouveau son
     s'ajoute après les autres (tirage à graine fixe : les sons déjà faits ne changent pas).
 - `jeu/` : le jeu (HTML + Canvas + JS sans dépendance), voir `jeu/LISEZMOI.md`.
-  - `index.html` + `accueil.js` (+ `accueil.css`) : écran d'accueil (façade d'ECB à l'aurore, logo qui se casse,
+  - `index.html` + `accueil.js` (+ `accueil.css`) : écran d'accueil (façade d'ECB à l'aurore, arrivée des 13 collègues
+    par la porte vitrée (pistes de clés, section « collègues » : la rue et les personnages à 36 px/m, ciel et logo à 12 px/m
+    agrandis x3), logo qui se casse,
     « Jouer », « Code de sauvegarde », « Continuer ») ; `?fin=1`, `?t=9.5`, `?vite=4`. L'ancien prototype est `prototype.html`.
   - `sauvegarde.js` : codes de sauvegarde (niveau de départ + CA + ambiance, 8 caractères `XXXX-XXXX`) ;
     `partie.js` (+ `partie.css`) : bouton pause, écran de fin (code, Copier, Niveau suivant), enchaînement des pages.

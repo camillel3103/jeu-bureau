@@ -490,6 +490,15 @@ Flaque de Lyra toujours sur le seuil (ajoutée le 2026-12-20). Non retenues : no
   à l'aurore (le soleil se lève derrière le pignon) ; le logo ECB tombe en haut de l'écran, se fissure, son coin bas gauche
   tombe sur le trottoir et le B pend à un fil ; « Une journée ordinaire » ; boutons « Jouer » (intro puis niveau 1),
   « Code de sauvegarde », et « Continuer » quand une partie est gardée dans le navigateur. Animation toujours vue en entier.
+- **Arrivée des collègues** (demande de Camille du 2026-12-22), pendant l'aurore et avant le logo : Arnaud de la droite
+  (2,5 s de marche, soleil encore derrière le bureau ; il allume la lumière du bureau en entrant), Christina (droite),
+  Eric (gauche), Marc (gauche), Alexandre K (droite), Chrystelle (droite), Héléna (droite), Jérémie en trottinette sur la
+  chaussée (gauche, monte par le bateau, descend devant la porte), Alexandre et Adelson ensemble (gauche ; elle s'endort
+  debout, il se retourne et revient la chercher), Guillaume en volant (droite, se pose devant les bureaux dans un souffle
+  glacé), Florent (droite), enfin Camille en retard, en courant (droite), qui rate la porte, freine, « ! », revient et entre.
+  Environ 1 s (jamais la même) entre deux entrées ; tout le monde est rentré vers 22,7 s, le logo tombe à 23,2 s, boutons
+  à 29,2 s. Rue redessinée 3 fois plus fine (36 px/m, comme le teaser) pour les personnages 48 x 64 ; ciel et logo restent à
+  12 px/m. Plus de zZ à la fenêtre allumée (Adelson arrive désormais de dehors).
 - **Pause** dans l'intro, les 11 niveaux et la scène finale : ❚❚ en haut à gauche, Échap ou P ; Reprendre, Recommencer,
   Écran d'accueil, code de départ du niveau.
 - **Code de sauvegarde** (`jeu/sauvegarde.js`) : il ne garde que **le niveau de départ et les scores** (chiffre

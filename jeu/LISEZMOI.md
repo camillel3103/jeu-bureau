@@ -2,10 +2,13 @@
 
 ## Écran d'accueil et partie
 
-`index.html` : écran d'accueil (façade d'ECB à l'aurore, logo qui se casse, « Une journée ordinaire »), puis
+`index.html` : écran d'accueil (façade d'ECB à l'aurore, collègues qui arrivent un par un et entrent par la porte vitrée,
+puis logo qui se casse, « Une journée ordinaire »), puis
 « Jouer » (introduction, qui enchaîne sur le niveau 1), « Code de sauvegarde » (saisie d'un code) et, quand une
-partie est gardée dans le navigateur, « Continuer ». Dessins : `sprites/accueil.py` (`accueil_facade.png`,
-`accueil_logo.png`, `donnees/accueil.js`). Tests : `?fin=1` (état final), `?t=9.5` (image figée), `?vite=4`.
+partie est gardée dans le navigateur, « Continuer ». Dessins : `sprites/accueil.py` (`accueil_logo.png`,
+`donnees/accueil.js`, ciel et logo à 12 px/m) et `sprites/accueil_rue.py` (rue fine à 36 px/m `accueil_decor.png`, porte
+ouverte et trottinette `accueil_rue.png`, `donnees/accueil_rue.js`) ; arrivées des collègues réglées dans `accueil.js`
+(section « collègues »). Tests : `?fin=1` (état final), `?t=14.5` (image figée), `?vite=4`.
 
 - **Pause** (`partie.js`, `partie.css`, dans l'intro, les 11 niveaux et la scène finale) : bouton ❚❚ en haut à
   gauche, Échap ou P. Menu : Reprendre, Recommencer (ou Revoir), Écran d'accueil, et code de départ du niveau.

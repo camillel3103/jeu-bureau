@@ -162,7 +162,9 @@ ECB_FIN = {
 }
 
 
-def decor():
+def toile_fine():
+    """Décor de l'accueil x3 sur toute la largeur dessinée (sans recadrage) ; colonne 0 = x de l'accueil -OX.
+    Sert aussi à l'écran d'accueil (accueil_rue.py)."""
     A.L = L_SRC                                      # les fonctions de l'accueil dessinent jusqu'au bord droit
     t = Toile3(L_SRC, A.H)
     A.immeuble_gauche(t)
@@ -191,6 +193,11 @@ def decor():
                 if v == "#":
                     t.px[X + i, Y + j] = (*A.BLANC, 255)
         X += len(g[0]) + 2
+    return t
+
+
+def decor():
+    t = toile_fine()
     im = t.im.crop((CROP_X, CROP_Y, CROP_X + VUE_L + 2 * MARGE, CROP_Y + VUE_H + 2 * MARGE))
     return im
 
