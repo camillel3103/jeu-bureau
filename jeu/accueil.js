@@ -2,7 +2,7 @@
  *
  * Déroulé (secondes) : fondu depuis le noir ; aurore (ciel de nuit -> matin, étoiles qui s'éteignent, soleil qui
  * se lève derrière le pignon d'ECB, façades qui s'éclairent) ; pendant ce temps les collègues arrivent un par un et
- * entrent par la porte vitrée (demande de Camille du 2026-12-22 : Arnaud d'abord, qui allume la lumière du bureau,
+ * entrent par la porte vitrée (demande de Camille du 2026-12-22 : Arnaud d'abord, qui allume la lumière du hall,
  * Jérémie en trottinette, Adelson qui s'endort en route, Guillaume en volant, Camille en retard qui rate la porte) ;
  * une fois tout le monde rentré, le logo tombe en haut de l'écran ; il se fissure, le coin bas gauche tombe sur le
  * trottoir, le B se décroche et pendouille ; le sous-titre s'écrit ; les boutons « Jouer » et « Code de sauvegarde »
@@ -264,7 +264,8 @@
   }
 
   // ---------------- dessin ----------------
-  let imLogo, facTeinte, facCtx;
+  let imLogo, facTeinte, decorCtx;                 // facTeinte : la rue composée (décor, vitres, collègues)
+  let gens, gensCtx, facCtx;                       // gens : calque des collègues ; facCtx : calque en cours de dessin
   const ombres = {};
   function silhouette([x, y, w, h]) {
     const c = document.createElement("canvas");
@@ -410,7 +411,8 @@
   }
   // Arnaud ouvre le bureau : ~2,5 s de marche depuis le bord droit, le soleil encore derrière le pignon
   const ARNAUD = arrivee(15, 2.0, "droite", (D_DROITE - XP) / 2.5, TROT, { pas: 0.12 });
-  const T_LUMIERE = ARNAUD.fin + 0.15;             // il allume la lumière du bureau
+  const T_LUMIERE = ARNAUD.fin + 0.15;             // il allume la lumière du hall (porte vitrée et imposte)
+  const T_EXTINCTION = 0.85 * T_AUBE;              // éteinte quand il fait jour
   arrivee(10, ARNAUD.cles[1][0], "droite", 160, TROT + 2);   // Christina : apparaît quand Arnaud est à la porte
   arrivee(7, 5.7, "gauche", 130, TROT - 1);        // Eric
   arrivee(6, 6.6, "gauche", 140, TROT + 1);        // Marc
@@ -609,34 +611,43 @@
     facCtx.fillRect(x, y, 3, 7); facCtx.fillRect(x, y + 10, 3, 3);
   }
 
-  function dessinerRue(a) {
-    // décor fin, porte ouverte, collègues ; puis teinte de nuit (bleu sombre) et lumière chaude de l'aurore, qui
-    // prennent aussi les collègues ; puis les fenêtres éclairées
-    facCtx.globalCompositeOperation = "source-over";
-    facCtx.clearRect(0, 0, facTeinte.width, facTeinte.height);
-    facCtx.drawImage(imDecor, 0, 0);
-    const ents = entites();
-    if (PORTE_OUVERTE.some(([d, f]) => T >= d && T < f)) atlas("porte", PORTE[0], PORTE[1]);
-    ents.sort((p, q) => p.y - q.y);
-    for (const e of ents) e.dessin();
-    dessinerGivre();
-    dessinerDerapage();
-    facCtx.globalCompositeOperation = "source-atop";
+  /** Teinte de nuit (bleu sombre) puis lumière chaude de l'aurore, sur ce qui est déjà dessiné dans g. */
+  function teinter(g, a) {
+    g.globalCompositeOperation = "source-atop";
     const nuit = 1 - lisse(a / 0.8);
-    if (nuit > 0) { facCtx.fillStyle = `rgba(14,16,46,${(0.72 * nuit).toFixed(3)})`; facCtx.fillRect(0, 0, facTeinte.width, facTeinte.height); }
+    if (nuit > 0) { g.fillStyle = `rgba(14,16,46,${(0.72 * nuit).toFixed(3)})`; g.fillRect(0, 0, RUE.l, RUE.h); }
     const chaud = Math.sin(Math.PI * borne((a - 0.2) / 0.8)) * 0.16;
-    if (chaud > 0) { facCtx.fillStyle = `rgba(255,140,80,${chaud.toFixed(3)})`; facCtx.fillRect(0, 0, facTeinte.width, facTeinte.height); }
-    facCtx.globalCompositeOperation = "source-over";
-    // fenêtres éclairées : deux voisins la nuit ; le bureau d'ECB quand Arnaud allume en arrivant
+    if (chaud > 0) { g.fillStyle = `rgba(255,140,80,${chaud.toFixed(3)})`; g.fillRect(0, 0, RUE.l, RUE.h); }
+    g.globalCompositeOperation = "source-over";
+  }
+
+  function dessinerRue(a) {
+    // 1. décor et porte ouverte, teintés
+    facCtx = decorCtx;
+    facCtx.clearRect(0, 0, RUE.l, RUE.h);
+    facCtx.drawImage(imDecor, 0, 0);
+    if (PORTE_OUVERTE.some(([d, f]) => T >= d && T < f)) atlas("porte", PORTE[0], PORTE[1]);
+    teinter(facCtx, a);
+    // 2. vitres éclairées : deux voisins la nuit ; la porte vitrée d'ECB et son imposte quand Arnaud allume en arrivant,
+    //    jusqu'au jour (demande de Camille ; la fenêtre du haut reste éteinte)
+    const hall = borne((T - T_LUMIERE) / 0.12) * (1 - borne((T - T_EXTINCTION) / 0.25));
     for (const v of RUE.vitres) {
       let on;
-      if (v.nom === "ecb_fenetre") on = borne((T - T_LUMIERE) / 0.12) * (1 - 0.7 * lisse((a - 0.45) / 0.55));
+      if (v.nom === "ecb_porte" || v.nom === "ecb_imposte") on = hall;
       else if (v.nom === "gauche" || v.nom === "droite") on = 1 - lisse(a / (v.nom === "gauche" ? 0.4 : 0.55));
       else continue;
       if (on <= 0) continue;
       facCtx.fillStyle = `rgba(255,214,130,${(0.85 * on).toFixed(3)})`;
       facCtx.fillRect(v.x, v.y, v.l, v.h);
     }
+    // 3. collègues sur leur propre calque, teinté lui aussi, devant les vitres éclairées
+    facCtx = gensCtx;
+    facCtx.clearRect(0, 0, RUE.l, RUE.h);
+    for (const e of entites().sort((p, q) => p.y - q.y)) e.dessin();
+    dessinerGivre();
+    dessinerDerapage();
+    teinter(facCtx, a);
+    decorCtx.drawImage(gens, 0, 0);
     const y0 = yFac * K;
     ecranCtx.drawImage(facTeinte, 0, y0);
     // chaussée prolongée sous l'image quand le fond est remonté (bande d'asphalte sans marquage, répétée)
@@ -838,7 +849,10 @@
     if (dodoJson && dodoJson.zz) dodoZz = dodoJson.zz;
     facTeinte = document.createElement("canvas");
     facTeinte.width = RUE.l; facTeinte.height = RUE.h;
-    facCtx = facTeinte.getContext("2d");
+    decorCtx = facTeinte.getContext("2d");
+    gens = document.createElement("canvas");
+    gens.width = RUE.l; gens.height = RUE.h;
+    gensCtx = gens.getContext("2d");
     ombres.entier = silhouette(LG.entier); ombres.sansCoin = silhouette(LG.sansCoin);
     if (params.get("fin")) { accelerer(); }
     if (FIGE !== null) { while (T < FIGE) maj(1 / 60); if (T >= T_TITRE) ecrireTitre(true); }

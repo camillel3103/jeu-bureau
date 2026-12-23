@@ -491,7 +491,7 @@ Flaque de Lyra toujours sur le seuil (ajoutée le 2026-12-20). Non retenues : no
   tombe sur le trottoir et le B pend à un fil ; « Une journée ordinaire » ; boutons « Jouer » (intro puis niveau 1),
   « Code de sauvegarde », et « Continuer » quand une partie est gardée dans le navigateur. Animation toujours vue en entier.
 - **Arrivée des collègues** (demande de Camille du 2026-12-22), pendant l'aurore et avant le logo : Arnaud de la droite
-  (2,5 s de marche, soleil encore derrière le bureau ; il allume la lumière du bureau en entrant), Christina (droite, apparaît quand Arnaud est à la porte),
+  (2,5 s de marche, soleil encore derrière le bureau ; il allume en entrant la lumière du hall, visible par la porte vitrée et son imposte, éteinte vers 17 s quand il fait jour ; la fenêtre du haut reste éteinte), Christina (droite, apparaît quand Arnaud est à la porte),
   Eric (gauche), Marc (gauche), Alexandre K (droite), Chrystelle (droite), Héléna (droite), Jérémie en trottinette sur la
   chaussée (gauche, monte par le bateau, descend devant la porte), Alexandre et Adelson ensemble (gauche ; elle s'endort
   debout, il se retourne et revient la chercher), Guillaume en volant (droite, se pose devant les bureaux dans un souffle
