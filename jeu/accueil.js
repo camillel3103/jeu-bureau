@@ -412,6 +412,7 @@
   // Arnaud ouvre le bureau : ~2,5 s de marche depuis le bord droit, le soleil encore derrière le pignon
   const ARNAUD = arrivee(15, 2.0, "droite", (D_DROITE - XP) / 2.5, TROT, { pas: 0.12 });
   const T_LUMIERE = ARNAUD.fin + 0.15;             // il allume la lumière du hall (porte vitrée et imposte)
+  const LUMIERE_VITRES = 0.34;                     // force de la lumière du hall à travers les vitres
   const T_EXTINCTION = 0.85 * T_AUBE;              // éteinte quand il fait jour
   arrivee(10, ARNAUD.cles[1][0], "droite", 160, TROT + 2);   // Christina : apparaît quand Arnaud est à la porte
   arrivee(7, 5.7, "gauche", 130, TROT - 1);        // Eric
@@ -626,19 +627,35 @@
     facCtx = decorCtx;
     facCtx.clearRect(0, 0, RUE.l, RUE.h);
     facCtx.drawImage(imDecor, 0, 0);
-    if (PORTE_OUVERTE.some(([d, f]) => T >= d && T < f)) atlas("porte", PORTE[0], PORTE[1]);
+    const ouverte = PORTE_OUVERTE.some(([d, f]) => T >= d && T < f);
+    if (ouverte) atlas("porte", PORTE[0], PORTE[1]);
     teinter(facCtx, a);
     // 2. vitres éclairées : deux voisins la nuit ; la porte vitrée d'ECB et son imposte quand Arnaud allume en arrivant,
     //    jusqu'au jour (demande de Camille ; la fenêtre du haut reste éteinte)
     const hall = borne((T - T_LUMIERE) / 0.12) * (1 - borne((T - T_EXTINCTION) / 0.25));
     for (const v of RUE.vitres) {
       let on;
-      if (v.nom === "ecb_porte" || v.nom === "ecb_imposte") on = hall;
-      else if (v.nom === "gauche" || v.nom === "droite") on = 1 - lisse(a / (v.nom === "gauche" ? 0.4 : 0.55));
+      if (v.nom === "ecb_porte" || v.nom === "ecb_imposte") {
+        if (hall <= 0 || (ouverte && v.nom === "ecb_porte" && v.x === PORTE[0])) continue;   // vantail ouvert : plus bas
+        // lumière ajoutée (et non posée par-dessus) : les reflets des vitres restent visibles
+        facCtx.globalCompositeOperation = "lighter";
+        facCtx.fillStyle = `rgba(255,196,78,${(LUMIERE_VITRES * hall).toFixed(3)})`;
+        facCtx.fillRect(v.x, v.y, v.l, v.h);
+        facCtx.globalCompositeOperation = "source-over";
+        continue;
+      }
+      if (v.nom === "gauche" || v.nom === "droite") on = 1 - lisse(a / (v.nom === "gauche" ? 0.4 : 0.55));
       else continue;
       if (on <= 0) continue;
       facCtx.fillStyle = `rgba(255,214,130,${(0.85 * on).toFixed(3)})`;
       facCtx.fillRect(v.x, v.y, v.l, v.h);
+    }
+    // vantail ouvert : on voit directement le hall éclairé, plus vif que derrière les vitres (le chant du vantail reste sombre)
+    if (ouverte && hall > 0) {
+      facCtx.fillStyle = `rgba(255,222,150,${(0.8 * hall).toFixed(3)})`;
+      facCtx.fillRect(PORTE[0], PORTE[1], PORTE[2] - 4, PORTE[3] - 9);
+      facCtx.fillStyle = `rgba(214,170,104,${(0.8 * hall).toFixed(3)})`;       // sol du hall
+      facCtx.fillRect(PORTE[0], PORTE[1] + PORTE[3] - 9, PORTE[2] - 4, 9);
     }
     // 3. collègues sur leur propre calque, teinté lui aussi, devant les vitres éclairées
     facCtx = gensCtx;
