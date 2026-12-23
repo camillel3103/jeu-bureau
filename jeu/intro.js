@@ -887,10 +887,11 @@
     fermerDialogue();
     parole = null; ui.parole.classList.remove("visible");
     ui.passer.hidden = true;
-    // enchaînement : le niveau 1 commence (le panneau « Revoir » ne sert que si la page ne peut pas changer)
+    // enchaînement direct sur le niveau 1 (son écran d'aide des commandes), écran noir entre les deux ;
+    // le panneau « Revoir / Niveau 1 » n'apparaît que si la page n'a pas changé au bout de 4 s
     PARTIE.cacherPause(true);
-    ui.fin.hidden = false;
     PARTIE.aller("niveau1.html");
+    setTimeout(() => { ui.fin.hidden = false; }, 4000);
   }
 
   function passer() {
